@@ -6,7 +6,7 @@ This repository holds a monograph on the shapes of composition in higher categor
 
 ## For mathematicians
 
-*The Moduli of Pasting Diagrams for $(\infty,n)$-Categories* (Volume 1) is in [draft/](draft/), with entry point [draft/main.tex](draft/main.tex). Compiled PDFs of the monograph and the standalone literature audits are attached to the [GitHub Releases](https://github.com/pbustillo05/molecules/releases).
+*The Moduli of Pasting Diagrams for $(\infty,n)$-Categories* (Volume 1) is in [draft/](draft/), with entry point [draft/main.tex](draft/main.tex). A compiled PDF of the monograph is attached to the [GitHub Releases](https://github.com/pbustillo05/molecules/releases).
 
 It studies computads, free $(\infty,n)$-categories and the shapes of their cells, called *molecules*. Its main results are:
 
