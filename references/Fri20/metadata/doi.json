@@ -1,0 +1,7 @@
+{
+  "doi": "10.1017/9781316584446",
+  "requested_url": "https://doi.org/10.1017/9781316584446",
+  "resolved_url": "https://api.crossref.org/v1/works/10.1017%2F9781316584446/transform",
+  "content_type": "application/x-bibtex",
+  "sha256": "8196f9f5c61ad6c69ab9672e2784a6123c978f9c658199ca678b01d7b28a8845"
+}

@@ -1,0 +1,500 @@
+number,place,kind,title,verdict,because,counterexample,note,refereed
+1,"Introduction, p.~3, opening",prose,Aim of the thesis (higher-category side),likely true,,,,no
+,"Introduction, p.~3, ``to arbitrary dimensions''",claim,Manifold diagrams generalise string and surface diagrams to arbitrary dimensions,inconsistent,Definition 4.2.1.1; Definition 4.2.1.8,cex:hei-two-points; cex:hei-progressivity,Uses stable and progressive basics (Definitions 4.2.1.8 and 4.2.1.1); as printed there are none for $n\geq2$.,yes
+,"Introduction, p.~3, ``$k$-codimensional cell''",claim,The strata labelled k are k-manifolds representing codimension-k cells,inconsistent,Definition 4.2.1.1; Definition 4.2.1.8,cex:hei-progressivity,"Uses stable and progressive basics (Definitions 4.2.1.8 and 4.2.1.1); with Definition 4.2.1.1 as printed, a horizontal line can have label $0$, so strata labelled $k$ need not be $k$-manifolds.",yes
+1,"Introduction, p.~3, ``The coherence structure alone''",prose,Coherence of higher categories,likely true,,,,no
+1,"Introduction, p.~3, ``strictification is no longer possible''",prose,Strictification fails above dimension 2,likely true,,,,no
+1,"Introduction, p.~3, ``We can therefore not fully avoid the complexity''",prose,Semi-strict models,likely true,,,,no
+,"Introduction, pp.~3--4, ``characterise a semi-strict model for $n$-categories''",claim,Manifold diagrams characterise a semi-strict model of n-categories,inconsistent,Definition 4.2.1.8,cex:hei-two-points,"No theorem of the thesis compares the resulting model with the general theory of $n$-categories. Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed.",yes
+1,"Introduction, p.~4, ``An $(\infty,n)$-category is an $\omega$-category''",prose,"Homotopy hypothesis and (infinity,n)-categories",caveat,,,"Prints ""a $k$-morphism is invertible whenever $k\geq n$"". The next sentence and p.~24 use $k>n$.",yes
+,"Introduction, p.~4, ``space of isotopies''",claim,Weak interchange is described as a space of isotopies,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+1,"Introduction, p.~4, ``glued together from a category of basic shapes''",prose,Categories of shapes,likely true,,,,no
+,"Introduction, p.~4, ``composition and isotopy''",claim,Diagrams compose by juxtaposition and are closed under composition and isotopy,inconsistent,Definition 4.2.1.8,cex:hei-two-points,"Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$. In addition, juxtaposition of essentially tame diagrams need not be essentially tame. For $g(z)=\frac14z\sin(1/z)$ near $0$, if wires are admitted as stable, each of the wires $(-1,0,z)$ and $(1,g(z),z)$ is essentially tame, and both together are not, by Remark 4.2.2.1. For tame diagrams this does not occur.",yes
+1,"Introduction, p.~5, ``Tameness seeks to avoid''",prose,Tameness by finite triangulations,likely true,,,,no
+1,"Introduction, p.~5, ``It is common to define geometric structure''",prose,Coincidence relations and framings,likely true,,,,no
+1.2,,figure,"A string diagram, its mesh and its truss",likely true,,,,no
+,"Introduction, pp.~5--6, ``progressivity condition''",claim,,inconsistent,Definition 4.2.1.1,cex:hei-progressivity,Uses progressive atoms (Definition 4.2.1.1); as printed a point on a vertical wire is not one.,yes
+,"Introduction, p.~6, ``globularity condition''",claim,Globularity generalised by orthogonality to a closed mesh,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+,"Introduction, pp.~6--7, ``strict enough to not impose additional relations''",claim,Submersive bundles give enough isotopies and exclude the illegal ones,inconsistent,Definition 4.2.1.8; Definition 4.4.1.1,cex:hei-globe-collapse; cex:hei-two-points,"Even on stable basics, the isotopy condition in Definition 4.4.1.1 (computads) imposes extra relations for $n=2$: every vertex with one wire below and one above must carry the same label on both wires (cex:hei-globe-collapse). Interchange does arise from isotopies. Separately, stability (Definition 4.2.1.8) as printed leaves no nonempty manifold diagrams for $n\geq2$ (cex:hei-two-points).",yes
+,"Introduction, p.~7, ``labelled manifold diagrams create free $(\infty,n)$-categories''",claim,"Labelled manifold diagrams create free (infinity,n)-categories by an adjunction",inconsistent,Definition 4.2.1.8; Proposition 4.4.3.3,cex:hei-side-walls; cex:hei-two-points,"The text states that labelled manifold diagrams yield a free functor with a right adjoint. Even on stable basics and open meshes, no right adjoint exists for $n\geq2$ (Proposition 4.4.3.3, cex:hei-side-walls). Separately, Definition 4.2.1.8 (stability) as printed leaves no diagrammatic $n$-meshes for $n\geq2$, which makes the category of computads trivial (cex:hei-two-points).",yes
+,"Introduction, p.~7, ``the proof assistant has sound semantics in higher categories''",claim,Sound semantics for homotopy.io signatures,inconsistent,Definition 4.2.1.8; Definition 4.4.1.1,cex:hei-globe-collapse; cex:hei-side-walls; cex:hei-two-points,"The text states that homotopy.io has sound semantics through computads. Even on stable basics, computads (Definition 4.4.1.1) cannot represent basic signatures for $n\geq2$ (Example 4.4.1.3; cex:hei-globe-collapse, cex:hei-side-walls). Separately, Definition 4.2.1.8 (stability) as printed leaves no diagrammatic $n$-meshes for $n\geq2$, which makes the category of computads trivial (cex:hei-two-points).",yes
+1.1,"Section 1.1, p.~7, first and second paragraph",prose,"Related work: cobordism hypothesis, Globular, FCT",likely true,,,,no
+1.1,"Section 1.1, p.~8, ``The idea of strictifying higher categorical structures''",prose,Related work: strictification and diagrammatic sets,likely true,,,,no
+1.1,"Section 1.1, p.~8, ``The theory of $(\infty,n)$-categories is determined essentially uniquely''",prose,Related work: unicity of the theory,likely true,,,,no
+2,"Chapter 2, p.~10, opening",prose,Opening of the Background chapter,likely true,,,,no
+2.1,"Section 2.1, p.~10, opening",prose,"Informal notion of (infinity,1)-category",likely true,,,,no
+2.1.1.1,,definition,"Simplicial sets, horns, boundaries, joins",caveat,,,"Prints $\mathrm{sSet}(-,[k])$ for $\Delta(-,[k])$. Later chapters are not affected.",yes
+2.1.1.2,,paragraph,Lifting properties and the classes llp and rlp,caveat,,cex:hei-llp-closure,"The closure properties of the classes $\mathrm{llp}$ and $\mathrm{rlp}$ are exchanged, and the dashed map is described as a map $B\to Y$ instead of $B\to X$. The closure properties are not used later.",yes
+2.1.1.3,,paragraph,Quasicategories,likely true,,,,no
+2.1.1.4,,paragraph,Nerve of a 1-category,likely true,,,,no
+2.1.1.5,,paragraph,Homotopy category and equivalences,likely true,,,,no
+2.1.1.6,,paragraph,Kan complexes,likely true,,,,no
+2.1.1.7,,paragraph,Singular complex and realisation,likely true,,,,no
+2.1.1.8,,paragraph,Core of a quasicategory,likely true,,,,no
+2.1.1.9,,paragraph,"Functor categories, mapping spaces, slices, commas",likely true,,,,no
+2.1.1.10,,paragraph,Kan and categorical equivalences,likely true,,,,no
+2.1.1.11,,paragraph,Fully faithful and essentially surjective functors,likely true,,,,no
+2.1.1.12,,paragraph,Equivalences by inverse functors,likely true,,,,no
+2.1.1.13,,paragraph,Lifting criterion for equivalences,caveat,,cex:hei-boundary-relative,"The homotopy between $f\circ w$ and the given simplex has to be relative to the boundary. This is not said. It is used in Lemmas 3.2.4.3 and 4.3.2.6, whose targets are a quasicategory and a Kan complex. The space $Y$ also has to be a Kan complex, or a quasicategory in the second version. If $Y$ consists of two copies of the nerve of the contractible groupoid on two objects, glued along both objects, the inclusion of one object has the lifting property, strictly in positive dimensions, but $|Y|\simeq S^1$.",yes
+2.1.1.14,,paragraph,Subcategories of a quasicategory,caveat,,cex:hei-subcategory-skeleton,A subcategory is defined by lifting against the horn $\Lambda_1[2]\to\Delta[2]$. All inner horns are needed: the boundary of a $3$-simplex passes the test and is no quasicategory. Later chapters use only subcategories given by classes of maps.,yes
+2.1.1.15,,paragraph,Adjunctions,caveat,,,"Unit and counit are printed as transformations on the wrong categories, and the diagonal of the first triangle should be $\mathrm{id}_L$. Later chapters are not affected. An adjunction is determined up to equivalence by one functor if the data are that functor, its adjoint and the unit, but not if the counit and both triangles are further independent data.",yes
+2.1.1.16,,paragraph,"Cones, limits and colimits",caveat,,cex:hei-limit-empty-shape,"Limits are defined with $C_{/f}$. This was just defined as a comma category, but here it has to be the category of cones over $f$. Later limits are the usual ones.",yes
+2.1.1.17,,paragraph,Pasting law for pullbacks,likely true,,,,no
+2.1.1.18,,paragraph,Cube of pullbacks,likely true,,,,no
+2.1.2.1,,paragraph,Localisation,likely true,,,,no
+2.1.2.2,,paragraph,2-out-of-3,likely true,,,,no
+2.1.2.3,,paragraph,Spaces and infinity-categories as localisations,likely true,,,,no
+2.1.2.4,,paragraph,Model categories,caveat,,cex:hei-model-two-of-three,"The 2-out-of-3 property, defined just before, is missing from the axioms. All model structures used later have it.",yes
+2.1.2.5,,paragraph,Kan-Quillen model structure,likely true,,,,no
+2.1.2.6,,paragraph,Joyal model structure,disproved,,cex:hei-joyal-generators,"The set $I$ (inner horns and $\Delta[0]\to E[1]$) is said to generate the trivial cofibrations. It detects fibrations only between quasicategories, and Paragraph 2.1.3.1 (isofibrations) and all later uses are restricted to these.",yes
+2.1.2.7,,lemma,Maps from a quasicategory to a nerve are inner fibrations,likely true,,,,no
+2.1.2.8,,paragraph,Rectification of diagrams,likely true,,,,no
+2.1.2.9,,paragraph,Reedy categories,caveat,,,"The degree is printed as a functor. A function on objects is meant, as everywhere else in the text.",yes
+2.1.2.10,,paragraph,Slice model structure,likely true,,,,no
+2.1.2.11,,paragraph,Quillen adjunctions,likely true,,,ArXiv:2411.04870v1 prints condition 4 differently.,no
+2.1.2.12,,paragraph,Joyal versus Kan and the classifying space,likely true,,,,no
+2.1.2.13,,paragraph,Reedy fibrant diagrams and limits,disproved,,cex:hei-reedy-equalizer,"The constant diagrams and limits are said to form a Quillen adjunction for every Reedy category $I$. This needs a hypothesis on $I$ and fails for two parallel arrows. Cospans and face posets, the shapes used later, satisfy it.",yes
+2.1.2.14,,paragraph,Homotopy pullbacks,likely true,,,,no
+2.1.2.15,,paragraph,Base change Quillen adjunction,likely true,,,,no
+2.1.2.16,,paragraph,Reflective localisation,likely true,,,,no
+2.1.2.17,,paragraph,Limits and colimits in a reflective localisation,likely true,,,,no
+2.1.2.18,,paragraph,Left Bousfield localisation,caveat,,cex:hei-bousfield-empty,The weak equivalences have to be the $W$-local equivalences. Printed are the maps inverted in the plain localisation $C[(W_S\cup W)^{-1}]$; for $\varnothing\to\ast$ these belong to no model structure with the given cofibrations. The two sides of both adjunctions are also exchanged. Not used later.,yes
+2.1.3.1,,paragraph,Isofibrations,likely true,,,,no
+2.1.3.2,,paragraph,Left and right fibrations,likely true,,,,no
+2.1.3.3,,paragraph,Covariant model structure and straightening,likely true,,,,no
+2.1.3.4,,paragraph,Contravariant model structure,likely true,,,,no
+2.1.3.5,,paragraph,Presheaves,likely true,,,,no
+2.1.3.6,,paragraph,Slices and representables,likely true,,,,no
+2.1.3.7,,paragraph,Twisted arrow construction,likely true,,,,no
+2.1.3.8,,paragraph,Yoneda embedding,likely true,,,,no
+2.1.3.9,,paragraph,Change of base for presheaves,caveat,,,Left fibrations over $C$ are said to correspond to presheaves on $C$; they correspond to functors on $C$. Paragraph 2.1.3.5 has the variance right. Later chapters are not affected.,yes
+2.1.3.10,,paragraph,W-local covariant model structure,likely true,,,,no
+2.1.3.11,,paragraph,Covering maps,likely true,,,,no
+2.1.3.12,,paragraph,Cartesian maps,caveat,,cex:hei-cartesian-composite,"The last sentence, that cartesian maps are closed under composition, is printed for every inner fibration. It needs that the base is a quasicategory. The uses in Chapters 3 and 4 have such a base.",yes
+2.1.3.13,,paragraph,Cartesian fibrations,likely true,,,,no
+2.1.3.14,,paragraph,Marked simplicial sets,likely true,,,,no
+2.1.3.15,,paragraph,Cartesian model structure,likely true,,,,no
+2.1.3.16,,paragraph,Marked simplicial sets model infinity-categories,likely true,,,,no
+2.1.3.17,,paragraph,Codomain fibration,likely true,,,,no
+2.1.3.18,,paragraph,Projections of the twisted arrow category,caveat,,,The first straightened functor is printed with source $C$; its source is $C^{\mathrm{op}}$. Later chapters are not affected.,yes
+2.1.3.19,,lemma,Cocartesian fibrations along a pullback,likely true,,,"The ""only if"" half of the last claim is not argued; it is the uniqueness of cocartesian lifts.",no
+2.1.3.20,,paragraph,Free (co)cartesian fibration,caveat,,cex:hei-free-cocartesian,The diagrams for the free cartesian and the free cocartesian fibration are exchanged. Paragraph 2.1.3.21 uses the other order. Later chapters are not affected.,yes
+2.1.3.21,,paragraph,Cocartesian fibration from the twisted arrow category,likely true,,,,no
+2.1.3.22,,paragraph,Free left fibration,likely true,,,,no
+2.1.3.23,,paragraph,Left Kan extension by postcomposition,caveat,,,"Functors and presheaves are exchanged, as in Paragraph 2.1.3.9 (change of base). Later chapters are not affected.",yes
+2.1.4,,prose,Segal spaces as models,likely true,,,,no
+2.1.4.1,,paragraph,Segal spaces,caveat,,,"The limit has to be taken over the opposite of the printed index category, since $F$ is defined on $\Delta^{\mathrm{op}}$.",yes
+2.1.4.2,,paragraph,Complete Segal spaces,likely true,,,,no
+2.1.4,,prose,"(infinity,n)-categories",likely true,,,,no
+2.1.4.3,,paragraph,n-uple Segal spaces,caveat,,,"The index functor is printed with target $\Delta$ instead of $\Delta^n$. Later chapters are not affected. The opposite of the index category is missing, as in Paragraph 2.1.4.1.",yes
+2.1.4.4,,paragraph,n-fold Segal spaces,caveat,,,The recursion has no initial case. For $n=0$ every space has to count as globular.,yes
+2.1.4.5,,paragraph,Complete n-fold Segal spaces,caveat,,,The recursion has no initial case. For $n=0$ every space has to count as complete.,yes
+2.2.0.1,,paragraph,Exponentiable maps,likely true,,,,no
+2.2.0.2,,example,Presheaf categories are locally cartesian closed,caveat,,,Prints simplicial sets as functors on $\Delta$ instead of $\Delta^{\mathrm{op}}$. Later chapters are not affected.,yes
+2.2.0.3,,example,Categories are not locally cartesian closed,likely true,,,,no
+2.2.0.4,,definition,Polynomials,likely true,,,,no
+2.2.0.5,,paragraph,Polynomials in one variable,caveat,,,The abbreviation for the last functor prints the subscript $X$ for $Y$. Later chapters are not affected.,yes
+2.2.0.6,,lemma,Maps into a polynomial functor,caveat,,,"The statement speaks of maps of simplicial sets, and the proof uses slices of $\mathrm{sSet}$. Maps in $\mathcal C$ and slices of $\mathcal C$ are meant.",yes
+2.2.0.7,,observation,Value at the terminal object,likely true,,,,no
+2.2.1.1,,construction,Maps over a fixed base,likely true,,,,yes
+2.2.1.2,,construction,Maps along pullback squares,likely true,,,,yes
+2.2.1.3,,construction,Maps along retracts,disproved,,cex:hei-retract,"The transformation $R$, from the larger polynomial functor $f_1[-]$ to the smaller $f_0[-]$, need not exist. $I$, in the other direction, does. Construction 3.3.1.13 (realisation with labels) uses $I$; the proof of Lemma 3.6.3.6 (labelled twisted arrows) uses $R$.",yes
+2.2.2.1,,definition,Total space of a polynomial functor,likely true,,,,no
+2.2.2.2,,observation,Total space at the terminal object,likely true,,,,no
+2.2.2.3,,observation,Evaluation map,caveat,,,"By Lemma 2.2.0.6 the diagram characterises the identity of $f[X]$, not the projection $f_*[X]\to f[X]$. The evaluation map $f_*[X]\to X$ is one of its arrows and is right.",yes
+2.2.2.4,,lemma,Composite of polynomial functors,caveat,,cex:hei-polynomial-composite,"The printed map induces the composite in the other order, $X\mapsto f[g[X]]$. The one later use, in Section 3.2.4, has the correct order.",yes
+2.2.3,,prose,Flat fibrations as exponentiable fibrations,likely true,,,,no
+2.2.3.1,,paragraph,Flat inner fibrations,caveat,,cex:hei-flat-point,That flat inner fibrations are closed under equivalence in the arrow category needs that both maps are categorical fibrations between quasicategories. The uses in Section 3.3 are of this kind.,yes
+2.2.3.2,,lemma,Pullback along flat fibrations preserves equivalences,likely true,,,,no
+2.2.3.3,,lemma,Flatness by contractible factorisations,likely true,,,,no
+2.2.3.4,,proposition,Polynomial functors of flat fibrations,likely true,,,,no
+2.2.3.5,,lemma,Change of base along an equivalence,likely true,,,,no
+2.2.3.6,,lemma,Retracts and equivalences of polynomial functors,caveat,,cex:hei-retract,"The lemma refers to the transformation $R$ of Construction 2.2.1.3 (maps along retracts), which does not exist in general. Under the hypotheses of the lemma it can be supplied. The map $E_0\to B_1\times_{B_0}E_0$ is a trivial cofibration, so $i^{\prime}$ extends to a map $s\colon B_1\times_{B_0}E_0\to E_1$ over $B_1$, and restriction along $s$ gives a natural $R$ with $RI=\mathrm{id}$. It depends on the choice of $s$.",yes
+2.3.1.1,,paragraph,Delta-generated spaces,likely true,,,,no
+2.3.1.2,,paragraph,Topological simplices,likely true,,,ArXiv:2411.04870v1 omits the condition that coordinates are nonnegative.,no
+2.3.1.3,,paragraph,Triangulations,caveat,,cex:hei-infinite-star,"A space is said to be locally compact if it has a triangulation with every $P_{/p}$ finite. Each element also has to have only finitely many elements above it. Finite triangulations, the main later case, are not affected.",yes
+2.3.1.4,,remark,Simplicial complexes and flag complexes,caveat,,,Simplices are not said to be finite sets. Later chapters are not affected. Condition 1 has to be restricted to non-empty subsets.,yes
+2.3.1.5,,definition,Relative triangulations,likely true,,,,no
+2.3.2,,prose,Examples of stratified spaces,likely true,,,,no
+2.3.2.1,,paragraph,Alexandroff topology,caveat,,,"Prints $y\in P$ for $y\in U$; the words ""upwards closed"" are right.",yes
+2.3.2.2,,paragraph,Pre-stratified spaces,likely true,,,,no
+2.3.2.3,,paragraph,Stratified simplices and exit paths,likely true,,,,no
+2.3.2.4,,paragraph,Stratified spaces,likely true,,,,no
+2.3.2.5,,paragraph,The category of stratified spaces,likely true,,,,no
+2.3.2.6,,paragraph,"Refinements, open maps, constructible embeddings",caveat,,,"In the definition of a constructible embedding, the map of posets has to be an order embedding, not only injective. For $\{0<2\}\sqcup\{1\}\to[2]$ the pullback of the stratified $2$-simplex splits off the middle stratum and is not embedded. The uses in Chapter 3 have full subposets.",yes
+2.3.2.7,,paragraph,Stratified realisation and exit paths,caveat,,,Source and target of the realisation are exchanged in the last sentence. Later chapters are not affected.,yes
+2.3.2.8,,paragraph,Triangulated stratified spaces,likely true,,,,no
+2.3.2.9,,paragraph,Exit path category and the unit,disproved,,cex:hei-unit-circle,"The unit $X\to\mathrm{Exit}(\|X\|)$ is said to be a categorical equivalence for every simplicial set $X$. This fails for a circle with one vertex. Later uses concern posets and boundaries of simplices, for which it holds.",yes
+2.3.2.10,,remark,Model structures and layered categories,likely true,,,,no
+2.3.2.11,,paragraph,Frontier condition,disproved,,cex:hei-frontier-exit-path,"Condition 2 (exit paths between all points of comparable strata) is called equivalent to the frontier condition. It implies it; the converse needs a triangulated space, the case used later. The end points of the path are misprinted.",yes
+2.3.2.12,,paragraph,Cones and conical stratified spaces,disproved,,cex:hei-infinite-star; cex:hei-cone-closed,"Two problems. With the printed closed cone even a line with a marked point is not conical; the cone has to be open. Then the claim for every poset still fails for an infinite star. It holds for finite posets, the case used later.",yes
+2.3.2.13,,remark,Teardrop topology,caveat,,cex:hei-cone-closed,"The cone of the cited reference is open, the printed one in Paragraph 2.3.2.12 is closed. They differ in the end of the interval.",yes
+2.3.2.14,,paragraph,Marked posets and stratified spaces,disproved,,cex:hei-marked-triangle,"The unit is said to be a marked equivalence for every marked poset. It fails for $[2]$ with only $0\to2$ marked, and Lemmas 3.2.1.16 and 3.2.2.10 fail with it. It holds for markings that contain all arrows inside strata, as those used later do.",yes
+2.3.2.15,,remark,Why marked simplicial sets,likely true,,,,no
+2.3.2.16,,paragraph,Stratified fibre bundles,likely true,,,,no
+2.3.2.17,,paragraph,Fibre bundles and isofibrations,likely true,,,,no
+2.3.3.1,,definition,PL stratified pseudomanifolds,caveat,,cex:hei-link-empty,"The image of the chart $\mathbf R^i\times cL\to X$ is not required to be a neighbourhood of $x$. Paragraph 2.3.2.12 (conical spaces) requires this, and Section 3.4.3 uses it.",yes
+2.3.3.2,,remark,Recursion and comparison with the literature,caveat,,cex:hei-link-strata,"The link is said to have fewer strata than the space. It has smaller dimension, but the link of a marked point of a circle has as many strata as the circle. Later chapters do not use the number.",yes
+2.3.3.3,,observation,"Strata, fibrancy and frontier condition",caveat,,cex:hei-link-empty,"Fails without the condition missing in Definition 2.3.3.1, that charts are neighbourhoods. Section 3.4.3 uses it with that condition.",yes
+2.3.3.4,,proposition,Coarsest refinement by a PL stratified pseudomanifold,caveat,,cex:hei-intrinsic-dimension,"The proof prints the codomain of the intrinsic dimension as $\mathbf N^{\mathrm{op}}$ instead of $\mathbf N$, reversing the Alexandroff order (so the map is not continuous already for $[0,1]$). With $\mathbf N$, the cited intrinsic-dimension construction works (reading locally finite triangulations and PL stratified pseudomanifolds with the corrections of Paragraph 2.3.1.3 and Definition 2.3.3.1). The closed subspaces and the triangulation have to be piecewise linear for the same structure.",yes
+2.3.3.5,,observation,Locality of the coarsest refinement,caveat,,,Follows from the intrinsic-dimension proof of Proposition 2.3.3.4 once $\mathbf N^{\mathrm{op}}$ is corrected to $\mathbf N$.,yes
+2.3.3.6,,lemma,Stratified maps by preimages of closures,likely true,,,,yes
+2.3.3.7,,lemma,Coarsest refinement making a PL map stratified,caveat,,,"Applies Proposition 2.3.3.4, whose proof prints $\mathbf N^{\mathrm{op}}$ for $\mathbf N$ (and needs locally finite triangulations in both directions, as in Paragraph 2.3.1.3).",yes
+2.3.4.1,,construction,Open mapping cylinders,likely true,,,The functor is defined only on sequences of open maps.,no
+2.3.4.2,,observation,Open mapping cylinders and base change,likely true,,,,no
+2.3.4.3,,observation,Retraction onto the last space,likely true,,,,no
+2.3.4.4,,lemma,Open mapping cylinders preserve isofibrations,likely true,,,,no
+2.3.4.5,,lemma,Cocartesian exit paths in an open mapping cylinder,caveat,,,"The space $X$ has to be fibrant too, as in Lemma 2.3.4.6. Otherwise $\mathrm{Exit}(\pi)$ need not be an inner fibration, and cocartesian maps are not defined. An example is $X=[0,2]$ with strata $[0,1]$ and $(1,2]$ over $Y=[0,2]$ with one stratum.",yes
+2.3.4.6,,lemma,Open mapping cylinders are cocartesian fibrations,likely true,,,,no
+3.1.0.1,,definition,,likely true,,,,no
+3.1.0.2,,definition,Framed stratified space and framed map,caveat,,cex:hei-reflection,"Reflections satisfy the printed condition on framed maps. The later statements concern maps that also preserve the order of points that agree in the later coordinates. The order has to be strict in the last coordinate in which two points differ. The map $(0,s)\mapsto(s,0)$ between two intervals keeps the order from the last coordinate on, but it does not preserve heights.",yes
+3.1.0.3,,example,Two 0-strata moved around in the plane,likely true,,,,yes
+3.1.0.4,,example,"Vertical line perturbed, not turned",likely true,,,,no
+3.1.0.5,,definition,Framed stratified bundle and the category FrBun,caveat,,cex:hei-fine-pullback,The fibre of a framed bundle can have a finer topology than the subspace topology of $\mathbf R^n$. Then it is no framed stratified space with the induced map. The condition on maps of fibres can be read pointwise. For mesh bundles this does not occur.,yes
+3.1.0.6,,observation,Spaces are bundles over a point,likely true,,,,no
+3.1.0.7,,construction,Pullback of a framed bundle,disproved,,cex:hei-fine-pullback,"The pullback in stratified spaces can have a finer topology than the subspace of $\mathbf R^n\times A$, and then it has no induced framing. For mesh bundles the construction works, and the uses in Chapter 3 are of this kind.",yes
+3.1.0.8,,remark,Strict pullbacks via the framing,caveat,,,The image in $\mathbf R^n\times B$ is a canonical representative only up to isomorphisms that commute with the framings: a point framed at $0$ and one framed at $1$ are isomorphic. The later constructions need only this.,yes
+3.1.0.9,,definition,Framed stratified submersion,likely true,,,The embedding of stratified bundles that is used in the definition is not defined; the evident reading works.,no
+3.1.0.10,,lemma,Submersions are stable under pullback,disproved,,cex:hei-comb-product,"Fails for a fibre that is not locally compact, over an infinite wedge of intervals. It holds if the charts of the submersion have locally compact fibres. The submersions of Section 4.2, for manifold diagrams, framed basics and compact subspaces, have such charts and are not affected.",yes
+3.1.0.11,,definition,Composite framing,likely true,,,,no
+3.1.0.12,,construction,Framed product,disproved,,cex:hei-comb-product,"Fails for a framed space that is not locally compact and an infinite wedge of intervals. It holds if one factor is $\mathbf R^d$. The only later use, Observation 3.5.5.2, has this factor and is not affected.",yes
+3.1.0.13,,remark,The framed product is not symmetric,likely true,,,,no
+3.1.0.14,,definition,Tame and essentially tame bundle,caveat,,cex:hei-tame,"The relative triangulations have to be linear in the coordinates of $\mathbf R^n$ (with $\mathbf R$ read as an open interval) and compatible with the projection to the base, as the proof of Lemma 3.2.1.7 takes them. As printed they are arbitrary homeomorphisms, and the families that Examples 3.1.0.15 and 3.1.0.16 exclude are tame. Later units are judged with this correction.",yes
+3.1.0.15,,example,A family that is not essentially tame,caveat,,cex:hei-tame,"Holds with the linear triangulations that Definition 3.1.0.14 (tame bundles) needs. With arbitrary homeomorphisms, as printed there, the family is tame.",yes
+3.1.0.16,,example,A curve and a union that are not tame,caveat,,cex:hei-tame,"Holds with the linear triangulations that Definition 3.1.0.14 (tame bundles) needs. With arbitrary homeomorphisms, as printed there, the curve and the union are tame.",yes
+3.1.0.17,,definition,Frame order,likely true,,,,no
+3.1.0.18,,observation,Frame order is lexicographic,likely true,,,,no
+3.1.0.19,,definition,Framed projection onto a subset,likely true,,,,no
+3.2.0.1,,remark,Relation to the meshes of Dorn and Douglas,caveat,,,One node of the second square repeats the category to be compared. This unit is in the Oxford deposit (2025) and not in arXiv:2411.04870v1.,yes
+3.2.1.1,,definition,Closed 1-mesh,likely true,,,,no
+3.2.1.2,,definition,Closed 1-mesh bundle,caveat,,cex:hei-escaping-mesh,"As printed, a singular point may escape to infinity over a smaller stratum. All bundles constructed later are proper, and the later statements hold for proper bundles.",yes
+3.2.1.3,,example,Three bundles over the 1-simplex,likely true,,,,no
+3.2.1.4,,example,Bundle over a stratified interval,likely true,,,,no
+3.2.1.5,,example,A bundle without closed singular set,caveat,,,"The base is printed with one stratum, so the family is not a bundle over it. The corner has to be a stratum, as the example needs. The strata of the total space are cells, as the last sentence says, if the open faces of the triangle are taken as strata of the base.",yes
+3.2.1.6,,observation,Closed under isomorphism,caveat,,cex:hei-escaping-mesh,"Holds for proper bundles. With Definition 3.2.1.2 as printed, a bundle whose singular point escapes to infinity is isomorphic to one whose framing is not closed.",yes
+3.2.1.7,,lemma,Frontier condition and tameness give a closed 1-mesh bundle,caveat,,cex:hei-blowup,"The proof picks a linear triangulation and is correct with it. Definition 3.1.0.14 (tame bundles) as printed gives only a homeomorphism, and then a family that blows up at a corner satisfies the hypotheses and is no closed mesh bundle.",yes
+3.2.1.8,,lemma,Stable under base change,likely true,,,,yes
+3.2.1.9,,lemma,Singular points extend over simplices,caveat,,cex:hei-escaping-mesh,"Fails for a singular point that escapes to infinity, which Definition 3.2.1.2 (closed mesh bundles) admits. The proof is correct for proper bundles.",yes
+3.2.1.10,,construction,The functor sing,caveat,,cex:hei-escaping-mesh,"The functor $\mathrm{sing}$ has no value on a family whose singular point escapes to infinity, which Definition 3.2.1.2 admits. Correct for proper bundles.",yes
+3.2.1.11,,definition,Classifying simplicial set of closed 1-mesh bundles,caveat,,cex:hei-escaping-mesh,"The simplicial set contains bundles whose singular points escape to infinity, on which $\mathrm{sing}$ is not defined; see Definition 3.2.1.2. Correct for proper bundles.",yes
+3.2.1.12,,example,sing on the three examples,likely true,,,,no
+3.2.1.13,,proposition,sing is a trivial fibration to the opposite of Delta,caveat,,cex:hei-escaping-mesh,"As printed the source has an edge on which $\mathrm{sing}$ is not defined, since Definition 3.2.1.2 admits singular points that escape to infinity. The proof is correct for proper bundles.",yes
+3.2.1.14,,remark,Not the nerve of a 1-category,likely true,,,,no
+3.2.1.15,,construction,Classifying map of a bundle,likely true,,,,no
+3.2.1.16,,lemma,Bundle over the realisation of a marked poset,disproved,Paragraph 2.3.2.14,cex:hei-marked,"Fails for markings that omit arrows inside a stratum of the realisation, as in Paragraph 2.3.2.14 (marked posets). Every marking used later contains them.",yes
+3.2.1.17,,proposition,Classification of closed 1-mesh bundles,caveat,,,The closed subspace $A$ has to be a subcomplex of a triangulation of $B$; the proof assumes it. It is one in every later use.,yes
+3.2.1.18,,proposition,Piecewise linear version,caveat,,,"The closed subspace has to be a subcomplex of a triangulation of the base, as in Proposition 3.2.1.17. It is one in every later use.",yes
+3.2.1.19,,corollary,Total space triangulable,caveat,,,"Holds for proper bundles. Proposition 3.2.1.18 gives an equivalence of classifying maps, not a homeomorphism of total spaces. The missing step can be supplied: a homeomorphism to the piecewise linear model extends from the boundary over each simplex.",yes
+3.2.1.20,,lemma,Exit of a bundle is a categorical fibration,caveat,,,Holds for proper bundles. Rescaling the interval between two singular sections can make a horn discontinuous where they meet; extending the height first and then clamping it between the sections avoids this. Paragraph 2.1.3.1 identifies isofibrations with categorical fibrations only over quasicategories. For a general base the claim follows by pullback from the universal bundle.,yes
+3.2.1.21,,lemma,Inner fibration recognises closed 1-mesh bundles,caveat,,cex:hei-notclosed,"The hypothesis that the framing is a closed embedding is missing. It is condition 5 of Lemma 3.2.1.7, the previous criterion of this kind.",yes
+3.2.1.22,,lemma,Exit of a bundle is flat,caveat,,,"Holds for proper bundles. The subspace $E$ has to contain only points over $1$ that also lie on an exit path from $s(0)$. As printed, only the condition towards $s(2)$ is there, and the map from $F$ to $\mathrm{Exit}(E)$ need not be an equivalence. With both conditions $E$ is a stratified interval. The rescaling has to be avoided as in Lemma 3.2.1.20.",yes
+3.2.2.1,,definition,Closed n-mesh bundle,likely true,,,"For proper closed 1-mesh bundles, see 3.2.1.2.",no
+3.2.2.2,,observation,Composite of mesh bundles,likely true,,,,no
+3.2.2.3,,construction,Truncations of a closed n-mesh bundle,likely true,,,,no
+3.2.2.4,,lemma,"Flat categorical fibration, n-fold",likely true,,,,yes
+3.2.2.5,,lemma,Pullback of closed n-mesh bundles,likely true,,,,yes
+3.2.2.6,,definition,"Classifying simplicial set, n-fold",likely true,,,,no
+3.2.2.7,,observation,Case n=0,likely true,,,,no
+3.2.2.8,,lemma,Truncation is a categorical fibration,likely true,,,,yes
+3.2.2.9,,construction,"Classifying map, n-fold",likely true,,,,no
+3.2.2.10,,lemma,"Bundle over the realisation of a marked poset, n-fold",disproved,Paragraph 2.3.2.14,cex:hei-marked,"Fails for markings that omit arrows inside a stratum of the realisation, as in Lemma 3.2.1.16, the case of dimension one. Every marking used later contains them.",yes
+3.2.2.11,,proposition,"Classification, n-fold",caveat,,,"The closed subspace has to be a subcomplex of a triangulation of the base, as in Proposition 3.2.1.17. It is one in every later use.",yes
+3.2.3.1,,observation,Lifts and sections of pullbacks,likely true,,,,no
+3.2.3.2,,definition,Universal closed n-mesh bundle,likely true,,,,no
+3.2.3.3,,observation,"Case n=0, labelled",likely true,,,The unit cites itself; harmless,no
+3.2.3.4,,lemma,Universal bundle is a categorical fibration,caveat,,,"Holds for proper bundles. The isofibration property does not follow as for inner horns, since the edge of the stratified interval is no equivalence. Over an equivalence of closed $1$-meshes the strata correspond to each other, so a point extends to a section in the corresponding stratum.",yes
+3.2.3.5,,lemma,Pullback square for the universal bundle,likely true,,,,yes
+3.2.3.6,,construction,Labelled bundles,likely true,,,,no
+3.2.3.7,,lemma,Universal bundle is flat,likely true,,,,yes
+3.2.3.8,,proposition,Labelled bundles form a quasicategory,likely true,,,,yes
+3.2.3.9,,proposition,Classification of labelled bundles,likely true,,,"Cites the unlabelled classification, for triangulated pairs",yes
+3.2.4.1,,construction,Packing map,likely true,,,,no
+3.2.4.2,,observation,Iterated labels,likely true,,,,no
+3.2.4.3,,lemma,Packing of the unlabelled bundle is a trivial fibration-like split map,likely true,,,,yes
+3.2.4.4,,corollary,Packing is an equivalence,caveat,,,"That the packing map is injective on simplices is not argued. For proper bundles it holds, because every point of the total space lies on a section over a face.",yes
+3.2.4.5,,proposition,Packing with labels,likely true,,,,yes
+3.2.4.6,,corollary,Iterated packing,likely true,,,,no
+3.2.5.1,,definition,Open 1-mesh,likely true,,,,no
+3.2.5.2,,definition,Open 1-mesh bundle,likely true,,,"Points may escape to infinity, as the text describes.",no
+3.2.5.3,,construction,Compactification of an open 1-mesh bundle,likely true,,,,no
+3.2.5.4,,lemma,Open bundles are flat,likely true,,,,yes
+3.2.5.5,,definition,Classifying simplicial set of open bundles,likely true,,,,no
+3.2.5.6,,definition,Strict intervals,likely true,,,,no
+3.2.5.7,,construction,Continuously bounded closed 1-meshes,likely true,,,,no
+3.2.5.8,,lemma,Compactification is a split monomorphism,likely true,,,,yes
+3.2.5.9,,lemma,Inclusion of the regular part,likely true,,,,yes
+3.2.5.10,,construction,The functor reg,likely true,,,,no
+3.2.5.11,,observation,Duality of ordinals and strict intervals,likely true,,,,no
+3.2.5.12,,example,Gaps of an ordinal,likely true,,,,no
+3.2.5.13,,lemma,reg and sing agree under duality,caveat,,cex:hei-reversal,"In the proof, the assignment $s\mapsto\alpha^i_s$ is called order-preserving; it reverses the order. Construction 3.3.2.3 uses the map with this order and needs the same correction.",yes
+3.2.5.14,,observation,Span of equivalences,likely true,,,,no
+3.2.5.15,,definition,Open n-mesh bundle,likely true,,,,no
+3.2.5.16,,observation,Truncation of open meshes,likely true,,,,no
+3.2.6.1,,construction,Stacked product,disproved,,cex:hei-fine-pullback,"The stacked product is formed from a pullback, which need not have a framing for general framed bundles. The later uses, from Lemma 3.2.6.2 on, concern mesh bundles, where it has one.",yes
+3.2.6.2,,lemma,Stacked product of closed meshes,likely true,,,,yes
+3.2.6.3,,construction,Closed grid meshes,caveat,,,"The index of the family runs over $1\leq i\leq n$, each factor of the stacked product is $\boxplus^1(\sigma_i)$, and $\mathrm{sing}$ is a functor on $1$-meshes.",yes
+3.2.6.4,,example,Pictures of closed grids,likely true,,,,no
+3.2.6.5,,construction,Open grid meshes,caveat,,,The section of $\mathrm{reg}$ is printed with the source and target of the closed case. The indices have the same slips as in Construction 3.2.6.3.,yes
+3.2.6.6,,example,Pictures of open grids,caveat,,,"The third row of the picture repeats the labels $[i,1]$ of the second.",yes
+3.2.6.7,,observation,Grid functors are fully faithful,likely true,,,For n at most 1 the closed case needs proper bundles.,no
+3.3.0.1,,remark,Relation to the trusses of the cited monograph (deposited version only),likely true,,,This unit is in the Oxford deposit (2025) and not in arXiv:2411.04870v1.,no
+3.3.1.1,,definition,Universal closed 1-truss,likely true,,,,no
+3.3.1.2,,example,Fibre objects,likely true,,,,no
+3.3.1.3,,example,Fibre over a map,likely true,,,,no
+3.3.1.4,,lemma,Truss bundle is a categorical fibration,likely true,,,,no
+3.3.1.5,,lemma,Pullback over a poset is a poset,likely true,,,,no
+3.3.1.6,,construction,Realisation of closed 1-trusses,likely true,,,,no
+3.3.1.7,,remark,Other coordinates,likely true,,,,no
+3.3.1.8,,lemma,Realisation is a section of sing,likely true,,,Equivalence uses the classification for proper bundles,no
+3.3.1.9,,construction,Pointed realisation,likely true,,,,no
+3.3.1.10,,lemma,Pointed realisation is an equivalence,caveat,,,"Holds for proper bundles. The proof constructs a retraction, but no homotopy for the sections. It can be supplied, since sections with prescribed strata extend from the boundary of a simplex to the simplex.",yes
+3.3.1.11,,lemma,Truss bundle is flat,likely true,,,,no
+3.3.1.12,,proposition,Labelled closed trusses,likely true,,,,no
+3.3.1.13,,construction,Realisation with labels,likely true,,,,no
+3.3.1.14,,construction,Closed n-trusses,likely true,,,,no
+3.3.1.15,,observation,Simplices of labelled trusses,caveat,,,"The upper right corner of the pullback square has to be the total category of the closed truss bundle, not of the open one.",yes
+3.3.1.16,,construction,Equivalence of trusses and meshes,likely true,,,,no
+3.3.1.17,,construction,Closed grid trusses,likely true,,,,no
+3.3.2.1,,definition,Universal open 1-truss,likely true,,,,no
+3.3.2.2,,observation,Duality of closed and open trusses,likely true,,,,no
+3.3.2.3,,construction,Compactification of open trusses,likely true,,cex:hei-reversal,"The lower map is not specified. It has to use the order of the gaps from left to right, which is opposite to the pointwise order of Observation 3.2.5.11. For $[0]\to[1]$, $0\mapsto0$, the map $[2]\to[1]$ has the values $0,1,1$.",yes
+3.3.2.4,,example,Example of compactification,likely true,,,,no
+3.3.2.5,,construction,Realisation of open trusses,caveat,,,"The diagram commutes only up to equivalence: the interval of $[0]$ is $[0,2]$ in one composite and $[-1,1]$ in the other. Rescaling the closed realisation repairs this.",yes
+3.3.2.6,,observation,Open trusses and open meshes,likely true,,,,no
+3.3.2.7,,construction,Duality with labels,caveat,,,One superscript $\mathrm{op}$ is missing in the displayed chain of isomorphisms.,yes
+3.3.2.8,,construction,Open grid trusses,likely true,,,,no
+3.4.1.1,,example,Mapping cylinder of a refinement,likely true,,,,no
+3.4.1.2,,construction,Framing of a mapping cylinder,disproved,,cex:hei-cylinder-framing; cex:hei-reflection,"For general framed bundles the interpolated map need not be an embedding, also if maps of framed spaces preserve the order of the coordinates. For refinements of proper mesh bundles that preserve this order it is one. The uses in Sections 3.4 and 3.5 concern mesh bundles.",yes
+3.4.1.3,,proposition,Mapping cylinders are closed mesh bundles,caveat,,,"Needs proper bundles and maps that preserve the strict order of the coordinates (Definition 3.1.0.2). As printed, $(0,s)\mapsto(s,0)$ is a framed refinement between two intervals, and its cylinder is no closed $2$-mesh bundle.",yes
+3.4.1.4,,definition,Degeneracy bordism of a refinement,likely true,,,,yes
+3.4.1.5,,definition,Degeneracy bordism,likely true,,,,no
+3.4.1.6,,proposition,Characterisation of degeneracy bordisms,argument broken,,cex:hei-collapsing-realisation,"The proof takes the realisation of the surjection of posets for a refinement map. This realisation can collapse edges, and then it is no refinement map.",yes
+3.4.1.7,,lemma,Composition of degeneracy bordisms,caveat,,cex:hei-collapsing-realisation,"The proof uses the characterisation of degeneracy bordisms in Proposition 3.4.1.6, whose proof fails. The statement follows directly from the definition: by flatness the maps that send a stratum to the least stratum above it compose, and composites of surjective maps are surjective.",yes
+3.4.1.8,,definition,Labelled degeneracy bordism,likely true,,,,no
+3.4.1.9,,lemma,Cartesian lifts of degeneracy maps,caveat,,cex:hei-collapsing-realisation,"The proof treats only degeneracy bordisms that are induced by a refinement. The Kan extension needs less: each stratum of $X$ has a least stratum of $Y$ above it, and the labels are pulled back along this map.",yes
+3.4.2.1,,example,Mapping cylinder of an open refinement,likely true,,,,no
+3.4.2.2,,proposition,Mapping cylinders are open mesh bundles,argument broken,,cex:hei-shear,The proof extends refinement maps to compactifications. This is not always possible: a shear of the plane does not extend to the compactified plane.,yes
+3.4.2.3,,definition,Degeneracy bordism of an open refinement,likely true,,,,yes
+3.4.2.4,,definition,Degeneracy bordism of open meshes,likely true,,,,no
+3.4.2.5,,observation,Degeneracy bordisms and compactification,disproved,,cex:hei-late-wire; cex:hei-sine,"Fails, for the coordinatewise compactification, for a bordism of open $2$-meshes in which a wire comes in from infinity. In addition, the compactification of open $n$-meshes is defined only for $n=1$ (Construction 3.2.5.3), and an open $2$-mesh can lack a fibrewise one. For $n=1$ the observation holds.",yes
+3.4.2.6,,proposition,"Characterisation, open case",disproved,,cex:hei-late-wire,"With Definition 3.4.2.4 as printed, a bordism in which a wire comes in from infinity is a degeneracy bordism. It is induced by no refinement.",yes
+3.4.2.7,,lemma,"Composition, open case",caveat,,cex:hei-late-wire; cex:hei-sine,"The proof uses the compactification of Observation 3.4.2.5, which is false for $n\geq2$. The statement follows directly from Definition 3.4.2.4: by flatness the maps to the least strata compose, and composites of surjective maps are surjective.",yes
+3.4.2.8,,definition,"Labelled degeneracy bordism, open",likely true,,,,no
+3.4.2.9,,lemma,"Cartesian lifts, open case",caveat,,cex:hei-late-wire,"The proof is said to be analogous to that of Lemma 3.4.1.9, which treats bordisms induced by refinements. By the failure of Proposition 3.4.2.6 these are not all degeneracy bordisms. The Kan extension needs only the map to the least strata, along which the labels are pulled back.",yes
+3.4.3.1,,definition,Meshable bundles,likely true,,,,no
+3.4.3.2,,lemma,Coarsest closed 1-mesh refinement,argument broken,,cex:hei-s-curve; cex:hei-blowup; cex:hei-flat-arc,The proof takes the number of strata in the fibres to be constant because the closed images of the strata are constructible. This does not follow (cex:hei-s-curve). Tameness is read with the correction of Definition 3.1.0.14; without it the statement fails (cex:hei-blowup). The step that excludes closed intervals in the fibres does not follow either (cex:hei-flat-arc).,yes
+3.4.3.3,,lemma,Coarsest closed n-mesh refinement,argument broken,Lemma 3.4.3.2,cex:hei-s-curve,"The proof is by induction from Lemma 3.4.3.2 (the case $n=1$), whose proof fails (cex:hei-s-curve). Tameness is read with the correction of Definition 3.1.0.14.",yes
+3.4.3.4,,proposition,Coarsest open n-mesh refinement,argument broken,Lemma 3.4.3.3,cex:hei-s-curve; cex:hei-blowup; cex:hei-meet-at-infinity,"The proof rests on Lemma 3.4.3.3, whose proof fails (cex:hei-s-curve). Tameness is read with the correction of Definition 3.1.0.14; without it the statement fails (cex:hei-blowup). Separately, a coarsest closed refinement of the compactification need not restrict to a coarsest open one (cex:hei-meet-at-infinity).",yes
+3.4.3.5,,observation,Coarsest refinements are local,argument broken,Proposition 3.4.3.4,cex:hei-s-curve,"The argument goes through the constructions of Lemmas 3.4.3.2 and 3.4.3.3 and Proposition 3.4.3.4, whose proofs fail (cex:hei-s-curve).",yes
+3.4.3.6,,remark,Relation to earlier coarsest refinements,likely true,,,,no
+3.4.4.1,,example,Normal form of a labelled 1-mesh,likely true,,,,no
+3.4.4.2,,proposition,Normal forms exist,disproved,,cex:hei-two-extensions; cex:hei-no-coarsest,"Fails with degeneracy bordisms as printed in Definitions 3.4.2.4 and 3.4.2.8: a lower and an upper wire with different labels can each be extended, but not both. If only degeneracies induced by refinements are meant, the statement is not refuted. The proof then has a gap: the coarsest framed stratified space through which the labels factor need not exist (cex:hei-no-coarsest), and the proof of Proposition 3.4.3.4 (coarsest refinement) fails.",yes
+3.4.4.3,,remark,Normal form for a groupoid of labels,likely true,,,,no
+3.4.4.4,,remark,Normal forms are not functorial,likely true,,,,no
+3.4.4.5,,remark,Relation to zigzag degeneracies,caveat,,cex:hei-late-wire,"Definition 3.4.2.4 as printed also admits bordisms that are induced by no refinement, such as one in which a wire comes in from infinity. The comparison needs a specified class of degeneracies.",yes
+3.5.1.1,,example,"Reversed mapping cylinder, example",likely true,,,,no
+3.5.1.2,,construction,Reversed mapping cylinder,likely true,,,,no
+3.5.1.3,,lemma,Constructible subbundles with mesh fibres,likely true,,,,yes
+3.5.1.4,,definition,Inert bordism of closed meshes,likely true,,,,no
+3.5.1.5,,proposition,Inert bordisms are reversed cylinders,caveat,,,The embedding is printed as $X\to Y$. Definition 3.5.1.4 (inert bordisms) and the proof of the next lemma have $Y\to X$.,yes
+3.5.1.6,,lemma,Composition of inert bordisms,likely true,,,Index misprints,yes
+3.5.1.7,,definition,Labelled inert bordism,likely true,,,,no
+3.5.1.8,,lemma,Cocartesian lifts of inert bordisms,likely true,,,,no
+3.5.1.9,,lemma,Composition with labels,likely true,,,,no
+3.5.2.1,,example,Embedding of open meshes,likely true,,,,no
+3.5.2.2,,definition,Inert bordism of open meshes,likely true,,,,no
+3.5.2.3,,lemma,Inert bordisms and duality,caveat,,,"Duality passes to the opposite poset, so the proof has to read $\mathbf P(\Xi)=\mathbf P(F)^{\mathrm{op}}$.",yes
+3.5.2.4,,corollary,"Composition, open case",likely true,,,,no
+3.5.2.5,,construction,Inert bordism of an open submesh,likely true,,,,no
+3.5.3.1,,definition,Active bordism,likely true,,,,no
+3.5.3.2,,lemma,Composition of active bordisms,likely true,,,,yes
+3.5.3.3,,lemma,Smallest closed submesh bundle,disproved,,cex:hei-no-smallest-submesh,"For two opposite corners of the square there is no smallest closed submesh: two submeshes contain both corners, and no closed submesh lies in both. The factorisation systems of Section 3.5.3 rest on this lemma.",yes
+3.5.3.4,,lemma,"Factorisation system, unlabelled",disproved,,cex:hei-no-factorisation; cex:hei-no-smallest-submesh,"Fails for $n\geq3$. For $n=1$ the statement holds. The proof uses Lemma 3.5.3.3 (smallest closed submesh), which is false already for $n=2$.",yes
+3.5.3.5,,proposition,Factorisation system with labels,disproved,,cex:hei-no-factorisation,"Contains Lemma 3.5.3.4 (the case without labels), which fails for $n\geq3$.",yes
+3.5.3.6,,definition,Active bordism of open meshes,likely true,,,,no
+3.5.3.7,,lemma,Active bordisms and duality,likely true,,,,no
+3.5.3.8,,corollary,"Composition, open active case",likely true,,,,no
+3.5.3.9,,corollary,"Factorisation system, open case",disproved,,cex:hei-no-factorisation,"This is the dual of Proposition 3.5.3.5 (closed meshes with labels) and fails for $n\geq3$. Chapter 4 uses the factorisation for bordisms of diagrammatic meshes. If blank diagrams are admitted, the example with all strata labelled $n$ is such a bordism.",yes
+3.5.4.1,,definition,Atoms and cells,caveat,,cex:hei-minimal,"Prints ""minimal"" and ""maximal"" for least and greatest elements, which Remark 3.5.4.6 uses. The line with two points has minimal strata but no least one.",yes
+3.5.4.2,,example,An atom and its dual cell,likely true,,,,no
+3.5.4.3,,example,A triangular cell,likely true,,,,no
+3.5.4.4,,example,Grid atoms and grid cells,likely true,,,,no
+3.5.4.5,,lemma,Duality exchanges atoms and cells,likely true,,,,no
+3.5.4.6,,remark,Exit categories and posets of open meshes,likely true,,,,no
+3.5.4.7,,construction,Cellular covering functor,likely true,,,,no
+3.5.4.8,,lemma,A closed mesh is the limit of its cells,likely true,,,Proof is sketchy; no failing step found,no
+3.5.4.9,,construction,Atomic covering functor,caveat,,,"The source of the functor has to be the opposite poset, as printed in Lemma 3.5.4.11.",yes
+3.5.4.10,,observation,Atomic and cellular coverings are dual,caveat,,,"The opposite missing in Construction 3.5.4.9 is missing here too, and the names of the two coverings are exchanged.",yes
+3.5.4.11,,lemma,An open mesh is the colimit of its atoms,likely true,,,,no
+3.5.4.12,,lemma,Degeneracies preserve atoms,likely true,,,,yes
+3.5.5.1,,definition,Singularity type and singular depth,caveat,,cex:hei-stype,"""Trivial"" has to mean a product with an unstratified fibre, and $k_i$ has to be read off from $f_{n+1-i}$, as in Examples 3.5.5.6 and 3.5.5.8. As printed every projection to a point is trivial (Paragraph 2.3.2.16). The singular depth keeps the printed order. Later units are judged with this correction.",yes
+3.5.5.2,,observation,,caveat,,cex:hei-stype,"Holds with ""trivial"" in Definition 3.5.5.1 (singularity type) corrected to a product with an unstratified fibre. As printed, the line with one point has singular depth $1$, yet it is no product with $\mathbf R$.",yes
+3.5.5.3,,remark,Singularity type and Schubert cells,disproved,,cex:hei-schubert,"The tangent map of a smooth stratum is said to factor through one Schubert cell. A smooth curve in an open $2$-mesh with one horizontal tangent meets two, however the type is read.",yes
+3.5.5.4,,construction,Singular shape,likely true,,,Read with the singularity type as corrected in Definition 3.5.5.1.,yes
+3.5.5.5,,construction,"Bordism from the singular shape, atoms",caveat,,cex:hei-stype,"The family shrinks $A$ towards the origin. It is an open mesh bundle if the singular points in the fibres of $A$ have bounded coordinates, which is not said. It is none if the wires of the atom $A_0$ of Example 3.5.5.6 are continued as straight sloped lines in all of $\mathbf R^2$. A framed isomorphism of $A$ achieves the bound, and later units use only that an active map exists.",yes
+3.5.5.6,,example,Singular shapes of two atoms,caveat,,cex:hei-stype,"The pictures are right for the corrected singularity type (Definition 3.5.5.1). With the indices as printed, the shape of the bent line $A_1$ would be a horizontal line.",yes
+3.5.5.7,,construction,"Bordism to the singular shape, cells",caveat,,,"Read with the singularity type as corrected in Definition 3.5.5.1. The grid cell has to be realised with $[-1,1]$ or $\{0\}$ in each coordinate. If the shape of $C=[-\frac12,\frac12]$ is realised as $[0,2]$, its end point $0$ stays at the regular point $0$ of $C$, and the family is not a closed mesh bundle.",yes
+3.5.5.8,,example,Singular shapes of two cells,caveat,,cex:hei-stype,"The pictures are right for the corrected singularity type (Definition 3.5.5.1). With the indices as printed, the shape of the bent segment $C_1$ would be a horizontal segment.",yes
+3.6.0.1,,definition,Transverse configuration of 1-meshes,likely true,,,,no
+3.6.0.2,,example,Example of a transverse configuration,likely true,,,,no
+3.6.0.3,,definition,Transverse configuration of n-meshes,likely true,,,,no
+3.6.0.4,,example,Transverse configuration in the plane,likely true,,,,no
+3.6.0.5,,example,Pairs that are not transverse,likely true,,,,no
+3.6.1.1,,lemma,Transversality is stable under pullback,likely true,,,,no
+3.6.1.2,,definition,Classifying simplicial set of configurations,likely true,,,,no
+3.6.1.3,,observation,Case n=0,likely true,,,,no
+3.6.1.4,,paragraph,Projections to the two meshes,likely true,,,,no
+3.6.1.5,,lemma,Projection to closed meshes is cocartesian,caveat,,,"The dual claim has to say that the projection to open meshes is cocartesian too. For proper bundles it is not cartesian: if a cut at $1/t$ comes in from infinity, a closed point on its right at $t=1$ has no transverse lift ending there. In case 3 of the proof the horn has to be $\Lambda^0[k]$ with $k\geq2$. The proof is a sketch.",yes
+3.6.1.6,,remark,Not a full subobject,caveat,,,Holds for $n\geq1$. For $n=0$ all three simplicial sets are a point.,yes
+3.6.1.7,,construction,Classifying map of a configuration,likely true,,,,no
+3.6.1.8,,proposition,Classification of configurations,caveat,,,"The closed subspace has to be a subcomplex of a triangulation of the base, as in Proposition 3.2.1.17. It is one in every later use.",yes
+3.6.2.1,,construction,Intersection of a configuration,likely true,,,,no
+3.6.2.2,,definition,Labelled configuration,likely true,,,,no
+3.6.2.3,,observation,Factorisation of labels,likely true,,,,no
+3.6.2.4,,definition,Pointed configurations,likely true,,,,no
+3.6.2.5,,paragraph,Projections of pointed configurations,likely true,,,,no
+3.6.2.6,,observation,Intersection is constructible,likely true,,,,yes
+3.6.2.7,,lemma,Universal configuration,likely true,,,,yes
+3.6.2.8,,construction,Polynomial functors of configurations,caveat,,,The two arrows between the polynomial functors are printed in the wrong direction; the later limit diagram has them right.,yes
+3.6.2.9,,lemma,Lifts and labels,likely true,,,,yes
+3.6.2.10,,definition,Category of labelled configurations,likely true,,,Text repeats the reversed names,no
+3.6.2.11,,observation,"Case n=0, labelled",likely true,,,,no
+3.6.2.12,,observation,Labelled classifying map,likely true,,,,no
+3.6.2.13,,lemma,Flatness of the three projections,likely true,,,,yes
+3.6.2.14,,proposition,Labelled configurations form a quasicategory,likely true,,,"Joint fibration step is terse, harmless",yes
+3.6.3.1,,observation,Objects of configurations of 1-meshes,likely true,,,,no
+3.6.3.2,,lemma,Functor to the twisted arrow category,likely true,,,,no
+3.6.3.3,,proposition,"Configurations and twisted arrows, n=1",likely true,,,Two Greek letters are interchanged.,yes
+3.6.3.4,,lemma,Pointed version of the functor,likely true,,,,no
+3.6.3.5,,lemma,Pointed version is an equivalence,caveat,,,"Holds for proper bundles. The argument that the functor is full and faithful treats only objects. It can be completed, since sections with prescribed strata extend from the boundary of a simplex of configurations.",yes
+3.6.3.6,,lemma,"Labelled twisted arrows, n=1",caveat,,cex:hei-retract; cex:hei-cut-interval,"The proof takes comparison maps from Construction 2.2.1.3 (maps along retracts). These need not exist, and no choice is strictly compatible with the restriction to the intersection of the two meshes (cex:hei-cut-interval). Maps in the other direction repair the proof: pull the truss bundles back to $\mathrm{BConf}^1$. Sending a point to its stratum then turns labels of trusses into labels of meshes, compatibly and by equivalences.",yes
+3.6.3.7,,remark,Labels in a quasicategory,likely true,,,,no
+3.6.4.1,,lemma,Packing of configurations,argument broken,,,"The proof reconstructs the two $1$-mesh bundles from Proposition 3.6.1.8 (classification of configurations). That proposition concerns two bundles over one base, but here the bases $Y$ and $N$ are different. The statement is not refuted.",yes
+3.6.4.2,,theorem,"Configurations and twisted arrows, n-fold",argument broken,Lemma 3.6.4.1,,"The proof iterates Lemma 3.6.4.1 (packing), whose proof has a gap. The statement is not refuted.",yes
+3.6.4.3,,corollary,Unlabelled case,argument broken,Theorem 3.6.4.2,,"This is the case without labels of Theorem 3.6.4.2, whose proof has a gap.",yes
+3.6.5.1,,example,Example in dimension 3,likely true,,,,no
+3.6.5.2,,definition,Epsilon-orthogonal configuration,caveat,,cex:hei-fine-pullback,"Condition 2 is printed for ""each height $h\in\mathbf R$"", but slices of $X$ at heights outside $X$ are empty; heights of $X$ are meant. One letter $M$ stands for $E$. A slice of a stratification of $\mathbf R^{n+1}$ need not be a stratified space with the topology of $\mathbf R^n$. The conditions have to be read pointwise.",yes
+3.6.5.3,,definition,Epsilon-orthogonal bundles,likely true,,,,no
+3.6.5.4,,definition,Orthogonal bundles,likely true,,,,no
+3.6.5.5,,observation,Coarsest refinement keeps orthogonality,disproved,,cex:hei-ortho-limit,Orthogonality of the fibres can be lost in the coarsest refining mesh over a limit point. Lemma 4.3.2.6 (meshed diagrams) cites this only for a single diagram and otherwise takes orthogonality of a family.,yes
+3.6.5.6,,observation,Orthogonal implies transverse,likely true,,,,no
+3.6.5.7,,definition,Orthogonal configurations,likely true,,,,no
+3.6.5.8,,lemma,Projection of orthogonal configurations,argument broken,,cex:hei-tilting-wire,"The proof is said to be analogous to that of Lemma 3.6.1.5, which uses that transversality persists near a horn. Orthogonality does not persist, also for proper bundles. The statement is not refuted.",yes
+3.6.5.9,,lemma,Orthogonal to transverse is an equivalence,argument broken,Lemma 3.6.5.8,cex:hei-tilting-wire,"The reduction to fibres uses Lemma 3.6.5.8, whose proof fails. The last step, stretching a configuration near the singular strata, is a sketch. The statement is not refuted.",yes
+3.6.5.10,,remark,No fibration over open meshes,caveat,,cex:hei-tilting-wire,"Holds for $n\geq2$. For $n\leq1$ and proper closed bundles, transverse configurations over a simplex are orthogonal, by compactness, and the projection is an inner fibration by Lemma 3.6.1.5.",yes
+4.1.0.1,,observation,Restriction and right Kan extension along the grid functor,likely true,,,,no
+4.1.0.2,,example,Value on a two-input vertex,likely true,,,,no
+4.1.0.3,,definition,Segal condition for open trusses,likely true,,,,no
+4.1.0.4,,definition,The grid of a truss,likely true,,,,no
+4.1.0.5,,lemma,Grid(E) is freely generated by atoms,caveat,,,"The proof reads the last entry of the type off from the height. This is the order that Definition 3.5.5.1 needs. The proof calls $G_1\rightrightarrows G_0$ a graph in $(n-1)$-fold Segal spaces. It has to be $(n-1)$-uple, as in the notation $\mathrm{Seg}(\Delta^{n-1})$ that follows: for $E=\mathrm{grid}[0,1,1]$ the object $G_1$ is not globular.",yes
+4.1.0.6,,corollary,Atomic covers give colimits of grids,likely true,,,,yes
+4.1.0.7,,example,Factoring a cell into layers and atoms,likely true,,,,no
+4.1.0.8,,proposition,The adjunction preserves Segal objects,likely true,,,,yes
+4.1.0.9,,construction,Boundary of an atom,likely true,,,,yes
+4.1.0.10,,definition,Regular presheaves and diagrammatic spaces,likely true,,,Read with the singularity type as corrected in Definition 3.5.5.1.,yes
+4.1.0.11,,lemma,Pushout of grids along the singular shape,caveat,,,The range $0\leq n\leq\infty$ is misprinted; $n$ has to be finite.,yes
+4.1.0.12,,theorem,Diagrammatic spaces are n-uple Segal spaces,likely true,,,Read with the singularity type as corrected in Definition 3.5.5.1.,yes
+4.1.0.13,,conjecture,Segal implies regular,open question,,,"Printed as a conjecture; the thesis says ""We will not address this conjecture here further"". Neither proved nor refuted. This unit is in the Oxford deposit (2025) and not in arXiv:2411.04870v1.",yes
+4.1.0.14,,paragraph,Globular and complete diagrammatic spaces,likely true,,,Read with the singularity type as corrected in Definition 3.5.5.1.,yes
+4.1.0.15,,paragraph,Presheaves on meshes and trusses,likely true,,,Read with the singularity type as corrected in Definition 3.5.5.1.,yes
+4.2.0.1,,remark,Relation to earlier work,likely true,,,This unit is in the Oxford deposit (2025) and not in arXiv:2411.04870v1.,yes
+4.2.1.1,,definition,Progressive atom,inconsistent,,cex:hei-progressivity,"As printed this excludes a point on a vertical wire for $n=2$ and every wire for $n\geq3$, and it admits a horizontal line labelled $0$. Example 4.2.1.3 and Observation 4.2.1.6 describe the opposite.",yes
+4.2.1.2,,definition,Framed basic,inconsistent,Definition 4.2.1.1,cex:hei-progressivity,Uses progressive atoms (Definition 4.2.1.1); as printed these behave as described for $n\leq1$ only.,yes
+4.2.1.3,,example,String diagram vertices are framed basics,inconsistent,Definition 4.2.1.1,cex:hei-progressivity,Uses progressive atoms (Definition 4.2.1.1); as printed a point on a vertical wire is not one.,yes
+4.2.1.4,,example,A multiplication in a braided category,inconsistent,Definition 4.2.1.1,cex:hei-progressivity,Uses progressive atoms (Definition 4.2.1.1); as printed a point on a vertical wire is not one.,yes
+4.2.1.5,,example,A directed associator,inconsistent,Definition 4.2.1.1,cex:hei-progressivity,Uses progressive atoms (Definition 4.2.1.1); as printed a point on a vertical wire is not one.,yes
+4.2.1.6,,observation,,inconsistent,Definition 4.2.1.1,cex:hei-progressivity,"With Definition 4.2.1.1 (progressive atoms) as printed, a horizontal line labelled $0$ is admitted, and it does not immerse in a point.",yes
+4.2.1.7,,example,A framed basic with overlapping wires,inconsistent,Definition 4.2.1.1,cex:hei-progressivity,Uses progressive atoms (Definition 4.2.1.1); as printed a point on a vertical wire is not one.,yes
+4.2.1.8,,definition,Perturbations and stability,inconsistent,,cex:hei-two-points,"The intended meaning is clear from the surrounding text: the framed isomorphism type of a framed basic has to survive small perturbations. The printed condition is too strong. It asks every compact subspace to be stable, and two points at one height are not, so for $n\geq2$ no nonempty framed basic is stable as printed. For $n\leq1$ nothing is excluded. A repair has to be a condition near the distinguished point. It is not enough that the whole framed basic is stable: the open set $\{(x,y,t)\mid ty<1+x^2\}\subset\mathbf R^2\times[0,1]$ is a perturbation of the plane, and for $t>0$ its slice at the height $y=2/t$ is $\{|x|>1\}$, which is not connected.",yes
+4.2.2.1,,remark,Locally but not globally tame,inconsistent,Definition 4.2.1.1,cex:hei-progressivity,"With progressive atoms (Definition 4.2.1.1) as printed, no wire in $\mathbf R^3$ is a framed basic, so the two strata are not covered by framed basics. That the family is not essentially tame is right with Definition 3.1.0.14 (tame bundles) corrected.",yes
+4.2.2.2,,definition,Manifold diagram,inconsistent,Definition 4.2.1.1; Definition 4.2.1.8,cex:hei-two-points; cex:hei-progressivity,"With Definitions 4.2.1.8 (stability) and 4.2.1.1 (progressive atoms) as printed, only the empty diagram remains for $n\geq2$.",yes
+4.2.2.3,,observation,Orthogonality to the cube is radial constancy near the boundary,disproved,,cex:hei-radial,Orthogonality to the cube is said to be radial invariance near its boundary. For $n\geq2$ neither implies the other: test the lines $x_1=\frac12$ and $x_1=2x_2$. Lemma 4.2.6.9 extends diagrams radially. This does not depend on Definition 4.2.1.8 (stability).,yes
+4.2.2.4,,example,String diagrams on the square,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.2.2.5,,example,A diagram on an exotic 2-cell,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.2.2.6,,example,Pasting diagrams on a mesh with several cells,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.2.3.1,,example,An illegal deformation of a braid into a vertex,likely true,,,,yes
+4.2.3.2,,definition,Bundles and isotopies of manifold diagrams,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.2.3.3,,observation,Local characterisation of bundles,inconsistent,Definition 4.2.1.8,cex:hei-two-points,"Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$. In addition, the word ""stable"" is missing before ""framed basic"", without which the converse fails.",yes
+4.2.3.4,,definition,Bundles on a closed mesh,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.2.3.5,,definition,The space of manifold diagrams,inconsistent,Definition 4.2.1.8,cex:hei-two-points,"Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$. In addition, essential tameness of a family over $\Delta^k$ has to be tested with isomorphisms over the identity of $\Delta^k$. If the isomorphism may move the base, this does not give an isomorphism for the restriction to a face.",yes
+4.2.3.6,,lemma,The space is a Kan complex,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.2.3.7,,example,Configuration spaces as components,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.2.3.8,,definition,Diagrams orthogonal with a fixed width,inconsistent,Definition 4.2.1.8,cex:hei-two-points; cex:hei-sloped-segment,"Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$. In addition, the map to a smaller width is called a monomorphism, and it need not be one if blank regions and wires are admitted as stable: two diagrams can differ close to $X$ and agree still closer to it.",yes
+4.2.3.9,,observation,Filtered colimit and deformation retract,inconsistent,Definition 4.2.1.8,cex:hei-sloped-segment; cex:hei-two-points,"With blank regions and wires admitted as stable, the map from diagrams of width $\varepsilon$ to all diagrams is not injective for a sloped segment in the plane and small $\varepsilon$. So it is not the inclusion of a deformation retract. We do not refute that it is a homotopy equivalence. Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed.",yes
+4.2.4.1,,definition,Equivalence over a mesh bundle,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.2.4.2,,definition,The total simplicial set of diagrams,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.2.4.3,,proposition,The projection is a left fibration,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.2.4.4,,observation,The induced functor on closed meshes,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.2.4.5,,example,Restriction to a corner,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.2.4.6,,example,Composition by an active bordism,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.2.4.7,,example,Partial composition with identities,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.2.5.1,,theorem,Manifold diagrams form a diagrammatic space,inconsistent,Definition 4.2.1.8; Lemma 4.2.5.9; Lemma 4.2.5.10,cex:hei-boundary-sheets; cex:hei-stretch; cex:hei-two-points,"The proof rests on Lemmas 4.2.5.9 (Segal condition) and 4.2.5.10 (regularity), whose proofs have gaps: they use Lemma 4.2.5.8 and Observation 4.2.3.9, which fail also when stability is repaired. Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed.",yes
+4.2.5.2,,corollary,The induced n-uple Segal space,inconsistent,Definition 4.2.1.8; Lemma 4.2.5.9,cex:hei-boundary-sheets; cex:hei-two-points,"Only the Segal condition is needed, Lemma 4.2.5.9. Its proof has a gap: it uses Lemma 4.2.5.8, which fails also when stability is repaired. Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed.",yes
+4.2.5.3,,lemma,Boundary restriction for the cube is a Kan fibration,inconsistent,Definition 4.2.1.8,cex:hei-two-points,"Uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed. In addition, one constant in the proof is misprinted: the interpolation $\tau$ uses a collar of width $2\varepsilon$, whereas the diagram is given only on one of width $\varepsilon$. The proof also does not show that the interpolated family is essentially tame.",yes
+4.2.5.4,,lemma,The same for degenerate cubes,inconsistent,Definition 4.2.1.8,cex:hei-stretch; cex:hei-two-points,"The proof stretches the diagram in the directions with $s_i=0$ and so evaluates it at points where it is not defined (cex:hei-stretch). Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed.",yes
+4.2.5.5,,lemma,The same for singular shapes,inconsistent,Definition 4.2.1.8; Lemma 4.2.5.4,cex:hei-stretch; cex:hei-two-points,"The proof applies Lemma 4.2.5.4 (degenerate cubes), whose proof fails. Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed.",yes
+4.2.5.6,,example,A cube approaching a cell,likely true,,,Read with the singularity type as corrected in Definition 3.5.5.1. The grid cell is realised in the position described at Construction 3.5.5.7.,yes
+4.2.5.7,,lemma,A cell compared with a nearby cube,inconsistent,Definition 4.2.1.8,cex:hei-two-points,"The proof does not show that the maps with one common width $\varepsilon$ exist, and states without argument that the square is a pullback. The width also has to be small compared with the cell. For $n=1$, $X=[-\frac12,\frac12]$ and $\varepsilon=\frac12$ there are two diagrams on $X$, but infinitely many on every larger interval $[-\frac{1+t}2,\frac{1+t}2]$. Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed.",yes
+4.2.5.8,,lemma,Boundary restriction for a cell is a Kan fibration,inconsistent,Definition 4.2.1.8,cex:hei-boundary-sheets; cex:hei-two-points,"If blank regions and flat sheets are admitted as stable, it fails for a cube in $\mathbf R^4$ whose bottom face is subdivided. Diagrams on the faces can each be essentially tame without having an essentially tame extension, and a path of extendable data can end in such data. The proof also rests on Lemmas 4.2.5.5 (singular shapes) and 4.2.5.7 (a cell and a nearby cube), whose proofs have gaps. Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed.",yes
+4.2.5.9,,lemma,Segal condition,inconsistent,Definition 4.2.1.8; Lemma 4.2.5.8,cex:hei-boundary-sheets; cex:hei-two-points,"The proof rests on Lemma 4.2.5.8 (restriction to the boundary of a cell), which fails also when stability is repaired. The Segal condition itself, up to homotopy, is not refuted. Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed.",yes
+4.2.5.10,,lemma,Regularity condition,inconsistent,Definition 4.2.1.8; Lemma 4.2.5.7; Observation 4.2.3.9,cex:hei-sloped-segment; cex:hei-two-points,"The proof rests on Lemma 4.2.5.7 (a cell and a nearby cube), whose proof has gaps, and on the deformation retract of Observation 4.2.3.9, which fails also when stability is repaired. The regularity condition itself is not refuted. Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed.",yes
+4.2.6.1,,definition,Extended manifold diagrams,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.2.6.2,,proposition,Extended diagrams form a left fibration,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.2.6.3,,observation,The induced functor of extended diagrams,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.2.6.4,,example,Moving outside parts to infinity,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.2.6.5,,example,Restriction of an extended diagram,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.2.6.6,,example,Moving parts aside for other shapes,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.2.6.7,,observation,Restriction to a neighbourhood,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.2.6.8,,proposition,Extended and ordinary diagrams agree,inconsistent,Definition 4.2.1.8; Lemma 4.2.6.11,cex:hei-cube-extension; cex:hei-two-points,"The proof rests on Lemma 4.2.6.11 (trivial fibration over all closed meshes), whose proof has gaps. Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed.",yes
+4.2.6.9,,lemma,Trivial fibration for the cube,inconsistent,Definition 4.2.1.8; Observation 4.2.2.3,cex:hei-cube-extension; cex:hei-radial; cex:hei-two-points,"The extension $E_1$ in the proof evaluates the given diagram outside its domain (cex:hei-cube-extension), and it is in general not orthogonal to the cube, since it is radial (Observation 4.2.2.3, cex:hei-radial). Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed.",yes
+4.2.6.10,,construction,Cylinders of a closed mesh bundle,caveat,,,"The stacked product needs a common base, so $\mathbb I^m\to\Delta[0]$ has to be pulled back to $B$.",yes
+4.2.6.11,,lemma,Trivial fibration over all closed meshes,inconsistent,Definition 4.2.1.8; Lemma 4.2.6.9,cex:hei-cube-extension; cex:hei-two-points,"Step 4 of the proof cites the lemma that is being proved, and the base case is Lemma 4.2.6.9, whose proof fails. Step 2 identifies a cylinder over $|\Delta^k|$ with one over $B_i$; one has to take the $(m+1)$-fold cylinder on a slice bundle over $|\Delta^k|$. Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed.",yes
+4.3.1.1,,definition,Diagrammatic mesh,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.3.1.2,,definition,Diagrammatic mesh bundle,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.3.1.3,,definition,Submersive bordism,caveat,,cex:hei-no-factorisation,"The definition speaks of the active/inert factorisation of $f\circ i$ (Corollary 3.5.3.9), which need not exist for $n\geq3$. That it exists has to be part of the condition.",yes
+4.3.1.4,,proposition,Bordisms of diagrammatic meshes are the submersive ones,inconsistent,Definition 4.2.1.8; Corollary 3.5.3.9,cex:hei-two-points; cex:hei-no-factorisation,"The proof uses one interval of triviality for a noncompact framed basic, which stability gives only for compact subspaces, and calls the converse clear without argument. Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed. In addition, the proof uses the active/inert factorisation of Corollary 3.5.3.9. For $n\geq3$ it need not exist, also if all strata are labelled $n$, and then a bordism in $\mathrm{BMeshDiag}^n$ is not submersive.",yes
+4.3.1.5,,remark,The characterisation depends on stability,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.3.1.6,,lemma,Submersive bordisms compose,caveat,,cex:hei-no-factorisation,"The proof uses the active/inert factorisation of Corollary 3.5.3.9 and its functoriality, which need not exist for $n\geq3$. If Definition 4.3.1.3 asks that the factorisation exists, the two squares given by the definition can be pasted directly.",yes
+4.3.1.7,,corollary,Diagrammatic meshes form an infinity-subcategory,inconsistent,Definition 4.2.1.8; Proposition 4.3.1.4,cex:hei-two-points,"The proof rests on Proposition 4.3.1.4 (bordisms are submersive), whose proof has gaps. Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed.",yes
+4.3.1.8,,observation,Lifting the active/inert factorisation,inconsistent,Definition 4.2.1.8; Corollary 3.5.3.9,cex:hei-two-points; cex:hei-no-factorisation,"Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$. In addition, the lifted factorisation system uses the active/inert factorisation of Corollary 3.5.3.9, which need not exist for $n\geq3$.",yes
+4.3.2.1,,definition,Extended meshed diagrams,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.3.2.2,,observation,Simplices of the meshed version,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.3.2.3,,lemma,Cocartesian fibration of meshed diagrams,inconsistent,Definition 4.2.1.8; Lemma 3.6.5.8,cex:hei-two-points; cex:hei-tilting-wire,"Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$. In addition, the proof uses Lemma 3.6.5.8 (projection of orthogonal configurations), whose proof fails.",yes
+4.3.2.4,,observation,The induced functor to infinity-categories,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.3.2.5,,observation,From meshes to diagrams,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.3.2.6,,lemma,Diagrams are the classifying space of meshed diagrams,inconsistent,Definition 4.2.1.8; Proposition 3.4.3.4; Observation 3.4.3.5,cex:hei-s-curve; cex:hei-two-points,"The proof uses the coarsest refinements of Proposition 3.4.3.4 and Observation 3.4.3.5, whose proofs fail (cex:hei-s-curve). The proof also identifies a boundary simplex of $\mathrm{Ex}^\infty$ with the restriction of $p$. The transition maps are last-vertex maps, so the two agree only up to homotopy, and a comparison is missing. Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed.",yes
+4.3.2.7,,example,Two braids as a zigzag of bordisms,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.3.3.1,,definition,Diagrammatic trusses,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.3.3.2,,observation,Diagrammatic trusses and meshes agree,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.3.3.3,,definition,Extended combinatorial diagrams,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.3.3.4,,observation,Objects and maps of the combinatorial version,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.3.3.5,,observation,Combinatorial and meshed versions agree,inconsistent,Definition 4.2.1.8; Lemma 3.6.5.9,cex:hei-two-points; cex:hei-tilting-wire,"Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$. In addition, the observation uses that orthogonal configurations are equivalent to transverse ones (Lemma 3.6.5.9), whose proof fails.",yes
+4.3.3.6,,observation,A functor to 1-categories,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.3.4.1,,construction,Non-extended combinatorial diagrams,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.3.4.2,,lemma,Retraction onto non-extended diagrams,inconsistent,Definition 4.2.1.8; Corollary 3.5.3.9,cex:hei-two-points; cex:hei-no-factorisation,"Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$. In addition, the proof uses the active/inert factorisation of Corollary 3.5.3.9, which need not exist for $n\geq3$.",yes
+4.3.4.3,,construction,The non-extended meshed version is equivalent to the extended one,disproved,,cex:hei-inert-diagram,"The inclusion of the non-extended diagrams is said to be a categorical equivalence. It is not essentially surjective, already for $n=1$. Later units use only Corollary 4.3.4.4 (the retraction). This does not depend on Definition 4.2.1.8 (stability).",yes
+4.3.4.4,,corollary,The retraction for meshes,inconsistent,Definition 4.2.1.8; Lemma 4.3.4.2,cex:hei-two-points; cex:hei-no-factorisation,"Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$. In addition, the retraction comes from Lemma 4.3.4.2, whose proof uses the active/inert factorisation of Corollary 3.5.3.9.",yes
+,"Section 4.4, p.~143, first sentence",claim,,inconsistent,Definition 4.2.1.1; Definition 4.2.1.8,cex:hei-two-points; cex:hei-progressivity,"The text gives no argument for this sentence. Separately, it uses stable and progressive basics (Definitions 4.2.1.8 and 4.2.1.1); as printed there are none for $n\geq2$.",yes
+4.4.1.1,,definition,Diagrammatic computad,inconsistent,Definition 4.2.1.8,cex:hei-globe-collapse; cex:hei-side-walls; cex:hei-two-points,"Even on stable basics and open meshes, the condition on active bordisms excludes basic examples for $n\geq2$: a vertex with one wire below and one above has the same label on both wires (cex:hei-globe-collapse), and the region left of a wall determines the label of the wall (cex:hei-side-walls). Separately, Definition 4.2.1.8 (stability) as printed leaves no diagrammatic $n$-meshes for $n\geq2$, which makes the category of computads trivial (cex:hei-two-points).",yes
+4.4.1.2,,observation,Computads on trusses,inconsistent,Definition 4.2.1.8; Definition 4.4.1.1,cex:hei-globe-collapse; cex:hei-two-points,"Restates Definition 4.4.1.1 (computads) for trusses, which even on stable basics excludes the basic examples (cex:hei-globe-collapse). In addition, the inclusions in the triangle are drawn in the wrong direction. Separately, Definition 4.2.1.8 (stability) as printed leaves no diagrammatic $n$-meshes for $n\geq2$, which makes the category of computads trivial (cex:hei-two-points).",yes
+4.4.1.3,,example,Computads of monoidal presentations and homotopy.io signatures,disproved,Definition 4.4.1.1; Definition 4.2.1.8,cex:hei-globe-collapse; cex:hei-side-walls; cex:hei-two-points,"Signatures of monoidal categories and of homotopy.io are said to give computads. Even on stable basics and open meshes, for $n=2$ two objects $a\neq b$ and a morphism $a\to b$ give no computad: its source and target would agree (cex:hei-globe-collapse), and with one region label, $a$ and $b$ cannot both label walls (cex:hei-side-walls). Separately, Definition 4.2.1.8 (stability) as printed leaves no diagrammatic $n$-meshes for $n\geq2$, which makes the category of computads trivial (cex:hei-two-points).",yes
+4.4.1.4,,observation,Isotopy axiom as a localisation,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.4.1.5,,lemma,Pushing atoms forward along bordisms,inconsistent,Definition 4.2.1.8; Proposition 4.3.1.4; Corollary 3.5.3.9,cex:hei-two-points; cex:hei-no-factorisation,"The proof uses Proposition 4.3.1.4 (bordisms are submersive), whose proof has gaps, and calls an inert map active. Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed. In addition, the proof uses the active/inert factorisation of Corollary 3.5.3.9, which need not exist for $n\geq3$.",yes
+4.4.1.6,,lemma,Pulling atoms back along active bordisms,disproved,,cex:hei-short-interval,"Fails for $n=1$: if a second point is created next to the given one, the interval between them comes from no atom of $M$ as required. This does not depend on Definition 4.2.1.8 (stability).",yes
+4.4.1.7,,proposition,Computads form a topos of sheaves,inconsistent,Definition 4.2.1.8; Definition 4.4.1.1; Lemma 4.4.1.6,cex:hei-side-walls; cex:hei-short-interval; cex:hei-two-points,"Computads (Definition 4.4.1.1) are said to form an $\infty$-topos. Even on stable basics and open meshes this fails for $n\geq2$: a pushout along a monomorphism is not a pullback square (cex:hei-side-walls). In addition, the proof uses Lemma 4.4.1.6 (pulling atoms back), which is false already for $n=1$ (cex:hei-short-interval). Separately, Definition 4.2.1.8 (stability) as printed leaves no diagrammatic $n$-meshes for $n\geq2$, which makes the category of computads trivial (cex:hei-two-points).",yes
+4.4.2.1,,construction,Labelled meshed diagrams,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.4.2.2,,lemma,Labelled meshed diagrams are cocartesian over closed meshes,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.4.2.3,,observation,The labelled functor,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.4.2.4,,definition,The space of labelled extended diagrams,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.4.2.5,,theorem,Labelled diagrams form a diagrammatic space,inconsistent,Definition 4.2.1.8; Definition 4.4.1.1; Theorem 4.2.5.1,cex:hei-globe-collapse; cex:hei-two-points,"The proof rests on Theorem 4.2.5.1 and Lemmas 4.4.2.11 and 4.4.2.12, whose proofs have gaps. The labels are in a computad (Definition 4.4.1.1). That definition excludes basic examples even on stable basics, and as printed it admits only the trivial computad for $n\geq2$, because of Definition 4.2.1.8 (stability).",yes
+4.4.2.6,,observation,Forgetting labels need not be a fibration,inconsistent,Definition 4.2.1.8; Definition 4.4.1.1,cex:hei-globe-collapse; cex:hei-two-points,"The labels are in a computad (Definition 4.4.1.1). That definition excludes basic examples even on stable basics, and as printed it admits only the trivial computad for $n\geq2$, because of Definition 4.2.1.8 (stability).",yes
+4.4.2.7,,construction,Labelled non-extended diagrams,inconsistent,Definition 4.2.1.8,cex:hei-two-points,Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$.,yes
+4.4.2.8,,lemma,Labelled extended and non-extended diagrams agree,inconsistent,Definition 4.2.1.8; Definition 4.4.1.1,cex:hei-label-pullback; cex:hei-globe-collapse; cex:hei-two-points,"The left square in the proof is no pullback, already for $n=1$ (cex:hei-label-pullback). The labels are in a computad (Definition 4.4.1.1). That definition excludes basic examples even on stable basics, and as printed it admits only the trivial computad for $n\geq2$, because of Definition 4.2.1.8 (stability).",yes
+4.4.2.9,,lemma,Forgetting labels is a Kan fibration for non-extended diagrams,inconsistent,Definition 4.2.1.8; Definition 4.4.1.1,cex:hei-globe-collapse; cex:hei-two-points,"The labels are in a computad (Definition 4.4.1.1). That definition excludes basic examples even on stable basics, and as printed it admits only the trivial computad for $n\geq2$, because of Definition 4.2.1.8 (stability).",yes
+4.4.2.10,,lemma,Homotopy limits of Kan fibrations,caveat,,,"Condition 1 has to be asked for all $i\in I^{\triangleleft}$, the cone point included, as the proof uses. As printed the lemma fails for $I=\{i\}$ and $E(i)=B(i)=*$, if $B(\bot)$ is the nerve of the contractible groupoid on two objects and $E(\bot)$ consists of its two vertices.",yes
+4.4.2.11,,lemma,Segal condition for labelled diagrams,inconsistent,Definition 4.2.1.8; Definition 4.4.1.1; Theorem 4.2.5.1; Lemma 4.4.2.8,cex:hei-globe-collapse; cex:hei-side-walls; cex:hei-two-points,"The proof applies the sheaf condition to a covering $V$ that need not be the atomic one (cex:hei-side-walls). It also rests on Theorem 4.2.5.1 and Lemma 4.4.2.8, whose proofs have gaps. The labels are in a computad (Definition 4.4.1.1). That definition excludes basic examples even on stable basics, and as printed it admits only the trivial computad for $n\geq2$, because of Definition 4.2.1.8 (stability).",yes
+4.4.2.12,,lemma,Regularity for labelled diagrams,inconsistent,Definition 4.2.1.8; Definition 4.4.1.1; Proposition 4.2.6.8; Lemma 4.4.2.11,cex:hei-globe-collapse; cex:hei-two-points,"The proof refers to that of Lemma 4.4.2.11 and uses Proposition 4.2.6.8, whose proofs have gaps. The labels are in a computad (Definition 4.4.1.1). That definition excludes basic examples even on stable basics, and as printed it admits only the trivial computad for $n\geq2$, because of Definition 4.2.1.8 (stability). In addition, ""left fibration"" is printed for ""right fibration"".",yes
+4.4.3.1,,construction,The free functor,inconsistent,Definition 4.2.1.8; Definition 4.4.1.1; Theorem 4.4.2.5,cex:hei-globe-collapse; cex:hei-two-points,"The construction rests on Theorem 4.4.2.5 (labelled diagrams form a diagrammatic space), whose proof has gaps. The labels are in a computad (Definition 4.4.1.1). That definition excludes basic examples even on stable basics, and as printed it admits only the trivial computad for $n\geq2$, because of Definition 4.2.1.8 (stability).",yes
+4.4.3.2,,lemma,The free functor as a left Kan extension,inconsistent,Definition 4.2.1.8; Lemma 3.6.5.9,cex:hei-two-points; cex:hei-tilting-wire,"Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$. In addition, the proof uses that orthogonal configurations are equivalent to transverse ones (Lemma 3.6.5.9), whose proof fails.",yes
+4.4.3.3,,proposition,The free functor has a right adjoint,inconsistent,Definition 4.2.1.8; Definition 4.4.1.1; Proposition 4.4.1.7; Corollary 3.5.3.9,cex:hei-side-walls; cex:hei-two-points; cex:hei-no-factorisation,"Even on stable basics and open meshes, the free functor has no right adjoint for $n\geq2$: it does not preserve a pushout of computads (Definition 4.4.1.1) gluing integer-valued region labellings (increasing by $1$ across walls) along values $\leq0$ (Proposition 4.4.1.7, cex:hei-side-walls). Separately, Definition 4.2.1.8 (stability) as printed leaves no diagrammatic $n$-meshes for $n\geq2$, which makes the category of computads trivial (cex:hei-two-points). In addition, the proof uses the active/inert factorisation of Corollary 3.5.3.9, which need not exist for $n\geq3$.",yes
+4.4.3.4,,observation,The computad underlying a category,inconsistent,Definition 4.2.1.8; Proposition 4.4.3.3,cex:hei-codimension; cex:hei-side-walls; cex:hei-two-points,"Even on stable basics, the right adjoint described here does not exist for $n\geq2$ (Proposition 4.4.3.3, cex:hei-side-walls). For $n=1$ the bound of the algebraic codimension by the label excludes identity cells that the text lists (cex:hei-codimension). Separately, Definition 4.2.1.8 (stability) as printed leaves no diagrammatic $n$-meshes for $n\geq2$, which makes the category of computads trivial (cex:hei-two-points).",yes

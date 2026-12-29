@@ -1,0 +1,17 @@
+{
+  "corrections": [
+    {
+      "authority": "Provider metadata may be corrected where it is wrong, with recorded evidence.",
+      "evidence": [
+        "references/FN62/paper.pdf (8 pages, physical p. 1 header): 'MATH. SCAND. 10 (1962), 111-118'; pages numbered 112-118 on physical pp. 2-8, ending on p. 118.",
+        "Mathematica Scandinavica 10 (1962), pp. 111-118 (DOI 10.7146/math.scand.a-10517): published page range is 111-118; Crossref deposit records only the starting page '111'."
+      ],
+      "field": "pages",
+      "provider": "111",
+      "reason": "The Crossref metadata for Mathematica Scandinavica 10 (1962) records only the starting page '111' instead of the full page range '111--118'.",
+      "recorded": "2026-12-19",
+      "value": "111--118"
+    }
+  ],
+  "schema_version": 1
+}

@@ -1,0 +1,927 @@
+number,place,kind,title,verdict,because,counterexample,note,refereed
+Intro 1,,definition,Trusses,likely true,,,,yes
+Intro 2,,theorem,Classification of framed regular cells,disproved,Theorem 3.1,cex:ddf-square-to-globe,"For framed cellular maps as printed in Definition 1.239, the equivalence fails on morphisms for $n=3$: such a map can send a section cell to a spacer cell. Isomorphism classes of objects do correspond. See Theorem 3.1.",yes
+Intro 3,,theorem,Classification of framed regular cell complexes,disproved,Theorem 3.3,cex:ddf-square-to-globe; cex:ddf-two-globes,"The correspondence fails on objects for $n=2$: two non-isomorphic regular block sets have the same framed complex. This does not involve framed cellular maps. With those of Definition 1.239 it also fails on morphisms for $n=3$. The two categories are also not equivalent by any other functor: framed regular cell complexes have equalizers, and regular block sets do not. See Theorem 3.3.",yes
+Intro 4,,definition,Meshes,likely true,,,,yes
+Intro 5,,theorem,Equivalence of meshes and trusses,caveat,,,"Printed without the classes of maps: singular maps of closed meshes and trusses, regular maps of open ones. Theorem 4.69 states them.",yes
+Intro 6,,corollary,Equivalence of mesh cells and framed regular cells,disproved,Corollary 4.129,cex:ddf-square-to-globe,"Rests on Theorem 3.1 (truss blocks classify framed regular cells) and fails with it on morphisms for $n=3$, with framed cellular maps as printed in Definition 1.239. Isomorphism classes of objects do correspond.",yes
+Intro 7,,theorem,Classification of subdivisions of framed regular cells,likely true,,,"Read with subdivisions that are framed on each cell, see 4.131.",yes
+Intro 8,,corollary,Dualization of meshes,caveat,,,"Printed without the classes of maps: singular maps of closed meshes, regular maps of open ones. Corollary 4.72 states them.",yes
+Intro 9,,definition,Flat framed stratifications,likely true,,,,yes
+Intro 10,,theorem,Coarsest meshes of flat framed stratifications,likely true,,,,yes
+Intro 11,,theorem,Classification of flat framed stratifications,caveat,,,"Read with framed maps that preserve the order of points agreeing in the earlier coordinates, and with framed inverses, see 4.56. The proof, given for Theorem 5.4, has a gap that can be closed as described there.",yes
+Intro 12,,theorem,Flat framed Hauptvermutung,argument broken,Corollary 5.6,cex:ddf-linear-realization; cex:ddf-arc-through-top; cex:ddf-tetrahedron-pyramid,"The proof, given for Corollary 5.6, uses linear mesh coarsenings (Construction 4.125) and refining meshes of triangulations (Observation 5.62). Both can fail to exist. Definition 5.57 allows supports that are not locally compact, and piecewise linear maps between such supports are not defined. If the affine pieces have to be locally finite on the whole support, the statement fails. If this is asked only on each stratum, or if the supports are locally compact, the example does not refute it.",yes
+Intro 13,,theorem,Decidability of framed stratified homeomorphism,caveat,,cex:ddf-arc-through-top,"Read with piecewise linear presentations of the input, as in Corollary 5.10, and with framed maps as for Theorem 5.4. The proof, given for Corollary 5.10, has a gap that can be closed as described there.",yes
+Intro 14,,conjecture,Framed homeomorphism implies diffeomorphism,open question,,,,yes
+Intro 15,,conjecture,Framed stratifications are dense in smooth embeddings,open question,,,,yes
+1.1,,terminology,Combinatorial simplices,likely true,,,,no
+1.2,,notation,Category of ordered simplices,likely true,,,,no
+1.3,,notation,Category of unordered simplices,likely true,,,,no
+1.4,,terminology,Face maps and degeneracy maps,likely true,,,,no
+1.5,,terminology,Unordering ordered simplices,likely true,,,,no
+1.6,,notation,Maps between ordered and unordered simplices,likely true,,,,no
+1.7,,terminology,Standard simplex,likely true,,,,no
+1.8,,notation,The skeleton of standard simplices,likely true,,,,no
+1.9,,terminology,Unordered standard simplices,likely true,,,,no
+1.10,,terminology,Sets of numerals,likely true,,,,no
+1.11,,notation,Category of numeral sets,likely true,,,,no
+1.12,,terminology,Simplicial vectors,likely true,,,,no
+1.13,,terminology,Spine vectors of ordered simplices,likely true,,,,no
+1.14,,notation,Realizations of vectors in a simplex,likely true,,,,no
+1.15,,terminology,Affine kernels of simplicial degeneracy maps,likely true,,,,no
+1.16,,terminology,Affine kernels for ordered simplices,likely true,,,,no
+1.17,,terminology,Affine cokernels of maps into ordered simplices,inconsistent,,cex:ddf-two-sections,"The text says that a face $[m]\hookrightarrow[n]$ is split by a unique degeneracy. The face $\{0,2\}$ of $[2]$ is split by two, so the affine cokernel depends on a choice. Affine faces are not used after Chapter 1. The text after Terminology 1.19 shows the reading that is meant: an affine face is a subset of the spine vectors. With this reading we found no problem in the units that refer to this one, except Remark 1.38, Observation 1.58 and Definition 1.61, where the order of $S$ has to be added.",yes
+1.18,,terminology,Affine faces of simplices,inconsistent,Terminology 1.17,cex:ddf-two-sections,"Uses the affine cokernel of a face, which depends on a choice (Terminology 1.17).",yes
+1.19,,terminology,Affine images of maps to ordered simplices,inconsistent,Terminology 1.17,cex:ddf-two-sections,"Uses the affine cokernel of a face, which depends on a choice (Terminology 1.17).",yes
+1.20,,terminology,Splittings of simplicial degeneracies,inconsistent,Terminology 1.17,cex:ddf-two-sections,"Uses the affine cokernel of a face, which depends on a choice (Terminology 1.17).",yes
+1.21,,terminology,Affine simplicial maps,inconsistent,Terminology 1.17,cex:ddf-two-sections,"Uses affine faces, which are defined by affine cokernels and depend on a choice (Terminology 1.17).",yes
+1.22,,terminology,"Partial, embedded, and embedded partial trivializations",likely true,,,,no
+1.23,,definition,Frame on the standard simplex,likely true,,,,no
+1.24,,definition,Frame on a simplex,likely true,,,,no
+1.25,,example,Frames on simplices,likely true,,,"Only the text was checked, not the figure.",no
+1.26,,terminology,The standard oriented components of euclidean space,caveat,,,"The index runs backwards. The later uses, such as Definition 1.27 (framed realization), need $\epsilon_i^+=0^{i-1}\times\mathbf R_{>0}\times\mathbf R^{n-i}$, with first nonzero coordinate $i$.",yes
+1.27,,definition,Framed realization of a framed simplex,likely true,,,Read with the index convention of the uses.,no
+1.28,,example,Framed realization of a framed simplex,likely true,,,"Only the text was checked, not the figure.",no
+1.29,,remark,Understanding frames in classical linear algebraic terms,likely true,,,,no
+1.30,,definition,Partial frame on a simplex,likely true,,,,no
+1.31,,terminology,Unframed subspace,likely true,,,,no
+1.32,,example,Partial frames on simplices,likely true,,,"Only the text was checked, not the figure.",no
+1.33,,definition,Framed realization of a partially framed simplex,likely true,,,Read with the index convention of the uses.,no
+1.34,,example,Framed realization of a partially framed simplex,likely true,,,"Only the text was checked, not the figure.",no
+1.35,,remark,Understanding partial frames in classical affine algebraic terms,likely true,,,,no
+1.36,,definition,Embedded frame on the standard simplex,likely true,,,,no
+1.37,,definition,Embedded frame on a simplex,likely true,,,,no
+1.38,,remark,Embedded frames via simplicial subspaces,inconsistent,Terminology 1.17,cex:ddf-two-sections,"Uses affine faces, which are defined by affine cokernels and depend on a choice (Terminology 1.17).",yes
+1.39,,example,Embedded frames on simplices,likely true,,,"Only the text was checked, not the figure.",no
+1.40,,definition,Framed realization of an embedded framed simplex,caveat,,,"In the last condition, $\epsilon^+_i$ is a subset of $\mathbf R^n$, not of $\mathbf R^m$.",yes
+1.41,,example,Framed realization of embedded framed simplices,likely true,,,"Only the text was checked, not the figure.",no
+1.42,,remark,Understanding embedded frames in classical affine algebraic terms,likely true,,,,no
+1.43,,definition,Embedded partial frame on a simplex,caveat,,,In the sentence after the definition the simplex $[k]$ that contains the affine face should be $[n]$.,yes
+1.44,,terminology,Unframed subspace,likely true,,,,no
+1.45,,example,Embedded partial frames on simplices,likely true,,,"Only the text was checked, not the figure.",no
+1.46,,definition,Framed realization of a embedded partially framed simplex,caveat,,,"The word ""embedding"" stands for ""map"", as in Definition 1.33 (the partial case): a linear embedding cannot send the unframed vectors to $0$. The realization goes to $\mathbf R^n$, also where $\mathbf R^m$ or $\mathbf R^k$ is printed.",yes
+1.47,,example,Framed realization of an embedded partially framed simplex,likely true,,,"Only the text was checked, not the figure.",no
+1.48,,remark,Understanding embedded partial frames in classical affine algebraic terms,likely true,,,,no
+1.49,,remark,Restricting frames in linear algebraic terms,likely true,,,,no
+1.50,,definition,Akin simplicial vectors,likely true,,,,no
+1.51,,example,Kinship of vectors,likely true,,,"Only the text was checked, not the figure.",no
+1.52,,construction,Frame restriction to simplicial vectors,likely true,,,,no
+1.53,,example,Frame restriction to simplicial vectors of the standard simplex,likely true,,,"Only the text was checked, not the figure.",no
+1.54,,construction,Frame restriction to simplicial faces of the standard simplex,likely true,,,,no
+1.55,,notation,Restricting trivializations to faces,caveat,,,"For a degeneracy, the restriction is the composite of a degeneracy and a face, $T\to[l]\to[k]$, with $[l]$ the image. In general $T$ is not isomorphic to $[l]$.",yes
+1.56,,definition,Frame restrictions to simplicial faces of simplices,likely true,,,,no
+1.57,,example,Frame restriction to simplicial faces,likely true,,,"Only the text was checked, not the figure.",no
+1.58,,observation,Frame restrictions are well-defined on simplicial subspaces,disproved,,cex:ddf-two-sections,"Two faces that represent the same affine face can have different restricted labels: with the affine cokernel $\{1\to2\}$, the faces $\{0,1\}$ and $\{0,2\}$ of $[2]$ are an example.",yes
+1.59,,definition,Frame restrictions to simplicial faces of simplices,likely true,,,,no
+1.60,,definition,Framed faces,likely true,,,,no
+1.61,,definition,Framed degeneracies,inconsistent,Observation 1.58; Terminology 1.17,cex:ddf-two-sections,"The condition uses the restriction of a frame to an affine face. By Observation 1.58 this depends on the face that represents it, so a degeneracy can satisfy the printed condition without being a framed map.",yes
+1.62,,definition,Framed map of framed simplices,likely true,,,,no
+1.63,,notation,Categories of embedded framed framed simplices,likely true,,,,no
+1.64,,observation,"(Epi,mono)-factorization of framed maps",likely true,,,"Uses the factorization of simplicial maps, not affine faces.",no
+1.65,,example,Framed and non-framed maps,likely true,,,"Only the text was checked, not the figure.",no
+1.66,,remark,Framed maps in linear algebraic terms,likely true,,,,no
+1.67,,example,Framed maps in linear algebraic terms,likely true,,,"Only the text was checked, not the figure.",no
+1.68,,definition,Framed maps of embedded partially framed simplices,caveat,,,"In the last clause, the direction of $F_n$ is reversed, and the two quotient simplices are exchanged: $F_n$ goes from $[j]$ to $[k]$, and the degeneracies are those from $S$ to $[j]$ and from $T$ to $[k]$.",yes
+1.69,,notation,Category of embedded partially framed simplices,likely true,,,,no
+1.70,,remark,Subframed maps in linear algebraic terms,likely true,,,,yes
+1.71,,definition,Subframed map,caveat,,cex:ddf-subframed-swap,Printed as a condition on labels. Remark 1.70 also asks that a vector whose label is preserved keeps its direction. Without this the exchange of the two vertices of $[1]$ is admitted.,yes
+1.72,,example,Subframed maps,likely true,,,"Only the text was checked, not the figure.",no
+1.73,,terminology,The standard euclidean proframe,likely true,,,,no
+1.74,,definition,Proframe on a standard simplex,likely true,,,,no
+1.75,,definition,Proframe on a simplex,likely true,,,,no
+1.76,,example,Proframes on simplices,likely true,,,"Only the text was checked, not the figure.",no
+1.77,,definition,Proframed realization of a proframed simplex,likely true,,,,no
+1.78,,example,Proframed realization of a proframed simplex,likely true,,,"Only the text was checked, not the figure.",no
+1.79,,remark,Relations of proframed and framed realizations,likely true,,,,no
+1.80,,definition,Partial proframe on a simplex,likely true,,,,no
+1.81,,example,Partial proframes on simplices,likely true,,,"Only the text was checked, not the figure.",no
+1.82,,definition,Embedded proframe on a standard simplex,likely true,,,,no
+1.83,,definition,Embedded proframe on simplex,likely true,,,,no
+1.84,,example,Embedded proframes,likely true,,,"Only the text was checked, not the figure.",no
+1.85,,definition,Proframed realization of an embedded proframed simplex,likely true,,,,no
+1.86,,example,Proframed realization of an embedded proframed simplex,likely true,,,"Only the text was checked, not the figure.",no
+1.87,,definition,Embedded partial proframe on a simplex,likely true,,,,no
+1.88,,example,Embedded partial proframes,likely true,,,"Only the text was checked, not the figure.",no
+1.89,,definition,(Embedded) indframe on standard simplex,inconsistent,Terminology 1.17,cex:ddf-two-sections,"Defined as a sequence of affine faces, which depend on a choice (Terminology 1.17).",yes
+1.90,,definition,(Embedded) indframed on simplex,inconsistent,Terminology 1.17,cex:ddf-two-sections,"Defined as a sequence of affine faces, which depend on a choice (Terminology 1.17).",yes
+1.91,,observation,Equivalence of indframes and proframes,inconsistent,Definition 1.89; Terminology 1.17,cex:ddf-two-sections,"A statement on indframes, which are sequences of affine faces (Terminology 1.17).",yes
+1.92,,construction,Proframe restriction in standard simplices,likely true,,,,no
+1.93,,definition,Proframe restrictions to simplicial faces,likely true,,,,no
+1.94,,example,Proframe restriction to simplicial faces,likely true,,,"Only the text was checked, not the figure.",no
+1.95,,remark,Proframe restriction of partial proframes,likely true,,,,no
+1.96,,remark,Proframe restriction via proframed realization,likely true,,,,no
+1.97,,definition,Proframed maps,likely true,,,,no
+1.98,,terminology,Proframed face and proframed degeneracy maps,likely true,,,,no
+1.99,,observation,Inclusions of proframe restrictions are proframed faces,likely true,,,,no
+1.100,,observation,"(Epi,mono)-factorization of proframed maps",likely true,,,,no
+1.101,,example,Proframed maps,likely true,,,"Only the text was checked, not the figure.",no
+1.102,,notation,Category of proframed simplices,likely true,,,,no
+1.103,,definition,Proframed maps of partially proframed simplices,likely true,,,,no
+1.104,,notation,Category of partially proframed simplices,likely true,,,,no
+1.105,,remark,Subproframed maps,caveat,,cex:ddf-subframed-swap,"Says that no further condition on the vectors is needed. The condition that is missing is the one of Definition 1.71 (subframed maps): a vector whose label is preserved keeps its direction. Without it the exchange of the two vertices of $[1]$ is admitted, since it commutes with the tower.",yes
+1.106,,notation,Composite degeneracies in proframes,likely true,,,,no
+1.107,,terminology,Gradient frame of a proframed standard simplex,likely true,,,,no
+1.108,,terminology,Integral proframe of a framed standard simplex,likely true,,,,no
+1.109,,construction,Integral proframes of framed standard simplices exist,likely true,,,,no
+1.110,,observation,Gradient and integral are inverse,likely true,,,,no
+1.111,,definition,Gradient of a proframed simplex,likely true,,,,no
+1.112,,definition,Integral of a framed simplex,caveat,,,The integral of $P$ in this example should be the integral of $F$.,yes
+1.113,,example,Gradient frame and integral proframe for a simplex,caveat,,,"The gradient is a $4$-embedded, $3$-partial framing. The text describes it with other indices. The figure was not checked.",yes
+1.114,,observation,Gradients and integrals respect restriction,likely true,,,,no
+1.115,,example,Gradients and integrals respect restriction,likely true,,,"Only the text was checked, not the figure.",no
+1.116,,terminology,Gradient framed map of a proframed map,likely true,,,,no
+1.117,,terminology,Integral proframed map of a framed map,likely true,,,,no
+1.118,,example,Gradient framed maps and integral proframed maps,likely true,,,"Only the text was checked, not the figure.",no
+1.119,,proposition,Correspondence of partial frames and partial proframes,likely true,,,,no
+1.120,,corollary,Correspondence of frames and proframes,likely true,,,,no
+1.121,,remark,Correspondence of framed and proframed realizations,likely true,,,,no
+1.122,,terminology,Simplicial sets,likely true,,,,no
+1.123,,terminology,Non-degenerate simplices,likely true,,,,no
+1.124,,terminology,Simplicial complexes,likely true,,,,no
+1.125,,remark,Simplicial complexes as presheaves,likely true,,,,no
+1.126,,terminology,Unordering functor,likely true,,,,no
+1.127,,terminology,Ordered simplicial complexes,likely true,,,,no
+1.128,,remark,Non-degenerate simplices inject into complexes,likely true,,,,no
+1.129,,terminology,The category of ordered simplicial complexes,likely true,,,,no
+1.130,,terminology,Ordering unordered simplicial complexes and their maps,likely true,,,,no
+1.131,,definition,Framings of simplicial complexes,likely true,,,,no
+1.132,,observation,Isomorphism data of framings is an ordering,likely true,,,,no
+1.133,,remark,Framings of simplicial complexes by orderings,likely true,,,,no
+1.134,,convention,Keeping orderings implicit,likely true,,,,no
+1.135,,example,Framings and non-framings on simplicial complexes,likely true,,,"Only the text was checked, not the figure.",no
+1.136,,remark,1-Skeletal notation,likely true,,,,no
+1.137,,example,More framings on simplicial complexes,likely true,,,"Only the text was checked, not the figure.",no
+1.138,,definition,Restrictions,likely true,,,,no
+1.139,,definition,Partial framings of simplicial complexes,likely true,,,,no
+1.140,,example,A familiar partial framing,likely true,,,"Only the text was checked, not the figure.",no
+1.141,,definition,Framed maps of framed simplicial complexes,likely true,,,,no
+1.142,,notation,The category of framed simplicial complexes,likely true,,,,no
+1.143,,definition,Unframing framed simplicial complexes,likely true,,,,no
+1.144,,remark,Subframed maps of framed simplicial complexes,likely true,,,Read with subframed maps that keep the direction of vectors with preserved label.,yes
+1.145,,definition,Proframings of simplicial complexes,likely true,,,,no
+1.146,,example,Proframings of simplicial complexes,likely true,,,"Only the text was checked, not the figure.",no
+1.147,,definition,Partial proframing,likely true,,,,no
+1.148,,example,A familiar partial proframing,likely true,,,"Only the text was checked, not the figure.",no
+1.149,,remark,Goodbye partiality,likely true,,,,no
+1.150,,definition,Maps of proframings,likely true,,,,no
+1.151,,notation,Category of proframings,likely true,,,,no
+1.152,,notation,Truncations of proframings,likely true,,,,no
+1.153,,definition,Restrictions of proframings,likely true,,,,no
+1.154,,definition,Gradients of proframed simplicial complexes,likely true,,,,no
+1.155,,definition,Gradients of proframed maps,likely true,,,,no
+1.156,,terminology,The gradient framing functor,likely true,,,,no
+1.157,,example,Proframings and their gradients,likely true,,,"Only the text was checked, not the figure.",no
+1.158,,definition,Integrating proframings,likely true,,,,no
+1.159,,example,A framing with two proframings,likely true,,,"Only the text was checked, not the figure.",no
+1.160,,example,A non-integrable framing,likely true,,,"Only the text was checked, not the figure.",no
+1.161,,remark,Integrating simplex boundary framings,disproved,,cex:ddf-boundary-triangle; cex:ddf-boundary-tetrahedron,"Fails for $m=2$ and $m=3$. The boundary of a triangle with the label $1$ on all edges is integrable, but a framing of the triangle has two different labels on its spine. For $m=3$ there is an integrable framing with the labels $2,1,2$ on the spine. For $m\ge4$ the statement holds.",yes
+1.162,,definition,Framed realization,likely true,,,,no
+1.163,,remark,Flat framings are determined by their framed realizations,likely true,,,,no
+1.164,,terminology,Framed half-spaces,likely true,,,,no
+1.165,,definition,Framed bounded subspaces,likely true,,,,no
+1.166,,example,Framed half-spaces and bounded subspaces,likely true,,,"Only the text was checked, not the figure.",no
+1.167,,terminology,Bounded framed realization,likely true,,,,no
+1.168,,definition,Flat framings,likely true,,,,no
+1.169,,notation,Category of flat framings,likely true,,,,no
+1.170,,example,Flat framings,likely true,,,"Only the text was checked, not the figure.",no
+1.171,,terminology,Stars,likely true,,,,no
+1.172,,definition,Local flatness,likely true,,,,no
+1.173,,remark,Flatness implies local flatness,likely true,,,,no
+1.174,,example,Locally flat framed triangulated 1-manifolds,likely true,,,"Only the text was checked, not the figure.",no
+1.175,,remark,Frameability of Mobius band revisited,likely true,,,,no
+1.176,,terminology,Section and spacers simplices,likely true,,,,no
+1.177,,terminology,Upper and lower sections of spacers,likely true,,,,no
+1.178,,example,Sections and spacers,likely true,,,"Only the text was checked, not the figure.",no
+1.179,,terminology,Fiber complexes and categories,likely true,,,,no
+1.180,,construction,Transition functors of fiber categories,likely true,,,,no
+1.181,,example,Fiber categories and transition functors,likely true,,,"Only the text was checked, not the figure.",no
+1.182,,definition,Flat proframings,caveat,,cex:ddf-infinite-line,"The fibres have to be finite, as in Terminology 1.183 (linear complexes), which follows. The proframing of $\mathbf Z$ over a point is flat as printed and has no framed bounded realization.",yes
+1.183,,terminology,Linear complexes,likely true,,,,no
+1.184,,observation,Fiber complexes in flat proframings are linear,caveat,,cex:ddf-infinite-line,"The linear complexes of Terminology 1.183 are finite, so the fibres in Definition 1.182 (flat proframings) have to be finite as well.",yes
+1.185,,notation,Categories of flat proframings,likely true,,,,no
+1.186,,example,Flat proframings,likely true,,,"Only the text was checked, not the figure.",no
+1.187,,remark,Flat proframings admit proframed realizations,likely true,,,"Read with finite fibres, see the definition of flat proframings.",yes
+1.188,,proposition,Gradients of flat proframings are flat,likely true,,,"Read with finite fibres, see the definition of flat proframings.",yes
+1.189,,proposition,Flat framings have flat integral proframings,likely true,,,,no
+1.190,,theorem,Correspondence of flat proframings and flat framings,likely true,,,"Read with finite fibres, see the definition of flat proframings.",yes
+1.191,,definition,Regular cell complexes,caveat,,cex:ddf-slit-disk,"Asks that the closure of each cell is a closed ball. Injective attaching maps are needed: in a disk with a slit all closures are balls, but the attaching map of the $2$-cell is not injective.",yes
+1.192,,terminology,Cellulations,likely true,,,,no
+1.193,,definition,Entrance path posets of regular cell complexes,likely true,,,,no
+1.194,,definition,Regular cell complexes as stratified spaces,likely true,,,,no
+1.195,,remark,The homotopical triviality of cell attachments,caveat,,,"The cited results concern finite complexes. For locally finite ones a short argument is needed, and without local finiteness the topology at a vertex needs care.",yes
+1.196,,definition,Maps of regular cell complexes,likely true,,,,no
+1.197,,notation,Regular cell complexes as stratified spaces,likely true,,,,no
+1.198,,remark,Functoriality of entrance path posets,likely true,,,,no
+1.199,,terminology,Upper and strict upper closures,likely true,,,,no
+1.200,,terminology,Classifying spaces of posets,likely true,,,,no
+1.201,,terminology,Classifying stratification of posets,likely true,,,,no
+1.202,,terminology,Classifying stratified maps of posets maps,likely true,,,,no
+1.203,,example,Classifying stratifications,likely true,,,"Only the text was checked, not the figure.",no
+1.204,,definition,Cellular posets,likely true,,,,no
+1.205,,example,Cellular and non-cellular posets,likely true,,,"Only the text was checked, not the figure.",no
+1.206,,proposition,Regular cell complexes are classifying stratifications of cellular posets,likely true,,,,no
+1.207,,terminology,Closure preservation for stratifications,likely true,,,,no
+1.208,,definition,Cellular maps of regular cell complexes,likely true,,,,no
+1.209,,notation,The category of regular cell complexes and cellular maps,likely true,,,,no
+1.210,,terminology,Closure preservation for posets,likely true,,,,no
+1.211,,definition,Cellular maps of cellular posets,likely true,,,,no
+1.212,,notation,The category of cellular posets and cellular maps,likely true,,,,no
+1.213,,example,Cellular and non-cellular maps,likely true,,,"Only the text was checked, not the figure.",no
+1.214,,observation,Entrance path and classifying functors,likely true,,,,no
+1.215,,remark,The equivalence of regular cell complexes and cellular posets,caveat,,,"Read with finite complexes, for which Definition B.61 (the entrance path functor) is stated. For a discrete infinite complex and a target with two points the mapping space is an infinite product, which is not discrete. For finite complexes the statement follows by radial deformation of the maps, cell by cell. The text gives no proof.",yes
+1.216,,definition,The combinatorial category of regular cell complexes,likely true,,,,no
+1.217,,terminology,Regular cells,likely true,,,,no
+1.218,,observation,Simplicial complexes embed in regular cell complexes,likely true,,,,no
+1.219,,definition,PL cellular posets,likely true,,,,no
+1.220,,remark,Cellular is not always PL cellular,likely true,,,,no
+1.221,,terminology,The combinatorial category of regular cell complexes,caveat,,,"The word ""PL"" is missing before ""cellular posets""; Remark 1.222 distinguishes the two cases.",yes
+1.222,,remark,The discrepancy of PL and TOP and its resolution,likely true,,,,no
+1.223,,notation,Structures related to cellular posets,likely true,,,,no
+1.224,,definition,Framed regular cells,likely true,,,,no
+1.225,,notation,,likely true,,,,no
+1.226,,notation,Restricting framings to subcells,likely true,,,,no
+1.227,,example,2-Framed regular cells,likely true,,,"Only the text was checked, not the figure.",no
+1.228,,remark,"Condensing cell structure, simplicial structure and framings",likely true,,,,no
+1.229,,example,Non-examples of framed regular cells,likely true,,,"Only the text was checked, not the figure.",no
+1.230,,example,The simplest 3-framed regular 3-cell,likely true,,,"Only the text was checked, not the figure.",no
+1.231,,example,More 3-framed regular 3-cells,likely true,,,"Only the text was checked, not the figure.",no
+1.232,,remark,Unity of framed cells and PL cells,likely true,,,,yes
+1.233,,remark,Tractability of framed regular cells,likely true,,,,no
+1.234,,remark,Framed regular cells with degenerate faces,likely true,,,,no
+1.235,,terminology,Final frame vectors of framed regular cells,likely true,,,,no
+1.236,,notation,Final frame vectors,likely true,,,,no
+1.237,,example,Final frame vectors of framed regular cells,likely true,,,"Only the text was checked, not the figure.",no
+1.238,,remark,Final frame vectors `form a vector',likely true,,,,no
+1.239,,definition,Framed maps of framed regular cells,likely true,,,Only final frame vectors are constrained; this admits the map of cex:ddf-square-to-globe.,no
+1.240,,example,Framed cellular maps,likely true,,,"Only the text was checked, not the figure.",no
+1.241,,remark,Framed maps of cell are subframed on simplices,likely true,,,Holds for either reading of subframed.,no
+1.242,,notation,The category of framed regular cells,likely true,,,,no
+1.243,,terminology,Ordering a sequence of simplicial maps,likely true,,,,no
+1.244,,definition,Proframed regular cells,likely true,,,,no
+1.245,,remark,Notation for data of proframes,likely true,,,,no
+1.246,,notation,Restricting framing to subcells,likely true,,,,no
+1.247,,example,2-proframed regular cells,likely true,,,"Only the text was checked, not the figure.",no
+1.248,,example,3-proframed regular 3-cells,likely true,,,"Only the text was checked, not the figure.",no
+1.249,,definition,Proframed maps,likely true,,,Only final frame vectors are constrained; this admits the map of cex:ddf-square-to-globe.,no
+1.250,,notation,The category of proframed cells,likely true,,,,no
+1.251,,definition,Framings on cell complexes,likely true,,,,no
+1.252,,terminology,Flat and locally flat framed regular cell complexes,likely true,,,,no
+1.253,,example,Non-flat framed regular cell complexes,likely true,,,"Only the text was checked, not the figure.",no
+1.254,,example,Locally flat cellulations of 1-manifolds,likely true,,,"Only the text was checked, not the figure.",no
+1.255,,example,Flat cellulation of the Hopf circle,caveat,,,The circle has to lie in the interior of the cube. The figure was not checked.,yes
+1.256,,example,Dualizing framed cell complexes,likely true,,,"Only the text was checked, not the figure.",no
+1.257,,definition,Framed maps of framed regular cell complexes,likely true,,,,no
+1.258,,notation,The category of framed regular cell complexes,likely true,,,,no
+1.259,,construction,Framed entrance path posets,caveat,,,"The direction of the two arrows of a kernel edge is not specified. They go from the lower section to the edge and from the edge to the upper section, as in $\{0\}\to\{0,1\}\to\{1\}$.",yes
+1.260,,construction,The framed entrance path poset functor,likely true,,,,no
+1.261,,observation,Framed simplicial complexes are framed regular cell complexes,likely true,,,,no
+1.262,,definition,Proframed regular cells,likely true,,,,no
+1.263,,terminology,Flat proframed regular cell complexes,likely true,,,,no
+1.264,,example,Non-flat 2-proframed regular cell complexes,likely true,,,"Only the text was checked, not the figure.",no
+1.265,,example,Flat 3-proframed regular cell complexes,likely true,,,"Only the text was checked, not the figure.",no
+1.266,,definition,Proframed maps of proframed regular cell complexes,likely true,,,,no
+1.267,,notation,The category of proframed regular cell complexes,likely true,,,,no
+1.268,,definition,Gradient framings of proframed regular cell complexes,likely true,,,,no
+1.269,,terminology,Gradient framing functor,likely true,,,,no
+1.270,,example,Gradients of proframed regular cells,likely true,,,"Only the text was checked, not the figure.",no
+1.271,,example,Gradients of proframed regular cell complexes,caveat,,,The second sentence should speak of the $3$-proframed and the $3$-framed complex. The figure was not checked.,yes
+1.272,,definition,Integral proframings,likely true,,,,no
+1.273,,theorem,Equivalence of framed and proframed regular cells,likely true,,,"Called isomorphism in places, equivalence is what holds.",no
+1.274,,theorem,Equivalence of flat framed and flat proframed regular cell complexes,caveat,,,"The correspondence is an equivalence, as in its proof, not an isomorphism: the intermediate posets are determined only up to isomorphism. Read with finite fibres, see the definition of flat proframings.",yes
+2.1,,definition,Fence,likely true,,,,no
+2.2,,example,Fences,likely true,,,"Only the text was checked, not the figure.",no
+2.3,,observation,Regular cell complexes,likely true,,,,no
+2.4,,observation,Height maps,likely true,,,,no
+2.5,,observation,Non-trivial fences are regular cell complexes with height map,likely true,,,,no
+2.6,,definition,General 1-trusses,caveat,,,"The dimension map has to have discrete preimages, as the height maps before it have. Otherwise related elements can have the same dimension. A circular fence need not be a poset: it can have two objects and two parallel arrows. So the dimension is a functor on the category, not a map of posets.",yes
+2.7,,example,General 1-trusses,likely true,,,"Only the text was checked, not the figure.",no
+2.8,,convention,Linear 1-truss by default,likely true,,,,no
+2.9,,definition,1-Trusses,caveat,,,"Condition (3) prints one relation twice where its reverse is meant, and the dimension has to differ on related elements. The introduction states both correctly.",yes
+2.10,,notation,1-Trusses,likely true,,,,no
+2.11,,example,Translating 1-trusses to stratified intervals,likely true,,,"Only the text was checked, not the figure.",no
+2.12,,terminology,Singular and regular objects,likely true,,,,no
+2.13,,remark,Induced orders on singular/regular objects,likely true,,,Uses discrete preimages of the dimension map.,no
+2.14,,definition,Diposets and their maps,likely true,,,,no
+2.15,,definition,1-Truss maps,likely true,,,,no
+2.16,,definition,"Regular, singular, and balanced maps",likely true,,,,no
+2.17,,example,Maps of 1-trusses,likely true,,,"Only the text was checked, not the figure.",no
+2.18,,notation,Category of 1-trusses,likely true,,,,no
+2.19,,terminology,Balanced isomorphism by default,likely true,,,,no
+2.20,,remark,Balanced isomorphisms are unique,likely true,,,,yes
+2.21,,definition,Endpoints of 1-trusses,likely true,,,,no
+2.22,,terminology,Endpoint types of 1-trusses,caveat,,,The symbols of the trivial open and the trivial closed truss are exchanged.,yes
+2.23,,example,Types of 1-trusses,likely true,,,"Only the text was checked, not the figure.",no
+2.24,,notation,Open and closed 1-trusses,likely true,,,,no
+2.25,,observation,Maps that are balanced,disproved,,cex:ddf-interval-collapse,"Fails for maps to a point: $(0\,1\,0)\to(0)$ is a singular map of closed trusses and is not balanced, and $(1\,0\,1)\to(1)$ is a regular map of open trusses and is not balanced.",yes
+2.26,,construction,Dualization of 1-trusses,likely true,,,,no
+2.27,,example,Dualization,likely true,,,"Only the text was checked, not the figure.",no
+2.28,,observation,Dualization of dimension,caveat,,,In the last sentence one of the two occurrences of $F^\dagger$ should be $F$.,yes
+2.29,,observation,Dualization of boundary types,likely true,,,,no
+2.30,,definition,Boolean profunctors and (co)functoriality,likely true,,,,no
+2.31,,remark,Composition of boolean profunctors,likely true,,,,no
+2.32,,notation,Category of boolean profunctors,likely true,,,,no
+2.33,,definition,Underlying relations of boolean profunctors,caveat,,,"The assignment preserves composition but not identities: the identity of the poset $0<1$ goes to the relation $\{(0,0),(0,1),(1,1)\}$. It is injective on each hom set, and this is what the text uses.",yes
+2.34,,remark,Boolean profunctors are `functorial relations',caveat,,,"The assignment is injective on hom sets but does not preserve identities, see Definition 2.33.",yes
+2.35,,remark,Boolean profunctors of discrete preorders and (co)functionality,likely true,,,,no
+2.36,,terminology,Non-emptiness,likely true,,,,no
+2.37,,terminology,Restrictions of profunctors,likely true,,,,no
+2.38,,definition,Transpositions and bimonotonicity,likely true,,,,no
+2.39,,example,Transpositions and bimonotonicity,likely true,,,"Only the text was checked, not the figure.",no
+2.40,,definition,1-truss bordisms of 1-trusses,likely true,,,,no
+2.41,,remark,Unwinding bifunctionality,caveat,,,"The singular and the regular objects on the codomain side are those of $S$, not of $T$.",yes
+2.42,,example,A 1-truss bordism,likely true,,,"Only the text was checked, not the figure.",no
+2.43,,remark,Relation to 1-truss maps,likely true,,,,no
+2.44,,observation,Bimonotonicity and bifunctionality compose,caveat,,,"The regular function of a composite $R'\circ R$ runs in the opposite order: first that of $R'$, then that of $R$. The case of equal middle elements is not discussed; it follows from dimension monotonicity.",yes
+2.45,,notation,The category of 1-truss bordisms,caveat,,,"The subcategory is full, not wide.",yes
+2.46,,observation,The terminal and initial 1-trusses,likely true,,,,no
+2.47,,remark,Invertible 1-truss bordisms are unique,likely true,,,,no
+2.48,,construction,Dualization of 1-truss bordisms,likely true,,,,no
+2.49,,lemma,Dimension monotonicity,likely true,,,,no
+2.50,,lemma,Endpoint preservation,likely true,,,,no
+2.51,,lemma,Singular and regular determined bordisms,likely true,,,,no
+2.52,,corollary,Truss bordisms fully match objects,likely true,,,,no
+2.53,,corollary,Dependence of full matching and functionality,disproved,,cex:ddf-half-open-fibre,"The relation of the one element of $(0)$ to both elements of $(1\,0)$ is functional on singular objects but not cofunctional on regular ones. The statement holds for a closed codomain or an open domain; the later uses have closed fibres.",yes
+2.54,,definition,1-Truss bundle,likely true,,,,no
+2.55,,notation,"Face, dimension, and frame structure",likely true,,,,no
+2.56,,remark,Frame orders are trivial across fibers,likely true,,,,no
+2.57,,example,1-Truss bundle,likely true,,,"Only the text was checked, not the figure.",no
+2.58,,remark,,likely true,,,,no
+2.59,,terminology,Open and closed bundles,likely true,,,,no
+2.60,,terminology,Singular and regular objects in bundles,likely true,,,,no
+2.61,,observation,Underlying discrete (op)fibrations,likely true,,,,no
+2.62,,observation,Lifts in 1-truss bundles,likely true,,,,no
+2.63,,definition,Maps of 1-truss bundles,likely true,,,,no
+2.64,,terminology,"Singular, regular and balanced 1-truss bundle maps",likely true,,,,no
+2.65,,notation,Category of 1-truss bundles and their maps,likely true,,,,no
+2.66,,notation,Categories of 1-truss bundles over a fixed base,likely true,,,,no
+2.67,,definition,Restrictions of 1-truss bundles,likely true,,,,no
+2.68,,construction,Classifying functors,likely true,,,,no
+2.69,,construction,Totalizing bundles,likely true,,,,no
+2.70,,definition,Concordance of 1-truss bundles,likely true,,,,no
+2.71,,remark,Invertible concordance are unique,likely true,,,,no
+2.72,,definition,Categories of 1-truss bundle concordances,caveat,,,"The classifying functors compose in the order $\mathrm{cl}(v\circ u)=\mathrm{cl}(v)\circ\mathrm{cl}(u)$, as in the footnote of the text.",yes
+2.73,,construction,Classification and totalization functors,likely true,,,,no
+2.74,,observation,Classification and totalization are inverse,likely true,,,,no
+2.75,,example,The composition of 1-truss bordisms as a truss bundle over the 2-simplex,likely true,,,"Only the text was checked, not the figure.",no
+2.76,,definition,Pullback 1-truss bundles,likely true,,,,no
+2.77,,notation,Pullback of 1-truss bundles,likely true,,,,no
+2.78,,remark,Pullbacks generalize restrictions,likely true,,,,no
+2.79,,example,Pullback 1-truss bundles,likely true,,,"Only the text was checked, not the figure.",no
+2.80,,definition,Dual 1-truss bundles,likely true,,,,no
+2.81,,remark,Dualization via classifying functors,likely true,,,,no
+2.82,,definition,Dual 1-truss bundle maps,likely true,,,,no
+2.83,,definition,Dual 1-truss bundle concordances,caveat,,,"The dual concordance runs in the opposite direction, $u^\dagger\colon q^\dagger\Rightarrow p^\dagger$.",yes
+2.84,,observation,Dualization functors on 1-truss bundles,caveat,,,"The dual bundle lies over the opposite base poset, which the statement does not say.",yes
+2.85,,construction,Suspension of posets,likely true,,,,no
+2.86,,construction,Suspension of 1-truss bundles,caveat,,,The dimensions of the added objects $\bot$ and $\top$ are exchanged; Remark 2.87 has them right.,yes
+2.87,,remark,Suspension bundles via classifying functors,likely true,,,,no
+2.88,,example,Suspension bundles,likely true,,,"Only the text was checked, not the figure.",no
+2.89,,definition,Sections,likely true,,,,no
+2.90,,definition,Spacers,likely true,,,,no
+2.91,,terminology,Simplices in bundles,likely true,,,,no
+2.92,,terminology,Base projections,likely true,,,,no
+2.93,,terminology,Base-surjectivity,likely true,,,,no
+2.94,,example,Base-surjective sections and spacers in 1-truss bundles,likely true,,,"Only the text was checked, not the figure.",no
+2.95,,remark,Spine-only notation,likely true,,,,no
+2.96,,remark,Factoring simplices through base-surjective simplices,likely true,,,,no
+2.97,,convention,Base-surjectivity by default,likely true,,,,no
+2.98,,observation,Spines of simplices in truss bundles,likely true,,,,no
+2.99,,notation,Pair notation for 1-truss bundles,likely true,,,,no
+2.100,,remark,Spines of sections,likely true,,,,no
+2.101,,remark,Spines of spacers,likely true,,,,no
+2.102,,notation,Suspending simplices,likely true,,,,no
+2.103,,construction,Suspending sections,likely true,,,,no
+2.104,,definition,Jump morphisms,likely true,,,,no
+2.105,,construction,,likely true,,,,no
+2.106,,example,Correspondence of sections and jump morphisms,likely true,,,"Only the text was checked, not the figure.",no
+2.107,,definition,Fiber morphisms,likely true,,,,no
+2.108,,construction,Correspondence of spacers and fiber morphisms,caveat,,,"An index is shifted by one, and the suspended bundle $\Sigma p$ is once printed as $p$.",yes
+2.109,,example,Correspondence of spacers and fiber morphisms,likely true,,,"Only the text was checked, not the figure.",no
+2.110,,notation,Set of sections and spacers,likely true,,,,no
+2.111,,example,Scaffold orders,likely true,,,"Only the text was checked, not the figure.",no
+2.112,,definition,Scaffold norm of sections,likely true,,,,no
+2.113,,observation,Suspension preserves scaffold norm,likely true,,,,no
+2.114,,construction,Minimal and maximal values of the scaffold norm,likely true,,,,no
+2.115,,lemma,Scaffold order of sections,likely true,,,,no
+2.116,,example,Scaffold order on spacers,likely true,,,"Only the text was checked, not the figure.",no
+2.117,,construction,Upper and lower boundaries of spacer,likely true,,,,no
+2.118,,example,Upper and lower boundaries,likely true,,,"Only the text was checked, not the figure.",no
+2.119,,remark,Uppers boundaries succeed lower boundaries,likely true,,,,no
+2.120,,definition,Scaffold norm of spacers,likely true,,,,no
+2.121,,lemma,Scaffold order for spacers,caveat,,,Both arrows between elements of the fibres are printed in the reverse direction.,yes
+2.122,,terminology,Fiber categories in 1-truss bundles,likely true,,,,no
+2.123,,definition,Transition functors of fiber categories,likely true,,,,no
+2.124,,observation,`Flatness' of 1-truss bundles,likely true,,,,no
+2.125,,definition,,likely true,,,,no
+2.126,,terminology,,likely true,,,,no
+2.127,,example,,likely true,,,"Only the text was checked, not the figure.",no
+2.128,,example,,likely true,,,"Only the text was checked, not the figure.",no
+2.129,,preview,Classifying the braid,likely true,,,,no
+2.130,,definition,Labeled 1-trusses,likely true,,,,no
+2.131,,remark,Labeled 1-trusses as spans,likely true,,,,no
+2.132,,definition,Labeled 1-truss bordisms,likely true,,,,no
+2.133,,terminology,Domain and codomain of labeled 1-truss bordisms,likely true,,,,no
+2.134,,definition,Composition of labeled 1-truss bordisms,likely true,,,,no
+2.135,,lemma,Existence and uniqueness of composition witnesses,caveat,,,"In the label of the pair $(g,h)$ the two maps are exchanged.",yes
+2.136,,definition,Labeled 1-truss bordisms,likely true,,,,no
+2.137,,remark,,likely true,,,,no
+2.138,,remark,Unlabeled 1-truss bordisms are trivially labeled,likely true,,,,no
+2.139,,definition,Relabeling along a functor,likely true,,,,no
+2.140,,terminology,The label forgetting functor,likely true,,,,no
+2.141,,definition,The labeled 1-truss bordism functor,likely true,,,,no
+2.142,,terminology,Vertical comma categories,likely true,,,,no
+2.143,,terminology,Inclusion of truss bordisms into ordinary profunctors,likely true,,,,no
+2.144,,remark,The specialness of 1-truss bordisms,likely true,,,,no
+2.145,,observation,Labeled 1-truss bordisms,likely true,,,,no
+2.146,,definition,Labeled 1-truss bundles,likely true,,,,no
+2.147,,definition,Maps of labeled 1-truss bundles,likely true,,,,no
+2.148,,terminology,"Singular, regular, and balanced labeled bundle maps",likely true,,,,no
+2.149,,notation,The category of labeled 1-truss bundle,likely true,,,,no
+2.150,,remark,All 1-truss bundles are trivially labeled,likely true,,,,no
+2.151,,terminology,Label and base preserving maps,likely true,,,,no
+2.152,,definition,Restrictions of labeled 1-truss bundles,likely true,,,,no
+2.153,,construction,Classifying functors of labeled 1-truss bundles,likely true,,,,no
+2.154,,construction,Totalizing bundles of labeled 1-truss bundles,likely true,,,,no
+2.155,,definition,Concordances of labeled 1-truss bordisms,likely true,,,,no
+2.156,,remark,Invertible concordances need not be unique,likely true,,,,no
+2.157,,definition,Categories of 1-truss bundle concordances,likely true,,,,no
+2.158,,construction,Classification and totalization functors,likely true,,,,no
+2.159,,observation,Classification and totalization are inverse,likely true,,,,no
+2.160,,definition,Pullbacks of labeled 1-truss bundles,likely true,,,,no
+2.161,,remark,Restrictions,likely true,,,,no
+2.162,,definition,Duals of labeled 1-truss bundles,likely true,,,,no
+2.163,,definition,Duals of labeled dual 1-truss bundle maps,likely true,,,,no
+2.164,,definition,Duals of labeled 1-truss bundle concordances,likely true,,,,no
+2.165,,observation,Dualization functors on 1-truss bundles,caveat,,,"The dual bundle lies over the opposite base poset, which the statement does not say.",yes
+2.166,,remark,Dualization via classifying functors,likely true,,,,no
+2.167,,remark,Suspensions in the labeled case,likely true,,,,no
+2.168,,definition,,likely true,,,,no
+2.169,,remark,On towers and sequences,likely true,,,,no
+2.170,,definition,,likely true,,,,no
+2.171,,definition,,likely true,,,,no
+2.172,,terminology,,likely true,,,,no
+2.173,,definition,,likely true,,,,no
+2.174,,lemma,,likely true,,,,no
+2.175,,definition,,likely true,,,,no
+2.176,,definition,,likely true,,,,no
+2.177,,definition,,likely true,,,,no
+2.178,,remark,Unwinding the iteration,likely true,,,,no
+2.179,,proposition,,likely true,,,,no
+2.180,,definition,,likely true,,,,no
+2.181,,definition,,likely true,,,,no
+2.182,,remark,,likely true,,,,no
+2.183,,terminology,Open and closed bundles,likely true,,,,no
+2.184,,definition,,likely true,,,,no
+2.185,,terminology,Label and base preserving,likely true,,,,no
+2.186,,terminology,,likely true,,,,no
+2.187,,remark,The unlabeled case,likely true,,,,no
+2.188,,remark,,likely true,,,,no
+2.189,,notation,,likely true,,,,no
+2.190,,definition,Upper truncation,likely true,,,Index slip only.,no
+2.191,,definition,Lower truncation,likely true,,,,no
+2.192,,definition,,caveat,,,"The upper right corner of the diagram is the base $C$, not $[0]$.",yes
+2.193,,construction,Generating arrows,disproved,,cex:ddf-mixed-fibres,"Over the base $(1\,0)$ take the fibres $(1)$ and $(0)$. The arrow between them is not in the printed set, and no other arrows generate it. For open and for closed bundles the statement holds if the arrows of the base are composites of coverings, for example over a finite base.",yes
+2.194,,example,,likely true,,,"Only the text was checked, not the figure.",no
+2.195,,construction,,caveat,,,The indices $n-i$ and $n-i+1$ are exchanged.,yes
+2.196,,example,The labeled tower of a truss bundle,likely true,,,"Only the text was checked, not the figure.",no
+2.197,,construction,,likely true,,,,no
+2.198,,definition,,likely true,,,,no
+2.199,,remark,,caveat,,,"The word ""invertible"" is missing before ""concordance"".",yes
+2.200,,definition,,likely true,,,Notation slip only.,no
+2.201,,construction,Classification and totalization functors,likely true,,,Index slip only.,no
+2.202,,observation,Classification and totalization are inverse,likely true,,,,no
+2.203,,observation,,likely true,,,,no
+2.204,,observation,,likely true,,,,no
+2.205,,construction,,likely true,,,,no
+2.206,,definition,,likely true,,,,no
+2.207,,definition,,likely true,,,,no
+2.208,,definition,,likely true,,,,no
+2.209,,observation,,caveat,,,"The dual bundle lies over the opposite base poset, which the statement does not say.",yes
+2.210,,remark,"Duality of closed and open trusses, and singular and regular maps",likely true,,,,no
+2.211,,construction,,likely true,,,,no
+2.212,,terminology,"Subtrusses, faces, and embeddings of 1-trusses",likely true,,,,no
+2.213,,observation,Characterizing faces and embeddings,caveat,,,"The subtruss has to be closed, respectively open, itself. The middle element $(1)$ of $(0\,1\,0)$ is a subtruss of a closed truss and not a closed face.",yes
+2.214,,terminology,Degeneracies and coarsenings of 1-trusses,likely true,,,,no
+2.215,,observation,Characterizing closed degeneracies and open coarsenings,likely true,,,,no
+2.216,,example,"Faces, embeddings, degeneracies, and coarsenings of 1-trusses",likely true,,,"Only the text was checked, not the figure.",no
+2.217,,terminology,,likely true,,,,no
+2.218,,notation,Categories of truss coarsenings and truss degeneracies,likely true,,,,no
+2.219,,remark,Coarsenings vs refinements,likely true,,,,no
+2.220,,example,"Failure of (epi,mono)-factorization in general",likely true,,,"Only the text was checked, not the figure.",no
+2.221,,lemma,"(Epi,mono)-factorization",likely true,,,,no
+2.222,,example,"(Epi,mono)-factorization of closed singular truss maps",likely true,,,"Only the text was checked, not the figure.",no
+2.223,,lemma,Rigidity of natural transformations for 1-trusses,likely true,,,,no
+2.224,,lemma,,caveat,,,"The general principle in the footnote needs that the map along which one descends is surjective. The bundle projections, to which it is applied, are surjective.",yes
+2.225,,definition,Truss blocks,likely true,,,,no
+2.226,,remark,Block truncate,likely true,,,,no
+2.227,,notation,Initial elements of blocks,likely true,,,,no
+2.228,,example,A 2-truss 2-block,likely true,,,"Only the text was checked, not the figure.",no
+2.229,,notation,Category of blocks,likely true,,,,no
+2.230,,construction,Face blocks in closed trusses,likely true,,,,no
+2.231,,example,Blocks in closed trusses,likely true,,,"Only the text was checked, not the figure.",no
+2.232,,remark,All subtruss blocks are face blocks,caveat,,,The truss has to be closed. The truss $(1)$ has one element and no face block.,yes
+2.233,,definition,Block sets,likely true,,,,no
+2.234,,terminology,Category of block sets,likely true,,,,no
+2.235,,terminology,"Faces, degeneracies, and non-degenerate blocks",likely true,,,,no
+2.236,,notation,Representable block sets,likely true,,,,no
+2.237,,construction,Block nerve of trusses,caveat,,cex:ddf-printed-nerve,"The hom sets have to consist of singular maps, as in the category of blocks; the printed ones contain all maps.",yes
+2.238,,remark,Building trusses from their blocks,caveat,,cex:ddf-printed-nerve,"Full faithfulness of the block nerve holds with singular maps in its definition, see Construction 2.237. With all maps, as printed there, the nerve is not full.",yes
+2.239,,definition,Regular block set,likely true,,,,no
+2.240,,proposition,Block nerves are regular block sets,caveat,,cex:ddf-printed-nerve,"Holds with singular maps in the block nerve, see Construction 2.237. With all maps, as printed there, a non-degenerate block need not be a monomorphism.",yes
+2.241,,notation,Category of regular block sets,likely true,,,,no
+2.242,,definition,Truss braces,likely true,,,,no
+2.243,,construction,Embedding braces in open trusses,likely true,,,,no
+2.244,,notation,Category of braces,likely true,,,,no
+2.245,,definition,Brace sets,likely true,,,,no
+3.1,,theorem,Truss blocks classify framed regular cells,disproved,Construction 3.31,cex:ddf-square-to-globe,"For framed cellular maps as printed in Definition 1.239. For $n=3$ such a map can send a section cell to a spacer cell, against Construction 3.31. Isomorphism classes of objects correspond. Nothing is claimed for maps that also preserve section cells.",yes
+3.2,,theorem,Trusses classify flat framed regular cell complexes,disproved,Construction 3.31; Theorem 3.1,cex:ddf-square-to-globe,"Contains Theorem 3.1 (single cells) as a full subcategory and fails with it on morphisms for $n=3$, with framed cellular maps as printed in Definition 1.239. Isomorphism classes of objects do correspond.",yes
+3.3,,theorem,Truss block sets classify framed regular cell complexes,disproved,,cex:ddf-square-to-globe; cex:ddf-two-globes,"Fails on objects for $n=2$: two non-isomorphic regular block sets have the same framed complex. This does not involve framed cellular maps. With those of Definition 1.239 the functor is also not full for $n=3$. The two categories are also not equivalent by any other functor: framed regular cell complexes have equalizers, and regular block sets do not. In the proof, the presheaf of a complex has to consist of all framed cellular maps from cells, not only of inclusions.",yes
+3.4,,lemma,Existence of integral proframings of flat framings,likely true,,,,no
+3.5,,terminology,Projected framings,likely true,,,,no
+3.6,,example,Projected framings,likely true,,,"Only the text was checked, not the figure.",no
+3.7,,lemma,Essential uniqueness of integral proframings of flat framings,likely true,,,,no
+3.8,,terminology,Simplex directions in proframings,likely true,,,,no
+3.9,,construction,The integration of flat framings via iterated projection,likely true,,,,no
+3.10,,remark,Equivalence of all framed realizations of flat framings,likely true,,,,no
+3.11,,construction,The integration functor for flat framings,caveat,,,"Source and target should be the categories of flat framings and flat proframings, as the text of the construction says.",yes
+3.12,,proposition,Section and spacer cells,likely true,,,,no
+3.13,,terminology,Section and spacer cells,likely true,,,,no
+3.14,,example,Section and spacer cells,likely true,,,"Only the text was checked, not the figure.",no
+3.15,,terminology,Upper and lower sections,likely true,,,,no
+3.16,,lemma,Section images are cells,likely true,,,,no
+3.17,,lemma,Projections restrict to cells,likely true,,,,no
+3.18,,lemma,Projected cells,likely true,,,,no
+3.19,,remark,Isomorphism of upper and lower cells,likely true,,,,no
+3.20,,observation,Framed cell structures project,likely true,,,,no
+3.21,,terminology,Projected cells,likely true,,,,no
+3.22,,example,Projected cells,likely true,,,"Only the text was checked, not the figure.",no
+3.23,,lemma,,likely true,,,,no
+3.24,,lemma,,likely true,,,,no
+3.25,,construction,The integration functor of framed regular cells,likely true,,,,no
+3.26,,corollary,Characterizing final frame vectors,likely true,,,,no
+3.27,,lemma,Cellularity of closed trusses,likely true,,,The proof checks thinness with a least element adjoined. That an element of dimension 1 in a closed truss block has two endpoints is immediate.,yes
+3.28,,proposition,,caveat,,cex:ddf-thin-edge,"With thinness as printed in Terminology 3.29, a closed edge meets all conditions and is not a sphere. A least and a greatest element have to be adjoined in that condition, as is usual for this criterion.",yes
+3.29,,terminology,"Purity, shellability, and thinness",caveat,,cex:ddf-thin-edge,The condition on chains $x<y<z$ has to be asked after a least and a greatest element are adjoined. Otherwise Proposition 3.28 (the criterion for spheres) fails for a closed edge.,yes
+3.30,,construction,Truss translation of flat proframed regular cell complexes,caveat,,,"Read with finite fibres, as for flat proframings (Definition 1.182). The cited corollary is false in general but holds for closed fibres, the case used.",yes
+3.31,,construction,Truss translation of proframed maps,disproved,,cex:ddf-square-to-globe,"Says that proframed cellular maps send section cells to section cells. Definition 1.249 constrains final frame vectors only, and for $n=3$ a section cell can go to a spacer cell.",yes
+3.32,,terminology,Truss translation functors,inconsistent,Construction 3.31,cex:ddf-square-to-globe,"On morphisms the functor is defined by Construction 3.31, whose result need not be a singular truss map. On objects it is well defined.",yes
+3.33,,construction,Proframed complex translation of closed trusses,likely true,,,,yes
+3.34,,construction,Proframed complex translation of singular maps,likely true,,,,no
+3.35,,terminology,Proframed complex translation,likely true,,,,no
+3.36,,corollary,Framed regular cells are shellable PL cells,likely true,,,,yes
+4.1,,terminology,Manifolds,likely true,,,,no
+4.2,,definition,1-Framings on manifolds,likely true,,,,no
+4.3,,remark,Dimension of 1-framed manifolds,likely true,,,,no
+4.4,,definition,Flat 1-framings on manifolds,likely true,,,,no
+4.5,,remark,Flat 1-framings are framings,likely true,,,,no
+4.6,,remark,The space of framings of a 1-manifold,disproved,,cex:ddf-framings-of-interval,"The embeddings of a closed interval in $S^1$ have the homotopy type of $S^1\times\mathbf Z/2$, not of $\mathbf Z/2$. For flat framings of a contractible $1$-manifold the statement holds, and those are the framings used later.",yes
+4.7,,definition,General 1-meshes,caveat,,,"""Contractible 1-manifold"" excludes the point, which the text after the definition and all later units use as a 1-mesh.",yes
+4.8,,example,General meshes,likely true,,,"Only the text was checked, not the figure.",no
+4.9,,convention,Linear 1-meshes by default,likely true,,,,no
+4.10,,notation,Flat 1-framing bounds,likely true,,,,no
+4.11,,terminology,Open and closed meshes,likely true,,,,no
+4.12,,terminology,Framed maps of standard framed spaces,likely true,,,,no
+4.13,,definition,Framed maps of 1-framed manifolds,likely true,,,,no
+4.14,,definition,Maps of 1-meshes,likely true,,,,no
+4.15,,terminology,"Singular, regular, and balanced maps",likely true,,,,no
+4.16,,terminology,Submeshes of 1-meshes,likely true,,,,no
+,"Section 4.1, after Terminology 4.16 (``any submesh inclusion is necessarily balanced'')",passage,Submeshes are balanced,caveat,,cex:ddf-point-submesh,"Holds for constructible substratifications. With Terminology 4.16 as printed, a point in an open interval is a submesh, and this inclusion is not singular.",yes
+4.17,,terminology,Mesh degeneracies and coarsenings of 1-meshes,caveat,,cex:ddf-changed-endpoints,"Equality of the endpoint types has to be required, as for trusses. Otherwise a mesh degeneracy can map an open interval onto a closed one.",yes
+4.18,,example,Maps of 1-meshes,likely true,,,"Only the text was checked, not the figure.",no
+4.19,,definition,1-Mesh bundles,likely true,,,,no
+4.20,,terminology,Fiber 1-framing bounds,likely true,,,,no
+4.21,,example,A 1-mesh bundle,likely true,,,"Only the text was checked, not the figure.",no
+4.22,,remark,Omitting orientations,likely true,,,,no
+4.23,,terminology,Open and closed 1-mesh bundles,likely true,,,,no
+4.24,,definition,Maps of 1-mesh bundles,likely true,,,,no
+4.25,,remark,Bundle maps commute with fiber framings,likely true,,,,no
+4.26,,terminology,"Singular, regular and balanced 1-mesh bundles maps",likely true,,,,no
+4.27,,terminology,Restrictions over base strata,likely true,,,,no
+4.28,,observation,Trivialization over base strata,caveat,,cex:ddf-sine-curve,"The base strata have to be locally connected, as cells are. Over a closed sine curve with one stratum, a $1$-mesh bundle with point fibres can have two strata, and then it is not trivial.",yes
+4.29,,terminology,Regular and singular strata,caveat,,,"Uses the trivialization of Observation 4.28, which needs locally connected base strata.",yes
+4.30,,definition,Constructible 1-mesh bundles,likely true,,,,no
+4.31,,example,Constructible and non-constructible 1-mesh bundles,likely true,,,"Only the text was checked, not the figure.",no
+4.32,,remark,Constructibility in the case of conical bundles,likely true,,,,no
+4.33,,terminology,Boundary-constructible stratifications,likely true,,,,no
+4.34,,observation,Boundary-constructibility lifts along constructible bundles,caveat,,cex:ddf-sine-curve-bundles,"Needs locally connected base strata, as Observation 4.28 does.",yes
+4.35,,preview,Constructibility,likely true,,,,no
+4.36,,construction,Fiberwise compactifications of 1-mesh bundle,caveat,,cex:ddf-sine-curve-bundles,"Needs locally connected base strata, as Observation 4.28 does. Otherwise the images of the bounds can be unions of several strata.",yes
+4.37,,observation,Constructibility and compactifications,likely true,,,,no
+4.38,,example,1-Mesh bundle compactification,likely true,,,"Only the text was checked, not the figure.",no
+4.39,,construction,Pullbacks of 1-mesh bundles,caveat,,cex:ddf-sine-curve-bundles,"Needs locally connected base strata, as Observation 4.28 does. Otherwise the pullback can have infinitely many strata.",yes
+4.40,,observation,Pullbacks preserve constructibility,likely true,,,,no
+4.41,,observation,Pullbacks preserve fiberwise compactifications,likely true,,,,no
+4.42,,definition,Regular cell stratifications,likely true,,,,no
+4.43,,proposition,Open regular cell 1-mesh bundles,caveat,,,"In the proof, the distance to the trivial locus is not defined if this locus is empty. One takes a constant width there.",yes
+4.44,,remark,General regular cell 1-mesh bundles,not settled,,,"The text says that the preceding statement ""still holds"" and gives no proof. It restricts to open regular cells, which cover ""all cases of interest"".",yes
+4.45,,lemma,Quotient-cylindrical cells,caveat,,,"The quotient collapses each fibre over the trivial locus separately, and the result is a disk of dimension $m+1$. For an empty trivial locus one takes a constant width. The index $n$ of the sphere should be $m$.",yes
+4.46,,definition,,likely true,,,,no
+4.47,,construction,,likely true,,,,no
+4.48,,example,A mixed 2-mesh,likely true,,,"Only the text was checked, not the figure.",no
+4.49,,example,,likely true,,,"Only the text was checked, not the figure.",no
+4.50,,terminology,,likely true,,,,no
+4.51,,observation,,likely true,,,,no
+4.52,,observation,,likely true,,,,no
+4.53,,remark,,not settled,,cex:ddf-vertex-of-triangle,"That general meshes are regular cell is stated with the words ""We omit a proof"", and we did not decide it. Conicality needs the usual coarser topology at the cone point.",yes
+4.54,,definition,,likely true,,,,no
+4.55,,remark,,likely true,,,,no
+4.56,,terminology,Framed maps,caveat,,cex:ddf-reflection; cex:ddf-turned-segment,"The printed condition admits reflections and the turn of a segment. The maps used later also preserve the order of points with the same first $i$ coordinates, and framed homeomorphisms have framed inverses.",yes
+4.57,,terminology,"Singular, regular and balanced maps",likely true,,,,no
+4.58,,terminology,Submeshes,likely true,,,,no
+4.59,,terminology,Mesh degeneracies and coarsenings,caveat,,cex:ddf-changed-endpoints,"Rests on Terminology 4.17 and needs, in each fibre, equality of the endpoint types.",yes
+4.60,,remark,Mesh refinements,likely true,,,,no
+4.61,,notation,,likely true,,,,no
+4.62,,notation,,likely true,,,,no
+4.63,,terminology,Truncations,likely true,,,,no
+4.64,,remark,Truncating is continuous,likely true,,,,no
+4.65,,construction,,likely true,,,,no
+4.66,,remark,Inductive pullbacks can be used inductively,likely true,,,,no
+4.67,,definition,,likely true,,,,no
+4.68,,notation,,likely true,,,,no
+4.69,,theorem,Weak equivalence of meshes and trusses,inconsistent,Definition 4.119,cex:ddf-identity-collapse; cex:ddf-equal-sections,"The classifying mesh functor of 4.119 does not preserve identities of open trusses, so it is not a functor there. No other functor from open $1$-trusses to open $1$-meshes is a weak equivalence. The entrance path functors and the case of closed trusses are not affected, so the weak equivalence of the categories is not refuted.",yes
+4.70,,corollary,Equivalence of closed meshes and flat framed cell complexes,disproved,Theorem 3.2,cex:ddf-square-to-globe,"A composite with Theorem 3.2 (flat framed complexes), which fails on morphisms for $n=3$ with framed cellular maps as printed in Definition 1.239. Isomorphism classes of objects do correspond.",yes
+4.71,,corollary,Classifying subdivision of flat framed cells,caveat,,cex:ddf-linear-realization,"Announces Corollary 4.137. The construction of mesh coarsenings used in its proof, 4.123, can fail, and it can be replaced as described there. Framed subdivisions are read as mesh coarsenings, as in Terminology 4.135; see also Definition 4.131.",yes
+4.72,,corollary,Dualization of meshes,inconsistent,Definition 4.119,cex:ddf-identity-collapse; cex:ddf-equal-sections,"Dualization to open meshes is a composite with the classifying mesh functor of 4.119, which does not preserve identities of open trusses. No other functor from closed to open $1$-meshes is a weak equivalence. The categories can still be weakly equivalent through the entrance path functors, as Corollary 8 of the introduction says, and this is not refuted.",yes
+4.73,,observation,Restriction 1-mesh bundles to closures of strata,caveat,,cex:ddf-sine-curve-bundles,"Needs locally connected base strata, as Observation 4.28 does. Otherwise a stratum can project onto a proper part of the base stratum $s$ that contains its image. The printed $s=p(t)$ is read in this sense.",yes
+4.74,,construction,Entrance path 1-truss bundles,caveat,,cex:ddf-sine-curve-bundles,"Uses the trivialization of Observation 4.28, which needs locally connected base strata.",yes
+4.75,,example,Entrance path 1-truss bundles,likely true,,,"Only the text was checked, not the figure.",no
+4.76,,definition,Entrance path truss of a mesh,likely true,,,,no
+4.77,,definition,Entrance path truss maps of mesh maps,likely true,,,,no
+4.78,,notation,The entrance path truss functor,likely true,,,,no
+4.79,,remark,,likely true,,,,no
+4.80,,proposition,,caveat,,,"The result cited in the proof is stated for locally compact spaces, and a general mesh need not be locally compact. The argument needed here does not use local compactness.",yes
+4.81,,proposition,,likely true,,,The proof treats regular maps; the printed codomain has all maps.,no
+4.82,,proposition,,caveat,,cex:ddf-changed-endpoints,"For mesh degeneracies as printed in Terminology 4.17, the entrance path truss map need not be a truss degeneracy. It is one if the endpoint types agree. Coarsenings are not affected.",yes
+4.83,,proposition,Conservativity,likely true,,,The statement concerns isomorphism classes of objects. A single map of closed meshes that induces an isomorphism of trusses need not be invertible: it can be constant on a part of an open interval.,no
+4.84,,remark,More conservativity,caveat,,,"For degeneracies the endpoint types have to agree, see Terminology 4.17. The text omits the extension to general meshes. It can be done stratum by stratum: compactify the fibres, and extend the isomorphisms from the boundary of a base stratum. This is possible because the increasing homeomorphisms of an interval form a convex set.",yes
+4.85,,remark,Inductive reduction to 1-mesh bundle isomorphism,likely true,,,,no
+4.86,,proposition,Isomorphisms between constructible 1-mesh bundles,likely true,,,"The proof uses Construction 4.92, with the correction named there.",no
+4.87,,example,Failure of continuity in fiberwise linear interpolating,likely true,,,"Only the text was checked, not the figure.",no
+4.88,,terminology,Interval contour,likely true,,,,no
+4.89,,remark,Contours only depend on truss structure,likely true,,,,no
+4.90,,construction,Critical regions,caveat,,,"The quotient that thickens the interval contour has to be taken fibrewise. As printed, it identifies all points over the boundary part with each other.",yes
+4.91,,remark,Critical regions only depend on 1-truss structure over the base stratification,likely true,,,,no
+4.92,,construction,,caveat,,cex:ddf-interval-widths,"In the affine combination, the source and target intervals have to be identified with a fixed interval first. As printed, the value can lie outside the target fibre.",yes
+4.93,,observation,,likely true,,,,no
+4.94,,definition,Families of 1-mesh bundles,likely true,,,,no
+4.95,,terminology,,likely true,,,,no
+4.96,,remark,Constancy of entrance path truss bundle in families,likely true,,,"Uses path-connectedness, which holds in all uses.",no
+4.97,,observation,,likely true,,,"Uses Construction 4.92, with the correction named there.",no
+4.98,,remark,Families of bundles from pullbacks along families of maps,caveat,,,"The space $Z$ has to be connected, as in Definition 4.94. For $Z=S^0$ the total family has two copies of each base stratum. Then one argues on each component.",yes
+4.99,,proposition,Weak faithfulness of entrance path truss functor,likely true,,,,no
+4.100,,remark,Entrance path truss functor is `weakly fully faithful',likely true,,,,no
+4.101,,remark,More weak faithfulness,caveat,,cex:ddf-changed-endpoints,"For degeneracies the endpoint types have to agree, see Proposition 4.82. The case of general meshes is announced without proof.",yes
+4.102,,proposition,Lifting fillers in closed 1-mesh bundles,caveat,,,"The printed proof joins two homotopies, so its filler lies over a reparametrization of $\eta$ and not over $\eta$. It also uses a connected family, and $S^0$ is not connected.",yes
+4.103,,construction,Classifying 1-mesh bundles of closed 1-truss bundles,likely true,,,,no
+4.104,,example,Classifying 1-mesh bundles of 1-truss bundles,likely true,,,"Only the text was checked, not the figure.",no
+4.105,,definition,,likely true,,,,no
+4.106,,definition,,likely true,,,,no
+4.107,,notation,Classifying mesh functor of closed trusses,likely true,,,,no
+4.108,,observation,Entrance path trusses of classifying meshes,likely true,,,,no
+4.109,,terminology,Dense subposet and truss subbundles,likely true,,,,no
+4.110,,definition,Cubical compactification,inconsistent,,cex:ddf-globular-compactification; cex:ddf-two-surjections,"The explicit compactification of the open $2$-truss with one element has nine elements, but a closed truss with five elements meets the hypotheses of the universal property and has no surjection onto it. For some bundles no object has the property.",yes
+4.111,,example,Cubical compactifications,likely true,,,"Only the text was checked, not the figure.",no
+4.112,,construction,Cubical compactifications of 1-trusses,likely true,,,,no
+4.113,,construction,Cubical compactifications of 1-truss bundles,disproved,,cex:ddf-two-surjections,"The explicit bundle is well defined, but does not satisfy the universal property of Definition 4.110: over the poset $0\to1$ the required surjection need not be unique.",yes
+4.114,,construction,,inconsistent,Definition 4.110,cex:ddf-globular-compactification,"The explicit construction is well defined, but it is not the object that the universal property in Definition 4.110 characterizes.",yes
+4.115,,definition,,likely true,,,,no
+4.116,,example,,likely true,,,"Only the text was checked, not the figure.",no
+4.117,,observation,Geometric and simplicial geometric realization of trusses,likely true,,,,no
+4.118,,remark,Classifying meshes vs. classifying stratifications,likely true,,,,no
+4.119,,definition,Geometric realization of maps of closed trusses,inconsistent,,cex:ddf-identity-collapse,The text says that the assignment on maps is functorial. For open trusses it does not preserve identities: the identity of the open truss with one element goes to a constant map. Closed trusses are not affected.,yes
+4.120,,notation,Classifying mesh functor,inconsistent,Definition 4.119,cex:ddf-identity-collapse,"Named as a functor on all trusses, but the assignment of Definition 4.119 does not preserve identities of open trusses.",yes
+4.121,,observation,Geometric realization is inverse to entrance path truss construction,likely true,,,"Read for the assignment, not as a statement on a functor.",no
+4.122,,observation,Classifying mesh maps of degeneracies and coarsenings,disproved,,cex:ddf-square-to-triangle,"The first part fails: the classifying mesh map of a degeneracy can map an interval stratum onto another without being a homeomorphism. The second part, that coarsenings need not go to mesh coarsenings, is right.",yes
+4.123,,construction,Classifying mesh coarsenings of closed truss coarsenings,disproved,,cex:ddf-linear-realization,For some coarsenings no choice of the images of vertices gives a coarsening that is linear on each simplex. Maps that are linear only after a subdivision are not excluded.,yes
+4.124,,observation,Cubical compactification is functorial on coarsenings,likely true,,,,no
+4.125,,construction,Classifying mesh coarsenings of truss coarsenings,disproved,Construction 4.123,cex:ddf-linear-realization,"Contains the case of closed trusses, Construction 4.123, where a mesh coarsening that is linear on each simplex need not exist. The homotopy to the classifying mesh map, which the text after the construction derives from Remark 4.101, needs an argument in the space of all mesh maps, because that map need not be a coarsening.",yes
+4.126,,terminology,Cell meshes,inconsistent,Construction 3.31,cex:ddf-square-to-globe,"On morphisms the functor uses the truss translation of Construction 3.31, which need not give a singular truss map. On objects it is well defined.",yes
+4.127,,terminology,Mesh cells,likely true,,,,no
+4.128,,terminology,Mesh complexes,likely true,,,,no
+4.129,,corollary,Equivalence of flat framed cells and mesh cells,disproved,Theorem 3.1,cex:ddf-square-to-globe,"Rests on Theorem 3.1 (truss blocks classify framed regular cells) and fails with it on morphisms for $n=3$, with framed cellular maps as printed in Definition 1.239. Isomorphism classes of objects do correspond.",yes
+4.130,,terminology,Subdivision of regular cells,likely true,,,,no
+4.131,,definition,Framed subdivisions of framed regular cells,caveat,,cex:ddf-edge-turned-vertical,"The restriction to each cell has to be a framed embedding that keeps labels and directions, as in framed realizations. As printed, a cell with label $2$ can be subdivided by cells with label $1$.",yes
+4.132,,example,Framed subdivisions of framed regular cells,likely true,,,"Only the text was checked, not the figure.",no
+4.133,,lemma,Framed subdivisions are flat,likely true,,,"Read with subdivisions that are framed on each cell, see 4.131.",yes
+4.134,,corollary,Framed subdivision are mesh coarsenings,likely true,,,"Read with subdivisions that are framed on each cell, see 4.131.",yes
+4.135,,terminology,Space of subdivisions,likely true,,,,no
+4.136,,notation,Set of truss coarsening,likely true,,,,no
+4.137,,corollary,Framed subdivisions are up to homotopy truss coarsenings,caveat,,cex:ddf-linear-realization,"The proof needs nonempty preimages, that is, a mesh coarsening for every truss coarsening. The construction of one with linear maps, 4.123, can fail. Instead, one keeps the spaces of the mesh and merges strata: each singular element of the coarser truss has one preimage in each fibre, and by constructibility these points form continuous sections. By Proposition 4.83 the result is isomorphic to the given coarser mesh.",yes
+4.138,,remark,Framed subdivisions can be made piecewise linear,caveat,,cex:ddf-linear-realization,"The linear mesh coarsenings of Construction 4.125 need not exist, but piecewise linear ones do. One merges strata as described for Corollary 4.137. The isomorphism with the given coarser mesh can be built level by level: triangulate the base such that all bounds are linear on simplices, and over each simplex extend from the boundary of the region between two bounds by a cone.",yes
+4.139,,example,Meshes and their duals,likely true,,,"Only the text was checked, not the figure.",no
+4.140,,remark,Dualization of flat framed regular cell complexes,likely true,,,,no
+5.1,,definition,Flat framed stratifications,likely true,,,A disconnected or empty space is not the support of a mesh.,no
+5.2,,definition,,likely true,,,,no
+5.3,,definition,,likely true,,,,no
+5.4,,theorem,Normalized stratified trusses classify flat framed stratifications,caveat,,,"Read with framed maps that preserve the order of points agreeing in the earlier coordinates, and with framed inverses, see 4.56. The proof does not show that the truss of a coarsest refining mesh is normalized. For this, each truss coarsening has to come from a mesh coarsening. This holds. One keeps the spaces of the mesh and merges strata: each singular element of the coarser truss has one preimage in each fibre, and by constructibility these points form continuous sections.",yes
+5.5,,corollary,Flat framed stratification are piecewise linear,likely true,,,For mixed meshes it rests on 4.84.,no
+5.6,,corollary,Flat framed Hauptvermutung,argument broken,Construction 4.125; Observation 5.62,cex:ddf-linear-realization; cex:ddf-arc-through-top; cex:ddf-tetrahedron-pyramid,"The proof uses mesh coarsenings that are linear on simplices (Construction 4.125) and refining meshes of triangulations (Observation 5.62). Both can fail to exist. Definition 5.57 allows supports that are not locally compact, and piecewise linear maps between such supports are not defined. If the affine pieces have to be locally finite on the whole support, the statement fails. If this is asked only on each stratum, or if the supports are locally compact, the example does not refute it.",yes
+5.7,,proposition,Piecewise linear stratifications are flat framed,disproved,,cex:ddf-half-open-segment,"For the bounded piecewise linear stratification $Z=([-1,1]\times\{-1,1\})\cup(\{-1\}\times[-1,1])\cup([-1,0)\times\{0\})$ in the plane, every $2$-mesh support $Z^+\supset Z$ contains $[-1,1]^2$, and adding $Z^+\setminus Z$ (or its connected components) as ambient strata creates a cycle of entrance paths, so it is not a stratification. The text admits supports that are not compact; compact ones do not give this cycle.",yes
+5.8,,remark,"Framed, framed piecewise linear, and piecewise linear categories",disproved,Proposition 5.7,cex:ddf-two-points; cex:ddf-half-open-segment,"The claim of surjectivity omits the ambient stratum of Proposition 5.7, and two points on a line are a counterexample. With the ambient stratum it restates Proposition 5.7, which fails for a non-compact bounded piecewise linear stratification in the plane.",yes
+5.9,,corollary,Canonical mesh refinement are computable,likely true,,,"The proof uses Proposition 5.69 (normal forms), whose printed proof has a gap. The statement also follows from coarsest refining meshes, as the text after it says. A refining mesh is taken as given.",yes
+5.10,,corollary,Decidability of framed stratified homeomorphism,caveat,,cex:ddf-arc-through-top,"Read with framed maps as for Theorem 5.4. The proof needs a refining mesh of a piecewise linear presentation, and the construction in Observation 5.62 can fail when the support is not closed. The gap can be closed: there is a finite mesh of a cube around the support such that the strata of the coarsest refining mesh are unions of its strata, so a finite search is enough.",yes
+5.11,,notation,,likely true,,,,no
+5.12,,definition,Joins of stratification,caveat,,,"""Finer than"" stands for ""coarser than"", as the sentence before the definition says.",yes
+5.13,,construction,Joins of stratifications,likely true,,,,no
+5.14,,remark,Joins as pushouts,caveat,,,"That passing to entrance preorders preserves the pushout needs finite stratifications, which the text assumes elsewhere.",yes
+5.15,,notation,Equivalence classes and strata in joins,likely true,,,,no
+5.16,,example,Joins of stratifications,likely true,,,"Only the text was checked, not the figure.",no
+5.17,,observation,Joins of stratified maps,likely true,,,,no
+5.18,,definition,Mesh joins,likely true,,,,no
+5.19,,example,Mesh joins,likely true,,,"Only the text was checked, not the figure.",no
+5.20,,key lemma,Join stability of open meshes,likely true,,,,no
+5.21,,lemma,Joined strata project onto joined strata,likely true,,,,no
+5.22,,notation,Upper and lower fiber bounds,likely true,,,,no
+5.23,,observation,Upper and lower boundaries lie in singular strata,likely true,,,,no
+5.24,,lemma,Joined strata are bounded by continuous sections,caveat,,cex:ddf-joined-sections,"In the proof, a stratum outside the ones already chosen need not exist at each step. Instead, the discontinuity passes along the whole class of strata that are connected by intersections, until it reaches a stratum of full dimension, where the bound is continuous. In the first step of the proof, the restriction to $v$ is the intersection with $v\times\mathbf R$.",yes
+5.25,,lemma,Constructibility of joined bundles,likely true,,,Two evident points of the proof are not argued in the text.,no
+5.26,,definition,Coarsest refining meshes,likely true,,,,no
+5.27,,theorem,Construction of coarsest refining meshes,likely true,,,,yes
+5.28,,terminology,Framed stratified homeomorphism and mesh isomorphism,caveat,,cex:ddf-reflection; cex:ddf-turned-segment,"Uses framed maps as printed in Terminology 4.56. As there, they have to preserve order and to have framed inverses.",yes
+5.29,,lemma,Homeos of flat framed stratifications induce isos of their coarsest refining meshes,likely true,,,"Read with framed maps that preserve the order of points agreeing in the earlier coordinates, and with framed inverses, see 4.56.",yes
+5.30,,example,"Coarsest refining meshes of the circle, the braid and Hopf circle",likely true,,,"Only the text was checked, not the figure.",no
+5.31,,example,Non-coarsest refining meshes of the circle,likely true,,,"Only the text was checked, not the figure.",no
+5.32,,example,Coarsest refining mesh of the cusp,likely true,,,"Only the text was checked, not the figure.",no
+5.33,,remark,Twisted circle embedding,likely true,,,"Only the text was checked, not the figure.",no
+5.34,,remark,Characteristic maps are connected-quotient maps,likely true,,,,no
+5.35,,example,Stratified trusses,likely true,,,"Only the text was checked, not the figure.",no
+5.36,,terminology,Entrance path posets and strata of stratified trusses,likely true,,,,no
+,"Section 5.2, after Terminology 5.36 (``any decomposition of $T_n$ into connected subposets'')",passage,Decompositions of trusses give stratified trusses,caveat,,cex:ddf-cyclic-decomposition,"The entrance relation of the decomposition must have no cycle. A decomposition of an open $2$-truss into two connected subposets can have one, and then it is only a prestratification.",yes
+5.37,,remark,Poset-labeled truss yields stratified trusses,likely true,,,,no
+5.38,,terminology,Stratified maps and coarsenings,caveat,,,"In item 3 the second $\underline F$ stands for the label map of $F$, as in item 1.",yes
+5.39,,example,A truss coarsening,likely true,,,"Only the text was checked, not the figure.",no
+,"Section 5.2, after Example 5.39 (``every coarsening can be written both as \dots'')",claim,Factorizations of coarsenings,disproved,,cex:ddf-three-element-truss,"The first factorization, a truss coarsening followed by a label coarsening, fails for $(1\,0\,1)\to(1)$ when the source has three strata: a label preserving coarsening cannot merge strata. The second factorization is not refuted.",yes
+5.40,,definition,Stratified mesh,likely true,,,,no
+5.41,,definition,Stratified mesh map,likely true,,,,no
+5.42,,terminology,Maps of stratified meshes and their coarsenings,likely true,,,,no
+5.43,,example,A mesh coarsening,likely true,,,"Only the text was checked, not the figure.",no
+5.44,,definition,Stratified entrance path trusses,likely true,,,,no
+5.45,,definition,Stratified entrance path truss maps,likely true,,,,no
+5.46,,observation,Translations of notions of coarsenings,likely true,,,,no
+5.47,,example,Translating mesh coarsenings to truss coarsenings,likely true,,,"Only the text was checked, not the figure.",no
+5.48,,definition,Stratified classifying meshes of stratified trusses,likely true,,,,no
+5.49,,definition,Stratified classifying mesh maps of stratified trusses maps,likely true,,,,no
+5.50,,observation,Mutual invertibility,likely true,,,Mixed meshes rest on 4.84.,no
+5.51,,observation,Translations of notions of coarsenings,caveat,,cex:ddf-identity-collapse; cex:ddf-linear-realization,"The assertion is about classifying meshes and not, as printed, about entrance path trusses. The printed classifying mesh maps (Definition 4.119) can collapse strata, so they are not mesh coarsenings. The text says that this case ""needs additional care""; the linear replacement that it cites, Construction 4.125, can fail. A coarsening that is not linear on simplices exists. One keeps the spaces of the mesh and merges strata: each singular element of the coarser truss has one preimage in each fibre, and by constructibility these points form continuous sections. The result is isomorphic to the given coarser mesh, see Proposition 4.83 and Remark 4.84.",yes
+5.52,,definition,Stratified classifying mesh coarsening of stratified trusses coarsening,caveat,,cex:ddf-linear-realization,"Defined by the linear classifying mesh coarsenings of Construction 4.125, which need not exist. A mesh coarsening that is not linear on simplices can be chosen instead, see Observation 5.51. This is a choice for each coarsening, not a functor.",yes
+5.53,,corollary,Normalization vs coarsest mesh refinements,caveat,,,"Printed without proof. That the truss of a coarsest mesh is normalized needs a mesh coarsening for each truss coarsening, as described for Theorem 5.4. Coarsenings are meant to be proper: $x\mapsto x^2$ on $(0,1)$ is a coarsening of the mesh with one stratum and not the identity.",yes
+5.54,,example,The normalized stratified truss of the circle,likely true,,,"Only the text was checked, not the figure.",no
+5.55,,example,The normalized stratified truss of the braid,likely true,,,"Only the text was checked, not the figure.",no
+5.56,,example,The normalized stratified truss of the cusp,likely true,,,"Only the text was checked, not the figure.",no
+5.57,,definition,Piecewise linear stratifications,likely true,,,,yes
+5.58,,terminology,Mesh-supported piecewise linear stratifications,likely true,,,,yes
+,"Section 5.2, after Terminology 5.58 (``every piecewise linear stratification $(Z,f)$ can be trivially extended'')",passage,Ambient extension of piecewise linear stratifications,disproved,,cex:ddf-half-open-segment,"The complement of the support in a large cube need not be connected, as for a closed annulus. For a non-compact bounded piecewise linear stratification in the plane, every $2$-mesh support $Z^+$ containing it forces a cycle of entrance paths when $Z^+\setminus Z$ (or its connected components) are added as ambient strata, so the extension is not a stratification.",yes
+5.59,,observation,Intersection refinements,likely true,,,The dimension n-1 stands for n.,no
+5.60,,observation,Refining meshes of simplicial complexes,caveat,,,"The ambient stratum stands for the components of the complement, which need not be connected. The construction uses that the complex is compact.",yes
+5.61,,example,Piecewise linear stratifications are flat framed,likely true,,,"Only the text was checked, not the figure.",no
+5.62,,observation,Refining meshes of mesh-supported piecewise linear stratification,disproved,,cex:ddf-arc-through-top,"When the support is not closed, the restriction of the tower need not consist of constructible bundles. An arc in a rectangle that runs to the missing side has no refining mesh.",yes
+5.63,,terminology,Linear meshes,likely true,,,T is the entrance path truss of M.,no
+5.64,,observation,Linear refining meshes,inconsistent,"Section 5.2, after Terminology 5.58 (``every piecewise linear stratification $(Z,f)$ can be trivially extended'')",cex:ddf-half-open-segment,"The part on piecewise linear stratifications uses the ambient extension described in Section 5.2 after Terminology 5.58, which need not be a stratification. The part on simplicial complexes is not affected.",yes
+5.65,,conjecture,Hauptvermutung,likely true,,,The text states that this conjecture is disproved; that statement is likely true.,yes
+5.66,,conjecture,Ambient stratified Hauptvermutung,likely true,,,The text states that this conjecture is disproved; that statement is likely true.,yes
+5.67,,remark,Equivalence of all triangulations,caveat,,,"The proof of Corollary 5.6 has gaps, but this case does not need it. The two triangulations cut the support into polyhedral pieces, and a common subdivision shows that the identity is piecewise linear. This compares the structures on $Z$: the ambient complexes can have different supports, since $Z$ is a union of open simplices.",yes
+5.68,,remark,Contractibility of framed structure groups,likely true,,,"Read with framed maps that preserve the order of points agreeing in the earlier coordinates, and with framed inverses, see 4.56.",yes
+5.69,,proposition,Truss coarsenings are confluent,caveat,,cex:ddf-linear-realization,"The proof realizes truss coarsenings by the linear maps of Construction 4.125, which can fail. Instead, both coarsenings are realized on the spaces of one mesh by merging strata, as described for Theorem 5.4. Then the proof goes through.",yes
+5.70,,terminology,Normal forms,likely true,,,,no
+5.71,,remark,Mesh joins as truss pushouts,likely true,,,"The two coarsenings can be realized on the spaces of one mesh, as described for Theorem 5.4. The levels, the face order and the frame order of the mesh join are generated by those of the two coarser trusses, so it gives a pushout. We did not look for the purely combinatorial proof that the text mentions.",yes
+5.72,,observation,Normal forms are computable,likely true,,,"The uniqueness of normal forms also follows from the existence of coarsest refining meshes, as the text after 5.9 says.",no
+5.73,,remark,Geometric higher category theory,not settled,,,"An outlook, without precise statements.",yes
+,"Section 5.3, ``Transversality and manifold diagrams''",passage,Manifold diagrams,not settled,,,"The text defers the discussion of conicality, which is part of the definition, to later work.",yes
+,"Section 5.3, ``Tangles, perturbative stability, and singularity theory''",passage,Open and closed tame tangles,not settled,,,The equivalence of open and closed tame tangles by compactification is stated without proof.,yes
+5.74,,problem,Classifying elementary singularities,open question,,,,yes
+5.75,,problem,Recognizing tangle trusses,open question,,,,yes
+5.76,,problem,Classification of elementary homotopies,open question,,,,yes
+5.77,,problem,,open question,,,,yes
+5.78,,conjecture,Framed stratified homeomorphisms implies diffeomorphism,open question,,,"Both embeddings are printed with source $M$, while the conclusion compares $M$ with an $M'$ that is not introduced.",yes
+5.79,,conjecture,Smooth embedded manifolds are generically tame tangles,open question,,,,yes
+A.1,,definition,Linear trivializations,likely true,,,,no
+A.2,,definition,Linear frames,likely true,,,,no
+A.3,,definition,Linear indframes,likely true,,,,no
+A.4,,definition,Linear proframes,likely true,,,,no
+A.5,,observation,Equivalence of indframes and proframes,likely true,,,,no
+A.6,,terminology,The standard euclidean indframe,likely true,,,,no
+A.7,,terminology,The standard euclidean proframe,likely true,,,,no
+,"Appendix A, after Terminology A.7 (``the complement of the image of each standard indframe inclusion'')",passage,Signs of standard components,caveat,,,The coordinate index of the signs does not match the inclusion of $\mathbf R^{i-1}$ in the last coordinates.,yes
+A.8,,terminology,Oriented indframe,likely true,,,,no
+A.9,,terminology,Oriented proframe,likely true,,,,no
+,"Appendix A, after Terminology A.9 (``An orientation structure on a proframe'')",passage,Orientations of indframes and proframes,caveat,,,The indices of $\nu^i_\pm$ and $\nu_i^\pm$ do not correspond as printed.,yes
+A.10,,terminology,Pullback sequences,likely true,,,,no
+A.11,,terminology,Restriction sequences,likely true,,,,no
+A.12,,observation,Trivializations induce oriented indframes and proframes,likely true,,,,no
+A.13,,terminology,Orthoequivalence,caveat,,,"The word ""oriented"" is missing before ""indframe""; the general notion in Terminology A.29 has it.",yes
+A.14,,observation,"Orthonormal frames, oriented indframes, and oriented proframes are equivalent",likely true,,,,no
+A.15,,remark,Orthoequivalence as generalization of orthonormality,likely true,,,,no
+A.16,,definition,Linear partial trivializations,likely true,,,,no
+A.17,,definition,Linear partial frames,likely true,,,,no
+A.18,,remark,Relation of partial frames and trivializations,likely true,,,,no
+A.19,,definition,Linear embedded trivialization,likely true,,,,no
+A.20,,definition,Linear embedded frame,likely true,,,,no
+A.21,,remark,Relation of embedded frames and trivializations,likely true,,,,no
+A.22,,definition,Linear embedded partial trivializations,likely true,,,,no
+A.23,,definition,Linear embedded partial frames,likely true,,,,no
+A.24,,remark,Relation of embedded partial frames and trivializations,likely true,,,,no
+A.25,,definition,"Linear partial, embedded, and embedded partial indframes",likely true,,,,no
+A.26,,definition,"Linear partial, embedded, and embedded partial proframes",likely true,,,,no
+A.27,,observation,Correspondence of indframes and proframes,likely true,,,,no
+A.28,,observation,Trivializations induce corresponding indframes and proframes,likely true,,,,no
+A.29,,terminology,Orthoequivalence,likely true,,,,no
+A.30,,observation,Orthoequivalence classes of orthonormal embedded frames,caveat,,,The index in the map of basis vectors does not match the standard indframe.,yes
+A.31,,observation,Orthoequivalence classes of orthonormal embedded partial frames,likely true,,,,no
+A.32,,remark,Orthoequivalence as generalization of orthonormality,likely true,,,,no
+A.33,,remark,Simplices realize to affine spaces,caveat,,,The simplex consists of the affine combinations with nonnegative coefficients. All affine combinations form the hyperplane $V(S)$.,yes
+A.34,,notation,Standard geometric simplices,likely true,,,,no
+A.35,,notation,Space of affine vectors,caveat,,,"The word ""embeddings"" stands for ""maps"": otherwise zero vectors are missing, and the assignment is not a functor on affine maps.",yes
+A.36,,definition,"Affine trivializations, frames, indframes, and proframes",likely true,,,,no
+A.37,,remark,Affine perspective on affine trivializations and frames,likely true,,,,no
+A.38,,observation,Asymmetry of affine projections and subspaces,likely true,,,,no
+A.39,,remark,Affine data of affine proframes,likely true,,,,no
+A.40,,remark,Affine data of affine indframes,likely true,,,,no
+A.41,,terminology,Simplicial embedded trivialization,likely true,,,,no
+A.42,,observation,Simplicial embedded trivialization determine embedded frames,caveat,,,"The condition should read $\mathcal F(v_i)=i$ for each nonzero $v_i$, as in Definition 1.36 (embedded frames).",yes
+A.43,,observation,Framed realizations are simplicial trivialization classes,likely true,,,,no
+A.44,,terminology,Simplicial embedded partial trivialization,caveat,,,"The second occurrence of ""partial"" makes the notion refer to itself; it should be absent.",yes
+A.45,,observation,Simplicial embedded partial trivializations determined frames,likely true,,,,no
+A.46,,observation,Framed realizations are simplicial trivialization classes,likely true,,,[m] stands for [k].,no
+A.47,,remark,Combinatorial frames describe simplicial trivialization classes,likely true,,,,no
+B.1,,convention,Convenient spaces,likely true,,,,no
+B.2,,convention,Specialization topology,likely true,,,,no
+B.3,,convention,Specialization order,likely true,,,,no
+B.4,,remark,Equivalence of finite preorders and finite spaces,likely true,,,,no
+B.5,,definition,Entrance path,likely true,,,,no
+B.6,,definition,Formal entrance path,likely true,,,,no
+B.7,,terminology,Formal entrance path relation of a decomposition,likely true,,,,no
+B.8,,definition,Prestratifications and stratifications,likely true,,,,no
+B.9,,notation,Shorthand for (pre)stratifications,likely true,,,,no
+B.10,,definition,Entrance path preorder and poset,likely true,,,,no
+B.11,,remark,Exit paths and the exit path preorder,likely true,,,,no
+B.12,,example,Entrance path poset,likely true,,,"Only the text was checked, not the figure.",no
+B.13,,example,Entrance path poset requiring transitive closure,likely true,,,"Only the text was checked, not the figure.",no
+B.14,,example,Entrance path preorder,likely true,,,"Only the text was checked, not the figure.",no
+B.15,,terminology,Discrete and indiscrete stratifications,caveat,,,The specialization order is a preorder. It is a poset only if $X$ is a $T_0$ space.,yes
+B.16,,terminology,Finite (pre)stratifications,likely true,,,,no
+B.17,,definition,Characteristic function,likely true,,,,no
+B.18,,terminology,Finitely continuous maps,likely true,,,,no
+B.19,,lemma,Finite continuity in prestratifications,likely true,,,,no
+B.20,,terminology,Locally finite prestratifications,caveat,,,"""Contains only finitely many strata"" stands for ""meets only finitely many strata"", as Lemma B.22 uses it.",yes
+B.21,,terminology,Covering relation,caveat,,,"The last sentence needs a locally finite poset. In $\mathbf Q$ no element covers another, so the closure of the covering relation is not the order.",yes
+B.22,,lemma,Locally finite characteristic functions are continuous,caveat,,cex:ddf-flag,"In the proof, $Q_r$ should contain all strata below $r$ that meet the neighbourhood, not only $r$ and those that it covers. As printed, the preimage of $Q_r$ need not contain a neighbourhood of $r$, for example for a point in a line in the plane. With this correction the lemma follows.",yes
+B.23,,remark,Characteristic `maps',likely true,,,,no
+B.24,,example,Infinite characteristic functions can be discontinuous,likely true,,,"Only the text was checked, not the figure.",no
+B.25,,definition,Poset structures,likely true,,,,no
+B.26,,lemma,Quotient maps to finite posets,likely true,,,,no
+B.27,,remark,A quotient of posets is a map that is surjective on objects and on covers,caveat,,,"Lemma B.26 gives, for each covering in the target, a comparable pair above it in the source, not a covering pair. For example, the map $\mathbf Q\to\{0<1\}$ that sends the negative numbers to $0$ and the others to $1$ is a quotient map, but $\mathbf Q$ has no coverings. For finite posets the statement holds.",yes
+B.28,,definition,Connected-quotient maps,likely true,,,,no
+B.29,,remark,Connected-quotient maps between posets,likely true,,,,no
+B.30,,example,Connected-quotient map,likely true,,,"Only the text was checked, not the figure.",no
+B.31,,lemma,Characteristic maps are connected-quotient maps,likely true,,,,no
+B.32,,observation,Connected-quotient maps compose,likely true,,,,no
+B.33,,terminology,Labelings,likely true,,,,no
+B.34,,example,Specialization labelings,likely true,,,,no
+B.35,,terminology,Discrete map,caveat,,,The variable $q\in Q$ stands for $p\in P$.,yes
+B.36,,construction,Connected component splittings,likely true,,,,no
+B.37,,lemma,Universality of connected component splitting,likely true,,,,no
+B.38,,example,,likely true,,,"Only the text was checked, not the figure.",no
+B.39,,remark,,likely true,,,,yes
+B.40,,remark,,disproved,,cex:ddf-filtration,"As printed, $X_\top=X$ and $X_s\subset X_t$ for $t\leq s$ give $X_t=X$ for all $t$. With the order reversed, the map to $\mathcal S$ is still not well defined when members with incomparable indices meet.",yes
+B.41,,remark,Nerves of posets,likely true,,,,no
+B.42,,remark,Classifying space of posets,likely true,,,,no
+B.43,,construction,Classifying stratifications of posets,likely true,,,,no
+B.44,,definition,Map of stratifications,likely true,,,,no
+B.45,,notation,Shorthand for stratified maps,likely true,,,,no
+B.46,,example,Map of stratifications,likely true,,,"Only the text was checked, not the figure.",no
+B.47,,definition,Coarsenings and refinements of stratifications,likely true,,,One pair of letters is exchanged.,no
+B.48,,example,Coarsening and refinement,likely true,,,"Only the text was checked, not the figure.",no
+B.49,,definition,Substratification,likely true,,,,no
+B.50,,example,Substratification,likely true,,,"Only the text was checked, not the figure.",no
+B.51,,terminology,Restricting stratifications,likely true,,,,no
+B.52,,definition,Constructible substratifications,likely true,,,,no
+B.53,,lemma,Boundary-constructible stratifications are those with open characteristic function,likely true,,,,no
+B.54,,lemma,Substratification from discrete maps,likely true,,,,no
+B.55,,lemma,Coarsenings from connected-quotient maps,likely true,,,,no
+B.56,,terminology,The ordinary category of stratifications,likely true,,,,no
+B.57,,construction,Classifying stratification functor,likely true,,,,no
+B.58,,construction,Entrance path poset functor,likely true,,,,no
+B.59,,observation,Entrance paths invert classifying stratifications,likely true,,,,no
+B.60,,terminology,The topological category of stratifications,likely true,,,,no
+B.61,,definition,Topological entrance path poset functor,likely true,,,,no
+B.62,,terminology,Products of stratifications,likely true,,,An arrow stands for a product sign.,no
+B.63,,observation,,caveat,,,In the last identification the space $Z$ has to be connected.,yes
+B.64,,definition,Stratified bundles,likely true,,,,no
+B.65,,observation,The base stratification is determined by the total stratification,caveat,,cex:ddf-sine-curve,The strata have to be locally connected. A closed sine curve with one stratum and with two strata is the base of the same stratified bundle.,yes
+B.66,,terminology,Pullbacks of stratifications,likely true,,,,no
+B.67,,example,Pullback stratification need not be finite or have continuous characteristic function,likely true,,,,no
+B.68,,observation,Pullbacks of stratified bundles,likely true,,,,no
+B.69,,remark,Constructible bundles,likely true,,,,no
+B.70,,terminology,Cones of stratifications,caveat,,cex:ddf-vertex-of-triangle,"The cone is printed as a union glued along $X\times\{1\}$, without a topology. With the quotient topology, B.74, B.77 and 4.53 fail for links that are not compact; the usual coarser topology at the cone point avoids this.",yes
+B.71,,definition,Conical stratification,likely true,,,,no
+B.72,,example,Conical and non-conical stratifications,likely true,,,"Only the text was checked, not the figure.",no
+B.73,,remark,Topological stratification,likely true,,,"Only the text was checked, not the figure.",no
+B.74,,remark,Constructible substratifications inherit conicality,caveat,,cex:ddf-vertex-of-triangle,With the quotient topology on the open cone of Terminology B.70 this fails when the link is not compact. With the usual coarser topology at the cone point it holds.,yes
+B.75,,proposition,Classifying stratifications are conical,likely true,,,,no
+,"Appendix B, opening of ``Cellular stratifications''",passage,Regular cell complexes and closed balls,caveat,,cex:ddf-slit-disk,"The text calls two conditions equivalent: that attaching maps are homeomorphisms onto their images, and that closures of cells are balls. The second is weaker, as at Definition 1.191 (regular cell complexes).",yes
+B.76,,proposition,Regularity implies conicality,likely true,,,,no
+B.77,,observation,Regular cell stratifications are conical,caveat,,cex:ddf-vertex-of-triangle,Follows from Remark B.74 and shares its exception: with the quotient topology on the open cone it fails at the vertex of an open triangle. With the usual coarser topology it holds for locally finite complexes.,yes
+B.78,,definition,,likely true,,,,no
+B.79,,remark,,not settled,,,Quoted from the literature; its source was not compared.,yes
+B.80,,lemma,,likely true,,,,no
+B.81,,corollary,,likely true,,,,yes

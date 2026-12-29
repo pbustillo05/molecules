@@ -1,0 +1,251 @@
+\documentclass[../../../draft/main.tex]{subfiles}
+\usepackage{longtable}
+\begin{document}
+\SemanTeXContext{ctx:3a5b0c7a29034c73adf33a17606cb393}
+\section*{Audit of \emph{On the unicity of the theory of higher categories}}
+
+by Clark Barwick and Christopher Schommer-Pries
+
+This is an audit of \cite{BSP21}. We read \href{https://arxiv.org/abs/1112.0040v6}{arXiv:1112.0040v6} (5 August 2020), the latest version on arXiv. We could not read the published article (\href{https://doi.org/10.1090/jams/972}{J.~Amer.\ Math.\ Soc.\ 34}). Page and result numbers are those of v6.
+The checking was done by AI models. No person has verified it.
+The verdicts are explained in \texttt{references/AUDITS.md}.
+
+\textbf{Summary.} We found no counterexample to the Unicity Theorem or to a recognition theorem. Three auxiliary statements used in the proof of the Unicity Theorem are false in the generality in which they are printed: Lemma 4.10, Proposition 8.5 and Proposition 10.3. In each case the instance that the proof needs has more structure, and we indicate the short argument that covers it. The other findings concern the verification of the axioms for $\Theta_n$ and for $n$-fold complete Segal spaces in \S\S13--14, and slips.
+
+\textbf{Not checked.} The unit calculation of Lemma 14.5, the results cited from Rezk, and the other models treated in the paper.
+
+\begin{longtable}{>{\raggedright}p{0.32\textwidth}>{\raggedright}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}}
+\hline
+\textbf{Result} & \textbf{Verdict} & \textbf{Reason}\\
+\hline\noalign{\smallskip}
+\endhead
+Lemma 4.10, Remark 4.11 & disproved & Posetal reflection\\
+Corollary 4.12, Theorem 4.13, Corollary 4.14 & caveat & Cite Lemma 4.10 for autoequivalences\\
+Lemma 5.6 & caveat & Kan extension of a pair of functors\\
+Notation 6.5, Axiom C.4 & caveat & Range of the family $D$\\
+Theorem 7.3 (Unicity) & argument broken & Rests on Proposition 8.10 and Theorem 10.1\\
+Proposition 8.5, ``only if'' & disproved & A presentation with a representable that is not local\\
+Proposition 8.10 & argument broken & Rests on Proposition 8.5\\
+Theorem 10.1 & argument broken & Rests on Proposition 10.3\\
+Lemma 10.2 & caveat & Which cell; the interchange law\\
+Proposition 10.3 & disproved & A category without its opposite\\
+Theorem 11.2 & caveat & $i_*$ in place of $i_!$\\
+Lemma 13.2 & caveat & An index in a display\\
+Lemma 13.3, pullbacks & disproved & Two vertices of an interval\\
+Remark 13.4, Lemma 13.5 & inconsistent & Empty labels\\
+Lemma 13.11, Remark 13.12 & argument broken & Chain intersections and restriction to fibre product\\
+Theorems 13.13 and 13.15 & argument broken & Rest on Lemma 13.11\\
+Theorem 14.6 & argument broken & Two claims on images of generators fail\\
+Theorem 13.13, last case & caveat & Completeness maps not named\\
+Theorem 13.13, maps over $C_0$ & caveat & Citation of Rezk's paper\\
+Lemma 13.14 & argument broken & Suspension of the empty presheaf\\
+Grid functor before Proposition 12.4 & caveat & Two orders of the coordinates\\
+\hline
+\end{longtable}
+
+\subsection*{Findings}
+
+\subsubsection*{Lemma 4.10 and Remark 4.11: endofunctors of gaunt categories}
+\textbf{As printed.} An endofunctor of $\mathrm{Gaunt}_n$ that commutes with compositional pushouts and restricts to an automorphism of $\mathbb{G}_n$ is an autoequivalence (p.~9). Remark 4.11 says the same for $\mathrm{Gaunt}_n^\omega$.
+
+\textbf{Verdict:} disproved.
+
+\textbf{Counterexample.} See \mention{cex:bsp21-posetal-reflection}. The proof uses a bijection $\mathrm{Gaunt}_n(C_k,X)\cong\mathrm{Gaunt}_n(F(C_k),F(X))$, which is not among the hypotheses.
+
+\textbf{Unaffected.} Corollary 4.12, Theorem 4.13 and Corollary 4.14 cite the lemma for functors that are autoequivalences. For these the bijection holds, and the proof applies.
+
+\subsubsection*{Lemma 5.6: the slices are cartesian closed}
+\textbf{As printed.} The last step identifies $(F\otimes G)'$ by means of the left Kan extension of the pairs $(F_\lambda,G)$ along the colimit of the domains (p.~12).
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} This extension does not leave $G$ fixed. For $k=1$ take the diagram of two copies of $[1]$ over $C_1$ and their common end points $\{0\}$ and $\{1\}$, whose colimit is a pair of parallel arrows, and let $Y=[1]$ over $C_1$. The domains for $\{0\}$ and $\{1\}$ are empty, so the colimit of the domains has two points. The extension of the pairs has the value $2\times2$, and the correct value is $2$. One should extend $F_\lambda$ alone, with $G$ fixed, and use that products preserve colimits in each variable.
+
+\textbf{Unaffected.} The lemma holds with this correction.
+
+\subsubsection*{Notation 6.5 and Axiom C.4: the family $D$}
+\textbf{As printed.} The family $D$ is indexed by $0\le k\le n$ (pp.~15 and 17).
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} The range should be $0\le k<n$. For $k=n$ the $k$-fold suspension of $[3]$ is not an $n$-category.
+
+\subsubsection*{Proposition 8.5: the reduction of Axiom C.3}
+\textbf{As printed.} The localization satisfies Axiom C.3 ``if and only if'' the strongly saturated class has a generating subset with the stability condition C.3-bis (p.~20).
+
+\textbf{Verdict:} disproved (the direction ``only if'').
+
+\textbf{Counterexample.} See \mention{cex:bsp21-non-local-representable}. The proof tests the condition at objects $Z$ of the localization and then replaces them by representable presheaves, which need not be local.
+
+\textbf{Unaffected.} The equivalence holds if the representable presheaves are local. Then $X\mapsto L(X\times_{C_k}Z)$ and $X\mapsto LX\times_{C_k}Z$, where $L$ is the localization, both preserve colimits by Axiom C.3, and they agree on representable presheaves. This covers the use in Proposition 8.10, because the functor $f$ there is fully faithful.
+
+\subsubsection*{Proposition 8.10: versality}
+\textbf{As printed.} The proof deduces from Proposition 8.5 that the class $W$ has a generating subset that is stable under fibre products over cells.
+
+\textbf{Verdict:} argument broken.
+
+\textbf{Failing step.} This is the direction of Proposition 8.5 that fails in general.
+
+\textbf{Unaffected.} The proposition is not refuted. The remark on local representable presheaves in the previous entry supplies the step.
+
+\subsubsection*{Lemma 10.2: $0$-truncated objects are gaunt}
+\textbf{As printed.} The proof defines the compositions by ``the unique nondegenerate $i$-cell'' of $C_i\cup^{C_j}C_i$ that connects the initial and terminal vertices, and checks associativity and units (p.~24).
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} There are several such cells: in $C_2\cup^{C_0}C_2$ the category of arrows from the first to the last object is $[1]\times[1]$, with five arrows that are not identities. The diagonal is meant. The interchange law is not mentioned. It is checked in the same way, on the presheaves represented by suspensions of $[2](a,a)$ with $a$ a compositional pushout.
+
+\textbf{Unaffected.} The lemma is not refuted.
+
+\subsubsection*{Proposition 10.3: autoequivalences}
+\textbf{As printed.} If $\tau_{\le0}\mathcal C\simeq\mathrm{Gaunt}_n$ and $(\tau_{\le0}\mathcal C)^\omega$ is dense in the presentable $\infty$-category $\mathcal C$, then $\mathrm{Aut}(\mathcal C)$ is the discrete group $(\mathbb Z/2)^n$. The proof says of the left Kan extension of an autoequivalence: ``One sees immediately that $\Phi$ is an equivalence'' (p.~25).
+
+\textbf{Verdict:} disproved.
+
+\textbf{Counterexample.} See \mention{cex:bsp21-no-opposite}.
+
+\textbf{Unaffected.} The proof shows that restriction embeds $\mathrm{Aut}(\mathcal C)$ into $(\mathbb Z/2)^n$. Only the surjectivity fails.
+
+\subsubsection*{Theorem 10.1 and Theorem 7.3 (Unicity)}
+\textbf{As printed.} Theorem 10.1, that the autoequivalences of $\mathrm{Cat}_{(\infty,n)}$ form the discrete set $(\mathbb Z/2)^n$, is deduced from Proposition 10.3. The Unicity Theorem uses it, and Proposition 8.10 for the existence of a theory.
+
+\textbf{Verdict:} argument broken, for this reason only.
+
+\textbf{Unaffected.} Neither theorem is refuted. For $\mathrm{Cat}_{(\infty,n)}$ the missing step is short: the $2^n$ reversals of directions preserve $\Upsilon_n$ and fibre products over cells, and they permute the fundamental pushouts up to isomorphism. So they preserve the localizing class and act on $\mathrm{Cat}_{(\infty,n)}$.
+
+\subsubsection*{Theorem 11.2: the recognition criterion}
+\textbf{As printed.} The proof uses ``the identity $i_*(R_k)\cong i(R_k)$'' (p.~26).
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} The functor should be $i_!$. The maps called counits in (R.3) and in the proof are units.
+
+\textbf{Unaffected.} The theorem holds with this correction.
+
+\subsubsection*{Lemma 13.2: the display}
+\textbf{As printed.} The union is formed over $\mathrm{Hom}(o,C_{i+m})$, where $m$ is not defined (p.~30).
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} The term should be $\mathrm{Hom}(o,\sigma^{i+1}(C_{j-1}\times C_{k-1}))$, with $j,k>0$, as in Notation 6.5.
+
+\subsubsection*{Lemma 13.3: $\sigma_!$ does not preserve pullbacks}
+\textbf{As printed.} Lemma 13.3 (p.~31): ``The functor $\sigma_!$ preserves both pushouts and pullbacks''.
+
+\textbf{Verdict:} disproved (the assertion on pullbacks).
+
+\textbf{Counterexample.} See \mention{cex:bsp21-two-vertices}.
+
+\textbf{Unaffected.} Preservation of pushouts follows from adjointness and is not affected.
+
+\subsubsection*{Remark 13.4 and Lemma 13.5: intervals with arbitrary labels}
+\textbf{As printed.} The construction of \S13 uses left Kan extension in each variable into $\mathrm{PSh}(\Theta_n)$ and a span $A\to B$ built from it (p.~31).
+
+\textbf{Verdict:} inconsistent.
+
+\textbf{Reason.} Such an extension preserves the empty colimit, so an empty label makes the first interval and $B$ initial, and then the common vertex has no map to them. Take $n=2$, $p=2$, $r=s=1$, $b_1=\emptyset$, $b_2=j[0]$.
+
+\textbf{Unaffected.} The case of representable labels is not affected.
+
+\subsubsection*{Proof of Lemma 13.11: intersections of chains}
+\textbf{As printed.} The proof takes ``unique $0\leq r\leq s\leq p$'' cutting out the part of a chain over the split vertex $k$, and uses a levelwise colimit (pp.~35--36).
+
+\textbf{Verdict:} argument broken.
+
+\textbf{Failing step.} See \mention{cex:bsp21-missed-vertex}.
+
+\textbf{Unaffected.} Lemma 13.11 is not refuted. The proof of Theorem 13.13 uses the lemma, and Theorem 13.15 rests on Theorem 13.13; both proofs are affected to the same extent, and neither theorem is refuted.
+
+\subsubsection*{Remark 13.12: the alternative argument}
+\textbf{As printed.} The remark restricts the chain construction to the fibre product and then invokes Lemma 13.5 (pp.~36--37).
+
+\textbf{Verdict:} argument broken.
+
+\textbf{Failing step.} Take $[2]\to[1]$ with list $(0,0,1)$, split at $1$, and the identity of $[1]$. In the chain $(0,0)<(0,1)<(1,1)<(2,1)$ only the end points lie in the fibre product. The edge between them lies in the fibre product, but in neither of the two parts into which the split divides it. So after the restriction the comparison is from two points to an edge.
+
+\textbf{Unaffected.} Rezk's statement about the full product, which the remark adapts, is not affected.
+
+\subsubsection*{Proof of Theorem 14.6: images of the generators}
+\textbf{As printed.} The proof says that the image of the Segal maps is ``a subset'' of the Segal maps of $\Theta_n$, and that the completeness maps of $\Theta_n$ are the images of those of $\Delta^{\times n}$ (p.~43).
+
+\textbf{Verdict:} argument broken.
+
+\textbf{Failing step.} Both assertions fail for the sets as they are specified; see \mention{cex:bsp21-grid}.
+
+\textbf{Unaffected.} Theorem 14.6 itself is not refuted.
+
+\subsubsection*{Proof of Theorem 13.13: the last case of the induction}
+\textbf{As printed.} The last case of the proof takes $[U''\to V'']$ among the Segal generators of $\Theta_{n-1}$ (pp.~37--38).
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} The generator may also be a completeness map: for $n=2$ take $\sigma_!(K\to j[0])$ over $C_1$ with both structure maps the identity. The completeness maps are named among the generators shortly before, so the intended range of the case is evident.
+
+\textbf{Unaffected.} Theorem 13.13 is not refuted.
+
+\subsubsection*{Proof of Theorem 13.13: completeness maps over $C_0$}
+\textbf{As printed.} For the generators over $C_0$ the proof cites Proposition 6.1 of Rezk's \emph{A cartesian presentation of weak $n$-categories} (p.~37).
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} That proposition concerns the Segal maps. For the completeness maps the result needed is Proposition 11.5 of the same paper.
+
+\subsubsection*{Proof of Lemma 13.14: suspension of the generators}
+\textbf{As printed.} The functor $\sigma_!\colon\mathrm{PSh}(\Upsilon_{n-1})\to\mathrm{PSh}(\Upsilon_n)$ ``preserves colimits and sends the generators $S_{n-1}$ into $S_n$'' (p.~38).
+
+\textbf{Verdict:} argument broken.
+
+\textbf{Failing step.} The generators in dimension $n-1$ include the map from the empty presheaf to $\nu\emptyset$. Its image is $\emptyset\to\nu(C_0\sqcup C_0)$, which is not in $S_n$: maps to the local object $\nu\emptyset$ form a point for the source and the empty set for the target.
+
+\textbf{Unaffected.} The lemma is not refuted. The suspension with two fixed end points, as a functor to presheaves under $C_0\sqcup C_0$, preserves colimits and avoids the problem.
+
+\subsubsection*{The grid functor: order of the coordinates}
+\textbf{As printed.} The display before Proposition 12.4 (p.~29) sends $[k_1]\times\dots\times[k_n]$ to an object whose outer ordinal is $[k_n]$. The globularity maps of Notation 12.1 and the proofs of Proposition 12.4 and Lemma 14.5 use the first coordinate as the outer one.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} The two parts of the text follow different conventions. With the displayed order the map $j([0],[1])\to j([0],[0])$ is sent to $C_1\to C_0$, which is not a local equivalence.
+
+\textbf{Unaffected.} The point concerns the display only; the later proofs follow Notation 12.1.
+
+\subsection*{Counterexamples}
+
+\begin{counterexample}[{The posetal reflection}]
+\label[{The posetal reflection of gaunt categories preserves compositional pushouts and restricts to the identity on cells, and is not faithful.}]{cex:bsp21-posetal-reflection}
+Let $n=1$, and let $F$ send a gaunt category to its posetal reflection, regarded as a gaunt category. Then $F$ fixes $[0]$, $[1]$ and $[2]=[1]\cup^{[0]}[1]$, so it commutes with compositional pushouts and restricts to the identity of $\mathbb{G}_1$. It is not faithful, since it identifies the two functors from $[1]$ to the category with two parallel arrows that are not identities. It also preserves compact gaunt categories.
+\end{counterexample}
+
+\begin{counterexample}[{A representable presheaf that is not local}]
+\label[{A localization of presheaves on a category with three objects satisfies Axiom C.3, although no generating set of its saturated class satisfies the condition C.3-bis.}]{cex:bsp21-non-local-representable}
+Let $n=0$, let $\mathcal R$ be the poset $b\to a\leftarrow c$, and put $i(a)=i(b)=C_0$ and $i(c)=\emptyset$. Let $K$ be generated by $jb\to ja$. A presheaf $P$ is local if and only if $P(a)\to P(b)$ is an equivalence. So the localization is the $\infty$-category of arrows of spaces, in which products preserve colimits in each variable, and Axiom C.3 holds. The presheaf $i^*(i(c))$ is $jc$. The product of $jb\to ja$ with $jc$ is $\emptyset\to jc$. This is not in $K$, since maps from $jc$ to a local presheaf $P$ form the space $P(c)$, which need not be a point. The maps whose product with $jc$ lies in $K$ form a strongly saturated class, so no generating subset of $K$ satisfies the condition.
+\end{counterexample}
+
+\begin{counterexample}[{An $\infty$-category of categories that is not closed under opposites}]
+\label[{Complete Segal spaces whose source map has 0-truncated fibres form a presentable category with gaunt categories as 0-truncated objects and with trivial automorphism group.}]{cex:bsp21-no-opposite}
+Let $n=1$, and let $\mathcal C$ be the full subcategory of the complete Segal spaces $W$ for which the source map $W_1\to W_0$ has $0$-truncated fibres. It is an accessible localization, it contains $\Delta$ as a dense subcategory, and its $0$-truncated objects are the gaunt categories. Let $A$ have two objects $a$ and $b$, with $\mathrm{End}(a)=G$ a nontrivial group, $\mathrm{End}(b)=1$, and one further arrow $u\colon a\to b$, so that $ug=u$ for $g\in G$. The fibre of the source map is a set of two points over $a$ and one point over $b$, so $A$ lies in $\mathcal C$. For the opposite category the fibre over $b$ contains a component $BG$, so $A^{\mathrm{op}}$ does not lie in $\mathcal C$. An autoequivalence of $\mathcal C$ that restricts to the reversal on $\Delta$ would send each $W$ to $W^{\mathrm{op}}$. Hence $\mathrm{Aut}(\mathcal C)$ is trivial, and not $\mathbb Z/2$.
+\end{counterexample}
+
+\begin{counterexample}[{The two vertices of an interval}]
+\label[{The left Kan extension $\sigma_!$ of presheaves sends the empty pullback of the two vertices of an interval to an empty presheaf, while the pullback of the images is not empty.}]{cex:bsp21-two-vertices}
+In $\mathrm{PSh}(\Theta_1)$ the pullback of the two vertex maps $j[0]\to j[1]\leftarrow j[0]$ is empty, and $\sigma_!\emptyset=\emptyset$. After applying $\sigma_!$ and evaluating at $[0]$, both maps are the identity of the two-element set of endpoints, so their pullback has two elements.
+\end{counterexample}
+
+\begin{counterexample}[{An intersection of maximal chains that misses the split vertex}]
+\label[{Two maximal chains in a fibre product of $[3]$ and $[2]$ over $[1]$ intersect in a simplex whose part over the split vertex is a point and an edge, which is not locally equivalent to the simplex.}]{cex:bsp21-missed-vertex}
+Over $\Theta_1=\Delta$ let $[3]$ and $[2]$ map to $[1]$ by $(0,0,0,1)$ and $(0,0,1)$, and split the first at $k=1$. Two maximal chains of the fibre product intersect in $(0,0)<(2,1)<(3,2)$. The part of this 2-simplex over the split is a point and an edge, so the comparison on this summand is $j[0]\amalg j[1]\to j[2]$. Mapping into a two-point constant object shows that it is not a local equivalence.
+\end{counterexample}
+
+\begin{counterexample}[{Two grid generators}]
+\label[{Two generators of the localization for bisimplicial spaces have images that are neither Segal maps nor completeness maps of $\Theta_2$.}]{cex:bsp21-grid}
+Apply $(\delta_2)_!$ to $j[2]\boxtimes(j\{0,1\}\amalg_{j\{1\}}j\{1,2\}\to j[2])$. The target is $j([2];[2],[2])$, and the source is the union of the two grids with both inner labels restricted to the same edge, which is neither an outer Segal inclusion nor a suspension. Applied to $j[2]\boxtimes(K\to j[0])$ it gives a map with target $j([2];[0],[0])$, whereas completeness maps of $\Theta_2$ have targets $C_0$ and $C_1$.
+\end{counterexample}
+
+\subsection*{Misprints}
+\begin{itemize}
+\item p.~5, Notation 2.6: the sentence on composition ends ``a strict $n$-category''; the suspension is a strict $(n+1)$-category.
+\item p.~5, end of Notation 2.6: the map printed as an inclusion $\partial C_k\hookrightarrow C_{k-1}$ does not match its description. The $k$-fold suspension of $C_0\sqcup C_0\to C_0$ is a map $\partial C_{k+1}\to C_k$, and it is not an inclusion. With ``$(k-1)$-fold'' and an ordinary arrow the printed source and target are right.
+\item p.~40, Corollary 14.3: in $\mathrm{PSh}(\Delta^{\times n-1})$ the exponent should be $n$.
+\item p.~20, Proposition 8.5: the localization is written $U^{-1}\mathrm{PSh}(\mathcal R)$ for $K^{-1}\mathrm{PSh}(\mathcal R)$.
+\end{itemize}
+
+\end{document}

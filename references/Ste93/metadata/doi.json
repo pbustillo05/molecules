@@ -1,0 +1,7 @@
+{
+  "content_type": "application/x-bibtex",
+  "doi": "10.1007/bf00873990",
+  "requested_url": "https://doi.org/10.1007/bf00873990",
+  "resolved_url": "https://api.crossref.org/v1/works/10.1007%2Fbf00873990/transform",
+  "sha256": "a956ad7972f03eb2fb2353fb53e2e2f0c6808890cdd5c3babef767f076e75e73"
+}

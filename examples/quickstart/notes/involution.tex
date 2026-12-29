@@ -1,0 +1,14 @@
+\documentclass{article}
+\usepackage{research}
+\begin{document}
+\begin{definition}\label[An involution is a self-map whose square is the identity.]{def:involution}
+  A map $f\colon X\to X$ is an \emph{involution} if $f\circ f=\mathrm{id}_X$.
+\end{definition}
+\begin{lemma}\label[Every involution is a bijection.]{lem:involution-bijective}
+  Every involution is a bijection.
+\end{lemma}
+\begin{proof}[label={prf:involution-bijective}, proves={lem:involution-bijective},
+    description={The map is its own inverse.}]
+  By \use{def:involution}, $f$ is a two-sided inverse of $f$.
+\end{proof}
+\end{document}

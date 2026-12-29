@@ -1,0 +1,897 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\SemanTeXContext{ctx:110ea71cf35045b6bc7e83b2f82222b5}
+
+\chapter{Spatial coarsenings as localizations}\label{chap:unival-coarsening}
+
+A spatial coarsening $A\to X$ of compact pasting diagrams erases some of the strata of~$A$.
+Its coarsening cylinder is a compact pasting family.
+Hence the cylinder defines an active morphism from the molecule of $A$ to the molecule of $X$ (\mention{cor:unival-coarsening-pasting}).
+The realization of this morphism exhibits the localization at the set $S(A,X)$ of erased strata (\mention{def:unival-erased-strata}, \mention{thm:unival-coarsening-localization}):
+\[
+  \rho_n(A)\bigl[S(A,X)^{-1}\bigr]\xrightarrow{\;\simeq\;}\rho_n(X).
+\]
+Convex geometry supplies examples of pasting diagrams: every flag-transverse partition of $\R^n$ into convex polyhedra is flagged-stratified (\mention{thm:unival-convex-recognition}).
+If such a partition is finite and has translation-invariant ends, then it is a compact pasting diagram whose generator spaces are finite and discrete (\mention{cor:unival-convex-recognition-finite}).
+Conversely, every compact pasting diagram is connected by a path to a spatial coarsening of such a partition (\mention{thm:unival-convex-refinement}).
+Every molecule is therefore a localization of a molecule with finite discrete generator spaces.
+Hence the Localization Formula for Univalent Completion (\mention{thm:unival-localization-formula}) holds at every molecule (\mention{cor:unival-localization-formula-all}).
+
+The last section uses the tameness results of \mention{chap:ggray}, whose proofs do not depend on this chapter.
+This chapter relies on \mention{sec:anchor-infty-categories} and \mention{sec:anchor-pl} of the literature appendix.
+
+\section{Coarsening localization}\label{sec:unival-coarsening}
+
+This section proves that coarsening cylinders localize at the erased strata (\mention{thm:unival-coarsening-localization}).
+A slicing tree cuts a diagram into pieces of two kinds.
+A piece without $0$-dimensional strata comes from dimension $n-1$.
+A geometric atom is determined by its boundary, which is glued from pieces of the first kind.
+
+\begin{notation}[Invariants of compact pasting diagrams]
+\label[{For $A\in\Past(\FlagR{n})$, abbreviates $\rho_n(A):=\rho_n(\mol A)\in\Free_n$, $\Gen_k(A):=\Gen_k(\mol A)$, and $\Gen_{>0}(A):=\coprod_{k=1}^n\Gen_k(A)$.}]{not:unival-diagram-invariants}
+For $A\in\Past(\FlagR{n})$, we write $\rho_n(A):=\rho_n(\mol A)\in\Free_n$, $\Gen_k(A):=\Gen_k(\mol A)$, and $\Gen_{>0}(A):=\coprod_{k=1}^n\Gen_k(A)$.
+\end{notation}
+
+\begin{corollary}[Coarsening cylinders are compact pasting families]
+\label[{Every spatial coarsening $A\to X$ in $\Past(\FlagR{n})$ defines a compact pasting family $\Cyl(A\to X)\in\Past(\FlagR{n}\times\DSt{1})$ from $A$ to $X$, whose molecule is an active morphism $\mol(A)\actto\mol(X)$.}]{cor:unival-coarsening-pasting}
+For every $n\geq0$ and every spatial coarsening $A\to X$ in $\Past(\FlagR{n})$ (\use{def:conpl-coarsening-cylinder}), the coarsening cylinder $H:=\Cyl(A\to X)$ over $[0,1]\cong\DSt{1}$ belongs to $\Past(\FlagR{n}\times\DSt{1})$, with $e_0^*H=A$ and $e_1^*H=X$, and $\mol(H)\colon\mol(A)\actto\mol(X)$ is an active morphism in $\Mol_n$.
+\end{corollary}
+\begin{proof}[label={prf:unival-coarsening-pasting}, proves={cor:unival-coarsening-pasting}, description={Applies \mention{thm:conpl-coarsening-conical} over $\DSt{1}\cong[0,1]$, checks open-skeleton submersion rowwise and a common end radius $\max(R_A,R_X)$, and reads off the active morphism from \mention{thm:cmod-compact-moduli}.}]
+For $n=0$, $\Cyl(\ast\to\ast)=\DSt{1}\in\Past(\FlagR{0}\times\DSt{1})$.
+For $n\geq1$, identify $\DSt{1}\cong[0,1]$ with $\Row_0^1=\{0\}$ and $\Row_1^1=(0,1]$ (\use{def:conpl-standard-simplex}, \use{lem:conpl-standard-simplex-conical}).
+By \use{thm:conpl-coarsening-conical}, $H\in\PLStrat$ projects as a morphism of $\PLStrat$ onto $\DSt{1}$.
+Open-skeleton submersion (\use{item:flfam-flag-equivalences-open-skeleton-submersion}) holds on $\Row_0^1$, since $H_{\{0\}}\cong A$, and on $\Row_1^1$, since $H_{(0,1]}=X\times(0,1]$.
+If $R_A,R_X>0$ are end radii of $A,X$, then $\max(R_A,R_X)$ is an end radius of $H$ (\use{def:flfam-pasting-families}).
+Hence $H\in\Past(\FlagR{n}\times\DSt{1})$, and \use{thm:cmod-compact-moduli} makes $\mol(H)\colon\mol(A)\actto\mol(X)$ an active morphism in $\Mol_n$.
+\end{proof}
+
+\begin{definition}[Erased strata]
+\label[{For a spatial coarsening $A\to X$, $S(A,X)=\coprod_k S_k(A,X)$ collects the codimension-$k$ strata of $A$ whose containing stratum of $X$ has larger dimension.}]{def:unival-erased-strata}
+Let $A\to X$ be a spatial coarsening in $\Past(\FlagR{n})$ (\use{def:conpl-coarsening-cylinder}).
+For $1\leq k\leq n$, let $S_k(A,X)\subseteq\Str_k(A)$ be the union of the codimension-$k$ strata $\sigma$ of $A$ whose containing stratum $\tau_\sigma$ of $X$ satisfies $\dim\tau_\sigma>\dim\sigma$.
+Via $\Str_k(A)\simeq\Gen_k(A)$ (\use{cor:exit-strata-generators}), we regard $S_k(A,X)$ as a union of path components of $\Gen_k(A)$.
+Set $S(A,X):=\coprod_{k=1}^n S_k(A,X)$, and identify $\pi_0S(A,X)\subseteq\coprod_{k=1}^n\pi_0\Str_k(A)\cong\pi_0\Gen_{>0}(A)$ with the set of erased strata.
+\end{definition}
+
+\begin{lemma}[Vertex-free coarsenings reduce to the lower face]
+\label[{For a spatial coarsening $A'\to X'$ in $\Past(\FlagR{n})$ whose normal model $\widehat{A'}$ lies in $\Norm_{n,0}^{\geq1}$, the coarsening cylinder satisfies $\mol\Cyl(A'\to X')\simeq\walkingid^*\mol\Cyl(\partial_{n-1}^-A'\to\partial_{n-1}^-X')$ and identifies $\pi_0S(A',X')$ with $\pi_0S(\partial_{n-1}^-A',\partial_{n-1}^-X')$.}]{lem:unival-vertex-free-coarsening}
+Let $n\geq1$, and let $A'\to X'$ be a spatial coarsening in $\Past(\FlagR{n})$ such that $\widehat{A'}\in\Norm_{n,0,0}^{\geq1}$ (\use{def:flfam-local-normal}, \use{thm:flfam-normal-model}).
+Then
+\[
+  \mol\Cyl(A'\longrightarrow X')\;\simeq\;\walkingid^*\mol\Cyl(\partial_{n-1}^-A'\longrightarrow\partial_{n-1}^-X')
+  \qquad\text{in }\Fun([1],\Mol_n)^{\simeq},
+\]
+and this equivalence induces a bijection $\pi_0S(A',X')\cong\pi_0S(\partial_{n-1}^-A',\partial_{n-1}^-X')$ (\use{def:unival-erased-strata}).
+\end{lemma}
+\begin{proof}[label={prf:unival-vertex-free-coarsening}, proves={lem:unival-vertex-free-coarsening}, description={Connects $\widehat H'$ to $\operatorname{Infl}_n(\partial_{\{n\}}^-\widehat H')$ via the minimum deformation (\mention{lem:arrgen-minimum-deformation}) and compares strata along external splitting (\mention{item:flfam-external-splitting-normal-families}).}]
+Let $H':=\Cyl(A'\to X')$ (\use{cor:unival-coarsening-pasting}).
+Since $X'$ coarsens $A'$, its normal model satisfies $\widehat{H'}\in\Norm_{n,1,0}^{\geq1}$ (\use{thm:flfam-normal-model}).
+By \use{lem:arrgen-minimum-deformation}\mention[short]{item:arrgen-minimum-deformation-normality}--\mention[short]{item:arrgen-minimum-deformation-endpoints}, the minimum deformation $\operatorname{MinDef}(\widehat{H'})\in\Norm_{n,1}^{\geq1}([-1,1]_s)$ connects $\widehat{H'}$ to the inflated family
+\[
+  \operatorname{Infl}_n\bigl(\partial_{\{n\}}^-\widehat{H'}\bigr)
+  =\Cyl\bigl(\widehat{\partial_{n-1}^-A'}\longrightarrow\widehat{\partial_{n-1}^-X'}\bigr)\times[-1,1]_{\mathrm{st}}.
+\]
+By \use{item:cdict-faces-units-units}, this yields the equivalence $\mol(H')\simeq\walkingid^*\mol(\partial_{n-1}^-H')$.
+External splitting (\use{item:flfam-external-splitting-normal-families}) preserves row dimensions and cross-row frontier incidences.
+Hence by \use{item:exit-exit-functor-transport-along-moduli-paths}, \use{cor:exit-strata-generators}, and \use{item:exit-identity-sieve-compatibility-windows-exits-extension}, this equivalence induces a bijection $\pi_0S(A',X')\cong\pi_0S(\partial_{n-1}^-A',\partial_{n-1}^-X')$.
+\end{proof}
+
+We cut a coarsening cylinder along a hyperplane near which both rows are products.
+
+\needspace{8\baselineskip}
+\begin{lemma}[Cutting a coarsening cylinder]
+\label[{For a spatial coarsening $A\to X$ with a common strong transverse cut, the slab and half-space diagrams form spatial coarsenings $A_\bullet\to X_\bullet$, $\rho_n(\mol\Cyl(A\to X))$ is the pushout of the functors $\rho_n(\mol\Cyl(A_\bullet\to X_\bullet))$, and $\pi_0S(A_\bullet,X_\bullet)$ is the preimage of $\pi_0S(A,X)$.}]{lem:unival-coarsening-cut}
+Let $n\geq1$, let $A\to X$ be a spatial coarsening in $\Past(\FlagR{n})$, and let $1\leq i\leq n$.
+Let $(t,\varepsilon)$ be a strong transverse cut of both $A$ and $X$ in direction $x_i$ (\use{def:emod-cut}), with slab diagrams $A_0,X_0$ and half-space diagrams $A_\pm,X_\pm$ (\use{def:emod-cut-cocone}).
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{The pieces are coarsenings.}]{item:unival-coarsening-cut-pieces} For every $\bullet\in\{0,-,+\}$, $A_\bullet\to X_\bullet$ is a spatial coarsening, and $A_0$ has no $0$-dimensional stratum.
+  \item\label[{The cylinder is a pushout of the pieces.}]{item:unival-coarsening-cut-pushout} The box zooms (\use{def:emod-box-zoom}) induce an equivalence in $\Fun([1],\Catn{n})$
+  \[
+    \begin{aligned}
+      &\rho_n\bigl(\mol\Cyl(A_-\to X_-)\bigr)
+      \mathop{\amalg}_{\rho_n(\mol\Cyl(A_0\to X_0))}
+      \rho_n\bigl(\mol\Cyl(A_+\to X_+)\bigr)\\
+      &\qquad\xrightarrow{\simeq}
+      \rho_n\bigl(\mol\Cyl(A\to X)\bigr).
+    \end{aligned}
+  \]
+  \item\label[{Erased strata of the pieces.}]{item:unival-coarsening-cut-strata} For every $\bullet\in\{0,-,+\}$, $\pi_0S(A_\bullet,X_\bullet)$ is the preimage of $\pi_0S(A,X)$ under the map $\pi_0\Gen_{>0}(A_\bullet)\to\pi_0\Gen_{>0}(A)$ induced by the box zoom $A_\bullet\inertto A$ (\use{def:unival-erased-strata}).
+  Every element of $\pi_0\Gen_{>0}(A)$ lies in the image of $\pi_0\Gen_{>0}(A_-)$ or of $\pi_0\Gen_{>0}(A_+)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[label={prf:unival-coarsening-cut}, proves={lem:unival-coarsening-cut}, description={Reads the pushout off the cube of box zooms (\mention{item:emod-zoom-squares-compatible-across-strong-cut}) and the geometric cut cocones (\mention{item:emod-cut-lemma-geometric-cocones-realize-molecular-composites}), and computes each box zoom on strata by one dyadic box chart (\mention{lem:exit-box-chart}) for both rows.}]
+Put $H:=\Cyl(A\to X)$, let $R>0$ be a common end radius of $A$ and $X$, and let $B_0,B_\pm\boxin D_M$ be the boxes of \use{con:emod-cut-boxes}.
+The rows of $H$ are $A$ and $X\times(0,1]$ (\use{def:conpl-coarsening-cylinder}), so $(t,\varepsilon)$ is a strong transverse cut of every fibre of $H$, and the boxes are collared in $H$ (\use{item:emod-cut-boxes-collared-moving}).
+
+\emph{Assertion~\mention[short]{item:unival-coarsening-cut-pieces}.}
+Let $B$ be one of the boxes $B_0,B_-,B_+$, and put $H_B:=\operatorname{ext}(H\|_B)$.
+Outward continuation is a component pullback along a homeomorphism from $\R^n$ onto $\operatorname{int}(B)$ (\use{con:emod-outward-continuation}, \use{con:flfam-normal-continuation}), and component pullbacks preserve refinement.
+Hence $A_B\to X_B$ is a spatial coarsening and $H_B=\Cyl(A_B\to X_B)$.
+For $B=B_0$ the image of this homeomorphism lies in the slab $\{\abs{x_i-t}<\varepsilon\}$, so $A_0$ is invariant under translation in $x_i$ and has no $0$-dimensional stratum.
+
+\emph{Assertion~\mention[short]{item:unival-coarsening-cut-pushout}.}
+By \use{item:emod-zoom-squares-compatible-across-strong-cut}, the box zooms and the cylinders $H_{B_0},H_{B_-},H_{B_+},H$ form a commuting cube in $\PastR[+]{n}$ whose inert faces are the cut cocones of $A$ and $X$.
+The equivalence $\mol$ sends these cut cocones to binary composite cocones (\use{item:emod-cut-lemma-geometric-cocones-realize-molecular-composites}), and $\rho_n$ sends binary composite cocones to pushout squares (\use{con:mocc-binary-composite-cocones}, \use{con:mocc-realization}, \use{item:mola-descent-composition}).
+
+\emph{Assertion~\mention[short]{item:unival-coarsening-cut-strata}.}
+Let $B$ be as above.
+Choose $\eta\in(0,1)$ so small that $C:=B^{+\eta/2}$ lies in $\operatorname{int}(D_M)$, is collared in $A$ and in $X$ with width $\eta$, and has all side lengths larger than $4\eta$.
+Let $\chi:=\chi_{C,\eta}\colon\R^n\xrightarrow{\cong}\operatorname{int}(C)$ be the box chart of \use{con:exit-box-chart}.
+For $Y\in\{A,X\}$ we have $\chi^*Y=Y_B$ (\use{item:exit-box-chart-pullback}).
+The chart $\chi$ is the identity on a neighbourhood of $B$ containing collars of the faces of $B$ (\use{item:exit-box-chart-monotonicity}, \use{item:exit-box-chart-pullback}), and its median zoom $\Med_\chi$ fixes this neighbourhood (\use{lem:escfam-median-zoom}).
+Hence $Z(\chi,\Med_\chi)\colon Y_B\to Y$ is the box zoom (\use{item:emod-box-zooms-box-zoom}).
+By \use{item:exit-exit-functor-stratum-decomposition-maximal-subgroupoid} and \use{cor:exit-strata-generators}, the map that the box zoom induces on components of generators sends a stratum $\sigma$ of $Y_B$ to the stratum of $Y$ containing $\chi(\sigma)$.
+These two strata have the same dimension, because $\chi(\sigma)$ is open in the second.
+
+Let $\sigma$ be a stratum of $A_B$ contained in the stratum $\tau$ of $X_B$, and let $\sigma'$ and $\tau'$ be the strata of $A$ and $X$ containing $\chi(\sigma)$ and $\chi(\tau)$.
+Then $\sigma'\subseteq\tau'$, $\dim\sigma'=\dim\sigma$, and $\dim\tau'=\dim\tau$.
+Hence $\sigma$ is erased if and only if $\sigma'$ is erased.
+
+By end invariance, every stratum of $A$ meets $(-(M-1),M-1)^n=\operatorname{int}(B_-)\cup\operatorname{int}(B_+)$.
+The charts for $B_-$ and $B_+$ are the identity on these interiors, so every stratum of $A$ contains the image of a stratum of $A_-$ or of $A_+$.
+\end{proof}
+
+A cut far out in an end produces the faces of a coarsening cylinder.
+
+\needspace{8\baselineskip}
+\begin{lemma}[Faces of a coarsening cylinder]
+\label[{For a spatial coarsening $A\to X$ with marks $p,q$ and $(j,\epsilon)\in\Face_n$, the functor $\Supp(p\sigma_j^\epsilon)\to\Supp(q\sigma_j^\epsilon)$ is $\rho_n(\mol\Cyl(A'\to X'))$ for a spatial coarsening $A'\to X'$ in which $A'$ has no $0$-dimensional stratum and $\pi_0S(A',X')$ is the preimage of $\pi_0S(A,X)$.}]{lem:unival-coarsening-faces}
+Let $n\geq1$, let $A\to X$ be a spatial coarsening in $\Past(\FlagR{n})$, and let $p\colon c_n\actto\rho_n(A)$ and $q\colon c_n\actto\rho_n(X)$ be the marks of $\mol A$ and $\mol X$.
+Let $0\leq j<n$ and $\epsilon\in\{-,+\}$.
+Then there exists a spatial coarsening $A'\to X'$ in $\Past(\FlagR{n})$ such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{The face functor.}]{item:unival-coarsening-faces-functor} $A'$ has no $0$-dimensional stratum, and $\rho_n(\mol\Cyl(A'\to X'))$ is the functor $\Supp(p\sigma_j^\epsilon)\to\Supp(q\sigma_j^\epsilon)$ induced by $\rho_n(\mol\Cyl(A\to X))$ (\use{def:mola-faces}, \use{lem:cells-functorial-inert-images});
+  \item\label[{Erased strata of a face.}]{item:unival-coarsening-faces-strata} $\pi_0S(A',X')$ is the preimage of $\pi_0S(A,X)$ under the map $\pi_0\Gen_{>0}(A')\to\pi_0\Gen_{>0}(A)$ induced by the inclusion $\Supp(p\sigma_j^\epsilon)\inertto\rho_n(A)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[label={prf:unival-coarsening-faces}, proves={lem:unival-coarsening-faces}, description={Cuts at $x_{j+1}=\epsilon(R+2)$, where one half-space diagram is the diagram itself, so that the slab zoom is the face inclusion by \mention{item:emod-cut-lemma-geometric-cocones-realize-molecular-composites}, and applies \mention{lem:unival-coarsening-cut}.}]
+Let $R>0$ be a common end radius of $A$ and $X$, and put $t:=\epsilon(R+2)$.
+The slab $\{\abs{x_{j+1}-t}<1\}$ lies in the end $\{\epsilon x_{j+1}>R\}$, so $(t,1)$ is a strong transverse cut of $A$ and $X$ in direction $x_{j+1}$.
+Let $A'\to X'$ be the slab coarsening $A_0\to X_0$ of \use{lem:unival-coarsening-cut}.
+By \use{item:unival-coarsening-cut-pieces}, $A'$ has no $0$-dimensional stratum.
+
+\emph{Step~1: the slab zoom is the face inclusion.}
+Let $B$ be the lower half-box $B_-$ if $\epsilon=+$, and the upper half-box $B_+$ if $\epsilon=-$ (\use{con:emod-cut-boxes}).
+One endpoint of its interval in direction $x_{j+1}$ is $\epsilon(R+\tfrac52)$, and all other endpoints of its intervals are $\pm(M-1)$ with $M-1>R$.
+Every facet of $B$ thus lies in an end of $A$ and $X$.
+The collar stretches of the outward continuation from $B$ move points only within these ends (\use{con:emod-outward-continuation}, \use{item:emod-outward-continuation-independent}), so $Y_B=Y$ for $Y\in\{A,X\}$.
+The box zoom $Y_B\inertto Y$ is the identity by \use{item:emod-box-zooms-box-zoom} for the chart $\id_{\R^n}$ and the constant zoom parameter $\id_{\R^n}$.
+The slab zoom $Y_0\inertto Y$ is therefore the arrow $Y_0\inertto Y_B$ of the cut cocone.
+By \use{item:emod-cut-lemma-geometric-cocones-realize-molecular-composites}, $\mol$ sends this arrow to the $j$-target inclusion of $\mol Y$ if $\epsilon=+$, and to its $j$-source inclusion if $\epsilon=-$.
+Its realizations for $Y=A$ and $Y=X$ are the support inclusions $\Supp(p\sigma_j^\epsilon)\inertto\rho_n(A)$ and $\Supp(q\sigma_j^\epsilon)\inertto\rho_n(X)$ (\use{con:mocc-binary-composite-cocones}, \use{con:mocc-realization}).
+This proves assertion~\mention[short]{item:unival-coarsening-faces-strata} by \use{item:unival-coarsening-cut-strata}.
+
+\emph{Step~2: the slab cylinder is the face functor.}
+By \use{item:unival-coarsening-cut-pushout}, the square
+\[
+  \begin{tikzcd}[column sep=6em]
+    \Supp(p\sigma_j^\epsilon)\arrow[r,active,"\rho_n(\mol\Cyl(A'\to X'))"]\arrow[d,inert] &
+    \Supp(q\sigma_j^\epsilon)\arrow[d,inert]\\
+    \rho_n(A)\arrow[r,active,"\rho_n(\mol\Cyl(A\to X))"'] &
+    \rho_n(X)
+  \end{tikzcd}
+\]
+commutes.
+Its upper arrow is the active part of the composite $\Supp(p\sigma_j^\epsilon)\to\rho_n(X)$, and so is the functor induced by $\rho_n(\mol\Cyl(A\to X))$.
+The two agree by uniqueness of active--inert factorizations (\use{item:cells-ofs-contractible-active-inert-factorizations}).
+\end{proof}
+
+The root of a slicing tree becomes a strong transverse cut after a deformation of the coarsening cylinder.
+
+\needspace{8\baselineskip}
+\begin{lemma}[Cutting at the root of a slicing tree]
+\label[{For a complete transverse binary slicing tree $T$ for $\widehat A$ with root separator $(D^n,i,b)$, deforms a spatial coarsening $A\to X$ to $A_1\to X_1$ with the same molecular arrow and erased strata, a common strong transverse cut at $\varrho^{-1}(b)$, and complete trees with fewer internal nodes for $\widehat{A_{1,\pm}}$.}]{lem:unival-coarsening-root-cut}
+Let $n\geq1$, and let $A\to X$ be a spatial coarsening in $\Past(\FlagR{n})$.
+Let $T$ be a complete transverse binary slicing tree for $\widehat A$ with root separator $(D^n,i,b)$ (\use{def:arrgen-transverse-cuts}, \use{def:arrgen-complete-cuts}), and put $t:=\varrho^{-1}(b)$ (\use{not:flfam-compression}).
+Then there exist a spatial coarsening $A_1\to X_1$ in $\Past(\FlagR{n})$ and $\varepsilon>0$ such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{The molecular arrow and the erased strata do not change.}]{item:unival-coarsening-root-cut-equivalence} there is an equivalence $\mol\Cyl(A\to X)\simeq\mol\Cyl(A_1\to X_1)$ in $\Fun([1],\Mol_n)^{\simeq}$ that identifies $\pi_0S(A,X)$ with $\pi_0S(A_1,X_1)$;
+  \item\label[{The root gives a strong cut.}]{item:unival-coarsening-root-cut-strong} $(t,\varepsilon)$ is a strong transverse cut of $A_1$ and $X_1$ in direction $x_i$;
+  \item\label[{The halves have smaller trees.}]{item:unival-coarsening-root-cut-trees} the normal models of the half-space diagrams $A_{1,-}$ and $A_{1,+}$ of this cut admit complete transverse binary slicing trees with fewer internal nodes than~$T$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[label={prf:unival-coarsening-root-cut}, proves={lem:unival-coarsening-root-cut}, description={Makes the separators of $T$ strong by \mention{prop:arrgen-separator-collaring}, which acts on the spatial factor, transports the erased strata along an external splitting, and compares $\widehat{A_{1,\pm}}$ with $\widehat{A_1}$ on the two sides of the root separator.}]
+Put $H:=\Cyl(A\to X)$.
+
+\emph{Step~1: a deformation of $H$ makes the root separator strong.}
+The normal model $\widehat H\in\Norm_{n,1,0}$ (\use{thm:flfam-normal-model}) is obtained from $H$ by sampling the ends (\use{con:flfam-closed-cube-extension}).
+On every open face of $D^n$ its rows are thus products, and the row over $0$ refines the row over $(0,1]$.
+A row-preserving rescaling of the directed coordinate pulls $\widehat H$ back to itself.
+By \use{lem:arrgen-directed-preparation}, every separator of $T$ is therefore transverse on the directed family $\widehat H$.
+Apply \use{prop:arrgen-separator-collaring} to $\widehat H$ and the slicing partition presented by $T$, with $\Gamma=\Delta^0$, cutoff $1$, and $Z_{\mathrm{forb}}=\varnothing$.
+This gives $\mathcal F\in\Norm_{n,1}([0,1])$ with $\mathcal F|_{s=0}=\widehat H$ such that the root separator of $T$ is strong for $\mathcal F|_{s=1}$ (\use{item:arrgen-separator-collaring-normal}, \use{item:arrgen-separator-collaring-endpoint}).
+The family $\mathcal F$ is a pullback along maps of $D^n$ that do not depend on the directed coordinate (\use{con:arrgen-band-compression}), so it preserves products on rows and refinement.
+Hence $\operatorname{int}(\mathcal F|_{s=1})=\Cyl(A_1\to X_1)$ for a spatial coarsening $A_1\to X_1$.
+
+The isotopy of \use{item:arrgen-separator-collaring-isotopy} restricts to a stratified PL isomorphism $\widehat A\xrightarrow{\cong}\widehat{A_1}$ that maps every node of $T$ and every separator of $T$ onto itself.
+It preserves closed skeleta, so $T$ is transverse for $\widehat{A_1}$.
+By \use{item:arrgen-separator-collaring-persistence}, $T$ is complete for $\widehat{A_1}$.
+
+\emph{Step~2: assertion~\mention[short]{item:unival-coarsening-root-cut-equivalence}.}
+The path $\operatorname{int}(\mathcal F)$ in $\PastR{n}_1$ gives the equivalence of arrows (\use{cor:flfam-bisimplicial-model}, \use{item:cmod-compact-moduli-molecules}).
+An external splitting of $\operatorname{int}(\mathcal F)$ that is the identity over $s=0$ (\use{item:flfam-external-splitting-compact-pasting-families}) preserves the dimensions of strata in each row and the frontier relations between the rows.
+For a stratum $\sigma$ of $A$, the stratum of $X$ containing $\sigma$ is the least stratum $\tau$ of $X$ with $\sigma\subseteq\overline\tau$ (\use{item:conpl-strata-frontier-local-finiteness-dimension-inequality}).
+Hence a stratum of $A$ is erased if and only if its image under the splitting is erased.
+Over the row $\{0\}$, the splitting induces the transport on components of generators (\use{item:exit-exit-functor-transport-along-moduli-paths}, \use{cor:exit-strata-generators}), so the equivalence of arrows identifies $\pi_0S(A,X)$ with $\pi_0S(A_1,X_1)$.
+
+\emph{Step~3: assertion~\mention[short]{item:unival-coarsening-root-cut-strong}.}
+The root separator is $D^n\cap\{u_i=b\}$ and is strong for $\mathcal F|_{s=1}$.
+By \use{def:arrgen-strong-separators}, both rows are products in the direction $u_i$ near it.
+In the coordinates $x=\varrho^{-n}(u)$ this gives $\varepsilon>0$ such that $(t,\varepsilon)$ is a strong transverse cut of $A_1$ and $X_1$.
+
+\emph{Step~4: assertion~\mention[short]{item:unival-coarsening-root-cut-trees}.}
+Put $D_-:=D^n\cap\{u_i\leq b\}$ and $D_+:=D^n\cap\{u_i\geq b\}$, and choose $a>0$ with $[b-a,b+a]\subset\varrho((t-\varepsilon,t+\varepsilon))$.
+Let $\sigma_\pm\colon D^n\xrightarrow{\cong}D_\pm$ be the PL homeomorphisms that change only the coordinate $u_i$, as follows:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $\sigma_-$ is the identity for $u_i\leq b-a$ and maps $[b-a,1]$ affinely onto $[b-a,b]$;
+  \item $\sigma_+$ is the identity for $u_i\geq b+a$ and maps $[-1,b+a]$ affinely onto $[b,b+a]$.
+\end{enumerate}
+We claim that
+\begin{equation}\label[{The normal models of the halves are stretched restrictions of $\widehat{A_1}$.}]{eq:unival-coarsening-root-cut-halves}
+  \widehat{A_{1,\pm}}=\sigma_\pm^*\bigl(\widehat{A_1}\|_{D_\pm}\bigr).
+\end{equation}
+Over the interior of $D^n$, the left side corresponds under $\varrho^n$ to the component pullback of $A_1$ along a coordinatewise collar stretch $d_\pm\colon\R^n\xrightarrow{\cong}\operatorname{int}(B_\pm)$ (\use{con:emod-outward-continuation}), and the right side to the component pullback of $A_1$ along $e_\pm:=\varrho^{-n}\circ\sigma_\pm\circ\varrho^n$.
+The continuation does not depend on the collar width (\use{item:emod-outward-continuation-independent}), so we may choose it small.
+Wherever a coordinate of $d_\pm(x)$ differs from that of $e_\pm(x)$, both lie in the same end of $A_1$, or both lie in $(t-\varepsilon,t+\varepsilon)$ and the coordinate is the $i$-th.
+Changing one coordinate at a time, we see that $d_\pm(x)$ and $e_\pm(x)$ lie in the same stratum of $A_1$ for every $x\in\R^n$.
+This proves \mention{eq:unival-coarsening-root-cut-halves} over the interior.
+Over an open face of $D^n$, both sides sample the fixed coordinates in the ends of $A_1$ or in the slab of the cut (\use{con:flfam-closed-cube-extension}), and the comparison of the free coordinates is the one over the interior.
+
+Let $T_\pm$ be the subtree of $T$ with root $D_\pm$.
+By \mention{eq:unival-coarsening-root-cut-halves}, for every node $V$ of $T_\pm$ the map $\sigma_\pm$ restricts to a face-preserving stratified PL isomorphism
+\[
+  \widehat{A_{1,\pm}}\|_{\sigma_\pm^{-1}(V)}\xrightarrow{\;\cong\;}\widehat{A_1}\|_V.
+\]
+Hence $\sigma_\pm^{-1}(T_\pm)$ is a transverse binary slicing tree for $\widehat{A_{1,\pm}}$.
+Its leaves are vertex-free or intrinsic normal cones, because those of $T$ are (\use{lem:arrgen-continuation-invariance}).
+It has fewer internal nodes than $T$, because it omits the root.
+\end{proof}
+
+It remains to understand geometric atoms.
+A coarsening of a geometric atom is an identity extension of an atom, and the counit of \mention{thm:mola-atom-adjunction} at an identity extension is a localization at one generator.
+
+\begin{lemma}[Coarsenings of geometric atoms are identity-extended atoms]
+\label[{For a geometric $n$-atom $A'$ with unique $0$-stratum $\{o_A\}$ and a spatial coarsening $A'\to X'$, letting $c$ be the codimension of the stratum of $X'$ containing $o_A$ and $r=n-c$, there is a $c$-atom $U\in\Mol_c$ with $\mol(X')\simeq(\walkingid^r)^*U$.}]{lem:unival-atom-coarsening}
+Let $n\geq1$, let $A'\in\Past(\FlagR{n})$ be a geometric $n$-atom (\use{def:arrgen-geometric-atoms}) with unique $0$-stratum $\{o_A\}$, and let $A'\to X'$ be a spatial coarsening in $\Past(\FlagR{n})$.
+Let $\tau_o$ be the stratum of $X'$ containing $o_A$, let $c\in\{0,\dots,n\}$ be its codimension, and put $r:=n-c$.
+Then there exists a $c$-atom $U\in\Mol_c$ such that
+\[
+  \mol(X')\;\simeq\;(\walkingid^r)^*U.
+\]
+\end{lemma}
+\begin{proof}[label={prf:unival-atom-coarsening}, proves={lem:unival-atom-coarsening}, description={Shows by \mention{thm:arrgen-atom-incidence} and frontier dimension monotonicity that $\widehat{X'}\in\Norm_{n,0,0}^{\geq r}$ has $\tau_o$ as unique minimal interior stratum, then deflates $r$ times via \mention{lem:arrgen-minimum-deformation} and recognizes the base as a geometric $c$-atom.}]
+Because $A'$ is a geometric $n$-atom, its normal model $\widehat{A'}\in\Norm_{n,0,0}$ is an intrinsic normal cone on $D^n$ with unique spatial-interior $0$-stratum $\{o\}$, where $o:=\varrho^n(o_A)$ (\use{item:arrgen-atom-incidence-normal-atoms}, \use{thm:flfam-normal-model}).
+By the implication \mention[short]{item:arrgen-atom-incidence-cone}$\Rightarrow$\mention[short]{item:arrgen-atom-incidence-vertex} of \use{thm:arrgen-atom-incidence}, $o$ lies in the closure of every spatial-interior stratum of $\widehat{A'}$.
+Let $\widehat{\tau}_o=\varrho^n(\tau_o)$ be the spatial-interior stratum of $\widehat{X'}\in\Norm_{n,0,0}$ containing $o$, of dimension $r=n-c$.
+Because $\widehat{X'}$ coarsens $\widehat{A'}$, for every spatial-interior stratum $\tau$ of $\widehat{X'}$ we have $o\in\overline\tau$.
+By \use{item:conpl-strata-frontier-local-finiteness-dimension-inequality}, every spatial-interior stratum $\tau$ of $\widehat{X'}$ satisfies $\dim\tau\geq\dim\widehat{\tau}_o=r$, with strict inequality whenever $\tau\neq\widehat{\tau}_o$.
+Hence $\widehat{X'}\in\Norm_{n,0,0}^{\geq r}$ (\use{def:flfam-local-normal}), and $\widehat{\tau}_o$ is the unique spatial-interior stratum of $\widehat{X'}$ of dimension~$r$.
+
+We distinguish the two ranges of $c$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item \emph{Case $c=0$ ($r=n$).}
+  Here $\widehat{\tau}_o=\mathring D^n$ is the unique spatial-interior stratum of $\widehat{X'}$, so $X'=\GlobeR{0}{n}$ and $\mol(X')\simeq(\walkingid^n)^*c_0$ with the $0$-atom $U:=c_0\in\Mol_0$ (\use{prop:cdict-globes}).
+  \item \emph{Case $1\leq c\leq n$ ($0\leq r\leq n-1$).}
+  Applying \use{lem:arrgen-minimum-deformation}\mention[short]{item:arrgen-minimum-deformation-normality}--\mention[short]{item:arrgen-minimum-deformation-endpoints} $r$ times (zero times when $c=n$) connects $\widehat{X'}$ by $r$ paths in $\Norm_{n,0}^{\geq r}([-1,1])$ to $\operatorname{Infl}^r(E_c)=E_c\times[-1,1]_{\mathrm{st}}^r$ (\use{cor:arrgen-iterated-inflation}), where $E_c\in\Norm_{c,0,0}$ (with $E_c=\widehat{X'}$ when $c=n$).
+  Composing the $r$ face-preserving stratified PL isomorphisms supplied by external splitting (\use{item:flfam-external-splitting-normal-families}) produces a face-preserving stratified PL isomorphism $\Phi\colon\widehat{X'}\xrightarrow{\cong}E_c\times[-1,1]_{\mathrm{st}}^r$.
+  Every spatial-interior stratum of $E_c\times[-1,1]_{\mathrm{st}}^r$ has the form $\sigma\times(-1,1)^r$ of dimension $\dim\sigma+r$.
+  Because $\Phi$ preserves spatial-interior strata, dimensions, and closures, $\Phi(\widehat{\tau}_o)=\{o_E\}\times(-1,1)^r$ for a unique spatial-interior $0$-stratum $\{o_E\}$ of $E_c$.
+  For every spatial-interior stratum $\sigma$ of $E_c$, we have $\{o_E\}\times(-1,1)^r\subseteq\overline{\sigma\times(-1,1)^r}=\overline\sigma\times[-1,1]^r$, so $o_E\in\overline\sigma$.
+  By \use{thm:arrgen-atom-incidence} (on $D^c$ with trivial slicing tree) and \use{item:arrgen-atom-incidence-normal-atoms}, $\operatorname{int}(E_c)\in\Past(\FlagR{c})$ is a geometric $c$-atom.
+  It is connected in $\PastR{c}_0$ to the cone on its boundary (\use{thm:arrgen-free-generation}, \use{item:cmod-cone-geometric-coning-inverts-boundary-map}), so $U:=\mol(\operatorname{int}(E_c))\in\Mol_c$ is a $c$-atom (\use{item:exit-windows-geometric-atoms-escape-moduli-equivalence}).
+  Because $\varrho^n=\varrho^c\times\varrho^r$ (\use{not:flfam-compression}), the $r$ paths in $\Norm_{n,0}$ connect $X'$ to $\operatorname{int}(E_c)\times\R^r$ in $\PastR{n}_0$ (\use{cor:flfam-bisimplicial-model}), which gives $\mol(X')\simeq(\walkingid^r)^*U$ (\use{item:cdict-faces-units-units}). \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{lemma}[Collapsing the top cell of an identity-extended atom]
+\label[{For a $c$-atom $U$ and $r\geq1$, the counit $\At(\partial((\walkingid^r)^*U))\to(\walkingid^r)^*U$ exhibits $U$ as the localization of $\At(\partial((\walkingid^r)^*U))$ at its unique degree-$(c+r)$ generator.}]{lem:unival-iterated-boundary-loc}
+Let $c\geq0$, let $U\in\Mol_c$ be a $c$-atom (\use{def:mola-atoms}), let $r\geq1$, and put $n:=c+r$.
+Let $o\in\Gen_n(\At(\partial((\walkingid^r)^*U)))$ be the unique degree-$n$ generator (\use{def:mola-atoms}).
+The counit $\varepsilon_{(\walkingid^r)^*U}\colon\At(\partial((\walkingid^r)^*U))\to(\walkingid^r)^*U$ (\use{thm:mola-atom-adjunction}) exhibits the localization at $o$ (\use{def:unival-localization}):
+\[
+  \At\bigl(\partial((\walkingid^r)^*U)\bigr)[o^{-1}]\xrightarrow{\;\simeq\;} U \qquad\text{in }\Catn{n}.
+\]
+\end{lemma}
+\begin{proof}[label={prf:unival-iterated-boundary-loc}, proves={lem:unival-iterated-boundary-loc}, description={Writes the counit as the relative suspension of the counit at $(\walkingid^r)^*c_0$ (\mention{lem:unival-identity-atom-boundary}, \mention{lem:unival-relative-suspension}), where the top cell is the only positive-dimensional generator, so that \mention{lem:unival-localization-groupoid} applies.}]
+Let $b\colon\partial c_c\actto B$ be the profile with $U\simeq\At(B)$, and let $F_b=B\amalg_{\partial c_c}\Sigma^c(-)$ be its relative suspension for $p=0$ (\use{lem:unival-relative-suspension}).
+Put $V:=(\walkingid^r)^*U\in\Mol_n$ and $I:=(\walkingid^r)^*c_0\in\Mol_r$.
+The underlying category of $I$ is $c_0$, and $\partial I=(\partial c_r\actto\mathbb S^{r-1})$ (\use{item:unival-identity-atom-boundary-transport}, for the $0$-atom $c_0$).
+Write $o_I$ for the unique degree-$r$ generator of $\At(\partial I)=\mathbb S^{r-1}\amalg_{\partial c_r}c_r$.
+
+\emph{Step~1: $\varepsilon_V$ is the functor $F_b(\varepsilon_I)$, and $o$ is the image of $o_I$.}
+By \use{item:unival-relative-suspension-identity}, $V\simeq F_b(I)$ in $\Mol_n$.
+By \use{item:unival-identity-atom-boundary-transport}, the inclusion $\partial_{\mathrm{cat}}(V)\inertto V$ is $F_b(\mathbb S^{r-1}\to c_0)$ (\use{not:unival-categorical-boundary}).
+The functor $F_b(\partial c_r\actto\mathbb S^{r-1})$ is active (\use{item:unival-relative-suspension-molecule}), and its composite with this inclusion is the restriction of the mark of $V$ to $\partial c_n$.
+Hence $\partial V\simeq F_b(\partial I)$ in $\partial\Mol_n$, by uniqueness of active--inert factorizations (\use{item:cells-ofs-contractible-active-inert-factorizations}).
+Since $F_b$ carries the attachment of an $r$-cell to the attachment of an $n$-cell (\use{item:unival-suspension-transport-attachments}), we obtain $\At(\partial V)\simeq F_b(\At(\partial I))$.
+Under this equivalence $o$ is the image of $o_I$.
+Both $\varepsilon_V$ and $F_b(\varepsilon_I)$ are given by the inclusion of $\partial_{\mathrm{cat}}(V)$ and the mark of $V$, so they agree.
+
+\emph{Step~2: $\varepsilon_I$ induces an equivalence $\At(\partial I)[o_I^{-1}]\xrightarrow{\simeq}c_0$.}
+The space $\mathbb S^{r-1}$ has no positive-dimensional generators, so $o_I$ is the only positive-dimensional generator of the $r$-molecule $\At(\partial I)$.
+By \use{lem:unival-localization-groupoid}, $\At(\partial I)[o_I^{-1}]\simeq c_0$.
+Since $c_0$ is terminal (\use{item:cells-lower-objects-terminal}), $\varepsilon_I$ induces this equivalence.
+
+\emph{Step~3: $\varepsilon_V$ exhibits the localization at $o$.}
+The functor $F_b$ carries the collapse of $o_I$ to the collapse of $o$ (\use{item:unival-suspension-transport-collapses}).
+With Steps~1 and~2, this gives the equivalences
+\[
+  \At(\partial V)[o^{-1}]
+  \;\simeq\;
+  F_b\bigl(\At(\partial I)[o_I^{-1}]\bigr)
+  \xrightarrow{\;\simeq\;}
+  F_b(c_0)\simeq U,
+\]
+and their composite is induced by $\varepsilon_V$.
+\end{proof}
+
+\needspace{7\baselineskip}
+\begin{theorem}[Coarsening localization]
+\label[{For every $n\geq0$ and every spatial coarsening $A\to X$ in $\Past(\FlagR{n})$, the realization of the active morphism $\mol\Cyl(A\to X)$ exhibits the localization $\rho_n(A)[S(A,X)^{-1}]\xrightarrow{\simeq}\rho_n(X)$ in $\Catn{n}$.}]{thm:unival-coarsening-localization}
+Let $n\geq0$ and let $A\to X$ be a spatial coarsening in $\Past(\FlagR{n})$.
+The functor $\rho_n(\mol\Cyl(A\to X))\colon\rho_n(A)\to\rho_n(X)$ (\use{cor:unival-coarsening-pasting}) exhibits the localization at the erased strata (\use{def:unival-erased-strata}):
+\[
+  \rho_n(A)\bigl[S(A,X)^{-1}\bigr]\xrightarrow{\;\simeq\;}\rho_n(X) \qquad\text{in }\Catn{n}.
+\]
+\end{theorem}
+\begin{proof}[
+  label={prf:unival-coarsening-localization},
+  proves={thm:unival-coarsening-localization},
+  description={Inducts on $n$: diagrams without $0$-dimensional strata come from dimension $n-1$ (\mention{lem:unival-vertex-free-coarsening}), slicing trees reduce to geometric atoms (\mention{lem:unival-coarsening-root-cut}, \mention{lem:unival-coarsening-cut}), the faces of an atom localize its boundary (\mention{lem:unival-coarsening-faces}), and \mention{lem:unival-iterated-boundary-loc} treats its top generator.}
+]
+Put $H:=\Cyl(A\to X)$ and $f:=\rho_n(\mol H)\colon\rho_n(A)\to\rho_n(X)$.
+We induct on $n$.
+For $n=0$, $f$ is the identity of $c_0$ and $S(A,X)=\varnothing$.
+Let $n\geq1$, and assume the theorem in dimension $n-1$.
+
+\emph{Step~1: the theorem holds if $A$ has no $0$-dimensional stratum.}
+In this case $\widehat A\in\Norm_{n,0,0}^{\geq1}$ (\use{thm:flfam-normal-model}).
+By \use{lem:unival-vertex-free-coarsening}, $\mol H$ is the image under $\walkingid^*$ of the arrow of the coarsening $\partial_{n-1}^-A\to\partial_{n-1}^-X$, and the erased strata of $A\to X$ are those of this lower coarsening.
+On underlying categories, $\walkingid^*$ is the inclusion $\Catn{n-1}\hookrightarrow\Catn{n}$ (\use{item:mola-descent-identity-extension}).
+This inclusion preserves colimits, globes, and identity collapses (\use{lem:cells-lower-objects}\mention[short]{item:cells-lower-objects-dimensional-inclusion-preserves-limits-colimits}--\mention[short]{item:cells-lower-objects-dimensional-inclusion-preserves-globular-structure}), and hence localizations (\use{def:unival-localization}).
+The claim follows from the induction hypothesis.
+
+\emph{Step~2: we may assume that $\widehat A$ is an intrinsic normal cone.}
+Choose a complete transverse binary slicing tree $T$ for $\widehat A$ (\use{item:arrgen-complete-partitions-filtered-nonempty}), and induct on its number of internal nodes.
+If $T$ has no internal node, then $\widehat A$ is vertex-free or an intrinsic normal cone (\use{def:arrgen-complete-cuts}), and Step~1 treats the first case.
+If $T$ has a root separator, then \use{lem:unival-coarsening-root-cut} allows us to replace $A\to X$ by a spatial coarsening with a strong transverse cut of both diagrams whose half-space diagrams $A_\pm$ have complete transverse trees with fewer internal nodes.
+The theorem holds for $A_0\to X_0$ by Step~1 and \use{item:unival-coarsening-cut-pieces}, and for $A_\pm\to X_\pm$ by the induction on internal nodes.
+By \use{item:unival-coarsening-cut-strata}, the erased generators of $A_0$ map to erased generators of $A_-$ and $A_+$, and the erased generators of $A$ are the images of those of $A_-$ and $A_+$.
+Hence \use{lem:unival-localization-pushout} and \use{item:unival-coarsening-cut-pushout} show that $f$ induces the equivalence
+\[
+  \rho_n(A)\bigl[S(A,X)^{-1}\bigr]
+  \;\simeq\;
+  \rho_n(A_-)\bigl[S(A_-,X_-)^{-1}\bigr]
+  \mathop{\amalg}_{\rho_n(A_0)[S(A_0,X_0)^{-1}]}
+  \rho_n(A_+)\bigl[S(A_+,X_+)^{-1}\bigr]
+  \xrightarrow{\;\simeq\;}
+  \rho_n(X).
+\]
+
+\emph{Step~3: on the boundary of the atom, $f$ exhibits the localization at the erased strata.}
+Let $\widehat A$ be an intrinsic normal cone.
+Then $A$ is a geometric $n$-atom (\use{item:arrgen-atom-incidence-normal-atoms}), and $\mol A$ is an $n$-atom by \use{lem:unival-atom-coarsening} for the identity coarsening $A\to A$.
+Let $p$ and $q$ be the marks of $\mol A$ and $\mol X$.
+For $0\leq k\leq n$, let
+\[
+  f_k\colon P_k:=\Supp(p|_{\partial c_k})\longrightarrow Q_k:=\Supp(q|_{\partial c_k})
+\]
+be the functor induced by $f$, and for $k<n$ and $\epsilon\in\{-,+\}$ let $f_k^\epsilon\colon P_k^\epsilon\to Q_k^\epsilon$ be the functor induced by $f$ between the supports of $p\sigma_k^\epsilon$ and $q\sigma_k^\epsilon$ (\use{lem:cells-functorial-inert-images}).
+By \use{item:mola-support-gluing-spheres},
+\begin{equation}\label[{Boundary supports are glued from signed faces.}]{eq:unival-coarsening-boundary-pushout}
+  f_{k+1}\simeq f_k^-\mathop{\amalg}_{f_k}f_k^+
+  \qquad\text{in }\Fun([1],\Catn{n}),\quad 0\leq k<n.
+\end{equation}
+
+We show by induction on $k$ that $f_k$ exhibits the localization at the preimage of $\pi_0S(A,X)$ in $\pi_0\Gen_{>0}(P_k)$.
+For $k=0$, $P_0=Q_0=\varnothing$.
+For the step from $k$ to $k+1$, \use{lem:unival-coarsening-faces} and Step~1 show that $f_k^-$ and $f_k^+$ exhibit the localizations at the preimages of $\pi_0S(A,X)$ in $\pi_0\Gen_{>0}(P_k^\pm)$.
+The pushout $P_{k+1}=P_k^-\amalg_{P_k}P_k^+$ is the image of a pushout of computads (\use{lem:mola-support-gluing}), so every element of $\pi_0\Gen_{>0}(P_{k+1})$ comes from $P_k^-$ or $P_k^+$ (\use{lem:cpd-colimits}).
+Hence \mention{eq:unival-coarsening-boundary-pushout} and \use{lem:unival-localization-pushout} give the claim for $f_{k+1}$.
+
+\emph{Step~4: inverting the erased strata of codimension less than $n$ turns $\rho_n(A)$ into $\rho_n(\At(\partial\mol X))$.}
+Put $S_{<n}:=\coprod_{k=1}^{n-1}S_k(A,X)$.
+Since $\mol A$ is an atom, $\rho_n(A)\simeq P_n\amalg_{\partial c_n}c_n$ (\use{thm:mola-atom-adjunction}).
+The category $P_n$ is glued from faces of dimension less than $n$, so it has no generators of degree $n$, and for every $0\leq k<n$ the map $\Gen_k(P_n)\to\Gen_k(A)$ is an equivalence (\use{def:mola-atoms}).
+Hence the preimage of $\pi_0S(A,X)$ in $\pi_0\Gen_{>0}(P_n)$ is $\pi_0S_{<n}$.
+By Step~3 and \use{lem:unival-localization-pushout} with empty families on $\partial c_n$ and $c_n$, the functor
+\[
+  g:=f_n\amalg\id_{c_n}\colon
+  \rho_n(A)\longrightarrow
+  Q_n\mathop{\amalg}_{\partial c_n}c_n=\rho_n\bigl(\At(\partial\mol X)\bigr)
+\]
+exhibits the localization at $S_{<n}$.
+It is the realization of $\At(\partial\mol H)$, so naturality of the counit gives $f\simeq\rho_n(\varepsilon_{\mol X})\circ g$ (\use{thm:mola-atom-adjunction}).
+
+\emph{Step~5: $f$ exhibits the localization at $S(A,X)$.}
+Let $\{o\}$ be the unique $0$-dimensional stratum of $A$, let $c$ be the codimension of the stratum of $X$ containing $o$, and put $r:=n-c$.
+By \use{lem:unival-atom-coarsening}, $\mol X\simeq(\walkingid^r)^*U$ for a $c$-atom $U$.
+The stratum $\{o\}$ is the unique generator of $\rho_n(A)$ of degree $n$ (\use{cor:exit-strata-generators}), and $g$ sends it to the unique generator $o'$ of $\rho_n(\At(\partial\mol X))$ of degree $n$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item \emph{Case $r=0$.}
+  The stratum $\{o\}$ is not erased, so $S(A,X)=S_{<n}$.
+  Since $\mol X$ is an $n$-atom, $\varepsilon_{\mol X}$ is an equivalence (\use{thm:mola-atom-adjunction}), and Step~4 proves the theorem.
+  \item \emph{Case $r\geq1$.}
+  The stratum $\{o\}$ is erased, so $S(A,X)=S_{<n}\amalg\{o\}$.
+  By \use{lem:unival-iterated-boundary-loc}, $\rho_n(\varepsilon_{\mol X})$ exhibits the localization at $o'$.
+  By Step~4, the functor $g$ sends the generators in $S_{<n}$ to invertible cells.
+  Hence $f\simeq\rho_n(\varepsilon_{\mol X})\circ g$ exhibits the localization at $S(A,X)$ (\use{item:unival-localization-universal-composition}). \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{Convex polyhedral partitions}\label{sec:unival-convex}
+
+This section proves that every flag-transverse partition of $\R^n$ into convex polyhedra is flagged-stratified (\mention{thm:unival-convex-recognition}), and that a finite one with translation-invariant ends is a compact pasting diagram (\mention{cor:unival-convex-recognition-finite}).
+
+\begin{definition}[Convex polyhedral partitions]
+\label[{Defines a convex polyhedral partition $\mathcal K$ of $\R^n$ by Partition and Frontier, its associated partition $E(\mathcal K)=\{\relint(\tau):\tau\in\mathcal K\}$, flag-transversality $\last_{\dim\tau}|_{\operatorname{aff}(\tau)}\colon\operatorname{aff}(\tau)\xrightarrow{\cong}\R^{\dim\tau}$, and refinement of a partition $Y$ of $\R^n$.}]{def:unival-convex-partition}
+Let $n\geq1$.
+A \emph{convex polyhedral partition} of $\R^n$ is a locally finite collection $\mathcal K$ of nonempty closed convex polyhedra in $\R^n$ satisfying:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Partition.}]{item:unival-convex-partition-partition} \emph{Partition:} $\R^n=\bigsqcup_{\tau\in\mathcal K}\relint(\tau)$;
+  \item\label[{Frontier.}]{item:unival-convex-partition-frontier} \emph{Frontier:} for all $\tau,\sigma\in\mathcal K$, $\relint(\tau)\cap\sigma\neq\varnothing\implies\tau\subseteq\sigma$.
+\end{enumerate}
+Its \emph{associated partition} of $\R^n$ is $E(\mathcal K):=\{\relint(\tau):\tau\in\mathcal K\}$.
+We say that $\mathcal K$ is \emph{flag-transverse} if for every $\tau\in\mathcal K$ of dimension $d$, the restriction $\last_d|_{\operatorname{aff}(\tau)}\colon\operatorname{aff}(\tau)\to\R^d$ is an affine isomorphism.
+For a partition $Y$ of $\R^n$, we say that $\mathcal K$ \emph{refines} $Y$ if for every $\tau\in\mathcal K$, $\relint(\tau)$ is contained in a single stratum of $Y$.
+\end{definition}
+
+\needspace{6\baselineskip}
+\begin{theorem}[Convex-polyhedral recognition]
+\label[{For every flag-transverse convex polyhedral partition $\mathcal K$ of $\R^n$, the associated partition $E(\mathcal K)$ is a flagged-stratified partition of $\FlagR{n}$.}]{thm:unival-convex-recognition}
+Let $n\geq1$, and let $\mathcal K$ be a flag-transverse convex polyhedral partition of $\R^n$ (\use{def:unival-convex-partition}).
+Then $E(\mathcal K)$ is a flagged-stratified partition of $\FlagR{n}$ (\use{def:flfam-flagged-families}).
+\end{theorem}
+\begin{proof}[label={prf:unival-convex-recognition}, proves={thm:unival-convex-recognition}, description={Constructs a compatible locally finite triangulation and builds row charts by descending induction on $d=\dim\tau$ using \mention{lem:toolbox-cone-section}, \mention{lem:sp-cone-shrinking}~\mention[short]{item:sp-cone-shrinking-labelled}--\mention[short]{item:sp-cone-shrinking-labels}, \mention{lem:pl-toolbox-component-recognition}, and \mention{prop:flfam-flagged-criteria}.}]
+Triangulating the skeleta of the integer cubical grid $\Z^n$ so that each unit cube $C=z+[0,1]^n$ ($z\in\Z^n$) is subdivided compatibly with $\{\tau\cap C:\tau\in\mathcal K\}$ by relative subdivision (\use{src:conpl-pl-foundations}, \use{src:lf-pl-structures}) gives a locally finite triangulation compatible with $E(\mathcal K)$, whose label loci $\relint(\tau)$ are convex, hence connected.
+
+We construct a row chart of spatial dimension $d=\dim\tau$ (\use{def:flfam-row-chart}) at every $x\in\relint(\tau)$ by descending induction on $d\in\{n,\dots,0\}$.
+If $d=n$, then $\relint(\tau)$ is open in $\R^n$ and $\id\colon\relint(\tau)\times\Cone(\varnothing)\to E(\mathcal K)|_{\relint(\tau)}$ is a row chart.
+For $d<n$, put $V_\tau:=\operatorname{dir}(\tau)$ and $N:=\ker(\last_d)=\R^{n-d}\times\{0\}^d$.
+By flag-transversality (\use{def:unival-convex-partition}), $\R^n=V_\tau\oplus N$, and $\Phi_0(z,w):=(\last_d|_{\operatorname{aff}(\tau)})^{-1}(z)+w$ satisfies $\last_d\circ\Phi_0=\pr_{\R^d}$ and $\Phi_0(\last_d x,0)=x$.
+By local finiteness and \use{item:unival-convex-partition-frontier}, a small ball $B_\varepsilon(x)$ meets only finitely many $\sigma\in\mathcal K$, all containing $\tau$.
+For each $\sigma\supseteq\tau$, $V_\tau$ lies in the lineality space of the tangent cone $C_\sigma:=\R_{\geq0}(\sigma-x)$, so $C_\sigma=V_\tau\oplus K_\sigma$ with $K_\sigma:=C_\sigma\cap N$ and $(\relint(\sigma)-x)\cap B_\varepsilon(0)=(V_\tau\oplus\relint(K_\sigma))\cap B_\varepsilon(0)$ after shrinking $\varepsilon$.
+Thus $N=\bigsqcup_{\sigma\supseteq\tau}\relint(K_\sigma)$ with $K_\tau=\{0\}$ and $\dim\sigma>d$ for all $\sigma\supsetneq\tau$.
+
+Describe every $K_\sigma$ by finitely many homogeneous linear equations and weak inequalities on $N$.
+The kernels of the nonzero linear forms that occur are a finite central arrangement of hyperplanes, whose closed cones form a finite fan in $N$ (\use{def:conpl-finite-fan}).
+Each $\relint(K_\sigma)$ is a union of relative interiors of cones of this fan.
+Let $w\in N\setminus\{0\}$, and let $t>0$ be small.
+The affine isomorphism $(z,u)\mapsto\Phi_0(\last_d x+z,tu)$ identifies the partition of $\R^d\times N$ into the sets $\R^d\times\relint(K_\sigma)$ near $(0,w)$ with $E(\mathcal K)$ near $\Phi_0(\last_d x,tw)$.
+This point lies in $\relint(\sigma)$ for some $\sigma\supsetneq\tau$, so the induction hypothesis gives a labelled basic chart of $\R^d\times N$ at $(0,w)$ (\use{def:conpl-local-component-chart}).
+Applying \use{lem:toolbox-cone-section} with the radial function $w\mapsto\norm{w}_1$ produces a compact $L\in\PLStrat$ and a PL isomorphism $h\colon\Cone(L)\xrightarrow{\cong}N$.
+Let $V\subseteq\R^d$ be a small open box around $\last_d x$, let $\eta>0$ be small, and let $O\subseteq\R^n$ be the image of the map
+\[
+  \varphi:=\Phi_0\circ\bigl(\id_V\times(h\circ\operatorname{sh}_\eta)\bigr)\colon V\times\Cone(L)\xrightarrow{\;\cong\;}E(\mathcal K)|_O.
+\]
+By \use{lem:sp-cone-shrinking}\mention[short]{item:sp-cone-shrinking-labelled}--\mention[short]{item:sp-cone-shrinking-labels}, $\varphi$ is a row chart satisfying $\last_d\circ\varphi=\pr_V$ and $\varphi(V\times\{0\})=\relint(\tau)\cap O$.
+
+By \use{lem:pl-toolbox-component-recognition}, \use{prop:flfam-flagged-criteria}, and \use{cor:flfam-naive-families-agree}, $E(\mathcal K)$ is flagged-stratified.
+\end{proof}
+
+\begin{corollary}[Finite convex partitions are compact pasting diagrams]
+\label[{If $\mathcal K$ is a finite flag-transverse convex polyhedral partition of $\R^n$ whose associated partition $E(\mathcal K)$ has translation-invariant ends, then $E(\mathcal K)\in\Past(\FlagR{n})$ with contractible strata and finite discrete generator spaces $\Gen_k(\mol E(\mathcal K))$.}]{cor:unival-convex-recognition-finite}
+Let $n\geq1$, and let $\mathcal K$ be a finite flag-transverse convex polyhedral partition of $\R^n$ (\use{def:unival-convex-partition}).
+Suppose there exists $R>0$ such that, for every $1\leq i\leq n$ and every $\epsilon\in\{-,+\}$, $E(\mathcal K)$ is translation-invariant in $x_i$ on $\{\epsilon x_i>R\}$.
+Then $E(\mathcal K)\in\Past(\FlagR{n})$, every stratum of $E(\mathcal K)$ is contractible, and for every $0\leq k\leq n$, $\Gen_k(\mol E(\mathcal K))$ is finite discrete.
+\end{corollary}
+\begin{proof}[label={prf:unival-convex-recognition-finite}, proves={cor:unival-convex-recognition-finite}, description={Combines \mention{thm:unival-convex-recognition} with end invariance (\mention{def:flfam-pasting-families}), contractibility of convex strata, and \mention{cor:exit-strata-generators}.}]
+By \use{thm:unival-convex-recognition} and the end-invariance hypothesis, $E(\mathcal K)\in\Past(\FlagR{n})$ (\use{def:flfam-pasting-families}).
+Because $\mathcal K$ is finite and every stratum $\relint(\tau)$ is convex, hence contractible, \use{cor:exit-strata-generators} implies that $\Gen_k(\mol E(\mathcal K))$ is finite discrete for every $0\leq k\leq n$.
+\end{proof}
+
+\section{Convex refinement}\label{sec:unival-convex-refinement}
+
+This section proves that every compact pasting diagram is connected by a path to a spatial coarsening of a finite flag-transverse convex polyhedral partition (\mention{thm:unival-convex-refinement}).
+We first straighten the ends of the diagram (\mention{prop:unival-globular-normal-equivalence}) and subdivide it into convex polyhedra (\mention{lem:unival-convex-subdivision}).
+A small generic shear makes these polyhedra flag-transverse (\mention{lem:unival-generic-lower-shear}) and moves the diagram along a compact pasting family (\mention{lem:unival-clamped-shear}).
+Convex recognition then shows that the sheared subdivision is a compact pasting diagram (\mention{cor:unival-convex-recognition-finite}).
+Since spatial coarsenings are localizations, the Localization Formula holds for all molecules (\mention{cor:unival-localization-formula-all}).
+
+\begin{definition}[Globularly collared partitions]
+\label[{A partition $Y$ of $\R^n$ is globularly collared beyond $R>0$ if, for all $1\leq j\leq n$ and $\epsilon\in\{-,+\}$, every two points of $\{\epsilon x_j>R\}$ whose difference lies in $\operatorname{span}(e_j,\ldots,e_n)$ belong to the same member of $Y$.}]{def:unival-globularly-collared}
+Let $n\geq1$ and $R>0$.
+A partition $Y$ of $\R^n$ into connected sets is \emph{globularly collared} beyond $R$ if, for all $1\leq j\leq n$ and $\epsilon\in\{-,+\}$, every two points $x,x'\in\{\epsilon x_j>R\}$ with $x'-x\in\operatorname{span}(e_j,\ldots,e_n)$ lie in the same member of $Y$.
+\end{definition}
+
+In the end $\{\epsilon x_j>R\}$, such a partition depends only on the coordinates $x_1,\ldots,x_{j-1}$.
+In particular, if a compact pasting diagram is globularly collared beyond $R$, then $R$ is an end radius of it.
+
+\begin{definition}[Globular normal families]
+\label[{A boundary profile $B$ in dimension $m$ is globular if $B_{\{j\}}^\epsilon=Z_j^\epsilon\times[-1,1]_{\mathrm{st}}^{m-j}$ with $Z_j^\epsilon\in\Norm_{j-1,0}(P)$ for all $(j,\epsilon)$, and a normal family is globular if its boundary is; they form $\ProfOp_{m,0}^{\mathrm{glob}}\subseteq\ProfOp_{m,0}$ and $\Norm_{m,0}^{\mathrm{glob}}\subseteq\Norm_{m,0}$.}]{def:unival-globular-normal-families}
+Let $m\geq0$, and let $P$ be a parameter polytope.
+A boundary profile $B\in\ProfOp_{m,0}(P)$ (\use{def:flfam-boundary-diagrams}) is \emph{globular} if, for all $1\leq j\leq m$ and $\epsilon\in\{-,+\}$, there exists $Z_j^\epsilon\in\Norm_{j-1,0}(P)$ (\use{def:flfam-local-normal}) with
+\[
+  B_{\{j\}}^\epsilon=Z_j^\epsilon\times[-1,1]_{\mathrm{st}}^{m-j}.
+\]
+A normal family $F\in\Norm_{m,0}(P)$ is \emph{globular} if $\partial F$ is globular.
+For $P=\Delta^p$ with $p\geq0$, the globular boundary profiles and the globular normal families are the $p$-simplices of
+\[
+  \ProfOp_{m,0}^{\mathrm{glob}}\subseteq\ProfOp_{m,0},
+  \qquad
+  \Norm_{m,0}^{\mathrm{glob}}\subseteq\Norm_{m,0}.
+\]
+\end{definition}
+
+These are simplicial subsets, because base change commutes with collar profiles and with products (\mention{item:flfam-base-change-normal-families-collar-profiles}, \mention{item:flfam-component-pullbacks-products}).
+
+\needspace{7\baselineskip}
+\begin{proposition}[Globular collars are homotopically free]
+\label[{For every $m\geq0$, the inclusions $\ProfOp_{m,0}^{\mathrm{glob}}\hookrightarrow\ProfOp_{m,0}$ and $\Norm_{m,0}^{\mathrm{glob}}\hookrightarrow\Norm_{m,0}$ are weak equivalences of Kan complexes.}]{prop:unival-globular-normal-equivalence}
+For every $m\geq0$, the inclusions (\use{def:unival-globular-normal-families})
+\[
+  \ProfOp_{m,0}^{\mathrm{glob}}\hookrightarrow\ProfOp_{m,0},
+  \qquad
+  \Norm_{m,0}^{\mathrm{glob}}\hookrightarrow\Norm_{m,0}
+\]
+are weak equivalences of Kan complexes.
+\end{proposition}
+\begin{proof}[
+  label={prf:unival-globular-normal-equivalence},
+  proves={prop:unival-globular-normal-equivalence},
+  description={Inducts on $m$: a boundary profile consists of its two last facets and a point of a limit $\operatorname{Rem}_m$ over $\mathcal F_{m-1}$, slab insertion $\ProfOp_{m-1,0}\to\operatorname{Rem}_m$ is an objectwise equivalence of matching-fibrant diagrams (\mention{thm:arrgen-normal-inflation}, \mention{thm:flfam-inverse-limits}), and the globular profiles form the pullback with $\operatorname{Rem}_m$ replaced by $\ProfOp_{m-1,0}^{\mathrm{glob}}$.}
+]
+The simplicial sets $\ProfOp_{m,0}$ and $\Norm_{m,0}$ are Kan complexes, and $\partial\colon\Norm_{m,0}\to\ProfOp_{m,0}$ is a Kan fibration (\use{item:flfam-normal-boundary-kan-map-fibration}).
+We induct on $m$.
+For $m=0$, both inclusions are the identity of a point.
+Let $m\geq1$, and assume the claim for $m-1$.
+
+\emph{Step~1: slab insertion $i\colon\ProfOp_{m-1,0}\to\operatorname{Rem}_m$ is a weak equivalence.}
+Let $(K,\eta)\in\mathcal F_{m-1}$ (\use{not:flfam-signed-index-sets}).
+Its face threshold $r_K=m-\min K+1-\abs{K}$ in ambient dimension $m$ is at least $1$, and its face threshold in ambient dimension $m-1$ is $r_K-1$ (\use{not:flfam-face-threshold}).
+Put
+\[
+  \operatorname{Rem}_m:=\lim_{(K,\eta)\in\mathcal F_{m-1}}\Norm_{m-\abs{K},0}^{\geq r_K},
+  \qquad
+  \ProfOp_{m-1,0}=\lim_{(K,\eta)\in\mathcal F_{m-1}}\Norm_{m-1-\abs{K},0}^{\geq r_K-1}.
+\]
+Restriction to the negative and positive facets in the last coordinate defines maps $\ev_-,\ev_+\colon\operatorname{Rem}_m\to\ProfOp_{m-1,0}$.
+Slab insertion $E\mapsto E\times[-1,1]_{\mathrm{st}}$ defines a map $i\colon\ProfOp_{m-1,0}\to\operatorname{Rem}_m$ such that $(\ev_-,\ev_+)\circ i$ is the diagonal $\Delta$ (\use{item:arrgen-normal-transport-slabs-product}).
+
+On every object of $\mathcal F_{m-1}$, slab insertion is a homotopy equivalence (\use{thm:arrgen-normal-inflation}).
+By \use{item:flfam-inverse-limits-objectwise-equivalences-induce-equivalences}, it remains to check that both diagrams satisfy the matching-fibration hypothesis of \use{thm:flfam-inverse-limits}.
+For the second diagram, this is \use{item:flfam-normal-boundary-kan-matching-fibrations-diagram}.
+For the first diagram, let $(K,\eta)\in\mathcal F_{m-1}$, put $a:=m-\abs{K}$, and let $\mathcal F_a'\subseteq\mathcal F_a$ be the set of all $(J,\epsilon)$ with $J\neq\{a\}$.
+A compatible family over $\mathcal F_a'$ is determined by its components with $a\notin J$, because the component at $J\cup\{a\}$ is a facet of the component at $J$.
+Hence the matching map at $(K,\eta)$ is the composite
+\[
+  \Norm_{a,0}^{\geq r_K}
+  \xrightarrow{\;\partial\;}
+  \ProfOp_{a,0}^{\geq r_K}
+  \longrightarrow
+  \lim_{(J,\epsilon)\in\mathcal F_a'}\Norm_{a-\abs{J},0}^{\geq(r_K)_J}.
+\]
+The first map is a Kan fibration (\use{item:flfam-normal-boundary-kan-map-fibration}).
+The second is a Kan fibration because $\mathcal F_a'$ is upward closed (\use{item:flfam-inverse-limits-restriction-closed-subcategories-fibration}).
+
+\emph{Step~2: boundary profiles and globular boundary profiles are pullbacks.}
+A boundary profile $B\in\ProfOp_{m,0}$ consists of its last facets $B_{\{m\}}^\pm\in\Norm_{m-1,0}$ and of the family $B':=(B_K^\eta)_{(K,\eta)\in\mathcal F_{m-1}}\in\operatorname{Rem}_m$, subject to $\partial B_{\{m\}}^\pm=\ev_\pm(B')$.
+Its remaining components, at $(K\cup\{m\},\eta\sqcup\pm)$, are faces of both.
+This gives the first of the pullbacks
+\begin{equation}\label[{Boundary profiles and globular boundary profiles as strict pullbacks.}]{eq:unival-globular-profile-pullbacks}
+  \begin{aligned}
+    \ProfOp_{m,0}
+    &\cong(\Norm_{m-1,0})^2\mathop{\times}_{(\ProfOp_{m-1,0})^2}\operatorname{Rem}_m,\\
+    \ProfOp_{m,0}^{\mathrm{glob}}
+    &\cong(\Norm_{m-1,0}^{\mathrm{glob}})^2\mathop{\times}_{(\ProfOp_{m-1,0}^{\mathrm{glob}})^2}\ProfOp_{m-1,0}^{\mathrm{glob}},
+  \end{aligned}
+\end{equation}
+formed along $\partial\times\partial$ and along $(\ev_-,\ev_+)$ and $\Delta$, respectively.
+For the second, we show that $B$ is globular if and only if $B_{\{m\}}^-$ and $B_{\{m\}}^+$ are globular and $B'$ lies in the image of~$i$.
+
+Let $B$ be globular with factors $Z_j^\epsilon$.
+Let $(K,\eta)\in\mathcal F_{m-1}$, put $j:=\min K$, and let $\epsilon$ be the value of $\eta$ at $j$.
+Since $B_K^\eta$ is a face of $B_{\{j\}}^\epsilon$, we have $B_K^\eta=Z_j^\epsilon\times[-1,1]_{\mathrm{st}}^{r_K}$ with $r_K\geq1$ (\use{item:arrgen-normal-transport-slabs-product}).
+Hence $B'=i(\ev_-(B'))$.
+For $j<m$, the facet of $B_{\{m\}}^\pm$ at $(\{j\},\epsilon)$ is the last facet $Z_j^\epsilon\times[-1,1]_{\mathrm{st}}^{m-1-j}$ of $B_{\{j\}}^\epsilon$, so $B_{\{m\}}^\pm$ is globular.
+Conversely, if $B'=i(C)$ and $B_{\{m\}}^\pm$ are globular, then $C=\partial B_{\{m\}}^-$ is globular and $B_{\{j\}}^\epsilon=C_{\{j\}}^\epsilon\times[-1,1]_{\mathrm{st}}$ for $j<m$, so $B$ is globular.
+
+\emph{Step~3: the inclusions in dimension $m$ are weak equivalences of Kan complexes.}
+By definition, $\Norm_{m,0}^{\mathrm{glob}}$ is the preimage of $\ProfOp_{m,0}^{\mathrm{glob}}$ under $\partial$, and likewise in dimension $m-1$.
+Pullbacks of Kan fibrations are Kan fibrations, and their pullback squares are homotopy cartesian (\use{src:flfam-kan-pullbacks}).
+Hence both pullbacks in \mention{eq:unival-globular-profile-pullbacks} are homotopy pullbacks.
+The inclusions in dimension $m-1$ and the composite $\ProfOp_{m-1,0}^{\mathrm{glob}}\hookrightarrow\ProfOp_{m-1,0}\xrightarrow{i}\operatorname{Rem}_m$ map the second pullback to the first.
+They are weak equivalences by the induction hypothesis and Step~1, so $\ProfOp_{m,0}^{\mathrm{glob}}\hookrightarrow\ProfOp_{m,0}$ is a weak equivalence.
+Pulling back along the Kan fibration $\partial$ shows that $\Norm_{m,0}^{\mathrm{glob}}\hookrightarrow\Norm_{m,0}$ is a weak equivalence.
+The projections $\ProfOp_{m,0}^{\mathrm{glob}}\to\ProfOp_{m-1,0}^{\mathrm{glob}}$ and $\partial\colon\Norm_{m,0}^{\mathrm{glob}}\to\ProfOp_{m,0}^{\mathrm{glob}}$ are Kan fibrations, so both sources are Kan complexes.
+\end{proof}
+
+\begin{lemma}[Globular normal families give globularly collared diagrams]
+\label[{For every globular normal family $F\in\Norm_{n,0,0}^{\mathrm{glob}}$ and every end radius $R$ of $\operatorname{int}F$, the compact pasting diagram $\operatorname{int}F$ is globularly collared beyond $R$.}]{lem:unival-globular-normal-collars}
+Let $n\geq1$, let $F\in\Norm_{n,0,0}^{\mathrm{glob}}$ (\use{def:unival-globular-normal-families}), and let $R$ be an end radius of $Y:=\operatorname{int}F\in\Past(\FlagR{n})$ (\use{thm:flfam-normal-model}).
+Then $Y$ is globularly collared beyond $R$ (\use{def:unival-globularly-collared}).
+\end{lemma}
+\begin{proof}[
+  label={prf:unival-globular-normal-collars},
+  proves={lem:unival-globular-normal-collars},
+  description={Identifies the end restriction of $\operatorname{int}F$ at $(j,\epsilon)$ with $\operatorname{int}(Z_j^\epsilon)\times\R^{n-j}$ and samples it by end invariance.}
+]
+Let $1\leq j\leq n$ and $\epsilon\in\{-,+\}$, and let $x,x'\in\{\epsilon x_j>R\}$ satisfy $x'-x\in\operatorname{span}(e_j,\ldots,e_n)$.
+By \use{item:flfam-normal-model-collar-profiles-end-restrictions} and \use{prop:flfam-normal-model-products}, the end restriction of $Y$ is
+\[
+  Y_{\{j\}}^\epsilon
+  =\operatorname{int}\bigl(F_{\{j\}}^\epsilon\bigr)
+  =\operatorname{int}(Z_j^\epsilon)\times\R^{n-j}.
+\]
+The points $p_{\{j\}}(x)$ and $p_{\{j\}}(x')$ of $\R^{n-1}$ have the same first $j-1$ coordinates (\use{item:flfam-signed-index-sets-deletion}), so they lie in the same member of $Y_{\{j\}}^\epsilon$.
+By \use{def:flfam-end-restrictions} and \use{lem:flfam-end-invariance}, $x$ and $x'$ lie in the same stratum of~$Y$.
+\end{proof}
+
+A globularly collared diagram has a convex subdivision that is again globularly collared.
+
+\needspace{6\baselineskip}
+\begin{lemma}[Convex subdivision]
+\label[{Every compact pasting diagram $Y$ that is globularly collared beyond $R$ is refined by a finite convex polyhedral partition $\mathcal C$ of $\R^n$ such that $E(\mathcal C)$ is globularly collared beyond $R+1$.}]{lem:unival-convex-subdivision}
+Let $n\geq1$, and let $Y\in\Past(\FlagR{n})$ be globularly collared beyond $R$ (\use{def:unival-globularly-collared}).
+Then there exists a finite convex polyhedral partition $\mathcal C$ of $\R^n$ that refines $Y$ (\use{def:unival-convex-partition}) such that $E(\mathcal C)$ is globularly collared beyond $R+1$.
+\end{lemma}
+\begin{proof}[
+  label={prf:unival-convex-subdivision},
+  proves={lem:unival-convex-subdivision},
+  description={Triangulates the cubes $[-R-1,R+1]^m$ for $m=0,\ldots,n$ compatibly with $Y$ and with the lower-dimensional triangulations, and adds the unbounded polyhedra $\{x_{<j}\in\sigma,\ \epsilon x_j\geq R+1\}$ for the simplices $\sigma$ of the triangulation of $[-R-1,R+1]^{j-1}$.}
+]
+Put $R_0:=R+1$ and $Q_m:=[-R_0,R_0]^m$, and write $x_{<j}:=(x_1,\ldots,x_{j-1})$ for $x\in\R^n$.
+
+\emph{Step~1: compatible triangulations of cubes.}
+The partition $Y$ admits a compatible triangulation (\use{def:flfam-flagged-families}).
+By \use{src:conpl-pl-foundations}, we may choose, recursively for $m=0,\ldots,n$, finite linear triangulations $\mathcal T_m$ of $Q_m$ such that:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item\label[{Compatibility with lower cubes.}]{item:unival-convex-subdivision-cubes} for all $1\leq j\leq m$, $\epsilon\in\{-,+\}$, and $\sigma\in\mathcal T_{j-1}$, the polytope $\sigma\times\{\epsilon R_0\}\times Q_{m-j}$ is a union of simplices of $\mathcal T_m$;
+  \item\label[{Compatibility with the diagram.}]{item:unival-convex-subdivision-diagram} if $m<n$, then for all $\sigma\in\mathcal T_m$ and $\epsilon\in\{-,+\}$, the set $\relint(\sigma)\times\{\epsilon R_0\}\times\{0\}^{n-m-1}$ lies in a single stratum of $Y$, and if $m=n$, then for every $\sigma\in\mathcal T_n$, $\relint(\sigma)$ lies in a single stratum of $Y$.
+\end{enumerate}
+
+\emph{Step~2: the collection $\mathcal C$ is a finite convex polyhedral partition.}
+For $1\leq j\leq n$, $\epsilon\in\{-,+\}$, and $\sigma\in\mathcal T_{j-1}$, let
+\[
+  C_j^\epsilon(\sigma):=\{x\in\R^n:x_{<j}\in\sigma,\ \epsilon x_j\geq R_0\},
+\]
+and let $\mathcal C$ consist of the simplices of $\mathcal T_n$ and of all polyhedra $C_j^\epsilon(\sigma)$.
+The relative interior of $C_j^\epsilon(\sigma)$ is given by $x_{<j}\in\relint(\sigma)$ and $\epsilon x_j>R_0$.
+Hence a point $x\in\R^n\setminus Q_n$ lies in $\relint(C_j^\epsilon(\sigma))$ exactly when $j$ is the least index with $\abs{x_j}>R_0$, $\epsilon$ is the sign of $x_j$, and $x_{<j}\in\relint(\sigma)$.
+Every point of $Q_n$ lies in the relative interior of exactly one simplex of $\mathcal T_n$ and of no $C_j^\epsilon(\sigma)$.
+This proves \mention{item:unival-convex-partition-partition}.
+
+For \mention{item:unival-convex-partition-frontier}, let $\tau,\tau'\in\mathcal C$ and $x\in\relint(\tau)\cap\tau'$.
+We show that $\tau\subseteq\tau'$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item If $\tau,\tau'\in\mathcal T_n$, this holds because $\mathcal T_n$ is a triangulation.
+  \item If $\tau\in\mathcal T_n$ and $\tau'=C_j^\epsilon(\sigma)$, then $\tau'\cap Q_n=\sigma\times\{\epsilon R_0\}\times Q_{n-j}$ is a union of simplices of $\mathcal T_n$ by~\mention[short]{item:unival-convex-subdivision-cubes}, and therefore contains $\tau$.
+  \item If $\tau=C_i^\eta(\rho)$, then $x\notin Q_n$, so $\tau'=C_j^\epsilon(\sigma)$.
+  Since $x_{<j}\in Q_{j-1}$, we have $j\leq i$.
+  If $j=i$, then $\epsilon=\eta$ and $\relint(\rho)$ meets $\sigma$, so $\rho\subseteq\sigma$ and $\tau\subseteq\tau'$.
+  If $j<i$, then $\abs{x_j}\leq R_0$, so $x_{<i}$ lies in $\sigma\times\{\epsilon R_0\}\times Q_{i-1-j}$.
+  By~\mention[short]{item:unival-convex-subdivision-cubes}, this polytope is a union of simplices of $\mathcal T_{i-1}$ and contains $\rho$, so $\tau\subseteq\tau'$.
+\end{enumerate}
+
+\emph{Step~3: $\mathcal C$ refines $Y$, and $E(\mathcal C)$ is globularly collared beyond $R_0$.}
+For a simplex of $\mathcal T_n$, the first claim is \mention[short]{item:unival-convex-subdivision-diagram}.
+Every $x\in\relint(C_j^\epsilon(\sigma))$ lies in the same stratum of $Y$ as $(x_{<j},\epsilon R_0,0,\ldots,0)$, because $Y$ is globularly collared beyond $R<R_0$.
+By \mention[short]{item:unival-convex-subdivision-diagram}, this stratum does not depend on~$x$.
+
+Let $x,x'\in\{\epsilon x_j>R_0\}$ with $x'-x\in\operatorname{span}(e_j,\ldots,e_n)$, and let $i$ be the least index with $\abs{x_i}>R_0$.
+Then $i\leq j$ and $x_{<j}=x'_{<j}$.
+Hence $i$ is also the least index with $\abs{x'_i}>R_0$, the signs of $x_i$ and $x'_i$ agree, and $x_{<i}=x'_{<i}$.
+By Step~2, $x$ and $x'$ lie in the same member of $E(\mathcal C)$.
+\end{proof}
+
+The polyhedra of this subdivision need not be flag-transverse.
+We tilt them by a unit lower-triangular matrix close to the identity.
+To stay among compact pasting families, we clamp the linear path from the identity to this matrix.
+The proof bounds the slopes of row charts as in \mention{chap:ggray}, and the results that we use from there do not depend on the present chapter.
+
+\begin{notation}[Clamped shears]
+\label[{For $G$ in the group $U_n^-$ of unit lower-triangular matrices, fixes the sup-norm operator norm $\nu(G)$ of $G-\id$ and the clamped shear $H(x,t)=(x+(G-\id)\clamp_{tR}(x),t)$ of radius $R$ on $\R^n\times[0,1]$.}]{not:unival-clamped-shears}
+Let $n\geq1$, let $U_n^-\subseteq\mathrm{GL}_n(\R)$ be the group of unit lower-triangular matrices, and let $G\in U_n^-$.
+Write $\nu(G):=\max_{1\leq p\leq n}\sum_{q<p}\abs{G_{p,q}}$ for the operator norm of $G-\id$ with respect to the sup norm.
+For $s\geq0$, let $\clamp_s\colon\R^n\to\R^n$ be the map with coordinates $\clamp_s(x)_i=\max\{-s,\min\{s,x_i\}\}$.
+For $R>0$, the \emph{clamped shear} of $G$ with radius $R$ is the map
+\[
+  H\colon\R^n\times[0,1]\longrightarrow\R^n\times[0,1],
+  \qquad
+  H(x,t)=\bigl(x+(G-\id)\clamp_{tR}(x),\,t\bigr).
+\]
+Write $H_t\colon\R^n\to\R^n$ for its restriction to $\R^n\times\{t\}$.
+\end{notation}
+
+\begin{lemma}[Clamped shears preserve globular collars]
+\label[{For $Y$ globularly collared beyond $R$ and $G\in U_n^-$ with clamped shear $H$ of radius $R$, $H$ is a PL homeomorphism over $[0,1]$ with $H_0=\id$ and $(H_1)_*Y=G_*Y$, and every $(H_t)_*Y$ is globularly collared beyond $(1+\nu(G))R$.}]{lem:unival-lower-shear-collars}
+Let $n\geq1$, let $Y$ be a partition of $\R^n$ that is globularly collared beyond $R$ (\use{def:unival-globularly-collared}), and let $H$ be the clamped shear of $G\in U_n^-$ with radius $R$ (\use{not:unival-clamped-shears}).
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Clamped shears are PL homeomorphisms.}]{item:unival-lower-shear-collars-homeomorphism} $H$ is a PL homeomorphism over $[0,1]$, and $H_0=\id_{\R^n}$.
+  \item\label[{The endpoint is the linear shear.}]{item:unival-lower-shear-collars-endpoint} $(H_1)_*Y=G_*Y$.
+  \item\label[{The collars persist.}]{item:unival-lower-shear-collars-radius} For every $t\in[0,1]$, $(H_t)_*Y$ is globularly collared beyond $(1+\nu(G))R$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[
+  label={prf:unival-lower-shear-collars},
+  proves={lem:unival-lower-shear-collars},
+  description={Solves the triangular system $y_i=x_i+\sum_{q<i}G_{i,q}\clamp_{tR}(x_q)$ coordinate by coordinate, and compares points whose first coordinates agree by the collars of $Y$.}
+]
+The map $H_t$ is given by the triangular system
+\begin{equation}\label[{The triangular system of a clamped shear.}]{eq:unival-clamped-shear-system}
+  H_t(x)_i=x_i+\sum_{q<i}G_{i,q}\clamp_{tR}(x)_q
+  \qquad(1\leq i\leq n).
+\end{equation}
+
+\emph{Assertion~\mention[short]{item:unival-lower-shear-collars-homeomorphism}.}
+The map $(x,t)\mapsto\clamp_{tR}(x)$ is PL (\use{src:conpl-finite-pl-calculus}).
+Solving \mention{eq:unival-clamped-shear-system} successively for $x_1,\ldots,x_n$ expresses $x$ as a PL function of $(H_t(x),t)$.
+Hence $H$ is a PL homeomorphism over $[0,1]$.
+Since $\clamp_0=0$, $H_0=\id_{\R^n}$.
+
+\emph{Assertion~\mention[short]{item:unival-lower-shear-collars-endpoint}.}
+Let $y\in\R^n$, $x:=H_1^{-1}(y)$, and $x':=G^{-1}y$.
+We show that $x$ and $x'$ lie in the same member of $Y$.
+If $\abs{x_i}\leq R$ for all $i$, then $Gx=H_1(x)=y$ and $x=x'$.
+Otherwise let $j$ be the least index with $\abs{x_j}>R$.
+By \mention{eq:unival-clamped-shear-system}, $x_1,\ldots,x_j$ solve the first $j$ equations of $Gx=y$, so $x_i=x'_i$ for all $i\leq j$.
+Hence $x$ and $x'$ lie in the same member of $Y$ by its collar in direction $x_j$.
+
+\emph{Assertion~\mention[short]{item:unival-lower-shear-collars-radius}.}
+Let $1\leq j\leq n$ and $\epsilon\in\{-,+\}$, and let $y,y'\in\{\epsilon y_j>(1+\nu(G))R\}$ satisfy $y'-y\in\operatorname{span}(e_j,\ldots,e_n)$.
+Put $x:=H_t^{-1}(y)$ and $x':=H_t^{-1}(y')$.
+By \mention{eq:unival-clamped-shear-system}, the first $j-1$ coordinates of $x$ and $x'$ agree, and
+\[
+  \abs{x_j-y_j}\leq\nu(G)R,
+  \qquad
+  \abs{x'_j-y'_j}\leq\nu(G)R.
+\]
+Hence $\epsilon x_j>R$ and $\epsilon x'_j>R$, so $x$ and $x'$ lie in the same member of $Y$.
+\end{proof}
+
+\needspace{6\baselineskip}
+\begin{lemma}[Small shears move diagrams along compact pasting families]
+\label[{For a $\Lambda$-tame compact pasting diagram $Y$ that is globularly collared beyond $R$ and $G\in U_n^-$ with $\nu(G)(1+\Lambda)<1$, the clamped shear $H$ of radius $R$ gives a compact pasting family $H_*(Y\times[0,1])$ from $Y$ to $G_*Y$.}]{lem:unival-clamped-shear}
+Let $n\geq1$, and let $Y\in\Past(\FlagR{n})$ be globularly collared beyond $R$ (\use{def:unival-globularly-collared}) and $\Lambda$-tame (\use{def:ggray-tame-families}).
+Let $G\in U_n^-$ satisfy $\nu(G)(1+\Lambda)<1$, and let $H$ be its clamped shear with radius $R$ (\use{not:unival-clamped-shears}).
+Then $H_*(Y\times[0,1])$ is a compact pasting family over $[0,1]$ that restricts to $Y$ at $t=0$ and to $G_*Y$ at $t=1$.
+\end{lemma}
+\begin{proof}[
+  label={prf:unival-clamped-shear},
+  proves={lem:unival-clamped-shear},
+  description={Shows that $\last_d\circ H_t$ is injective on the leaves of a $\Lambda$-sloped row chart when $\nu(G)(1+\Lambda)<1$, transports row charts by \mention{lem:ggray-graph-reparametrization}, and takes the end radius and the endpoints from \mention{lem:unival-lower-shear-collars}.}
+]
+Put $\mathcal E:=H_*(Y\times[0,1])=\{H(\sigma\times[0,1]):\sigma\in Y\}$.
+
+\emph{Step~1: $\mathcal E$ is a substratification of $\R^n\times[0,1]$.}
+Since $\sigma\times[0,1]$ is connected for every stratum $\sigma$ of $Y$, $Y\times[0,1]$ is the base change of $Y$ along $[0,1]\to\{\bullet\}$ (\use{def:flfam-base-change}).
+It is a compact pasting family by \use{item:flfam-base-change-compact-pasting}, and hence a substratification of $\R^n\times[0,1]$ by \use{cor:flfam-naive-families-agree}.
+The claim follows because $H$ is a PL homeomorphism (\use{item:unival-lower-shear-collars-homeomorphism}, \use{item:flfam-component-pullbacks-pullback-piecewise-linear-homeomorphisms}).
+
+\emph{Step~2: $\mathcal E$ admits a row chart at every point.}
+Let $(x_0,t_0)\in\R^n\times[0,1]$.
+Choose a row chart $\varphi\colon V\times\Cone(L)\xrightarrow{\cong}Y|_W$ at $x_0$ with slopes at most $\Lambda$, and let $d$ be its spatial dimension.
+Then $\varphi\times\id_{[0,1]}$ is a chart of $Y\times[0,1]$ at $(x_0,t_0)$, and its leaf over $(c,t)$ is the leaf $\ell_c$ of $\varphi$ over $c\in\Cone(L)$ (\use{def:ggray-leaf-maps}).
+By \use{lem:ggray-graph-reparametrization}, it suffices to show that $\last_d\circ H_t$ is injective on $\ell_c$ for all $c\in\Cone(L)$ and $t\in[0,1]$.
+
+Let $x,x'\in\ell_c$ satisfy $\last_d(H_t(x))=\last_d(H_t(x'))$, and put $u:=x-x'$.
+The slope bound gives $\norm{u}_\infty\leq(1+\Lambda)\norm{\last_d(u)}_\infty$.
+Since $\clamp_{tR}$ is $1$-Lipschitz for the sup norm,
+\[
+  \begin{aligned}
+    \norm{\last_d(u)}_\infty
+    &=\norm[\big]{\last_d\bigl((G-\id)(\clamp_{tR}(x)-\clamp_{tR}(x'))\bigr)}_\infty\\
+    &\leq\nu(G)\norm{u}_\infty
+    \leq\nu(G)(1+\Lambda)\norm{\last_d(u)}_\infty.
+  \end{aligned}
+\]
+Since $\nu(G)(1+\Lambda)<1$, we obtain $\last_d(u)=0$, and hence $u=0$.
+
+\emph{Step~3: $\mathcal E$ is a compact pasting family with the stated endpoints.}
+By Steps~1 and~2 and \use{cor:flfam-naive-families-agree}, $\mathcal E$ is flagged-stratified.
+By \use{item:unival-lower-shear-collars-radius}, $(1+\nu(G))R$ is an end radius of $\mathcal E$, so $\mathcal E\in\Past(\FlagR{n}\times[0,1])$ (\use{def:flfam-pasting-families}).
+The endpoints are $(H_0)_*Y=Y$ and $(H_1)_*Y=G_*Y$ by \use{item:unival-lower-shear-collars-homeomorphism} and \use{item:unival-lower-shear-collars-endpoint}.
+\end{proof}
+
+\begin{lemma}[Generic shears are flag-transverse]
+\label[{For every $n\geq1$ and every finite collection $\mathcal V$ of affine subspaces of $\R^n$, the set of $G\in U_n^-$ for which $\last_{\dim W}|_{G(W)}\colon G(W)\to\R^{\dim W}$ is an affine isomorphism for every $W\in\mathcal V$ is open and dense in $U_n^-$.}]{lem:unival-generic-lower-shear}
+Let $n\geq1$, and let $\mathcal V$ be a finite collection of affine subspaces of $\R^n$.
+Then the set of all $G\in U_n^-$ (\use{not:unival-clamped-shears}) such that, for every $W\in\mathcal V$, the map
+\[
+  \last_{\dim W}|_{G(W)}\colon G(W)\longrightarrow\R^{\dim W}
+\]
+is an affine isomorphism, is open and dense in $U_n^-$.
+\end{lemma}
+\begin{proof}[
+  label={prf:unival-generic-lower-shear},
+  proves={lem:unival-generic-lower-shear},
+  description={Expresses the condition for one subspace as the nonvanishing of a minor that is polynomial in $G$, and exhibits a one-parameter family in $U_n^-$ on which this minor is a nonzero polynomial.}
+]
+A finite intersection of open dense subsets is open and dense, so we may assume that $\mathcal V=\{W\}$.
+Put $d:=\dim W$.
+If $d=0$, every $G\in U_n^-$ satisfies the condition.
+Let $d\geq1$, and let $B$ be an $n\times d$ matrix whose columns form a basis of the linear subspace parallel to $W$.
+The condition on $G$ is that the minor of $GB$ formed by the last $d$ rows does not vanish.
+This minor is a polynomial in the entries of $G$, so its nonvanishing locus is open, and it is dense unless the polynomial is zero.
+
+Choose rows $r_1<\cdots<r_d$ of $B$ whose minor $\beta$ is nonzero.
+Then $r_k\leq n-d+k$ for $1\leq k\leq d$.
+For $\lambda\in\R$, let $G_\lambda\in U_n^-$ have the entry $\lambda$ in position $(n-d+k,r_k)$ for every $k$ with $r_k<n-d+k$, and let all other off-diagonal entries of $G_\lambda$ be $0$.
+If $r_k<n-d+k$, then row $n-d+k$ of $G_\lambda B$ is row $n-d+k$ of $B$ plus $\lambda$ times row $r_k$ of $B$.
+If $r_k=n-d+k$, it is row $r_k$ of $B$.
+Hence the minor of $G_\lambda B$ formed by the last $d$ rows is a polynomial in $\lambda$ with leading term $\beta\lambda^e$, where $e$ is the number of $k$ with $r_k<n-d+k$.
+In particular, it is not zero.
+\end{proof}
+
+\needspace{6\baselineskip}
+\begin{theorem}[Convex-polyhedral refinement]
+\label[{Every compact pasting diagram $X\in\Past(\FlagR{n})$ ($n\geq1$) connects by a path in $\PastR{n}_0$ to a globularly collared diagram $X'$ admitting a spatial coarsening $E(\mathcal K)\to X'$ from a finite flag-transverse convex polyhedral partition $\mathcal K$ of $\R^n$.}]{thm:unival-convex-refinement}
+Let $n\geq1$ and $X\in\Past(\FlagR{n})$.
+Then there exist a path in $\PastR{n}_0$ from $X$ to a globularly collared diagram $X'\in\Past(\FlagR{n})$ (\use{def:unival-globularly-collared}) and a finite flag-transverse convex polyhedral partition $\mathcal K$ of $\R^n$ (\use{def:unival-convex-partition}) such that $E(\mathcal K)\in\Past(\FlagR{n})$ and $E(\mathcal K)\to X'$ is a spatial coarsening.
+\end{theorem}
+\begin{proof}[
+  label={prf:unival-convex-refinement},
+  proves={thm:unival-convex-refinement},
+  description={Connects $X$ to a globularly collared diagram $Y$ (\mention{prop:unival-globular-normal-equivalence}, \mention{lem:unival-globular-normal-collars}), subdivides $Y$ into convex polyhedra (\mention{lem:unival-convex-subdivision}), shears both by a small generic $G\in U_n^-$ (\mention{lem:unival-clamped-shear}, \mention{lem:unival-generic-lower-shear}), and recognizes the sheared subdivision (\mention{cor:unival-convex-recognition-finite}).}
+]
+\emph{Step~1: a globularly collared diagram $Y$ in the path component of $X$.}
+By \use{prop:unival-globular-normal-equivalence} and \use{cor:flfam-bisimplicial-model}, there are a globular normal family $F\in\Norm_{n,0,0}^{\mathrm{glob}}$ and a path in $\PastR{n}_0$ from $X$ to $Y:=\operatorname{int}F$.
+By \use{lem:unival-globular-normal-collars}, $Y$ is globularly collared beyond some $R>0$.
+
+\emph{Step~2: a convex subdivision $\mathcal C$ of $Y$.}
+By \use{lem:unival-convex-subdivision}, there is a finite convex polyhedral partition $\mathcal C$ of $\R^n$ that refines $Y$ such that $E(\mathcal C)$ is globularly collared beyond $R+1$.
+
+\emph{Step~3: a shear $G$ with $G(\mathcal C)$ flag-transverse and $G_*Y$ in the path component of $Y$.}
+The compact pasting diagram $Y$ is $\Lambda$-tame for some $\Lambda\geq0$ (\use{cor:ggray-compact-tame}).
+Apply \use{lem:unival-generic-lower-shear} to the affine hulls $\operatorname{aff}(\tau)$ with $\tau\in\mathcal C$.
+Since $\nu(\id)=0$, we may choose $G\in U_n^-$ such that $\nu(G)(1+\Lambda)<1$ and
+\[
+  \mathcal K:=\{G(\tau):\tau\in\mathcal C\}
+\]
+is flag-transverse.
+By \use{lem:unival-clamped-shear}, $X':=G_*Y$ is a compact pasting diagram and there is a path in $\PastR{n}_0$ from $Y$ to $X'$.
+By \use{lem:unival-lower-shear-collars}\mention[short]{item:unival-lower-shear-collars-endpoint}--\mention[short]{item:unival-lower-shear-collars-radius}, $X'$ is globularly collared.
+
+\emph{Step~4: $E(\mathcal K)\to X'$ is a spatial coarsening in $\Past(\FlagR{n})$.}
+Since $G$ is a linear isomorphism, $\mathcal K$ is a finite convex polyhedral partition that refines $X'$, and $E(\mathcal K)=G_*E(\mathcal C)$.
+By \use{lem:unival-lower-shear-collars}\mention[short]{item:unival-lower-shear-collars-endpoint}--\mention[short]{item:unival-lower-shear-collars-radius}, $E(\mathcal K)$ is globularly collared, so its ends are translation-invariant.
+Hence $E(\mathcal K)\in\Past(\FlagR{n})$ (\use{cor:unival-convex-recognition-finite}).
+Every stratum of $X'$ is connected and is a union of strata of $E(\mathcal K)$, so $E(\mathcal K)\to X'$ is a spatial coarsening (\use{def:conpl-coarsening-cylinder}).
+\end{proof}
+
+With this theorem, the Localization Formula of Part~I no longer needs a hypothesis on the molecule.
+
+\needspace{6\baselineskip}
+\begin{corollary}[The Localization Formula for all molecules]
+\label[{For every $n\geq0$, every $X\in\Mol_n$ has a localization presentation $(r\colon A\actto X,S)$ for which the generator spaces of $A$ are finite and discrete; hence the Localization Formula and its countable version hold for $X$.}]{cor:unival-localization-formula-all}
+Let $n\geq0$ and $X\in\Mol_n$.
+Then $X$ has a localization presentation $(r\colon A\actto X,S)$ for which the generator spaces of $A$ are finite and discrete (\use{def:unival-localization-presentation}).
+Consequently, the Localization Formula (\use{thm:unival-localization-formula}) and its countable version (\use{cor:unival-countable-presentations}) hold for~$X$.
+\end{corollary}
+\begin{proof}[
+  label={prf:unival-localization-formula-all},
+  proves={cor:unival-localization-formula-all},
+  description={Represents $X$ by a compact pasting diagram, replaces it by a coarsening of a finite convex partition $E(\mathcal K)$ (\mention{thm:unival-convex-refinement}), and takes the coarsening localization $\mol E(\mathcal K)\actto X$ at the erased strata (\mention{thm:unival-coarsening-localization}).}
+]
+For $n=0$, we have $X\simeq c_0$ (\use{lem:mola-dimension-zero}), and $(\id_X,\varnothing)$ is such a presentation.
+
+Let $n\geq1$.
+By \use{item:cmod-compact-moduli-molecules}, $X$ is represented by a compact pasting diagram.
+By \use{thm:unival-convex-refinement}, we may choose this representative $X'$ such that there is a spatial coarsening $E(\mathcal K)\to X'$ from a finite flag-transverse convex polyhedral partition~$\mathcal K$.
+Put $A:=\mol E(\mathcal K)$, let $r\colon A\actto X$ be the active morphism $\mol\Cyl(E(\mathcal K)\to X')$ (\use{cor:unival-coarsening-pasting}), and let $S:=\pi_0S(E(\mathcal K),X')$ be the set of erased strata (\use{def:unival-erased-strata}).
+By \use{thm:unival-coarsening-localization}, $(r,S)$ is a localization presentation of $X$.
+The finitely many strata of $E(\mathcal K)$ are convex and hence contractible, so the generator spaces of $A$ are finite and discrete (\use{cor:unival-convex-recognition-finite}).
+Hence $X$ satisfies the hypothesis of \use{thm:unival-localization-formula} and \use{cor:unival-countable-presentations}.
+\end{proof}
+
+\begin{example}[A refinement of the walking scalar $2$-cell]
+\label[{The diagram with strata $\{0\}$ and $\R^2\setminus\{0\}$ represents the walking scalar $2$-cell $\mathsf b_2$, and refining it by the line $\{x_1=0\}$ to the globe $\GlobeR{2}{2}$ gives $\mathsf b_2\simeq c_2[S^{-1}]$ with $S$ the two generating arrows of $c_2$.}]{ex:unival-scalar-refinement}
+Let $X\in\Past(\FlagR{2})$ be the compact pasting diagram with strata $\{0\}$ and $\R^2\setminus\{0\}$, a point in the plane.
+The vertical line $\{x_1=0\}$ through this point refines $X$ to the $2$-globe $\GlobeR{2}{2}$, whose strata are two open half-planes, two open half-lines, and the point (\use{def:flfam-globes}).
+The coarsening $\GlobeR{2}{2}\to X$ erases the two half-lines, which correspond to the two generating arrows of $\mol(\GlobeR{2}{2})\simeq c_2$ (\use{prop:cdict-globes}, \use{cor:exit-strata-generators}).
+With $S$ the set of these arrows, \use{thm:unival-coarsening-localization} gives $c_2[S^{-1}]\simeq\rho_2(X)$.
+
+On the other hand, inverting both arrows of $\partial c_2$ gives $\abs{\partial c_2}$ (\use{lem:unival-localization-groupoid}), so \use{lem:unival-localization-pushout} identifies
+\[
+  c_2[S^{-1}]
+  \;\simeq\;
+  \abs{\partial c_2}\mathop{\amalg}_{\partial c_2}c_2
+  =\mathsf b_2
+\]
+(\use{def:mola-walking-scalar}, \use{def:mola-atoms}).
+Both equivalences are compatible with the marks, so $X$ represents $\mathsf b_2$.
+The space $\Gen_0(\mathsf b_2)\simeq\abs{\partial c_2}\simeq S^1$ (\use{lem:mola-sphere-profile}) is not discrete, and it is the homotopy type of the stratum $\R^2\setminus\{0\}$.
+The molecule $\mathsf b_2$ thus has a localization presentation by the globe $c_2$, although its own generator spaces are not discrete.
+\end{example}
+
+\end{document}

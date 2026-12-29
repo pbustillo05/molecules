@@ -1,0 +1,699 @@
+\documentclass[../../../draft/main.tex]{subfiles}
+\usepackage{longtable}
+\begin{document}
+\SemanTeXContext{ctx:d23291f92074423084f2cc7f88c5a359}
+\section*{Audit of \emph{Combinatorics of higher-categorical diagrams}}
+
+by Amar Hadzihasanovic
+
+This is an audit of \cite{Had24}. We read \href{https://arxiv.org/abs/2404.07273v2}{arXiv:2404.07273v2} (30 October 2024). Result numbers are those of v2.
+The checking was done by AI models. No person has verified it.
+The verdicts are explained in \texttt{references/AUDITS.md}.
+
+\textbf{Summary.} Molecules are closed under the Gray product, as claimed in Proposition 7.2.16(i). There is a gap in the proof at the application of interchange. We give a proof by strengthening the induction. Parts (ii) and (iii) need restrictions on the indices and on the splittings, respectively. The boundary formula for Gray products in Corollary 7.2.10 fails for arbitrary closed subsets. The results on boundaries, globularity and roundness of suspensions and joins in Corollary 7.3.14 and Lemmas 7.3.15, 7.4.16 and 7.4.17 also fail in their stated generality. All these formulas and preservation results hold for molecules. The other entries concern the hypotheses on chain complexes and slips in the arguments about maps, layerings and acyclicity.
+
+\textbf{Not checked.} The remainder of the book, the results cited from other works, and the full chain of consequences of the entries below. In particular we have not checked the general results on polygraphs, geometric realisation or the equivalences in Steiner theory.
+
+\begin{longtable}{>{\raggedright}p{0.32\textwidth}>{\raggedright}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}}
+\hline
+\textbf{Result} & \textbf{Verdict} & \textbf{Reason}\\
+\hline\noalign{\smallskip}
+\endhead
+Corollary 7.2.10 & disproved & The boundary formula needs a hypothesis on the factors\\
+Lemma 7.2.13 & caveat & Range of the truncated union\\
+Lemma 7.1.4, proof & caveat & The rewrite lemma is invoked outside its dimension range\\
+Proposition 7.2.16(ii) & caveat & Require $0\leq j<n$\\
+Proposition 7.2.16(iii), statement & caveat & Require a splitting into submolecules\\
+Proposition 7.2.16(i) and (iii), proof & argument broken & Interchange and associativity of ordinary pastings do not give the asserted regroupings\\
+Corollary 7.3.14 & disproved & The suspension of the empty boundary has two points\\
+Lemma 7.3.15 & disproved & A round directed cycle has a non-globular suspension\\
+Lemma 7.4.16 & disproved & The join formula can introduce a vertex into an empty boundary\\
+Lemma 7.4.17 & disproved & The join of two round posets can fail globularity\\
+Lemma 4.2.8(ii) & caveat & The point is an exception\\
+Theorem 4.2.12, proof & caveat & The dimension of a factor can equal the layering index\\
+Proposition 4.3.11, proof & caveat & The description of the first layer uses the wrong boundary\\
+Lemma 4.3.12 & caveat & Require $k<\dim U$\\
+Lemma 8.1.3 & caveat & Require $k<\dim U$\\
+Proposition 8.1.10, proof & caveat & An endpoint can itself be the greatest element of an atom\\
+Lemma 8.1.13, proof & caveat & Sign of a coface\\
+Example 8.2.19 & caveat & Four vertices can have exactly two topological sorts\\
+Lemma 8.3.26, proof & caveat & The count of segments need not decrease\\
+Proposition 6.2.38, proof & caveat & Injectivity applies to faces whose dimension is preserved\\
+Definition 2.3.17 and Lemma 2.3.18 & caveat & The differential requires finite sets of faces\\
+Definition 11.1.6 & caveat & The underlying chain complex needs the same restriction\\
+Definition 11.1.9 & caveat & Take the image of the tensor product of monoids\\
+Proposition 11.1.10 & caveat & Restrict the functor on oriented thin posets\\
+Definition 11.1.13 & caveat & The same issue with tensor products of monoids occurs in the join\\
+\hline
+\end{longtable}
+
+\subsection*{Findings}
+
+\subsubsection*{Corollary 7.2.10: boundaries of Gray products}
+\textbf{As printed.} For closed subsets $U,V$ of oriented graded posets and $n\geq0$,
+\[
+ \partial_n^\alpha(U\otimes V)
+ =\bigcup_{i=0}^n
+ \partial_i^\alpha U\otimes\partial_{n-i}^{(-1)^i\alpha}V.
+\]
+
+\textbf{Verdict:} disproved.
+
+\textbf{Counterexample.} See \mention{cex:had24-gray-boundary}. Both factors can be regular directed complexes. The difficulty is that a boundary contains the closures of lower-dimensional maximal elements as well as those of the faces in the specified dimension.
+
+\textbf{Correction.} The formula holds if both factors are globular. Here is a deduction from Lemma 7.2.9 and Definition 2.1.13. Every signed $n$-face of the product occurs on the right by Lemma 7.2.9. A maximal pair of dimension less than $n$ has both entries maximal, so also occurs on the right, by taking $i$ to be the dimension of its first entry.
+
+Conversely, consider the pairs of generators of the two closed subsets in the $i$-th term. If both generators are faces in the indicated degrees, use Lemma 7.2.9. If both are maximal, their pair is maximal. Suppose the first is maximal of dimension $h<i$. By globularity,
+\[
+ \partial_{n-i}^{(-1)^i\alpha}V
+ \subseteq\partial_{n-h}^{(-1)^h\alpha}V.
+\]
+The first entry is an $\alpha$-face in dimension $h$. A generator of the new second boundary is either a face in dimension $n-h$ or a lower-dimensional maximal element. In both cases the pair belongs to the left-hand side. The case of a lower-dimensional maximal element in the second factor is symmetric, increasing the boundary degree of the first factor. Taking closures proves the formula.
+
+\textbf{Unaffected.} Lemma 7.2.9 on faces and maximal elements holds as stated. The argument for globularity in Lemma 7.2.12 only needs the corrected formula, since boundaries of globular posets are globular by Lemma 3.1.9. The application to arbitrary joins is discussed below.
+
+\subsubsection*{Lemma 7.2.13: truncating the union}
+\textbf{As printed.} For globular $U,V$ the union in Corollary 7.2.10 can be restricted to
+\[
+ \max(0,n-\dim V)\leq i\leq\min(n,\dim U),
+\]
+and taking the signed $n$-boundary of each factor before forming the product does not change its signed $n$-boundary.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} Take $U=V=1$ and $n=1$. The indicated union is empty, while the boundary is the point. The two omissions of terms in the proof can together remove every term.
+
+\textbf{Correction.} For nonempty factors impose $n\leq\dim U+\dim V$ on the truncated formula. Above that degree the boundary is the whole product. If a factor is empty the product is empty.
+
+\textbf{Unaffected.} The equality
+\[
+ \partial_n^\alpha(U\otimes V)
+ =\partial_n^\alpha(\partial_n^\alpha U\otimes\partial_n^\alpha V)
+\]
+holds in every degree, by the untruncated formula and globularity. Either factor can also be replaced separately. These equalities and the untruncated formula suffice for the splitting calculation of Lemma 7.2.15.
+
+\subsubsection*{Lemma 7.1.4: expansion of a generalised pasting}
+\textbf{As printed.} The proof applies Lemma 4.1.8 to both pushouts which enlarge the pieces of a generalised pasting at $k$ by the exterior $k$-boundaries.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} Lemma 4.1.8 assumes $n<\dim V$ in its notation. Definition 7.1.1 allows a piece of dimension at most the pasting index.
+
+\textbf{Correction.} For a piece $V$ with $\dim V\leq n$, the map $\partial_n^\alpha V\to V$ is the identity. The pushout is the other object $U$, and the required submolecule inclusion is the given inclusion of $V$ in $U$. The opposite $n$-boundary of $U$ is also $U$. This argument works for $\dim U\leq n$. When $\dim V>n$, the exterior boundary containing $\partial_n^\alpha V$ as a submolecule has dimension $n$, as required.
+
+\textbf{Unaffected.} The conclusion of Lemma 7.1.4 holds with this case included. In particular, both pieces of a generalised pasting are submolecules of the union, by the expansion in that lemma and transitivity.
+
+\subsubsection*{Proposition 7.2.16(ii): indices of the boundary splittings}
+\textbf{As printed.} For all natural numbers $n,j$, the signed $n$-boundary of the Gray product of two molecules is a generalised pasting at $n-1$ of the two pieces in Lemma 7.2.15.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} For $n=0$ the pasting index is $-1$, outside Definition 7.1.1. For $U=V=\vec I$ and $n=j=1$, the second piece in the input formula is
+\[
+ \partial_1^-(U\otimes\partial_{-1}^-V)=\varnothing,
+\]
+which is not a molecule.
+
+\textbf{Correction.} Take $n\geq1$ and $0\leq j<n$. In the induction for positive-dimensional factors, when $n<\dim U+\dim V$, choose
+\[
+ \max(0,n-\dim V)\leq j\leq\min(n-1,\dim U-1).
+\]
+This ensures that both boundaries used to cut the factors are proper and nonempty.
+
+\textbf{Unaffected.} The set-theoretic splitting allows empty pieces. The proof below gives the generalised pasting for every index in the corrected range, including those for which one piece is the whole boundary.
+
+\subsubsection*{Proposition 7.2.16(iii): the meaning of a splitting}
+\textbf{As printed.} A splitting of either factor along its $k$-boundary induces a generalised pasting of the products of the pieces with the other factor. The pasting index is $k$ plus the dimension of the other factor. For a splitting of the second factor the order changes when the first factor has odd dimension.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Counterexample to the unrestricted reading.} Definition 3.1.2 only requires the pieces of a splitting to be closed subsets with the prescribed union and intersection. See \mention{cex:had24-splitting-into-closed-subsets}. Even a splitting of a molecule can have a piece which is not a molecule.
+
+\textbf{Correction.} Require a splitting into submolecules, as in the proof of the proposition and in Proposition 6.2.33(iii). Equivalently here, require both pieces of the splitting to be molecules. Their inclusions are then submolecule inclusions by the ordinary pasting construction.
+
+\textbf{Unaffected.} The product formulas, including the order in the odd-dimensional case, hold with this hypothesis.
+
+\subsubsection*{Proposition 7.2.16(i) and (iii): closure under the Gray product}
+\textbf{As printed.} The Gray product of two molecules is a molecule, with the generalised pasting decompositions of part (iii).
+
+\textbf{Verdict:} argument broken, with a repair.
+
+\textbf{Gap.} Write $U=W\#_kW'$ and $m=\dim V$. To apply Lemma 7.1.4 the proof needs
+\[
+ \partial_{k+m}^-(W\otimes V)\sqsubseteq
+ \partial_{k+m}^-(U\otimes V),\qquad
+ \partial_{k+m}^+(W'\otimes V)\sqsubseteq
+ \partial_{k+m}^+(U\otimes V).
+\]
+In the backward recursion on $j$, the two inner generalised pastings have indices $k+m-j$ and $k+m-j-1$, and the outer one has index $k+m-1$. Expanding by Lemma 7.1.4 gives ordinary pastings at the respective indices, with enlarged pieces. Proposition 3.4.22 requires a common inner index and compatible ordinary pastings. The proof does not supply such a diagram. For $j=1$ even the first inner index coincides with the outer one. The final regrouping invokes Proposition 3.4.19, again for ordinary pastings, without identifying the enlarged pieces needed for that application.
+
+\textbf{Correction.} We prove the two inclusions in every boundary degree during the induction that constructs the boundaries.
+
+Write
+\[
+ X_n^\alpha(A,B)=\partial_n^\alpha(A\otimes B),
+ \qquad p=\dim U,\quad m=\dim V,\quad d=p+m.
+\]
+We use the corrected Corollary 7.2.10, Lemma 7.2.12 and globularity of molecules. In particular,
+\[
+ \partial_{n-1}^\beta X_n^\alpha(A,B)=X_{n-1}^\beta(A,B)
+ \quad(n>0).
+\]
+We also use Lemmas 3.3.8 and 4.1.4 on boundaries of molecules.
+
+Induct on $|U|+|V|$, and within a fixed size on $n$. For both signs prove
+\begin{enumerate}
+\item[(M)] $X_n^\alpha(U,V)$ is a molecule.
+\item[(C)] For $0\leq i\leq n$,
+\[
+\begin{aligned}
+ X_n^\alpha(\partial_i^\alpha U,V)&\sqsubseteq X_n^\alpha(U,V),\\
+ X_n^\alpha(U,\partial_i^{(-1)^{n-i}\alpha}V)&\sqsubseteq X_n^\alpha(U,V).
+\end{aligned}
+\]
+\item[(S)] For every splitting $U=W\#_kW'$ into proper submolecules,
+\[
+ X_n^-(W,V)\sqsubseteq X_n^-(U,V),\qquad
+ X_n^+(W',V)\sqsubseteq X_n^+(U,V).
+\]
+\end{enumerate}
+For (C) the case $i=n$ is equality by the observation following Lemma 7.2.13 above.
+
+We recall the test from Definition 7.1.1 in a form convenient for the two signs. Suppose $Y=P\cup R$ is a union of closed subsets which are molecules, with $I=P\cap R$. At index $s$ it suffices that $\partial_s^\pm Y$ be molecules and that
+\[
+\begin{aligned}
+ I&\sqsubseteq\partial_s^{-\alpha}P,&
+ I&\sqsubseteq\partial_s^\alpha R,\\
+ \partial_s^\alpha P&\sqsubseteq\partial_s^\alpha Y,&
+ \partial_s^{-\alpha}R&\sqsubseteq\partial_s^{-\alpha}Y .
+\end{aligned}
+\]
+The order is $(P,R)$ for $\alpha=-$ and $(R,P)$ for $\alpha=+$. The union square of closed subsets along their intersection is a pushout of inclusions. Lemma 7.1.4 gives that $Y$ is a molecule and $P,R\sqsubseteq Y$.
+
+\emph{The boundary induction.}
+At $n=0$ the boundary is the product of two points. The assertions in (S) are equalities by the boundary formulas for ordinary pastings. If either factor is a point, (M) follows in every degree from Lemma 3.3.8, (C) from globularity and Lemma 4.1.4, and (S) from Lemmas 3.1.5, 3.1.14 and 3.1.15.
+
+Suppose $p,m>0$ and $0<n<d$. Put $s=n-1$. For $i,j\geq0$ with $i+j=s$, put
+\[
+ L=\partial_i^\alpha U,\qquad
+ B=\partial_j^{(-1)^{i+1}\alpha}V,\qquad
+ P=X_n^\alpha(L,V),\quad R=X_n^\alpha(U,B).
+\]
+By Lemma 7.2.15,
+\[
+ Y=X_n^\alpha(U,V)=P\cup R,\qquad I=P\cap R=L\otimes B .
+\]
+Since $\dim I\leq s$, the conditions on the intersection follow from (C) in degree $s$:
+\[
+\begin{aligned}
+ I=X_s^{-\alpha}(L,B)&\sqsubseteq X_s^{-\alpha}(L,V)
+                         =\partial_s^{-\alpha}P,\\
+ I=X_s^\alpha(L,B)&\sqsubseteq X_s^\alpha(U,B)
+                         =\partial_s^\alpha R .
+\end{aligned}
+\]
+Indeed, the sign of the cut of $V$ in the first line is
+$(-1)^{s-j}(-\alpha)=(-1)^{i+1}\alpha$.
+The exterior inclusions follow from (C) in degree $s$ for $(U,V)$:
+\[
+\begin{aligned}
+ \partial_s^\alpha P=X_s^\alpha(L,V)&\sqsubseteq X_s^\alpha(U,V),\\
+ \partial_s^{-\alpha}R=X_s^{-\alpha}(U,B)&\sqsubseteq X_s^{-\alpha}(U,V).
+\end{aligned}
+\]
+The two boundaries of $Y$ are molecules by (M) in degree $s$.
+
+First choose $i$ in the range
+$\max(0,n-m)\leq i\leq\min(n-1,p-1)$.
+Then $L$ and $B$ are proper submolecules, and $P,R$ are molecules by induction on size. The test proves (M) in degree $n$. Now use the same test for every $i+j=s$. Each of $P,R$ is either a molecule by induction on size or equal to $Y$, which we have just proved to be a molecule. This proves (C) and the corrected part (ii) in degree $n$.
+
+\emph{The additional induction on splittings.}
+Let $U=W\#_kW'$ be a proper splitting. For $n\leq k$ the assertions in (S) are equalities, by the Gray boundary formula and the formulas for boundaries of ordinary pastings.
+
+Suppose $k<n<d$. Again let $s=n-1$. For $\alpha=-$ put $(F,G)=(W,W')$, and for $\alpha=+$ put $(F,G)=(W',W)$. Thus
+\[
+ H=F\cap G=\partial_k^{-\alpha}F=\partial_k^\alpha G.
+\]
+Set
+\[
+ B=\partial_{s-k}^{(-1)^{k+1}\alpha}V,\qquad
+ P=X_n^\alpha(F,V),\qquad R=X_n^\alpha(G,B).
+\]
+We claim that
+\[
+ X_n^\alpha(U,V)=P\cup R,\qquad P\cap R=H\otimes B.
+\]
+Indeed, for $i\leq k$ the $\alpha$-boundary of $U$ in degree $i$ is that of $F$, and for $i>k$ it is the union of those of $F$ and $G$. In the Gray formula the terms from $G$ with $i\geq k+1$ use exactly the same boundaries of $V$ as of $B$, by globularity. The remaining terms of $R$ lie in $H\otimes B$. This last product is in the $i=k+1$ term of both $P$ and $R$, since
+\[
+ H\subseteq\partial_{k+1}^\alpha F,\qquad
+ H\subseteq\partial_{k+1}^\alpha G.
+\]
+The reverse inclusion for the intersection follows from $F\cap G=H$ and $R\subseteq G\otimes B$.
+
+Both pieces are molecules by induction on size. The intersection has dimension at most $s$. By (C),
+\[
+\begin{aligned}
+ H\otimes B
+ &=X_s^{-\alpha}(H,B)
+ \sqsubseteq X_s^{-\alpha}(F,B)
+ \sqsubseteq X_s^{-\alpha}(F,V),\\
+ H\otimes B
+ &=X_s^\alpha(H,B)
+ \sqsubseteq X_s^\alpha(G,B).
+\end{aligned}
+\]
+These are the required inclusions in the inner boundaries. For the exterior ones we have
+\[
+\begin{aligned}
+ X_s^\alpha(F,V)&\sqsubseteq X_s^\alpha(U,V),\\
+ X_s^{-\alpha}(G,B)&\sqsubseteq X_s^{-\alpha}(G,V)
+                         \sqsubseteq X_s^{-\alpha}(U,V).
+\end{aligned}
+\]
+The first line and the last inclusion are precisely (S) in degree $s$. The other inclusion is (C), since $(-1)^k(-\alpha)=(-1)^{k+1}\alpha$. By (M) in degree $s$ the two exterior boundaries are molecules. The test gives $P\sqsubseteq X_n^\alpha(U,V)$, proving (S).
+
+\emph{The whole product.}
+We have now proved the assertions below degree $d$ for all pairs of the given size. If $U,V$ are atoms, then $U\otimes V$ is round by Corollary 3.3.11 and Lemma 7.2.14, and has a greatest element. Its two $(d-1)$-boundaries are round molecules by Lemma 3.2.7 and (M). They have dimension $d-1$ by the Gray boundary formula. Their intersection is their common boundary, and their union is the complement of the greatest element. Thus the atom constructor of Definition 3.3.2 applies.
+
+For any proper splitting $U=W\#_kW'$ we have
+\[
+ U\otimes V=(W\otimes V)\cup(W'\otimes V),
+ \qquad
+ (W\otimes V)\cap(W'\otimes V)=\partial_k^+W\otimes V.
+\]
+The two pieces are molecules by induction on size. Put $t=k+m<d$. The intersection is also $\partial_k^-W'\otimes V$. By (C) for the smaller pairs it is a submolecule of both $X_t^+(W,V)$ and $X_t^-(W',V)$. The two boundaries $X_t^\pm(U,V)$ are molecules by (M). The remaining two inclusions are (S) in degree $t$. The test proves the generalised pasting in (iii), and in particular closure and both submolecule inclusions.
+
+For a proper splitting of the second factor use the odd dual. By Corollary 7.5.12 and Propositions 7.5.14 and 7.5.28,
+\[
+ (U\otimes V)^{\mathrm{op}}\cong V^{\mathrm{op}}\otimes U^{\mathrm{op}},
+ \qquad
+ \partial_i^\alpha(A^{\mathrm{op}})
+ =(\partial_i^{(-1)^{i+1}\alpha}A)^{\mathrm{op}}.
+\]
+The odd dual preserves submolecule inclusions by Definition 4.1.1. It reverses the order of a pasting at $k$ exactly when $k$ is even, and the same is true for a generalised pasting by Definition 7.1.1. The two changes of order at $k$ and $k+p$ therefore give a reversal exactly when $p$ is odd. This uses the first-factor argument just proved for the pair $(V^{\mathrm{op}},U^{\mathrm{op}})$ of the same size.
+
+Every non-atom admits a proper splitting by Definition 3.3.2 and Lemma 3.3.10. This proves (M) and (S) for $n\geq d$, when $X_n^\alpha(U,V)=U\otimes V$. For these degrees prove (C) and (ii) in increasing order of $n$ by the boundary test above. The pieces are again either given by induction on size or equal to the whole product.
+
+Finally, in a splitting with $k\geq\dim W$ or $k\geq\dim W'$, one piece is all of $U$ and the other is the appropriate $k$-boundary of $U$. Its product with $V$ is a submolecule of the corresponding $(k+m)$-boundary by (C), and has dimension at most $k+m$. The conditions of Definition 7.1.1 follow immediately. The odd dual deals with such splittings of the second factor as well. This finishes the induction.
+
+\textbf{Unaffected.} With this proof, part (i) holds as stated, and parts (ii) and (iii) hold with the two restrictions above. In particular products of atoms are atoms, as needed in Corollary 7.2.17, and the inverse images used in Proposition 7.2.21 are products of molecules. The proof uses neither of the disputed regroupings.
+
+\subsubsection*{Corollary 7.3.14: boundaries of suspensions}
+\textbf{As printed.} For a nonempty closed subset $U$ the signed $0$-boundaries of $\mathsf S U$ are the respective poles, and for $n>0$ its signed $n$-boundaries are $\mathsf S(\partial_{n-1}^\alpha U)$.
+
+\textbf{Verdict:} disproved.
+
+\textbf{Counterexample.} See \mention{cex:had24-suspension-of-cycle}. The proof uses Lemma 7.3.11 on a boundary which can be empty. Comment 7.3.12 points out the exception to that lemma.
+
+\textbf{Correction.} For $n>0$ the general formula is
+\[
+ \partial_n^\alpha\mathsf S U
+ =\mathrm{cl}\{\mathsf S x\mid x\in\partial_{n-1}^\alpha U\}.
+\]
+Indeed the two poles are not maximal for nonempty $U$, and all other maximal elements and all positive-dimensional faces are obtained by suspension. The right-hand side is empty if the indicated boundary of $U$ is empty, and is its suspension otherwise.
+
+\textbf{Unaffected.} The degree-zero formula and Lemma 7.3.13 hold as stated. For molecules the original formula holds in every degree by Lemma 3.3.8.
+
+\subsubsection*{Lemma 7.3.15: suspension of globular and round posets}
+\textbf{As printed.} Suspension preserves globularity and roundness of nonempty oriented graded posets.
+
+\textbf{Verdict:} disproved.
+
+\textbf{Counterexample.} In \mention{cex:had24-suspension-of-cycle} the original poset is round and its suspension fails globularity.
+
+\textbf{Correction.} Require all signed boundaries of $U$ in non-negative degrees to be nonempty. Then Corollary 7.3.14 applies in the form used in the proof. For iterated boundaries the same nonemptiness follows from globularity. In the roundness calculation take $n<\dim\mathsf S U$, including the case $n=\dim U$. For $n=1$ the intersection of the two suspended boundaries is the pair of poles, as required.
+
+\textbf{Unaffected.} Proposition 7.3.16 on suspension of molecules uses only this case. The same applies to the suspension step for thetas in Lemmas 9.1.16 and 9.1.17.
+
+\subsubsection*{Lemma 7.4.16: boundaries of joins}
+\textbf{As printed.} For nonempty closed subsets $U,V$ the signed boundaries of their join are unions of joins of signed boundaries of the factors, with extra end terms depending on parity and sign. In particular,
+\[
+ \partial_1^-(U\star V)=\partial_0^-U\star\partial_0^+V.
+\]
+
+\textbf{Verdict:} disproved.
+
+\textbf{Counterexample.} See \mention{cex:had24-join-with-cycle}. The proof applies Corollaries 7.2.10 and 7.3.14 without the additional hypotheses needed for them.
+
+\textbf{Correction.} The displayed formulas of the lemma hold for globular factors with all signed boundaries in non-negative degrees nonempty. Their suspensions are then globular. Apply the corrected Gray boundary formula to the two suspensions and take inverse images under the injection of Definition 7.4.14, as in the proof.
+
+\textbf{Unaffected.} This gives the formulas for molecules. The description of faces in Lemma 7.4.6 is independent of the boundary formula.
+
+\subsubsection*{Lemma 7.4.17: globularity and roundness of joins}
+\textbf{As printed.} The join preserves globularity and roundness of oriented graded posets.
+
+\textbf{Verdict:} disproved.
+
+\textbf{Counterexample.} In \mention{cex:had24-join-with-cycle} both factors are round and their join fails globularity.
+
+\textbf{Correction.} For nonempty factors require that all their signed boundaries in non-negative degrees be nonempty. The preservation results for suspensions and Gray products then apply. Lemma 7.4.15 identifies each boundary of the join with the inverse image of the boundary one degree higher in the product of suspensions. Applying this twice gives globularity, and taking intersections gives roundness. If one factor is empty the join is the other factor.
+
+\textbf{Unaffected.} The corrected result covers molecules. The proof of closure of molecules under joins in Proposition 7.4.19 goes through Lemma 7.4.18, which uses the product and suspension of molecules.
+
+\subsubsection*{Lemma 4.2.8(ii): equality in the bound on layering dimension}
+\textbf{As printed.} For a molecule $U$ of dimension $n$, its layering dimension is $n-1$ exactly when $U$ has more than one $n$-dimensional element.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} The point has layering dimension $-1$ and one element of dimension zero. The minimum in Definition 4.2.7 is taken over integers at least $-1$.
+
+\textbf{Correction.} Require $n>0$ in part (ii).
+
+\textbf{Unaffected.} The inequality in part (i) includes the point. The characterisation of atoms in Lemma 4.2.9 also includes it.
+
+\subsubsection*{Theorem 4.2.12: the number of layers contributed by a factor}
+\textbf{As printed.} In the proof for $U=V\#_\ell W$ and $k=\mathrm{lydim}\,U$, the last case defining $n_V$ requires $k_V<\dim V<k$, where $k_V=\mathrm{lydim}\,V$. The definition of $n_W$ is similar.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} For example, take
+\[
+ U=O^1\#_0(O^2\#_1O^2).
+\]
+Here $k=1$ and the first factor has dimension $k$. None of the cases for $n_V$ applies.
+
+\textbf{Correction.} Put $n_V=0$ when $\dim V\leq k$, and similarly for $W$. In this case $V=\partial_k^+V$ or $W=\partial_k^-W$, respectively. In the subsequent dimension argument the padding boundaries have dimension \emph{at most} $k$.
+
+\textbf{Unaffected.} The construction of the layering by padding and interchange works with these changes. The existence assertion of the theorem is unchanged.
+
+\subsubsection*{Proposition 4.3.11: recovering the first layer}
+\textbf{As printed.} The injectivity proof recovers the first layer from the closure of its distinguished element $x^{(1)}$ and the input boundary $\partial^-U$.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} For the $0$-layering of $O^2\#_0O^2$ the input $1$-boundary contains an arrow of the second globe. That arrow is outside the first layer.
+
+\textbf{Correction.} The image of the first layer is
+\[
+ \mathrm{cl}\{x^{(1)}\}\cup\partial_k^-U.
+\]
+Indeed its only maximal element above dimension $k$ is $x^{(1)}$, and its other maximal elements belong to its input $k$-boundary, which is $\partial_k^-U$.
+
+\textbf{Unaffected.} Once the first layer is recovered, the remaining pasting is determined by removing the first layer except for its output $k$-boundary. The recursive argument for injectivity applies.
+
+\subsubsection*{Lemma 4.3.12: orderings above a layering}
+\textbf{As printed.} If $U$ admits an $\ell$-layering, then the map from $k$-layerings to $k$-orderings is bijective for every $k>\ell$.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} By Definition 4.2.1 a $k$-layering requires $k<\dim U$. The point admits a $(-1)$-layering. Its maximal $0$-flow graph is empty, so it has the empty $0$-ordering and no $0$-layering.
+
+\textbf{Correction.} Take $\ell<k<\dim U$.
+
+\textbf{Unaffected.} In this range the ordering in the proof has at least one term and the construction by interchange gives a layering.
+
+\subsubsection*{Lemma 8.1.3: orderings at and above the frame dimension}
+\textbf{As printed.} If every submolecule admits a layering at its frame dimension, the map from $k$-layerings of $U$ to $k$-orderings is bijective for all $k\geq\mathrm{frdim}\,U$.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} The point again satisfies the hypothesis and fails the conclusion at $k=0$.
+
+\textbf{Correction.} Take $\mathrm{frdim}\,U\leq k<\dim U$.
+
+\textbf{Unaffected.} The argument at the frame dimension is unchanged. Corollary 8.1.5 already has the upper bound for each submolecule.
+
+\subsubsection*{Proposition 8.1.10: paths in extended flow graphs}
+\textbf{As printed.} In a frame-acyclic molecule any two elements are joined in one direction by a path in some extended flow graph. The proof takes a minimal submolecule $V$ containing the two elements.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} In the atomic case $V=\mathrm{cl}\{z\}$, with $\dim z=n>0$, the proof puts the two elements in opposite interiors of the $(n-1)$-boundaries or at $z$. If $x=z$, minimality places no such restriction on $y$. For example, in $O^2$ take the greatest element and the source vertex. They are joined at level zero.
+
+In the layered case the proof argues that the distinguished element $z_1$ of the first layer has dimension $r+1$, where $r=\mathrm{frdim}\,V$. If $x=z_1$, the argument need not apply. In $O^2\#_0O^1$ take the two maximal elements. Here $r=0$ and $\dim z_1=2$.
+
+\textbf{Correction.} In the atomic case, if $x=z$ and $y\neq z$, use Lemma 3.2.8 to choose $k<n$ and $\beta$ such that $y\in\mathrm{int}\,\partial_k^\beta z$. There is an edge at level $k$ in the required direction. Treat $y=z$ symmetrically, and use a constant path if $x=y$.
+
+In the layered case use the constant path if $x=z_1$. Otherwise, if $\dim z_1>r+1$, choose $\alpha$ so that $x\in\partial^\alpha z_1$. In the proposed proper submolecule $W$ use $\partial^\alpha V^{(1)}$ in place of $\partial^-V^{(1)}$. Indeed, writing $T$ for the pasting of the remaining layers and $h=\dim z_1-1>r$, the molecule
+\[
+ \partial_h^\alpha V^{(1)}\#_r T
+\]
+is a submolecule of $V^{(1)}\#_r T$ by ordinary interchange and unitality at $h$. It contains $x,y$ and omits $z_1$. This contradicts minimality, giving $\dim z_1=r+1$ in the case that needs it. The last layer is treated dually.
+
+\textbf{Unaffected.} The path between the distinguished elements, obtained by Lemmas 8.1.8 and 8.1.7 applied in $V$, can still be concatenated with the two endpoint paths.
+
+\subsubsection*{Lemma 8.1.13: paths from boundary interiors}
+\textbf{As printed.} For $y$ in the interior of the input $k$-boundary of $x$, the induction chooses $y'\in\nabla^+y$ to obtain an edge $y\to y'$ in the oriented Hasse diagram.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} An output coface gives the edge in the opposite direction by Definition 2.1.7.
+
+\textbf{Correction.} Choose $y'\in\nabla^-y\cap\mathrm{int}\,\partial_k^-x$. Lemma 8.1.12 supplies cofaces of both signs.
+
+\textbf{Unaffected.} The induction decreases $k-\dim y$ by one as required. The dual assertion and the application in Proposition 8.1.15 are unchanged.
+
+\subsubsection*{Example 8.2.19: two topological sorts}
+\textbf{As printed.} The argument that the two indicated layerings cannot be described by a graph on the four maximal elements uses the assertion that no graph on four vertices has exactly two topological sorts.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} The graph with edges $a\to b$, $a\to c$, $b\to d$ and $c\to d$ has exactly two topological sorts.
+
+\textbf{Correction.} Use the two particular orders. Abbreviate $(4,i)$ by $i$. Any graph admitting both $(0,2,1,3)$ and $(1,3,0,2)$ can have edges only from $0$ to $2$ and from $1$ to $3$, since all other pairs occur in both orders. It must therefore also admit $(1,0,2,3)$. The latter cannot come from a layering, as can also be seen from \mention{cex:had24-splitting-into-closed-subsets} by considering the boundary after the first two layers.
+
+\textbf{Unaffected.} The conclusion about the impossibility of describing these layerings by a graph on the maximal elements holds.
+
+\subsubsection*{Lemma 8.3.26: acyclicity under pasting}
+\textbf{As printed.} Given a cycle in a pasting of acyclic molecules $U,V$, the proof counts segments between visits to $U\cap V$ whose intermediate vertices are outside the intersection. Replacing such a segment by a path in the intersection is said to decrease the count by one.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} The definition of $S(x_\bullet)$ includes $(i,i+1)$ whenever $x_i,x_{i+1}\in U\cap V$. The condition on intermediate vertices is then vacuous. Every edge of the replacement path can contribute a new pair.
+
+\textbf{Correction.} Require $j\geq i+2$ in the definition of $S(x_\bullet)$. Count only segments with at least one intermediate vertex outside $U\cap V$. A cycle must visit both differences $U\setminus V$ and $V\setminus U$, hence has at least two such segments. The replacement path stays in the intersection, removing exactly one counted segment. Equivalently one can minimise the number of visits outside the intersection.
+
+\textbf{Unaffected.} The comparability argument in the common boundary still supplies the replacement path. The result on acyclic pastings, including its use for wedges of thetas in Lemma 9.1.16, is unchanged.
+
+\subsubsection*{Proposition 6.2.38: the chain map of a map}
+\textbf{As printed.} A map $p$ of regular directed complexes induces a chain map by sending a generator to its image if its dimension is preserved and to zero otherwise. For $\dim p(x)=\dim x=n$ the proof asserts injectivity on each set $\Delta^\alpha x$.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Counterexample to the injectivity assertion.} See \mention{cex:had24-collapsed-input-faces}. Lemma 6.2.16 requires the common image of the two elements to have the top dimension of the domain of the final map.
+
+\textbf{Correction.} Apply that lemma to the restriction of $p$ to $\partial_{n-1}^\alpha x$, and only to faces $y$ with $\dim p(y)=n-1$. These faces map bijectively onto $\Delta^\alpha p(x)$, by finality onto the indicated boundary and the dimension inequality. All other faces contribute zero. In the case $\dim p(x)=n-1$ the second sum in the displayed difference should run over $\Delta^-x$.
+
+\textbf{Unaffected.} The chain map and functoriality assertions hold. In the dimension-drop case the two nonzero terms cancel by Lemma 6.2.17.
+
+\subsubsection*{Definition 2.3.17 and Lemma 2.3.18: finiteness of the differential}
+\textbf{As printed.} If the augmentation of an oriented graded poset $P$ is oriented thin, the free abelian groups on its graded sets form an augmented chain complex with differential the signed sum of faces.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Counterexample to the unrestricted construction.} See \mention{cex:had24-infinite-boundary}. The graded posets of Definition 1.2.25 have locally finite height, which permits infinitely many faces of an element. The introductory description in Chapter 1 speaks of finite posets, and Comment 2.1.12 explicitly distinguishes the finite-face condition.
+
+\textbf{Correction.} Require $\Delta^-x$ and $\Delta^+x$ to be finite for every $x$. In Lemma 2.3.18 the last inner summation in the computation of the square of the differential should have $z\in\Delta^+y$.
+
+\textbf{Unaffected.} Oriented thinness gives the required pairwise cancellation once the sums are defined. Proposition 2.3.19 gives the functor on the resulting full subcategory. Every regular directed complex satisfies the finiteness condition, since each principal closed subset is an atom by Definition 5.3.1 and molecules are finite by Lemma 3.3.4.
+
+\subsubsection*{Definition 11.1.6: directed chains of oriented thin posets}
+\textbf{As printed.} For any $P$ with oriented thin augmentation, the underlying augmented complex is that of Definition 2.3.17, with the free commutative monoid on $P_n$ as direction in degree $n$.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} The underlying differential need not exist, as in \mention{cex:had24-infinite-boundary}.
+
+\textbf{Correction.} Impose the same finite-face condition as in Definition 2.3.17, including in the domain of the functor in Lemma 11.1.7.
+
+\textbf{Unaffected.} The free commutative monoid does embed in the free abelian group on each $P_n$, even for infinite $P_n$. The construction on regular directed complexes in Lemma 11.1.8 needs no additional restriction.
+
+\subsubsection*{Definition 11.1.9: direction on a tensor product}
+\textbf{As printed.} Writing $C_i^+$ for the direction of $C_i$, the direction in degree $n$ of $C\otimes D$ is defined to be
+\[
+ \bigoplus_{i=0}^n C_i^+\otimes D_{n-i}^+
+\]
+with the operations taken in commutative monoids.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Counterexample to the literal identification.} See \mention{cex:had24-monoid-tensor}. The canonical map from the indicated monoid into the underlying group need not be injective. A direction is a submonoid by Definition 11.1.1.
+
+\textbf{Correction.} Take the image of the canonical map, equivalently the submonoid generated by the simple tensors of elements of the directions. The associativity and unit isomorphisms preserve these submonoids in both directions, as is seen on the generators.
+
+\textbf{Unaffected.} For free abelian groups with the free commutative monoids on their respective bases as directions, the abstract tensor product already embeds. Both constructions give the free commutative monoid on pairs of basis elements.
+
+\subsubsection*{Proposition 11.1.10: monoidality of directed chains}
+\textbf{As printed.} The directed chain functors on oriented thin posets and on regular directed complexes with maps and comaps are strong monoidal for the Gray product and the tensor product.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} The first functor has the domain issue of Definition 11.1.6. The same issue occurs for the underlying chain functor in Proposition 7.2.23 and Corollary 7.2.24.
+
+\textbf{Correction.} Restrict the oriented thin posets to those with finitely many faces of each element. This condition is preserved by the Gray product by Definition 7.2.1. Oriented thinness of the augmentation is preserved by Proposition 7.2.4. Use the image convention of the preceding entry for the target tensor product.
+
+\textbf{Unaffected.} The comparison $(x,y)\mapsto x\otimes y$ of Proposition 7.2.23 identifies the free directions on the two sides. The two assertions for regular directed complexes require no finiteness hypothesis beyond the definition of those complexes.
+
+\subsubsection*{Definition 11.1.13: direction on a join}
+\textbf{As printed.} The middle summands of the direction in degree $n$ of the join are $C_i^+\otimes D_{n-1-i}^+$.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} For the complexes of \mention{cex:had24-monoid-tensor}, the middle summand in degree one is nonzero while its underlying tensor group is zero.
+
+\textbf{Correction.} Take the image in the underlying group on each of the middle summands, as for Definition 11.1.9.
+
+\textbf{Unaffected.} The two end summands are already submonoids. For the free directions arising from regular directed complexes the formula agrees with the corrected one.
+
+\subsection*{Counterexamples}
+
+\begin{counterexample}[{The Gray boundary of two opposite $2$-cells}]
+\label[{The signed boundary formula for a Gray product can give a nonempty set when the actual boundary is empty, even for regular directed complexes.}]{cex:had24-gray-boundary}
+Let $U=1$ and let $V$ have vertices $x,y$, arrows $f,g\colon x\to y$ and two $2$-cells
+\[
+ a\colon f\Rightarrow g,\qquad b\colon g\Rightarrow f.
+\]
+Every principal closed subset is a point, an arrow or a $2$-globe, so $V$ is a regular directed complex. Each arrow is an output face of a $2$-cell. Neither vertex is maximal. Thus
+\[
+ \partial_1^-(U\otimes V)\cong\partial_1^-V=\varnothing.
+\]
+The term $i=1$ on the right of Corollary 7.2.10 is
+\[
+ \partial_1^-U\otimes\partial_0^+V=1\otimes\{y\},
+\]
+which is nonempty. The obstruction to globularity of $V$ is already visible in
+$\partial_0^+\partial_1^-V=\varnothing\neq\{y\}=\partial_0^+V$.
+\end{counterexample}
+
+\begin{counterexample}[{A splitting of a molecule into closed subsets}]
+\label[{A splitting in the sense of Definition 3.1.2 can have a common boundary with a directed cycle, even when the union is a molecule.}]{cex:had24-splitting-into-closed-subsets}
+Take the $4$-dimensional molecule $\overline U$ of Example 8.2.18, using the labels of its oriented Hasse diagram. Write $a_i=(4,i)$, $b_i=(3,i)$ and $c_i=(2,i)$. Put
+\[
+\begin{aligned}
+ W&=\partial_3^-\overline U\cup\mathrm{cl}\{a_0,a_1\},\\
+ W'&=\mathrm{cl}\{a_2,a_3\}\cup\partial_3^+\overline U .
+\end{aligned}
+\]
+The signed faces of the four greatest-dimensional elements in the diagram are
+\[
+\begin{array}{c|c|c}
+ &\Delta^-&\Delta^+\\ \hline
+ a_0&b_0,b_1&b_4\\
+ a_1&b_2,b_3&b_5\\
+ a_2&b_4&b_6,b_7\\
+ a_3&b_5&b_8,b_9 .
+\end{array}
+\]
+In particular $W=\mathrm{cl}\{a_0,a_1\}$ and
+$W'=\mathrm{cl}\{a_2,a_3\}$. They cover $\overline U$.
+
+The common $3$-elements are $b_4,b_5$. The $2$-elements of $W$ have indices $0,\ldots,9$, and those of $W'$ have indices $0,1,2,3,5,6,7,9,10,11$. Their common $2$-elements are precisely the faces of $b_4,b_5$, since
+\[
+\begin{array}{c|c|c}
+ &\Delta^-&\Delta^+\\ \hline
+ b_4&c_0,c_1,c_5&c_6,c_7\\
+ b_5&c_2,c_3,c_7&c_5,c_9 .
+\end{array}
+\]
+Their closure contains all the $1$- and $0$-elements of the diagram. Consequently
+\[
+ W\cap W'=\mathrm{cl}\{b_4,b_5\}
+          =\partial_3^+W=\partial_3^-W'.
+\]
+This is a splitting as defined in Definition 3.1.2.
+
+The graph of the common boundary contains the cycle
+\[
+ b_4\longrightarrow c_7\longrightarrow b_5
+       \longrightarrow c_5\longrightarrow b_4 .
+\]
+By Proposition 3.4.7 the common boundary cannot be a molecule. By Lemma 3.3.8 neither piece can be a molecule. Taking the other factor in Proposition 7.2.16(iii) to be $1$ would make these very pieces the two molecules of a generalised pasting.
+\end{counterexample}
+
+\begin{counterexample}[{The suspension of a directed cycle}]
+\label[{A nonempty round regular directed complex can have empty signed boundaries, and its suspension can fail globularity.}]{cex:had24-suspension-of-cycle}
+Let $C$ have vertices $x,y$ and arrows $f\colon x\to y$, $g\colon y\to x$. Its principal closed subsets are points and arrows. Each vertex has cofaces of both signs, so
+\[
+ \partial_0^-C=\partial_0^+C=\varnothing.
+\]
+It is globular since it has dimension one, and round since the intersection of these two boundaries is empty.
+
+In $\mathsf S C$ the two $1$-elements have cofaces of both signs and neither pole is maximal. Thus
+\[
+ \partial_1^-\mathsf S C=\varnothing,\qquad
+ \mathsf S(\partial_0^-C)=\mathsf S\varnothing
+                         =\{\bot^-,\bot^+\}.
+\]
+In particular,
+\[
+ \partial_0^-\partial_1^-\mathsf S C=\varnothing
+ \neq\{\bot^-\}=\partial_0^-\mathsf S C .
+\]
+The suspension is neither globular nor round.
+\end{counterexample}
+
+\begin{counterexample}[{The join of a point with a directed cycle}]
+\label[{The join of a point and a round directed cycle has empty input $1$-boundary and nonempty input $0$-boundary.}]{cex:had24-join-with-cycle}
+Let $C$ be the cycle of \mention{cex:had24-suspension-of-cycle} and put $J=\{a\}\star C$. Both factors are round. Besides the two arrows of $C$ there are arrows $a\star x$ and $a\star y$ from $a$ to the respective vertices, and two $2$-elements $a\star f$ and $a\star g$.
+
+By Lemma 7.4.6 the input face of $a\star f$ is $a\star y$, and its output faces are $f$ and $a\star x$. The input face of $a\star g$ is $a\star x$, and its output faces are $g$ and $a\star y$. Every arrow is therefore an output face of a $2$-element, and no vertex is maximal. It follows that
+\[
+ \partial_1^-J=\varnothing.
+\]
+The formula in Lemma 7.4.16 gives instead
+\[
+ \partial_0^-\{a\}\star\partial_0^+C
+ =\{a\}\star\varnothing\cong\{a\}.
+\]
+Also $\partial_0^-J=\{a\}$, so
+$\partial_0^-\partial_1^-J\neq\partial_0^-J$. This disproves both preservation assertions of Lemma 7.4.17.
+\end{counterexample}
+
+\begin{counterexample}[{Two input faces collapsed to one vertex}]
+\label[{A map preserving the dimension of a $2$-cell can identify two of its input faces.}]{cex:had24-collapsed-input-faces}
+Take the atom $D_{3,1}$ with input path
+\[
+ v_0\xrightarrow{e_1}v_1\xrightarrow{e_2}v_2
+        \xrightarrow{e_3}v_3
+\]
+and output arrow $b\colon v_0\to v_3$. Let the $2$-globe have source $s$, target $t$, input arrow $u$ and output arrow $w$. Send
+\[
+ v_0,v_1,v_2,e_1,e_2\mapsto s,\qquad
+ v_3\mapsto t,\qquad e_3\mapsto u,\qquad b\mapsto w,
+\]
+and send the greatest element to the greatest element.
+
+This is a closed order-preserving map. Its restrictions to the signed boundaries have the prescribed images. On the input path the inverse images of the principal upper sets of $s,t,u$ are respectively the path without $v_3$, the set $\{v_3,e_3\}$ and the set $\{e_3\}$. Each is nonempty and connected by zig-zags. The output arrow maps isomorphically, the collapsed arrows map to a point, and on the whole atom finality follows from the greatest element. Thus the boundary restrictions are final onto their images, as required in Definition 6.2.1.
+
+The $2$-cell retains its dimension, but $p(e_1)=p(e_2)$. Both arrows have zero image in degree one of the chain complex.
+\end{counterexample}
+
+\begin{counterexample}[{An oriented thin augmentation with infinitely many faces}]
+\label[{Oriented thinness does not ensure that the signed boundary of a generator is a finite chain.}]{cex:had24-infinite-boundary}
+Take vertices $v_i$ and arrows $e_i\colon v_i\to v_{i+1}$ for all $i\in\mathbb Z$. Add a single $2$-dimensional element $t$ with every $e_i$ as an output face and no input faces. The order is generated by these incidences. The poset is graded and has finite height.
+
+In its augmentation the intervals of length two are $[\bot,e_i]$ and $[v_i,t]$. The first has the two endpoints of $e_i$ as intermediate elements, with opposite incidence signs at $e_i$. The second has $e_{i-1},e_i$ as intermediate elements. Their incidences at $t$ have the same sign and their incidences at $v_i$ have opposite signs. Both kinds of interval satisfy Definition 2.3.10.
+
+The proposed differential has
+\[
+ \mathrm d t=\sum_{i\in\mathbb Z}e_i.
+\]
+This is not an element of the free abelian group on the arrows.
+\end{counterexample}
+
+\begin{counterexample}[{A tensor product of directions which does not embed}]
+\label[{The tensor product of two submonoids of abelian groups can have nonzero kernel in the tensor product of the groups.}]{cex:had24-monoid-tensor}
+Take augmented directed chain complexes concentrated in degree zero, with zero augmentations, and put
+\[
+ C_0=\mathbb Z[1/2],\qquad C_0^+=\mathbb Z,\qquad
+ D_0=D_0^+=\mathbb Z/2.
+\]
+These are directions in the sense of Definition 11.1.1, which permits submonoids that are groups.
+
+In the tensor product of commutative monoids, $1\otimes\overline1$ generates and has order dividing two. The biadditive map
+$(a,\overline b)\mapsto\overline{ab}$ shows that this generator is nonzero. Thus the monoid tensor product is $\mathbb Z/2$. In the tensor product of the ambient groups, for every $q\in\mathbb Z[1/2]$,
+\[
+ q\otimes\overline1=(q/2)\otimes 2\overline1=0 .
+\]
+The ambient tensor product is zero, so the indicated monoid cannot be its submonoid.
+\end{counterexample}
+
+\subsection*{Misprints}
+\begin{itemize}
+\item Lemma 7.2.9, proof. The pair $(x,y)$ at the beginning belongs to $(U\otimes V)_n$.
+\item Lemma 7.3.15, proof. In the degree-zero intersection both suspensions should be those of $U$.
+\item Lemma 8.1.7, proof. For the path ending in $x_m\to y$, include the last edge in the construction of the two-step paths, setting $x_{m+1}=y$.
+\item Proposition 7.3.18, proof. For $x=\mathsf S x'$ and $n>0$ the boundary calculation should end in $\mathsf S(\partial_{n-1}^\alpha p(x'))=\partial_n^\alpha\mathsf S p(x)$. In the finality argument the inequalities are $z'\leq p(u')$ and $z'\leq p(v')$.
+\end{itemize}
+
+\end{document}

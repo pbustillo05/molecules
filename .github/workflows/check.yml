@@ -1,0 +1,37 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+env:
+  SEMANTEX_ONESHOT: '1'
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Poppler
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
+      # Before LaTeX is installed, the tests that compile documents skip themselves: they need
+      # most of TeX Live. Run `make test` on a machine that has it to run them all.
+      - run: make test
+      - run: make vscode
+      - run: node --test tools/vscode-semantex/test.js
+      - name: Quickstart example
+        run: |
+          python3 scripts/semantex --root examples/quickstart check
+          python3 scripts/semantex --root examples/quickstart get lem:involution-bijective --latex
+      - name: Labels and citations
+        run: |
+          python3 scripts/semantex check
+          make graph
+      # LaTeX and BibTeX compute the keys of the bibliography.
+      - name: Install LaTeX
+        run: sudo apt-get install -y --no-install-recommends texlive-latex-base
+      - name: References and source structure
+        run: python3 scripts/check.py

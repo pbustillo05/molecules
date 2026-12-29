@@ -1,0 +1,7 @@
+{
+  "doi": "10.2140/gt.2010.14.521",
+  "requested_url": "https://doi.org/10.2140/gt.2010.14.521",
+  "resolved_url": "https://api.crossref.org/v1/works/10.2140%2Fgt.2010.14.521/transform",
+  "content_type": "application/x-bibtex",
+  "sha256": "9146bbacec658405fd1bb71cb77a28e71fad3e179597819fc52a96c6308098d1"
+}

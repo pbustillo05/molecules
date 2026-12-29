@@ -1,0 +1,105 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\SemanTeXContext{ctx:a10e83509fca4fcebed41fe9c8f1f178}
+
+\chapter*{Notation and conventions}\addcontentsline{toc}{chapter}{Notation and conventions}\label[{Summarizes the global notation, principal categories and operators, indexing conventions, and standing conventions of the monograph.}]{chap:notation}
+\markboth{\MakeUppercase{Notation and conventions}}{\MakeUppercase{Notation and conventions}}
+
+This chapter collects the global notation and standing conventions of the monograph so that each chapter may be read independently.
+Notation local to a single chapter is introduced where it is used.
+The principal correspondences between algebraic objects and their geometric counterparts are collected in \mention{tab:intro-dictionary}.
+
+\section*{Principal categories, spaces, and operators}
+
+\subsection*{Categories and spaces}
+
+\begin{center}
+\small
+\SetArrayStretch{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.72\textwidth}@{}}
+\hline
+\rule{0pt}{2.4ex}\textbf{Symbol} & \textbf{Meaning}\\[.2em]
+\hline
+\rule{0pt}{3.0ex}$\Spa$, $\CatInf$, $\PSh(\cC)$ & $\infty$-categories of small spaces and of small $\infty$-categories, presheaves $\Fun(\cC^{\op},\Spa)$ on an essentially small $\cC$ (\mention{not:pasting-categories})\\[.2em]
+$\Catn{n}$, $\fCatn{n}$, $\Gaunt_n$ & $(\infty,n)$-categories, flagged $(\infty,n)$-categories (\mention{def:unival-flagged-categories}), gaunt strict $n$-categories (\mention{def:cells-gaunt})\\[.2em]
+$\Cpd_n$, $\Cpd_n^{\mathrm{paste}}$, $\Free_n$ & $n$-computads (\mention{def:pasting-free-context}), pasting computads (\mention{def:pcpd-pasting-computads}), free $(\infty,n)$-categories\\[.2em]
+$\Pol_n$, $\Pol_n^{\mathrm{htpy}}$ & strict $n$-polygraphs, homotopy $n$-polygraphs (\mention{def:pcpd-homotopy-polygraphs})\\[.2em]
+$\Mol_n$, $\Mol_n^+$, $\Atom_n$ & $n$-molecules (\mention{def:mola-molecules}), molecules with occurrences (\mention{thm:mocc-plus-category}), atomic computads (\mention{def:mola-atomic-computads})\\[.2em]
+$\Act$, $\Inert$ & active and inert classes and wide subcategories in $\Catn{n}$ (\mention{prop:cells-ofs}), in $\Mol_n^+$ and $\PastR[+]{n}$ (\mention{thm:emod-escape-moduli}), and in $\Mol_\omega^+$ and $\PastR[+]{\omega}$ (\mention{prop:gnerve-mol-omega})\\[.2em]
+$\PLStrat$ & conically-PL stratified spaces and stratified PL maps (\mention{def:conical-pl-stratification})\\[.2em]
+$\PastR{n}$, $\PastR[+]{n}$ & simplicial spaces of compact and escaping pasting diagrams (\mention{def:flfam-moduli-spaces})\\[.2em]
+$\ArrayR{n}_k$, $\Nest_n$, $\NestR{n}$ & moving arrays (\mention{thm:arrgen-array}), nested occurrences (\mention{thm:mocc-plus-category}), nested collared boxes (\mention{thm:emod-nested-boxes})\\[.2em]
+$\Seg(\cC)$, $\Shv^{\mathrm{cbl}}(\R^n,Y)$ & Segal presheaves (\mention{def:nerve-molecule-segal}, \mention{def:nerve-theta-segal}, \mention{def:exit-segal-presheaves}), constructible sheaves (\mention{cor:exit-constructible-sheaves})\\[.2em]
+$\Res_{\Luniv}$, $\Res_{\mathrm{loc}}$ & roofs over an $(\infty,n)$-category (\mention{def:unival-roof-index}), localization presentations of a molecule (\mention{def:unival-localization-presentation})\\[.2em]
+$\Conf_k$, $\operatorname{UConf}$, $\Br_k$ & ordered and unordered configuration spaces (\mention{prop:cdict-point-configurations}), braid group on $k$ strands\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection*{Functors and invariants}
+
+\begin{center}
+\small
+\SetArrayStretch{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.72\textwidth}@{}}
+\hline
+\rule{0pt}{2.4ex}\textbf{Symbol} & \textbf{Meaning}\\[.2em]
+\hline
+\rule{0pt}{3.0ex}$\Free$, $U$, $\Tmon{n}=U_n\Free$ & free $(\infty,n)$-category functor (\mention{def:pasting-free-context}), forgetful functors, including its right adjoint $U_n$ (\mention{prop:past-synthesis-realization-right-adjoint}), free-category monad on $\Cpd_n$ (\mention{not:cpd-monad})\\[.2em]
+$\Gen$, $\Supp$, $\At$, $\Cone$ & generating computad (\mention{thm:past-synthesis-context-conduche}), active--inert support (\mention{def:cells-support}), atom on a profile (\mention{def:mola-atoms}), geometric cone (\mention{prop:cdict-cone-atoms})\\[.2em]
+$\partial_j^\epsilon$, $\sigma_j^\epsilon$, $g^!$ & signed globular face functors (\mention{def:mola-faces}), globular face inclusions $c_j\to c_k$ (\mention{not:globular-boundaries}), molecule restriction (\mention{def:mola-restriction})\\[.2em]
+$\Occ$, $\Stair$, $\NecOp$, $\Flag$ & space of occurrences (\mention{def:mocc-occurrences}), staircase construction (\mention{con:mocc-staircase}), active-necklace functor (\mention{def:actnec-necklace-functor}, \mention{prop:actnec-necklace-functor-formula}), Flagged--Segal Equivalence (\mention{thm:unival-flagged-segal})\\[.2em]
+$\Win$, $\Str$, $\Exit$, $\mol$ & atomic windows (\mention{thm:exit-windows}), strata (\mention{not:flfam-skeleta}, \mention{def:exit-stratum-fibrations}), exit-path $\infty$-category (\mention{thm:exit-strata-exit}), moduli equivalence (\mention{thm:cmod-compact-moduli}, \mention{thm:emod-escape-moduli})\\[.2em]
+$F(A)_{S\textup{-inv}}$, $\Face_n$, $\dimeff$, $Z(\cC)$ & elements of $F(A)$ that invert the generators in $S$ (\mention{def:unival-inverting-elements}), proper-face poset of $c_n$ (\mention{not:globular-boundaries}), effective dimension (largest $m\geq1$ with $\Gen_m\neq\varnothing$, or $0$, \mention{def:edict-effective-dimension}), centre $\Aut(\id_{\cC})$\\
+\hline
+\end{tabular}
+\end{center}
+
+\section*{Indexing, operations, and reserved symbols}
+
+\begin{itemize}
+  \item \emph{Subscripts, arguments, and stabilization.}
+    A subscript on a category or operator gives ambient dimension ($\Mol_n$, $\Cpd_n$), generator dimension or stratum codimension $k$ ($\Gen_k$, $\Win_k$, $\Str_k$), or composition direction $i$ ($\circ_i$).
+    The subscript $\omega$ denotes the limit along the truncations for $\Catn{\omega}$ and $\fCatn{\omega}$, and the filtered colimit along identity extension or stabilization for $\Mol_\omega^+$ and $\PastR[+]{\omega}$.
+    An argument names a base object ($\Mol(D)$, $\PastR{n}$); $\partial$ denotes boundary profiles ($\partial\Mol_n=\Mol(\partial c_n)$, $\partial\PastR{n}$); an underline denotes the full subcategory of underlying categories in $\Catn{n}$ ($\underline{\Mol}_n$).
+    A trailing subscript gives simplicial degree, with $\cC_k=\Fun([k],\cC)^{\simeq}$; brackets $[a,b]$ give bisimplicial bidegrees ($\Nest_n[a,b]$, $\NestR{n}[a,b]$); $X_{\leq k}$ denotes the $k$-skeleton of a computad or polygraph and the maximal $(\infty,k)$-subcategory of an $(\infty,n)$-category.
+  \item \emph{Geometric counterparts.}
+    Where the two sides of \mention{tab:intro-dictionary} share a letter, we write $\mathsf X_n$ in algebra and $\mathsf X(\FlagR{n})$ in geometry, as in $\Theta_n$ and $\Theta(\FlagR{n})$.
+    Here $\FlagR{n}$ is $\R^n$ with its coordinate flag $\last_d\colon\R^n\to\R^d$ ($0\leq d\leq n$, projection onto the last $d$ coordinates).
+  \item \emph{Superscripts and operations.}
+    Superscripts denote occurrences or escape (${}^{+}$), maximal subgroupoids (${}^{\simeq}$), opposites (${}^{\op}$), active and inert wide subcategories (${}^{\Act}$, ${}^{\Inert}$), $k$-cell reversals (${}^{\opd{k}}$ for $1\leq k\leq n$; ${}^{\opd{S}}$ for $S\subseteq\{1,\ldots,n\}$), precomposition (${}^{*}$), and underlying strict polygraphs (${}^{\mathrm{str}}$); plain exponents denote powers ($\walkingid^j\colon c_k\actto c_{k-j}$).
+    Restriction along a structural functor is written $F|_{\Theta_n}$ and right Kan extension $\Ran_{\Theta_n}$.
+    The bars $\abs{-}$ denote geometric realization on simplicial sets or spaces and groupoid completion on higher categories, distinguished by context.
+  \item \emph{Universal objects, reflectors, and products.}
+    Terminal $(\infty,n)$-category $\{\bullet\}$; terminal computad $U_n(\{\bullet\})$; universal free category $\Univ{n}$; universal chains $\UChain{n}{k}=(\Free U_n)^{k+1}(\{\bullet\})$; reflectors $\Lseg$ (Segalification) and $\Luniv$ (univalent completion).
+    The lax Gray tensor product is $\otimes$, decorated as $\otimes^{\mathrm{geo}}$, $\otimes^{\mathrm{alg}}$, $\otimes^{\mathrm{Cam}}$, and $\otimes_{\mathrm{Day}}$ (Day convolution) when structures are compared (\mention{conv:gnerve-orientation}).
+  \item \emph{Arrows and inclusions.}
+    Active morphisms $A\actto B$, inert morphisms $A\inertto B$, fully faithful functors $A\hookrightarrow B$, and strict interior box inclusions $B_0\boxin B_1$ ($B_0\subseteq\operatorname{int}(B_1)$, \mention{def:emod-boxes}).
+    Non-full subcategory inclusions are written $\to$ rather than $\hookrightarrow$, as in $\Mol_n\simeq(\Mol_n^+)^{\Act}\to\Mol_n^+$ for $n\geq1$.
+  \item \emph{Reserved symbols and attachments.}
+    Unless a chapter says otherwise, the following symbols have fixed meanings throughout the monograph: $c_k$ ($k$-globe, boundary $\partial c_k$, geometric counterpart $\GlobeR{k}{n}$), $\walkingid$ (walking unit), $\nabla_{i,k}$ (walking binary composition), $\mathsf b_n$ (walking scalar $n$-cell), $\Bdeloop{n}\angles{E}$ (free $n$-fold delooping), $\Theta_n$ (Joyal's category), $\Delta$ (simplex category), $\DSt{k}$ (standardly stratified $k$-simplex), $\square^q=c_1^{\otimes q}$ (Gray cubes), $\Pasc_m$ (Pascal matrix, \mention{def:ggray-pascal-coordinates}), $\gamma$ (generator evaluation), $\Sigma$ (suspension), $\yo$ (Yoneda embeddings), $\rho_n$ and $\rho_\omega$ (realization to underlying categories), and $r_k$ ($k$th coordinate reflection).
+    Two symbols have several meanings: $S_n$ denotes the walking units and binary compositions in Part~I (\mention{def:cells-conduche}) and the stabilization inclusions into $\PastR[+]{\omega}$ and $\Mol_\omega^+$ in Part~IV (\mention{not:gnerve-stable}, \mention{prop:gray-campion-stable-realization}), while $\varepsilon$ denotes the counit of $\Free\dashv U_n$ in algebra and positive cut or collar tolerances in geometry.
+    For $\pi\colon E\to\Map(\partial c_k,B)$, $B[\pi]=B\amalg_{E\times\partial c_k}(E\times c_k)$ attaches $E$ along $\pi$.
+\end{itemize}
+
+\section*{Standing conventions}
+
+\begin{itemize}
+  \item \emph{Universes and $\infty$-categories.}
+    We fix three Grothendieck universes $\mathcal U_0\in\mathcal U_1\in\mathcal U_2$ (small, large, very large, \mention{conv:cells-universes}).
+    Every limit, colimit, fibre product, fibre, and mapping space in $\Spa$, $\CatInf$, and $\Catn{n}$ is $\infty$-categorical unless explicitly qualified as strict.
+  \item \emph{Codimension versus dimension of strata.}
+    In a compact pasting diagram on $\FlagR{n}$, a $k$-cell corresponds to a stratum of codimension $k$ (relative spatial dimension $n-k$, \mention{conv:flfam-codimension}).
+    \mention{chap:flfam-pasting-families} and \mention{chap:cdict} write $\Str^c(Y)$ for the codimension-$c$ locus.
+    From \mention{chap:exit-nerve} onward, we chiefly write lower indices $\Str_k(Y)$ once the Exit-Path Theorem identifies codimension-$k$ strata with $k$-generators $\Gen_k(\mol Y)$.
+  \item \emph{Terminology.}
+    \emph{Flagged} is categorical ($\fCatn{n}\simeq\Seg(\Theta_n)$), whereas \emph{flagged-stratified} is geometric ($\FlagR{n}$ and families on it).
+    \emph{Computad} denotes the $\infty$-categorical notion with spaces of generators, whereas \emph{polygraph} denotes the strict set-valued notion.
+    A strict $n$-category is \emph{gaunt} if its only invertible positive-dimensional cells are identities, and an $(\infty,n)$-category is gaunt if it is equivalent to a gaunt strict $n$-category.
+  \item \emph{Model independence.}
+    We isolate the arguments that depend on a model of $(\infty,n)$-categories.
+    \mention{sec:anchor-model-dependent} lists them, and the start of \mention{chap:contexts} lists those of Part~I.
+    The main ones are the bisimplicial exit construction in \mention{sec:exit-exit-sections} and the array argument of \mention{prf:arrgen-free-generation-step}, which uses reduced $n$-fold Segal spaces.
+    External results are restated in our notation in \mention{app:literature-anchors} or in the chapter that uses them.
+\end{itemize}
+\end{document}

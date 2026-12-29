@@ -1,0 +1,488 @@
+\documentclass[../../../draft/main.tex]{subfiles}
+\usepackage{longtable}
+\begin{document}
+\SemanTeXContext{ctx:cf81ff2543a948c9ae6560d3481180f2}
+\section*{Audit of \emph{Enriched $\infty$-Categories via Nonsymmetric $\infty$-Operads}}
+
+by David Gepner and Rune Haugseng
+
+This is an audit of \cite{GH15}. We read \href{https://arxiv.org/abs/1312.3178v4}{arXiv:1312.3178v4}, including the erratum in its appendix. Result numbers are those of this version.
+The checking was done by AI models. No person has verified it.
+The verdicts are explained in \texttt{references/AUDITS.md}.
+
+\textbf{Summary.} Four assertions about external products are false, starting with Lemma A.2.3. The last of them, Proposition 4.3.15, is used to construct the tensoring in Corollary 4.3.17. This breaks the printed argument for the completion theorem and hence for the description of the localization at fully faithful and essentially surjective functors. We give a different argument for the tensoring using the Segal presheaves of \S4.5. With it the later results that rest on the completion theorem hold, subject to the corrections below. The comparison with $\infty$-categories in Theorem 5.4.6 is independent of this problem. The general localization theorem needs a size hypothesis. There is also a separate problem with the application of Proposition A.5.11 to pointed enriched categories in \S6.3, which can be avoided by taking right adjoints over the operadic base. Results of \S\S5.7 and 6.3 that use the localization theorem only through its statement are not listed as inheriting the gap.
+
+\textbf{Not checked.} The results cited from other papers, the general theory of approximations beyond the use of the erratum in Theorem 4.2.7, and the applications in \S\S6.1, 6.2 and 7. We have not checked every assertion about functoriality in \S5.7.
+
+\begin{longtable}{>{\raggedright}p{0.32\textwidth}>{\raggedright}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}}
+\hline
+\textbf{Result} & \textbf{Verdict} & \textbf{Reason}\\
+\hline\noalign{\smallskip}
+\endhead
+Definition 3.1.23(2) & caveat & Separate preservation of colimits for the tensor operations\\
+Lemma 3.6.15 & disproved & Extension along a fold map duplicates the other factor\\
+Proposition 3.6.16 & disproved & A constant component need not preserve the initial object\\
+Theorem 4.2.7, proof & caveat & The decomposition of the mapping-space square misses coincident vertices\\
+Proposition 4.3.15 & disproved & The external product with a one-object category need not preserve coproducts\\
+Corollary 4.3.16 & argument broken & Uses Proposition 4.3.15\\
+Corollary 4.3.17 & argument broken & Uses Corollary 4.3.16\\
+Proposition 4.4.3 & caveat & Missing condition in degree zero\\
+Lemma 4.4.6 & caveat & Lifting an arrow up to equivalence\\
+Theorem 5.2.5, proof & caveat & The filtration and the index of the missing face\\
+Proposition 5.5.3, proof & caveat & The natural equivalence used on the target\\
+Corollary 5.5.6 & caveat & The map from the empty set to a point\\
+Lemmas 5.4.8, 5.5.7, 5.5.8 and 5.5.12, Propositions 5.5.5 and 5.5.9, Corollary 5.5.10, Theorem 5.5.13 & argument broken & Use the tensors and cotensors of Corollary 4.3.17\\
+Theorem 5.6.2 & argument broken & The cotensors and their properties depend on Corollary 4.3.17\\
+Corollary 5.6.3 & argument broken & Uses Theorem 5.6.2\\
+Corollary 5.6.4 & argument broken & Uses Corollary 5.6.3\\
+Theorems 2.4.11 and 5.6.6 & argument broken; caveat & Use Corollary 5.6.4. In addition the space of equivalences can be too large\\
+Proposition 5.7.16 & argument broken & Uses Corollary 4.3.16\\
+Theorem 6.3.2 & caveat & Size, the pointed unit, and the hypotheses of Proposition A.5.11\\
+Corollary 6.3.11 & caveat & The same issues in the induction\\
+Lemma A.2.3 & disproved & Cones on the product diagram need not split into cones on the two diagrams\\
+Corollary A.5.4(iv) & caveat & Detection in arity one requires algebras\\
+\hline
+\end{longtable}
+
+\subsection*{Findings}
+
+\subsubsection*{Definition 3.1.23(2): compatibility with colimits}
+\textbf{As printed.} For every active map $\phi\colon[n]\to[m]$ in $\Delta^{\mathrm{op}}$, the functor $\phi_!\colon\mathcal V^n\to\mathcal V^m$ is to preserve the specified colimits separately in each variable.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} Take $\phi=\mathrm{id}_{[2]}$ and $\mathcal V=\mathcal S$. Fixing the second variable at $*$ gives $X\mapsto(X,*)$, which does not preserve the initial object.
+
+\textbf{Correction.} Require the operations with one output to preserve the colimits separately in their inputs. Equivalently, impose the condition on each output of $\phi_!$ in the variables used for that output.
+
+\textbf{Unaffected.} Proposition 4.3.5 and Lemma 4.3.7 explicitly use the condition on the tensor product. We use this reading of compatibility below.
+
+\subsubsection*{Lemma 3.6.15: extension of scalars and external products}
+\textbf{As printed.} For maps of nonsymmetric $\infty$-operads $f$ and $g$, the external product of the extensions $f_!A$ and $g_!B$ is equivalent to the extension of $A\boxtimes B$ along $f\times_{\Delta^{\mathrm{op}}}g$.
+
+\textbf{Verdict:} disproved.
+
+\textbf{Counterexample.} See \mention{cex:gh15-fold-extension}. The assertion already fails for trivial operads. The proof invokes Lemma A.2.3.
+
+\textbf{Correction.} For trivial operads on sets of colours the two extensions are computed by coproducts over fibres. The comparison is an equivalence, for example, if both colour maps are bijections. More generally one needs conditions on the two indexing diagrams that allow the extra indexing variable to be discarded in each component.
+
+\textbf{Unaffected.} The existence of the individual left adjoints to restriction does not require this comparison.
+
+\subsubsection*{Proposition 3.6.16: colimits for fixed operads}
+\textbf{As printed.} Fixing an $\mathcal O$-algebra $A$ in $\mathcal V$, the functor
+\[
+ A\boxtimes(-)\colon
+ \mathrm{Alg}_{\mathcal P}(\mathcal W)\longrightarrow
+ \mathrm{Alg}_{\mathcal O\times_{\Delta^{\mathrm{op}}}\mathcal P}
+                 (\mathcal V\times\mathcal W)
+\]
+preserves colimits when the monoidal categories are compatible with small colimits.
+
+\textbf{Verdict:} disproved.
+
+\textbf{Counterexample.} See \mention{cex:gh15-constant-component}. The first step of the proof already fails for trivial operads. The later step on free algebras uses Lemma 3.6.15.
+
+\textbf{Correction.} The assertion about sifted colimits in the proof holds. At a pair of colours $(x,y)$ the diagram has first component constant at $A(x)$ and second component given by evaluation at $y$. A sifted indexing category is weakly contractible, so the first component has colimit $A(x)$. Apply Corollary A.5.4(iii),(v).
+
+\textbf{Unaffected.} Proposition 3.6.14 constructs the external product without this colimit assertion.
+
+\subsubsection*{Theorem 4.2.7: the mapping-space square}
+\textbf{As printed.} For a fibrant simplicial groupoid $\mathcal G$, the functor $\Phi$ from strings of objects to strings of successive pairs exhibits the operad of pairs as the operadic localization of the generalized operad of strings. The proof decomposes a square of mapping spaces into factors indexed by vertices.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} Write $\phi\colon[m]\to[n]$ for the order-preserving map indexing the square. The indicated factors need not be distinct when $\phi$ repeats a value. Even for $n=m=0$ there is only one source vertex. For a one-object groupoid with automorphism group $G$ and identity choices of the structure arrows, the square is
+\[
+\begin{array}{ccc}
+G &\xrightarrow{\Delta}& G^2\\
+\downarrow &&\downarrow\scriptstyle{(u,v)\mapsto vu^{-1}}\\
+* &\xrightarrow{1}& G .
+\end{array}
+\]
+It is homotopy Cartesian, although the displayed decomposition in the proof does not give this square.
+
+\textbf{Correction.} Use the corrected criterion in the erratum. The required comparison concerns the spaces of active arrows into a colour, with changes of source over identities in $\Delta^{\mathrm{op}}$. Thus only $\phi=\mathrm{id}$ is needed for full faithfulness on these spaces. In positive arity the two end factors are equivalences, and at an interior vertex the factor is the fibre over the identity of
+\[
+ \mathcal G(z,z')\times\mathcal G(z',z)
+       \longrightarrow\mathcal G(z,z),\qquad (u,v)\longmapsto vu.
+\]
+The fibre is $\mathcal G(z,z')$ by $u\mapsto(u,u^{-1})$. Composition and inversion identify the map with a projection when the source is nonempty. In arity zero use the square above, with the appropriate endpoints and translations. An arrow $x\to y$ in arity zero is represented by the pair consisting of $\mathrm{id}_x$ and that arrow. In positive arity the normalization of the intermediate isomorphisms in the paper gives essential surjectivity.
+
+\textbf{Unaffected.} Theorem 4.2.7 and Corollaries 4.2.8 and 4.2.9 follow with the corrected criterion. This argument does not require the original cofinality criterion of Corollary A.6.9.
+
+\subsubsection*{Proposition 4.3.15: colimits for categorical algebras}
+\textbf{As printed.} For a categorical algebra $\mathcal C$ in $\mathcal V$, the functor
+\[
+ \mathcal C\boxtimes(-)\colon
+ \mathrm{Alg}_{\mathrm{cat}}(\mathcal W)\longrightarrow
+ \mathrm{Alg}_{\mathrm{cat}}(\mathcal V\times\mathcal W)
+\]
+preserves colimits.
+
+\textbf{Verdict:} disproved.
+
+\textbf{Counterexample.} See \mention{cex:gh15-indiscrete-coproduct}. Both monoidal categories in the example are presentably monoidal. The two results used in the proof, Lemma 3.6.15 and Proposition 3.6.16, are both false.
+
+\textbf{Unaffected.} Proposition 4.3.11, on the Cartesian product of monoidal categories, and Proposition 4.3.14, on functoriality for colimit-preserving monoidal functors, have independent proofs.
+
+\subsubsection*{Corollary 4.3.16: the tensor product of presentable categories}
+\textbf{As printed.} The functor $\mathrm{Alg}_{\mathrm{cat}}$ on presentably monoidal $\infty$-categories is lax monoidal for the tensor product of presentable $\infty$-categories.
+
+\textbf{Verdict:} argument broken.
+
+\textbf{Gap.} The proof uses Proposition 4.3.15 to obtain separate preservation of colimits. The operation required here is the composite
+\[
+\begin{split}
+ \mathrm{Alg}_{\mathrm{cat}}(\mathcal V)\times
+ \mathrm{Alg}_{\mathrm{cat}}(\mathcal W)
+ &\xrightarrow{\boxtimes}
+ \mathrm{Alg}_{\mathrm{cat}}(\mathcal V\times\mathcal W)\\
+ &\xrightarrow{b_*}
+ \mathrm{Alg}_{\mathrm{cat}}(\mathcal V\otimes\mathcal W),
+\end{split}
+\]
+where $b$ is the universal separately colimit-preserving functor. The counterexample concerns the first arrow.
+
+\textbf{Correction.} A proof for the composite using Theorem 4.5.3 is given below, after the entries.
+
+\textbf{Unaffected.} The Cartesian lax monoidal structure supplies the operations and their coherence. It remains to check separate preservation of colimits for the composite.
+
+\subsubsection*{Corollary 4.3.17: tensors and cotensors}
+\textbf{As printed.} For presentably monoidal $\mathcal V$, the category $\mathrm{Alg}_{\mathrm{cat}}(\mathcal V)$ is tensored over $\mathrm{Alg}_{\mathrm{cat}}(\mathcal S)$, with the action preserving colimits in either variable separately.
+
+\textbf{Verdict:} argument broken.
+
+\textbf{Gap.} The proof uses Corollary 4.3.16. Definition 4.3.18 then uses preservation of colimits in the enriched-category variable to obtain the cotensors $\mathcal C^{\mathcal X}$.
+
+\textbf{Correction.} Apply the corrected argument for Corollary 4.3.16 with one factor $\mathcal S$, the unit of the tensor product of presentable categories. Presentability from Proposition 4.3.5 gives the right adjoints.
+
+\textbf{Unaffected.} In particular the counterexample to Proposition 4.3.15 does not refute the tensoring by Segal spaces. The distinction matters even for $\mathcal V=\mathcal S$, where the action is the Cartesian product of Segal spaces.
+
+\subsubsection*{Proposition 4.4.3: the degree-zero condition}
+\textbf{As printed.} For $\pi\colon\Delta^{\mathrm{op}}_S\to\Delta^{\mathrm{op}}$, a functor $F\colon\Delta^{\mathrm{op}}_S\to\mathcal S$ is a monoid if and only if $\pi_!F$ is a Segal space.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Counterexample.} See \mention{cex:gh15-degree-zero}. The proof starts by identifying $(\pi_!F)_0$ with $S$ and later uses $F(x)\simeq *$ for $x$ over $[0]$.
+
+\textbf{Correction.} Require that $\pi_!F$ be a Segal space and that its canonical map $(\pi_!F)_0\to S$ be an equivalence. The fibre of this map at $x$ is $F(x)$. With this condition the fibre calculation in the proof gives precisely the monoid condition.
+
+\textbf{Unaffected.} Corollaries 4.4.4 and 4.4.5 include the requisite identification of the space of objects. The forward implication used in Theorem 4.4.7 holds as printed.
+
+\subsubsection*{Lemma 4.4.6: Cartesian lifts}
+\textbf{As printed.} An inner fibration $p\colon\mathcal E\to\mathcal B$ preserving finite limits, with $\mathcal E$ admitting finite limits and a right adjoint $r$ to $p$ such that $pr\simeq\mathrm{id}$, is a Cartesian fibration.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Counterexample.} See \mention{cex:gh15-inner-lift}. The pullback constructed in the proof gives an arrow whose image is equivalent to the prescribed arrow. The prescribed source downstairs need not even be in the image on vertices.
+
+\textbf{Correction.} For a statement about the given map of quasi-categories, assume that $p$ is a categorical fibration and use the counit identification $pr\simeq\mathrm{id}$. The equivalence of sources can then be lifted and the triangle downstairs rectified. Alternatively take a categorical fibration replacement and state the conclusion up to equivalence over $\mathcal B$.
+
+\textbf{Unaffected.} Theorem 4.4.7 uses the lemma for evaluation at $[0]$ on Segal spaces, in order to compare two fibrations over $\mathcal S$ on their fibres. This comparison is invariant under equivalence over $\mathcal S$, so the second form of the correction is enough.
+
+\subsubsection*{Theorem 5.2.5: the cogroupoid of equivalences}
+\textbf{As printed.} For presentably monoidal $\mathcal V$, the cosimplicial object $E^\bullet$ is a cogroupoid. The proof reduces to adjoining the last object to the nerve of an indiscrete groupoid by a sequence of inner horn fillings.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} The filtration by the number of jumps identifies $\mathcal F_n^0$ with $\mathcal F_{n-1}$ and $\mathcal F_n^{n-1}$ with $\mathcal F_n$. For $n=1$ this identifies two different stages. There is also a problem with the face index. For $N=1$ in the word $(2,1,0,2)$, the inserted $1$ following the first $2$ is removed by $d_1$, whereas the first $2$ is at position $0$.
+
+\textbf{Correction.} Put $A=\{0,\ldots,N-1\}$ and $B=\{N+1\}$. The nondegenerate words outside the initial union are exactly those meeting both $A$ and $B$. Delete the letters $N$ temporarily, and count changes between $A$ and $B$ in the resulting word. At the first change the two letters in the original word are either adjacent or separated by a single $N$. Pair the two possibilities by inserting or deleting that $N$.
+
+Order the pairs first by dimension of the shorter word and then by increasing number of changes. In the longer word the distinguished $N$ is interior. Consider any face other than the one deleting it. A degenerate face has nondegenerate part of smaller dimension. Deleting another $N$ leaves the distinguished insertion in place. Deleting a letter in $A$ or $B$ cannot increase the number of changes. If that number stays the same, the first change still has the distinguished $N$ between its letters, unless the face is degenerate. Thus the face belongs to the initial union, is the longer member of an earlier pair, or has fewer changes. Each pair can consequently be attached along the inner horn missing the face that deletes the distinguished $N$. This exhausts the nondegenerate simplices.
+
+\textbf{Unaffected.} The reduction to spaces uses $T_*E_S^{\mathcal S}\simeq E_S^{\mathcal V}$, which follows directly from the definition of $E_S$ and the monoidality of $T$ in Example 4.3.20. The adjunction of Lemma 4.3.19 then gives Proposition 5.1.11 without the general tensoring assertion. Corollary 5.2.10 and the comparison with complete Segal spaces in Theorem 5.4.6 survive. The latter uses the comparison theorem of Joyal and Tierney cited there.
+
+\subsubsection*{Proposition 5.5.3: full faithfulness of a categorical equivalence}
+\textbf{As printed.} A functor $F$ with a pseudo-inverse $G$ is fully faithful and essentially surjective. In proving full faithfulness the second triangle on hom objects is obtained by applying $F$ to the natural equivalence $GF\simeq\mathrm{id}$.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} Naturality of this last equivalence after applying $F$ is available on arrows in the source. The second triangle needs naturality on all arrows between $FX$ and $FY$ in the target.
+
+\textbf{Correction.} Use the given natural equivalence $FG\simeq\mathrm{id}$ for that triangle. In the notation of the proof, $\gamma\alpha$ and $\delta\gamma$ are then both equivalences. Thus $\gamma$ has both a left and a right inverse, and $\alpha$ is an equivalence too. The final compatibility square between the two choices of natural equivalence is unnecessary.
+
+\textbf{Unaffected.} Essential surjectivity follows immediately from $FG\simeq\mathrm{id}$. Corollary 5.5.4 follows with this correction.
+
+\subsubsection*{Corollary 5.5.6: maps between indiscrete categories}
+\textbf{As printed.} Every map of sets $f\colon S\to T$ induces a categorical equivalence $E_f\colon E_S\to E_T$.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} For $\varnothing\to *$ there is no functor $E^0\to E_\varnothing$, so there cannot be a pseudo-inverse.
+
+\textbf{Correction.} Assume $S\ne\varnothing$ or $T=\varnothing$. In the first case choose any map $g\colon T\to S$. The maps on $S\times\{0,1\}$ with restrictions $gf$ and $\mathrm{id}_S$, and on $T\times\{0,1\}$ with restrictions $fg$ and $\mathrm{id}_T$, give the required natural equivalences. In the second case both sets are empty.
+
+\textbf{Unaffected.} The maps of finite sets used in Lemma 5.5.8 and Theorem 5.6.2 have nonempty source and target.
+
+\subsubsection*{Lemma 5.4.8 to Theorem 5.5.13: results using tensors and cotensors}
+\textbf{As printed.} These are Lemma 5.4.8, on completeness of $\mathcal C^{E^1}$, and the results leading from it to Theorem 5.5.13, that categorical equivalences are local equivalences. The numbers are in the table.
+
+\textbf{Verdict:} argument broken by inheritance.
+
+\textbf{Gap.} Lemmas 5.4.8, 5.5.7 and 5.5.8 and Proposition 5.5.9 use the adjunction between tensors and cotensors. Proposition 5.5.5 and Corollary 5.5.10 use preservation of colimits by tensoring. Lemma 5.5.12 and Theorem 5.5.13 use Proposition 5.5.9.
+
+\textbf{Correction.} Use the corrected argument for Corollary 4.3.17, for presentably monoidal $\mathcal V$. The proofs then apply, with the corrections to Proposition 5.5.3 and Corollary 5.5.6.
+
+\textbf{Unaffected.} Proposition 5.5.3 needs only the tensor with $E^1$ as a functor. The corrected argument for Corollary 5.5.6 does not use Proposition 5.5.5.
+
+\subsubsection*{Theorem 5.6.2: completion}
+\textbf{As printed.} For presentably monoidal $\mathcal V$ the realization
+\[
+ \widehat{\mathcal C}=|\mathcal C^{E^\bullet}|
+\]
+is complete, and $\mathcal C\to\widehat{\mathcal C}$ is a local equivalence and is fully faithful and essentially surjective.
+
+\textbf{Verdict:} argument broken.
+
+\textbf{Gap.} Definition 5.6.1 requires the cotensors of Definition 4.3.18. The proof uses Lemma 5.5.7 on maps of cotensors and Theorem 5.5.13 on categorical equivalences. On this route Lemma 5.4.8 and Proposition 5.5.9 use the tensor--cotensor adjunction, and the composition of natural equivalences in Proposition 5.5.5 uses preservation of pushouts by tensoring. These properties depend on Corollary 4.3.17.
+
+\textbf{Correction.} Use the replacement argument for Corollary 4.3.16 below, hence Corollary 4.3.17, and the corrections to Theorem 5.2.5, Proposition 5.5.3 and Corollary 5.5.6. In particular the maps in the simplicial diagram of cotensors are categorical equivalences, as required at the start of the proof.
+
+\textbf{Unaffected.} The subsequent calculation of full faithfulness by the fibres of the Segal presheaf, and the calculation of completeness using the effective groupoid of equivalences, do not require Proposition 4.3.15. The existence of the localization at $E^1\to E^0$ in Proposition 5.4.4 is independent of the explicit completion.
+
+\subsubsection*{Corollary 5.6.3: detection of local equivalences}
+\textbf{As printed.} For presentably monoidal $\mathcal V$, a local equivalence is exactly a fully faithful and essentially surjective functor.
+
+\textbf{Verdict:} argument broken.
+
+\textbf{Gap.} The proof compares a functor with the induced functor on completions using Theorem 5.6.2.
+
+\textbf{Correction.} With the corrected proof of Theorem 5.6.2, both vertical arrows of the comparison square belong to both classes. The two-out-of-three property reduces the comparison to complete objects, where Corollary 5.3.8 applies.
+
+\textbf{Unaffected.} Proposition 5.3.9 on the two-out-of-three property for fully faithful and essentially surjective functors does not use the completion theorem.
+
+\subsubsection*{Corollary 5.6.4: the localization}
+\textbf{As printed.} For presentably monoidal $\mathcal V$, the complete objects exhibit the localization of $\mathrm{Alg}_{\mathrm{cat}}(\mathcal V)$ at fully faithful and essentially surjective functors.
+
+\textbf{Verdict:} argument broken.
+
+\textbf{Gap.} Identifying the class inverted in Proposition 5.4.4 with the stated class requires Corollary 5.6.3.
+
+\textbf{Correction.} Combine Proposition 5.4.4 with the corrected argument for Corollary 5.6.3.
+
+\textbf{Unaffected.} Presentability of the category of complete objects in Corollary 5.4.5 is already obtained from the localization at $E^1\to E^0$.
+
+\subsubsection*{Theorems 2.4.11 and 5.6.6: the general localization theorem}
+\textbf{As printed.} For a general large monoidal $\infty$-category $\mathcal V$, the inclusion of complete enriched categories admits a left adjoint exhibiting the localization at fully faithful and essentially surjective functors.
+
+\textbf{Verdict:} argument broken by inheritance, and a caveat about size.
+
+\textbf{Gap.} The proof applies Corollary 5.6.4 in a larger universe. This is repaired with that corollary. The rest of this entry concerns the size hypothesis.
+
+\textbf{Counterexample.} See \mention{cex:gh15-large-loop-group}. The universe conventions of \S1.2 distinguish large categories from small ones without imposing local smallness on the former. The proof in \S5.6 uses smallness of $\iota\mathcal C$ when it restricts the completion constructed in a larger universe.
+
+\textbf{Correction.} Assume that $\mathcal V$ is locally small. Indeed, it suffices here that $\mathrm{Map}_{\mathcal V}(I,V)$ be essentially small for every $V$. By the fully faithful monoidal embedding into presheaves used in the proof and Proposition 5.1.17 in the larger universe, the fibres of
+\[
+ \iota_1\mathcal C\longrightarrow
+       \iota_0\mathcal C\times\iota_0\mathcal C
+\]
+are unions of components of these small mapping spaces. Thus $\iota_1\mathcal C$ is essentially small. The groupoid condition gives the same conclusion in every degree, and realization gives it for $\iota\mathcal C$. The argument restricting the reflector now applies.
+
+\textbf{Unaffected.} Presentable enriching categories satisfy the size hypothesis. For general enriching categories the same restriction should be made when using the fibrewise reflectors of Proposition 5.7.1.
+
+\subsubsection*{Proposition 5.7.16: the tensor product after localization}
+\textbf{As printed.} On presentably monoidal $\infty$-categories the functor $\mathcal V\mapsto\mathrm{Cat}_\infty^{\mathcal V}$ is lax monoidal for the tensor product of presentable categories.
+
+\textbf{Verdict:} argument broken.
+
+\textbf{Gap.} The proof appeals directly to Corollary 4.3.16 and closure of complete objects under the external product.
+
+\textbf{Correction.} Use the separately colimit-preserving composite in the corrected argument for Corollary 4.3.16, followed by completion. By Lemmas 5.7.5 and 5.7.10 the composite sends fully faithful and essentially surjective functors in either argument to such functors. It therefore descends through both localizations. Colimits in the localizations are computed by applying the reflector to colimits before localization, so the descended operation preserves colimits separately.
+
+\textbf{Unaffected.} The calculation of $\iota_\bullet$ of an external product in Lemma 5.7.10 and the monoidal localization argument of Proposition 5.7.14 do not use separate preservation of colimits by the external product.
+
+\subsubsection*{Theorem 6.3.2: pointed categories and the endomorphism functor}
+\textbf{As printed.} The functor $B$ from associative algebras to pointed complete enriched categories is fully faithful and has a right adjoint $\Omega$. For $\mathbb E_2$-monoidal $\mathcal V$ the functor $B$ is monoidal, and in the presentably $\mathbb E_2$-monoidal case $\Omega$ is lax monoidal.
+
+\textbf{Verdict:} caveat, after the correction to the localization theorem.
+
+\textbf{Detail.} Parts (i)--(iii) use completion and so require the size convention above. The point in the category of complete objects should be taken under $L(E^0)$. The object $E^0$ itself need not be complete. For example, take the enriching category in \mention{cex:gh15-large-loop-group} with $G$ replaced by a nontrivial small abelian group.
+
+The deduction of (iv) uses Proposition A.5.11. This proposition assumes that both categories of the monoidal adjunction are presentably monoidal. Even for $\mathcal V=\mathcal S$ this fails. In associative algebras the initial object is the one-element monoid, and Cartesian product with a nontrivial monoid sends it to that monoid. Similarly the one-point category is initial among pointed categories and is the unit for their Cartesian product.
+
+\textbf{Correction.} For a complete object $\mathcal D$ use
+\[
+ \mathrm{Map}(L(E^0),\mathcal D)\simeq
+ \mathrm{Map}(E^0,\mathcal D)\simeq\iota_0\mathcal D.
+\]
+Taking fibres over the chosen point gives the pointed adjunction directly, with right adjoint restriction to that point. This also gives the mapping-space calculation of (i).
+
+For (iv) take the right adjoint of the monoidal functor in (ii) over the operadic base. Here is the argument. Write $F$ for the monoidal functor and $R_t$ for the right adjoint on the fibre over $t$, given by the appropriate product of copies of its underlying right adjoint. For an arrow $a\colon s\to t$ of the base, $X$ over $s$ and $Y$ over $t$, there are natural equivalences
+\[
+\begin{split}
+ \mathrm{Map}^{a}(FX,Y)
+ &\simeq\mathrm{Map}_{t}(F_t a_!X,Y)\\
+ &\simeq\mathrm{Map}_{t}(a_!X,R_tY)
+ \simeq\mathrm{Map}^{a}(X,R_tY).
+\end{split}
+\]
+The first equivalence uses preservation of coCartesian arrows. These equivalences are induced by the fibrewise counits, so give the right adjoint over the base. For inert maps the transports are projections and commute with the products of right adjoints. Thus the right adjoint is lax monoidal. The unit and counit over the base induce an adjunction on algebras by composition.
+
+\textbf{Unaffected.} The last argument requires a monoidal left adjoint and its underlying right adjoint. It requires no separate preservation of colimits by the tensor product on associative algebras or pointed categories.
+
+\subsubsection*{Corollary 6.3.11: iterated delooping}
+\textbf{As printed.} The functor $B^n$ from $\mathbb E_n$-algebras to pointed enriched $(\infty,n)$-categories is fully faithful, and is monoidal with one further monoidal structure on $\mathcal V$. In the indicated presentable cases it admits a right adjoint $\Omega^n$, lax monoidal with one further monoidal structure.
+
+\textbf{Verdict:} caveat, after the correction to the localization theorem.
+
+\textbf{Detail.} The induction uses Theorem 6.3.2 and its analogues for the remaining operadic structures. Parts (i),(ii) inherit the size condition. For (iii),(iv) the application of Proposition A.5.11 in the base step cannot be iterated with the printed hypotheses.
+
+\textbf{Correction.} Use locally small enriching categories in (i),(ii). Local smallness passes to categorical algebras with small spaces of objects, since the mapping spaces over a fixed map of object spaces are mapping spaces of diagrams on a small generalized operad. It then passes to the full subcategory of complete objects. At each step use the relative adjunction just described, with the remaining monoidal operations. Composition with its unit and counit gives the adjunction on the remaining algebras. The identifications with $\mathbb E_0$-algebras and the iterated algebra identifications in Definition 6.3.10 then give the induction.
+
+\textbf{Unaffected.} The right adjoint at a point continues to be restriction to that point. Iterating gives the description in Remark 6.3.16 by the endomorphisms of the iterated identity.
+
+\subsubsection*{Lemma A.2.3: products of operadic colimits}
+\textbf{As printed.} Taking the product over $\Delta^{\mathrm{op}}$ of two weak operadic colimit diagrams gives a weak operadic colimit diagram, and likewise for operadic colimits.
+
+\textbf{Verdict:} disproved.
+
+\textbf{Counterexample.} See \mention{cex:gh15-product-cone}. Even with all objects over $[1]$, a cone on $K\times L$ in the product operad has a first component indexed by $K\times L$, which need not come from a cone on $K$. The assertion in the proof that the comparison is a product of equivalences fails here.
+
+\textbf{Correction.} For diagrams in a common fixed arity the argument works if $K$ and $L$ are weakly contractible. The extra indexing variable then has no effect on the spaces of cones to a fixed output. The same applies after adjoining a fixed string on either side. For varying arities one must also control the projections of the fibre product of the indexing diagrams. See \mention{cex:gh15-mismatched-arities}.
+
+\textbf{Unaffected.} Proposition A.2.4 concerns concatenation in a single operad and has a separate proof. Propositions A.2.6 and A.2.7 give the usual tests by tensor products for diagrams in a fixed arity of a monoidal category.
+
+\subsubsection*{Corollary A.5.4(iv): detecting colimits in arity one}
+\textbf{As printed.} A sifted colimit cone in the category of all functors $\mathcal M\to\mathcal V^\otimes$ over $\Delta^{\mathrm{op}}$ can be detected by evaluating on the objects of $\mathcal M_{[1]}$.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Counterexample.} See \mention{cex:gh15-arity-one}. A functor over the base need not carry inert arrows to coCartesian arrows.
+
+\textbf{Correction.} Replace the functor category in (iv) by $\mathrm{Alg}_{\mathcal M}(\mathcal V)$. The values of an algebra in any arity are determined componentwise by restriction along the inert projections. Parts (ii) and (iii) then give the assertion.
+
+\textbf{Unaffected.} Part (v) has the required domain, and the subsequent monadicity argument uses the assertion for algebras.
+
+\subsection*{Correction to the proof of Corollary 4.3.16}
+
+We give the argument for separate preservation of colimits, since this is the step needed for completion. Write $D_{\mathcal V}=\mathcal V^\vee_\otimes\to\Delta$ for the Cartesian fibration of Definition 4.5.1 and $P_C$ for the Segal presheaf associated to a categorical algebra $C$ by Theorem 4.5.3. In particular, over a tuple $(x_0,\ldots,x_n)$ of objects the value of $P_C$ on $v=(v_1,\ldots,v_n)$ has fibre
+\[
+ \prod_{i=1}^n\mathrm{Map}_{\mathcal V}(v_i,C(x_{i-1},x_i)).
+\]
+We may make the presheaf calculations in a larger universe.
+
+Put $\mathcal U=\mathcal V\otimes\mathcal W$ and
+$D=D_{\mathcal V}\times_\Delta D_{\mathcal W}$, with projections $p,q$. The universal functor $b\colon\mathcal V\times\mathcal W\to\mathcal U$ is monoidal for the componentwise product on its source, by the construction of the tensor product of associative algebras in presentable categories. It induces a Cartesian-arrow-preserving functor $d\colon D\to D_{\mathcal U}$ over $\Delta$. For categorical algebras $C,B$ there is an equivalence
+\[
+ P_{b_*(C\boxtimes B)}
+ \simeq (d^{\mathrm{op}})_!(p^*P_C\times q^*P_B).
+\]
+Indeed the left Kan extension is computed fibrewise. In its indexing category an arrow over a map of the base factors through transport along that map, since $d^{\mathrm{op}}$ preserves coCartesian arrows. This gives a final inclusion of the fibrewise indexing category. In each fibre the presheaf on the right before extension is a colimit of representables indexed by the two tuples of objects. Extension sends each representable to the representable on the tuple of pairwise tensors. This is exactly the displayed fibre formula for the categorical algebra on the left, with the structure maps induced by $b$.
+
+Fix a Segal presheaf $Z$ on $D_{\mathcal U}$. For $w\in D_{\mathcal W}$ define a presheaf on $D_{\mathcal V}$ by
+\[
+ H_w(v)=\mathrm{Map}_{\mathcal P(D)}
+       (p^*y_v\times q^*y_w,d^*Z),
+\]
+where $y$ denotes a representable presheaf. We claim that $H_w$ is a Segal presheaf.
+
+Suppose $v$ and $w$ lie over $[n]$ and $[m]$. Form the simplicial space $Q$ over $\Delta^n\times\Delta^m$ whose fibre at a pair
+$\alpha\colon[k]\to[n]$, $\beta\colon[k]\to[m]$ is
+\[
+ Z\bigl(d(\alpha^*v,\beta^*w)\bigr).
+\]
+Then $H_w(v)$ is the space of sections of $Q$. Indeed, in the category of elements of $p^*y_v\times q^*y_w$, the pair of Cartesian lifts is terminal over each $(\alpha,\beta)$. These choices are compatible with pullback, so taking the limit of the contravariant diagram reduces to the indicated section space. The Segal condition for $Z$ implies that $Q$ is a Segal space.
+
+For $n\geq2$ the inclusion
+\[
+ (\Delta^{n-1}\amalg_{\Delta^{\{n-1\}}}
+          \Delta^{\{n-1,n\}})\times\Delta^m
+       \ \longrightarrow\ \Delta^n\times\Delta^m
+\]
+is inner anodyne. To see this, consider a nondegenerate chain in $[n]\times[m]$ outside the source. Let $(i,j)$ be its last vertex with $i<n-1$. Pair the chains by inserting or deleting $(n-1,j)$ immediately after that vertex. Order the pairs by the dimension of the shorter chain and then by increasing $j$. In the longer chain the inserted vertex is interior. Any other face either lies in the source, retains the insertion for a shorter chain, or deletes $(i,j)$ and moves the last such vertex to a smaller second coordinate. If that coordinate stays the same the insertion is retained. This gives the required inner horn attachments.
+
+As in the proof of Theorem 5.2.5, inner horn inclusions are Segal equivalences. Restriction of sections of $Q$ along this inclusion is therefore an equivalence, since both $Q$ and its base are Segal spaces. This is the Segal pullback of Definition 4.5.1 for $H_w$.
+
+It remains to check the colimit condition in arity one. Now $n=1$. Over $\partial\Delta^1\times\Delta^m$ the diagram defining $Q$ is independent of $v$. Fix sections there, giving a point of $H_w()^2$. For a simplex meeting both ends of $\Delta^1$, the tuple $\alpha^*v$ contains $v$ once and units elsewhere. Its two constant end segments are already prescribed by the boundary sections. By the Segal condition the space of extensions on this simplex, with those segments fixed, is the fibre of the one remaining edge. It has the form
+\[
+ \mathrm{Map}_{\mathcal U}(b(v,w'),Z(x,y))
+\]
+for the corresponding label $w'$ and endpoints $x,y$, using the fibre description of Theorem 4.5.3. This takes colimits in $v$ to limits since $b$ preserves colimits separately. More explicitly, the map to the right Kan extension of the boundary diagram has these fibres on crossing simplices and contractible fibres on boundary simplices. Taking sections with fixed boundary is a limit of these fibres. Thus $H_w$ satisfies the colimit condition over $H_w()^2$.
+
+Finally write $P_B$ as a colimit of representables $y_w$ over its category of elements. By the Kan extension formula and the definition of $H_w$ we have
+\[
+ \mathrm{Map}(P_{b_*(C\boxtimes B)},Z)
+ \simeq
+ \lim_{(w\to P_B)^{\mathrm{op}}}\mathrm{Map}(P_C,H_w),
+\]
+where $w\to P_B$ abbreviates $y_w\to P_B$. Each term takes colimits of categorical algebras $C$ to limits, since $H_w$ is a Segal presheaf. So does the displayed limit. Interchanging the factors proves the assertion in the other variable. The universal property of the tensor product of presentable categories now gives the factorization required in Corollary 4.3.16.
+
+\subsection*{Counterexamples}
+
+\begin{counterexample}[{A product of two operadic colimit cones}]
+\label[{Two colimit cones of sets in arity one have a product which is not even a weak operadic colimit cone.}]{cex:gh15-product-cone}
+Use sets with Cartesian product in both factors. Let $K=*$ carry a singleton and let $L=\{0,1\}$ be discrete with a singleton at each point. Take the colimit cones with apices $*$ and $\{0,1\}$, all in arity one. They are operadic colimit cones, since Cartesian product with a fixed set preserves colimits. The product diagram has two objects with value $(*,*)$ and proposed apex $(*,\{0,1\})$. Maps from this apex to $(A,B)$ form $A\times B^2$, whereas cones to $(A,B)$ form $A^2\times B^2$. The comparison is the diagonal on the first factor. Take $A=\{0,1\}$ and $B=*$. Proposition A.2.6 also detects the failure directly in arity one.
+\end{counterexample}
+
+\begin{counterexample}[{Contractible diagrams of different arities}]
+\label[{Two singleton indexing diagrams can have empty fibre product over the operadic base.}]{cex:gh15-mismatched-arities}
+Again use Cartesian sets. Take $K=L=*$, the first diagram carrying a singleton in arity one and the second a pair of singletons in arity two. For the first cone take the identity and for the second take the coCartesian active arrow to their product in arity one. These are operadic colimit cones. Indeed composing with the latter arrow identifies maps out of its target with operations out of the pair, also after adjoining any fixed list of inputs. The fibre product $K\times_{\Delta^{\mathrm{op}}}L$ is empty. The proposed product cone has apex $(*,*)$ in arity one, which is not initial in $\mathrm{Set}\times\mathrm{Set}$.
+\end{counterexample}
+
+\begin{counterexample}[{Extension along a fold of colours}]
+\label[{For trivial operads, extending an external product along a fold of two colours gives two copies in both components.}]{cex:gh15-fold-extension}
+Write $T_X$ for the trivial nonsymmetric operad on the discrete set of colours $X$. By Proposition 3.4.5 its algebras in Cartesian sets are $X$-indexed families of sets, and $T_X\times_{\Delta^{\mathrm{op}}}T_Y\simeq T_{X\times Y}$. Take $f$ to be the identity of $T_*$ and $g\colon T_{\{0,1\}}\to T_*$ the fold. Let $A$ be a singleton and $B$ a singleton at each colour. Restriction along the fold is the diagonal, so its left adjoint is coproduct. Consequently
+\[
+ f_!A\boxtimes g_!B=(*,\{0,1\}),\qquad
+ (f\times g)_!(A\boxtimes B)=(\{0,1\},\{0,1\}).
+\]
+These objects of $\mathrm{Set}\times\mathrm{Set}$ are not isomorphic.
+\end{counterexample}
+
+\begin{counterexample}[{The constant component of an external product}]
+\label[{The external product with a fixed algebra need not preserve the empty colimit even for one-colour trivial operads.}]{cex:gh15-constant-component}
+Take both operads to be the one-colour trivial operad and both monoidal categories to be Cartesian sets. Fix the singleton algebra. Under Proposition 3.4.5 the external product functor is
+\[
+ \mathrm{Set}\longrightarrow\mathrm{Set}\times\mathrm{Set},
+ \qquad B\longmapsto(*,B).
+\]
+It sends $\varnothing$ to $(*,\varnothing)$, whereas the initial object of its target is $(\varnothing,\varnothing)$.
+\end{counterexample}
+
+\begin{counterexample}[{Two copies of the one-object category}]
+\label[{The external product with the one-object space-enriched category sends the coproduct of two points to the indiscrete two-object category.}]{cex:gh15-indiscrete-coproduct}
+Take $\mathcal V=\mathcal S$ and $\mathcal W=*$. There is a unique categorical algebra in $*$ on any given space of objects, so $\mathrm{Alg}_{\mathrm{cat}}(*)\simeq\mathcal S$. The external product of $E^0$ with the algebra on $S$ is $E_S$, with a contractible hom space between every two objects. This also follows from the construction in Lemma 5.1.12(i).
+
+Under Theorem 4.4.7 these are the indiscrete Segal spaces. Let $D$ be the discrete category on two objects. A functor $E_{\{0,1\}}\to D$ must send both objects to the same object, so the mapping space has two points. The product of two copies of $\mathrm{Map}(E^0,D)$ has four points. Thus $E_{\{0,1\}}$ is not a coproduct of two copies of $E^0$ in $\mathrm{Alg}_{\mathrm{cat}}(\mathcal S)$.
+\end{counterexample}
+
+\begin{counterexample}[{A Segal space with two objects in degree zero}]
+\label[{A constant two-point simplicial space is a Segal space but fails the monoid condition over a point.}]{cex:gh15-degree-zero}
+Let $S=*$, so that $\pi$ is the identity of $\Delta^{\mathrm{op}}$. Let $F$ be the constant simplicial space on $\{0,1\}$. All its Segal maps are equivalences, since the iterated fibre products are over the same two-point space with identity maps. For a monoid the right Kan extension condition in Definition 3.5.1 forces the value over $[0]$ to be terminal, as there are no inert maps from $[0]$ to $[1]$ in $\Delta^{\mathrm{op}}$. This fails for $F$.
+\end{counterexample}
+
+\begin{counterexample}[{An inner fibration missing a vertex}]
+\label[{An inner fibration equivalent to the identity over its base need not have Cartesian lifts with prescribed source downstairs.}]{cex:gh15-inner-lift}
+Let $\mathcal I$ be the indiscrete groupoid on $0,1$, and let $p\colon *\to\mathrm N\mathcal I$ select $0$. It is an inner fibration, as is seen by the unique inner horn fillers in nerves of categories. It is an equivalence, preserves finite limits and has the unique functor back as a right adjoint with $pr\simeq\mathrm{id}$. There is no lift with target the unique object of $*$ of the arrow $1\to0$, since there is no object over $1$.
+\end{counterexample}
+
+\begin{counterexample}[{A large group of self-equivalences}]
+\label[{For enrichment in the one-object monoidal category of a large abelian group, no nonempty enriched category with small space of objects can be complete.}]{cex:gh15-large-loop-group}
+Choose an abelian group $G$ in the large universe whose underlying set is not essentially small. Let $\mathcal V=\mathrm BG$ be the nerve of the one-object category with morphisms $G$, with tensor product given by addition on morphisms. Commutativity gives a symmetric monoidal structure.
+
+Let $x$ be an object of a $\mathcal V$-category $\mathcal C$, and restrict to the point $x$. Its endomorphism algebra has underlying object the unique object of $\mathcal V$. Write $u\in G$ for the unit and $m\in G$ for multiplication. The unit law gives $m+u=0$. The arrows from $x$ to itself are the elements of $G$, with composition
+\[
+ (a,b)\longmapsto a+b-u
+\]
+and identity $u$. Every arrow has inverse $2u-a$. Equivalently, to give a functor $E^1\to\mathcal C$ with both objects fixed at $x$ one chooses the arrow $a$ in one direction, with the other direction then prescribed. Thus the fibre of $\iota_1\mathcal C$ at $(x,x)$ is the discrete space $G$.
+
+If $\mathcal C$ were complete, the degeneracy $\iota_0\mathcal C\to\iota_1\mathcal C$ would be an equivalence by Corollary 5.2.10, applied in the larger universe. Its composite with the two endpoint maps is the diagonal. The fibre just calculated would therefore be the loop space of the small space $\iota_0\mathcal C$ at $x$, which is impossible. The only complete object is consequently the empty enriched category. There is no map from $E^0$ to that category, so $E^0$ has no reflection.
+\end{counterexample}
+
+\begin{counterexample}[{Evaluation in arity one on arbitrary functors}]
+\label[{A map of functors over the operadic base can be an equivalence in arity one without being an equivalence in higher arities.}]{cex:gh15-arity-one}
+Take $\mathcal M=\Delta^{\mathrm{op}}_{\mathrm{int}}$, the one-colour trivial operad, and $\mathcal V$ Cartesian sets. Define a functor $F$ over $\Delta^{\mathrm{op}}$ to have the empty tuple in arity zero, the singleton in arity one, and the tuple of $n$ empty sets in arity $n\geq2$. There is a unique choice of maps over the inert projections with these values. Let $H$ have a tuple of singletons in every arity. The evident map $F\to H$ is the identity in arity one and fails to be an equivalence in arity two. View this map as a cone on a one-object diagram, whose indexing category is sifted. It is a colimit cone after evaluation in arity one and is not a colimit cone in the functor category over the base.
+\end{counterexample}
+
+\subsection*{Misprints}
+\begin{itemize}
+\item Propositions 3.6.18 and A.5.11 refer to the right adjoint of $F_{[0]}$. The underlying functor in each case is $F_{[1]}$.
+\item Proposition 4.2.3(iv), proof. The fibre on strings indexed by $[n]$ has $n+1$ factors of $\mathrm N\mathcal C$.
+\item Between Definitions 4.4.1 and 4.4.2 the spine inclusion should go from the union of copies of $\delta_1$ to $\delta_n$.
+\item Proposition 5.1.15(iii). The target of composition with $X\to Y$ on arrows out of $Z$ should be $\mathcal C(Z,Y)$.
+\item Lemma 5.5.12, proof. On $\mathrm{Map}(\mathcal C,\mathcal D)$ the composite homotopic to the identity is $(\mathrm{id}\otimes d^i)^*\circ(\mathrm{id}\otimes s^0)^*$.
+\item Theorem 5.5.13, proof. Precomposition with $F\colon\mathcal C\to\mathcal D$ goes from $\mathrm{Map}(\mathcal D,\mathcal E)$ to $\mathrm{Map}(\mathcal C,\mathcal E)$. In the two homotopies the restrictions to the endpoints should follow precomposition with the natural equivalences.
+\end{itemize}
+
+\end{document}

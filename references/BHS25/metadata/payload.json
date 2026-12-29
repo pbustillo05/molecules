@@ -1,0 +1,17 @@
+{
+  "metadata/source.archive": {
+    "sha256": "6c0fccf1e2dee71efd00bc125b8444d222d403058466cb9ad38cb80d13397b44"
+  },
+  "sections/factorisation-systems.tex": {
+    "lines": 925,
+    "sha256": "b89f78eac10b55006c9a7c7c30a1be4801db982c856ee0f45e5b4eaa31e10ce3"
+  },
+  "sections/reviewing-patterns.tex": {
+    "lines": 522,
+    "sha256": "b207e50c43181e4e0fab209759e97910cd851893601a721d9a27c3eca312adae"
+  },
+  "sections/sound.tex": {
+    "lines": 505,
+    "sha256": "8bfa15448fd62c381d8784e7d59d903ecc66554f22cadf5556bc88231ff7696c"
+  }
+}

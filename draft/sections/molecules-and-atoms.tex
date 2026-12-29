@@ -1,0 +1,1768 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\SemanTeXContext{ctx:82b4ca90973b465597c6305f5de808a3}
+
+\chapter{Molecules and atoms}\label{chap:mola-molecules}
+
+For a free $(\infty,n)$-category $D$, let $\Mol(D)$ be the $\infty$-category of active functors $D\actto E$ into free categories (\mention{def:mola-molecules}).
+It satisfies descent: for every small colimit diagram in $\Catn{n}$ whose terms $X_i$ and colimit are free, $\Mol(\colim_{i\in I}X_i)\simeq\lim_{i\in I^{\op}}\Mol(X_i)$ (\mention{thm:mola-descent}).
+For $n\geq1$, descent gives $\partial\Mol_n\simeq\Mol_{n-1}\times_{\partial\Mol_{n-1}}\Mol_{n-1}$ (\mention{item:mola-descent-profiles}).
+For $n\geq1$, $\walkingid^*\colon\Mol_{n-1}\hookrightarrow\Mol_n$ is fully faithful with essential image a cosieve (\mention{item:mola-descent-identity-extension}).
+For $0\leq i<n$, composition $\circ_i\colon\Mol_n\times_{\Mol_i}\Mol_n\to\Mol_n$ is a left fibration (\mention{item:mola-descent-composition}).
+Attaching a single top cell along a profile gives a fully faithful left adjoint $\At\dashv\partial$ (\mention{def:mola-atoms}, \mention{thm:mola-atom-adjunction}).
+Every molecule is generated from atoms and identity molecules by binary composition (\mention{thm:mola-atoms-generate}).
+Restricted Yoneda identifies computads with presheaves on atoms, $\Cpd_n\simeq\PSh(\Atom_n)$ (\mention{thm:mola-computads-presheaves}).
+For every $n$-molecule $P$, the space $\Gen_n(P)$ is finite discrete, and for $0\leq k<n$ the space $\Gen_k(P)$ has the homotopy type of a finite CW complex of dimension at most $n-k-1$ (\mention{thm:mola-topology-incidence}).
+For $n\geq1$, the directed incidence graph of every $n$-molecule is acyclic (\mention{thm:mola-topology-incidence}).
+
+This chapter relies on \mention{sec:anchor-infty-categories} of the literature appendix.
+
+\section{Molecules and support transport}\label{sec:mola-molecules}
+
+\begin{definition}[Molecules, marks, and profiles]
+\label[{Defines the $\infty$-category $\Mol(D)$ of active functors from a free category $D$ to free categories, its nerve levels $\Mol(D)_k$, the $\infty$-category $\Mol_n$ of $n$-molecules with their marks, and the profile $\infty$-category $\partial\Mol_n$.}]{def:mola-molecules}
+Let $n\geq0$ and let $D\in\Free_n$ (\use{def:cpd-free-categories}).
+The $\infty$-category of \emph{molecules under $D$} is the full subcategory
+\[
+  \Mol(D)=(\Free_n)^{\Act}_{D/}\hookrightarrow(\Free_n)_{D/}
+\]
+spanned by the active functors $a\colon D\actto E$ with $E\in\Free_n$ (\use{def:pasting-orthogonal-marks}).
+Write $\Mol(D)_k=\Fun([k],\Mol(D))^{\simeq}$ for $k\geq0$ (\use{not:pasting-categories}).
+
+An \emph{$n$-molecule} is an object $(P,p)=(c_n\xactto[p]P)$ of $\Mol_n=\Mol(c_n)$ (\use{lem:cpd-globes}), whose active functor $p\colon c_n\actto P$ is its \emph{mark}; we write $P$ when $p$ is understood.
+The $\infty$-category of \emph{$n$-profiles} is $\partial\Mol_n=\Mol(\partial c_n)$ (\use{not:globular-boundaries}, \use{lem:cpd-globes}).
+\end{definition}
+
+\begin{notation}[Active arrows]
+\label[{Defines the full subcategory $\cA_n=\Fun([1],\Free_n)^{\Act}$ of active functors between free categories and the full subcategory $\Fun'([2],\Free_n)$ of active-then-inert composable pairs in $\Free_n$.}]{not:mola-active-arrows}
+Let $n\geq0$.
+Write $\cA_n=\Fun([1],\Free_n)^{\Act}\hookrightarrow\Fun([1],\Free_n)$ for the full subcategory spanned by the active functors between free categories.
+Write $\Fun'([2],\Free_n)\hookrightarrow\Fun([2],\Free_n)$ for the full subcategory of $\Fun'([2],\Catn{n})$ (\use{item:cells-ofs-contractible-active-inert-factorizations}) spanned by active-then-inert composable pairs of functors between free categories.
+\end{notation}
+
+\needspace{12\baselineskip}
+\begin{lemma}[Cartesian source transport]
+\label[{Proves that source evaluation $\ev_0\colon\cA_n\to\Free_n$ is a cartesian fibration whose fibre over $D$ is $\Mol(D)$ and whose cartesian morphisms are active--inert squares.}]{lem:mola-cartesian-transport}
+Let $n\geq0$.
+Source evaluation $\ev_0\colon\cA_n\to\Free_n$ (\use{not:mola-active-arrows}) is a cartesian fibration whose fibre over $D\in\Free_n$ is $\Mol(D)$ (\use{def:mola-molecules}).
+A morphism of $\cA_n$, represented by a commutative square
+\[
+  \begin{tikzcd}
+    D'\arrow[r,active,"a'"]\arrow[d,"g"'] & E'\arrow[d,"m"]\\
+    D\arrow[r,active,"a"'] & E
+  \end{tikzcd}
+\]
+in $\Free_n$ with $a,a'\in\Act$, is $\ev_0$-cartesian if and only if $m\in\Inert$.
+\end{lemma}
+\begin{proof}[label={prf:mola-cartesian-transport}, proves={lem:mola-cartesian-transport}, description={Dualizes the cocartesian target-evaluation fibration for factorization systems of Barkan--Haugseng--Steinebrunner and Chu--Haugseng and identifies the fibre over $D$ with $\Mol(D)$.}]
+By \use{cor:cpd-free-factorization}, $(\Inert^{\op},\Act^{\op})$ is a factorization system on $\Free_n^{\op}$.
+Applying \cite[text={Proposition~2.2.2}, label={propn:free-fibration-is-cocartesian}]{BHS25} (cf.~\cite[text={Proposition~7.3 and Remark~7.5}, label={propn:stronginertlift}]{CH21}\hiddenmention{CH21:rmk:actcocart}) to $\id_{\Free_n^{\op}}$ shows that target evaluation
+\[
+  \ev_1\colon\Fun([1],\Free_n^{\op})^{\Act^{\op}}\longrightarrow\Free_n^{\op}
+\]
+is a cocartesian fibration whose cocartesian morphisms have left vertical arrow in $\Inert^{\op}$.
+Passing to opposite $\infty$-categories under $[1]^{\op}\cong[1]$ identifies this fibration with $\ev_0\colon\cA_n\to\Free_n$, whose cartesian morphisms are therefore the squares $(g,m)$ with $m\in\Inert$.
+Its fibre over $D\in\Free_n$ is $\Mol(D)$ (\cite[text={Theorem~4.6.4.19}, tag={01KU}]{Lur18}, \use{not:mola-active-arrows}, \use{def:mola-molecules}).
+\end{proof}
+
+\begin{definition}[Restriction of molecules]
+\label[{Defines the restriction functor $\Mol\colon\Free_n^{\op}\to\widehat{\Cat}_\infty$, $g\mapsto g^!$, by straightening source evaluation $\ev_0\colon\cA_n\to\Free_n$.}]{def:mola-restriction}
+Let $n\geq0$.
+In the shifted universe pair (\use{conv:cells-universes}), the straightening (\cite[text={Theorem~3.2.0.1}, label={straightthm}]{Lur09}) of the cartesian fibration $\ev_0\colon\cA_n\to\Free_n$ (\use{lem:mola-cartesian-transport}) is denoted
+\[
+  \Mol\colon\Free_n^{\op}\longrightarrow\widehat{\Cat}_\infty.
+\]
+For a functor $g\colon D'\to D$ in $\Free_n$, the induced functor $g^!=\Mol(g)\colon\Mol(D)\to\Mol(D')$ is called \emph{restriction} along $g$.
+\end{definition}
+
+\begin{lemma}[Restriction is the active part of the support]
+\label[{Computes $g^!(E,a)\simeq(\Supp(a\circ g),s_{a\circ g})$ from the support of $a\circ g$, and identifies $g^!$ with precomposition $g^*$ when $g$ is active.}]{lem:mola-restriction-formula}
+Let $n\geq0$, let $g\colon D'\to D$ be a functor in $\Free_n$, let $(E,a)\in\Mol(D)$, and let $D'\xactto[s_{a\circ g}]\Supp(a\circ g)\xinertto[j_{a\circ g}]E$ be a support of $a\circ g$ (\use{def:cells-support}, \use{cor:cpd-free-factorization}).
+Then $g^!(E,a)\simeq(\Supp(a\circ g),s_{a\circ g})$ (\use{def:mola-restriction}).
+If $g$ is active, then $g^!\colon\Mol(D)\to\Mol(D')$ is equivalent to precomposition $g^*$, sending $(E,a)\mapsto(E,a\circ g)$.
+\end{lemma}
+\begin{proof}[label={prf:mola-restriction-formula}, proves={lem:mola-restriction-formula}, description={Exhibits the support square $(g,j_{a\circ g})$ as an $\ev_0$-cartesian lift of $g$, and lifts $g^*$ functorially via a section of $(\Free_n)_{g/}\xrightarrow{\simeq}(\Free_n)_{D/}$ when $g$ is active.}]
+The support square $(g,j_{a\circ g})\colon(\Supp(a\circ g),s_{a\circ g})\to(E,a)$ has $j_{a\circ g}\in\Inert$ and is therefore $\ev_0$-cartesian (\use{lem:mola-cartesian-transport}), giving $g^!(E,a)\simeq(\Supp(a\circ g),s_{a\circ g})$.
+When $g\in\Act$, viewing $g$ as a diagram $\Delta^1\to\Free_n$ and restricting a section of the trivial Kan fibration $(\Free_n)_{g/}\xrightarrow{\simeq}(\Free_n)_{D/}$ \cite[text={Proposition~4.3.6.13}, tag={01C1}]{Lur18} to $\Mol(D)$ yields a functor $\Mol(D)\times\Delta^1\to\cA_n$ over $g$ from $g^*$ to the fibre inclusion $\Mol(D)\hookrightarrow\cA_n$ whose edges $(g,\id_E)$ are $\ev_0$-cartesian (\use{item:cells-ofs-composition-retracts-equivalence-closure}, \use{lem:mola-cartesian-transport}), identifying $g^!\simeq g^*$.
+\end{proof}
+
+\begin{lemma}[Restriction on mapping spaces]
+\label[{Characterizes restriction $g^!$ on mapping spaces via the commutative triangle $(m_2)_*\circ g^!\simeq m_1^*\circ g^*$, showing that $m_2\circ g^!\psi\simeq\psi\circ m_1$ under $D'$ and that $g^!\psi$ is an equivalence if and only if $\psi\circ m_1$ is inert.}]{lem:mola-restriction-mapping-spaces}
+Let $n\geq0$, let $g\colon D'\to D$ be a functor in $\Free_n$, let $(E_1,b_1),(E_2,b_2)\in\Mol(D)$, and let $(F_i,a_i,m_i)$ be a support of $b_ig$ for $i=1,2$.
+Then there is a commutative triangle of mapping spaces
+\[
+  \begin{tikzcd}[column sep=large]
+    \Map_{\Mol(D)}\bigl((E_1,b_1),(E_2,b_2)\bigr)\arrow[r,"g^!"]\arrow[dr,"m_1^*\circ g^*"'] & \Map_{\Mol(D')}\bigl((F_1,a_1),(F_2,a_2)\bigr)\arrow[d,"(m_2)_*","\simeq"']\\
+    & \Map_{(\Free_n)_{D'/}}\bigl((F_1,a_1),(E_2,b_2g)\bigr),
+  \end{tikzcd}
+\]
+in which $g^*$ is precomposition with $g$ on the undercategories $(\Free_n)_{D/}\to(\Free_n)_{D'/}$ and $(m_2)_*$ is an equivalence.
+In particular, for every $\psi\colon(E_1,b_1)\to(E_2,b_2)$ in $\Mol(D)$, $g^!\psi$ is characterized up to contractible choice by $m_2\circ g^!\psi\simeq\psi\circ m_1$ under $D'$, and $g^!\psi$ is an equivalence if and only if $\psi\circ m_1$ is inert.
+\end{lemma}
+\begin{proof}[label={prf:mola-restriction-mapping-spaces}, proves={lem:mola-restriction-mapping-spaces}, description={Reads off the mapping-space triangle from the universal property of $\ev_0$-cartesian lifts and applies active--inert cancellation.}]
+The squares $(g,m_i)\colon(F_i,a_i)\to(E_i,b_i)$ ($i=1,2$) are $\ev_0$-cartesian lifts of $g$ (\use{lem:mola-cartesian-transport}).
+By \cite[text={Proposition~5.1.2.1}, tag={01TL}]{Lur18} applied to $(g,m_2)$, postcomposition identifies $\Map_{\Mol(D')}((F_1,a_1),(F_2,a_2))$ with
+\begin{equations*}[l]
+  \fib_g\bigl(\Map_{\cA_n}((F_1,a_1),(E_2,b_2))\to\Map(D',D)\bigr)\\
+  \qquad\simeq\Map_{(\Free_n)_{D'/}}\bigl((F_1,a_1),(E_2,b_2g)\bigr)
+\end{equations*}
+via $(m_2)_*$ \cite[text={Corollary~4.6.8.18}, tag={02R3}]{Lur18}, and cartesian transport satisfies $(m_2)_*\circ g^!\simeq m_1^*\circ g^*$.
+Thus $m_2\circ g^!\psi\simeq\psi\circ m_1$ under $D'$.
+The relation $g^!\psi\circ a_1\simeq a_2$ with $a_1,a_2\in\Act$ makes $g^!\psi$ active by left cancellation. Since moreover $m_2\in\Inert$, $g^!\psi$ is an equivalence if and only if $\psi\circ m_1\in\Inert$ (\use{prop:cells-ofs}\mention[short]{item:cells-ofs-composition-retracts-equivalence-closure}, \mention[short]{item:cells-ofs-cancellation-factorization-classes}, \mention[short]{item:cells-ofs-simultaneously-active-inert-maps-equivalences}).
+\end{proof}
+
+\begin{construction}[Composition along a diagram]
+\label[{Constructs for a small diagram $X\colon J\to(\Free_n)_{/D}$ with cocone $g\colon X\Rightarrow\const_D$ the composition functor $\Phi_X\colon\Mol(D)\to\Fun(J,\Fun([1],\Free_n))$, $(E,a)\mapsto(a\circ g\colon X\Rightarrow\const_E)$.}]{con:mola-diagram-composition}
+Let $n\geq0$, let $D\in\Free_n$, let $J$ be a small $\infty$-category, and let $X\colon J\to(\Free_n)_{/D}$, $j\mapsto(X_j,g_j\colon X_j\to D)$, be a diagram.
+Write $X$ also for its underlying diagram in $\Free_n$, and $g\colon X\Rightarrow\const_D$ for its cocone.
+Choose a section of the trivial Kan fibration
+\[
+  \Fun([2],\Free_n)\xrightarrow{\ \simeq\ }\Fun([1],\Free_n)\mathop{\times}_{\Free_n}\Fun([1],\Free_n)
+\]
+given by restriction to the spine (\cite[text={Theorem~1.5.6.1}, tag={0079}]{Lur18}).
+On the fibres over $D$ at the vertex $1\in[2]$ (\cite[text={Theorem~4.6.4.19}, tag={01KU}]{Lur18}), this section followed by $d_1$ is a composition functor
+\[
+  (\Free_n)_{/D}\times(\Free_n)_{D/}\longrightarrow\Fun([1],\Free_n),
+  \qquad (h,a)\longmapsto a\circ h.
+\]
+Precomposing it with $X\times\mathrm{incl}\colon J\times\Mol(D)\to(\Free_n)_{/D}\times(\Free_n)_{D/}$ and transposing defines the \emph{composition functor along $X$},
+\[
+  \Phi_X\colon\Mol(D)\longrightarrow\Fun\bigl(J,\Fun([1],\Free_n)\bigr),
+  \qquad (E,a)\longmapsto\bigl(a\circ g\colon X\Rightarrow\const_E\bigr).
+\]
+\end{construction}
+
+\begin{lemma}[Restriction along a diagram is computed by objectwise supports]
+\label[{For every small diagram $X\colon J\to(\Free_n)_{/D}$, the lifts $\widetilde\Phi\colon\Mol(D)\to\Fun(J,\Fun'([2],\Free_n))$ of the composition functor $\Phi_X$ along $d_1$ form a contractible space; each factors $a\circ g\colon X\Rightarrow\const_E$ into objectwise active restrictions $X\Rightarrow F$ and objectwise inert maps $F\Rightarrow\const_E$, computing both the restriction functor $\Mol(D)\to\lim_{J^{\op}}\Mol(X_j)$ and the inert diagram $J\to(\Free_n)^{\Inert}_{/E}$.}]{lem:mola-restriction-functorial}
+Let $X\colon J\to(\Free_n)_{/D}$, $g\colon X\Rightarrow\const_D$ and $\Phi_X$ be as in \use{con:mola-diagram-composition}.
+The space of pairs consisting of a functor $\widetilde\Phi$ and a natural equivalence $\eta$ (\use{not:mola-active-arrows}),
+\[
+  \widetilde\Phi\colon\Mol(D)\longrightarrow\Fun\bigl(J,\Fun'([2],\Free_n)\bigr),
+  \qquad
+  \eta\colon d_1\circ\widetilde\Phi\xrightarrow{\ \simeq\ }\Phi_X,
+\]
+is contractible.
+For every such pair and every $(E,a)\in\Mol(D)$, use $\eta$ to write $\widetilde\Phi(E,a)$ as a diagram $X\xactto[s]F\xinertto[m]\const_E$ in $\Fun(J,\Free_n)$ with $m\circ s\simeq a\circ g$.
+Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Inert factorization of the restriction diagram.}]{item:mola-restriction-functorial-inert-factorization-diagram} $F\colon J\to\Free_n$ factors through $(\Free_n)^{\Inert}$, and for every $j\in J$ the component $(F_j,s_j)$ is equivalent to $g_j^!(E,a)\in\Mol(X_j)$;
+  \item\label[{The cartesian section of molecular occurrences.}]{item:mola-restriction-functorial-cartesian-section-molecular-occurrences} projecting along $d_2\colon\Fun'([2],\Free_n)\to\cA_n$ sends $(E,a)$ to a cartesian section of $J\times_{\Free_n}\cA_n\to J$ (\use{lem:mola-cartesian-transport}), and the resulting functor
+  \[
+    d_2\circ\widetilde\Phi\colon\Mol(D)\longrightarrow\Sect^{\mathrm{cart}}_J(J\times_{\Free_n}\cA_n)\simeq\lim_{j\in J^{\op}}\Mol(X_j)
+  \]
+  is equivalent to the restriction functor induced by the cocone $g$ (\use{def:mola-restriction});
+  \item\label[{The diagram of inert maps into the support.}]{item:mola-restriction-functorial-diagram-inert-maps-support} projecting along $d_0\colon\Fun'([2],\Free_n)\to\Fun([1],\Free_n)^{\Inert}$ sends $(E,a)$ to a diagram $J\to(\Free_n)^{\Inert}_{/E}$ with values $(F_j,m_j\colon F_j\inertto E)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[label={prf:mola-restriction-functorial}, proves={lem:mola-restriction-functorial}, description={Identifies the space of lifts with a fibre of the factorization equivalence $d_1$, factors the composition functor of the extended diagram on the cone $J^{\triangleright}$, checks inertness of transition arrows by right cancellation, and identifies the cartesian section functor with restriction by evaluating at the cone point.}]
+\emph{Step~1: the space of pairs is contractible.}
+By \use{item:cells-ofs-contractible-active-inert-factorizations} and \use{cor:cpd-free-factorization}, $d_1\colon\Fun'([2],\Free_n)\xrightarrow{\simeq}\Fun([1],\Free_n)$ is an equivalence.
+Hence postcomposition with $d_1$ is an equivalence from the space of functors $\Mol(D)\to\Fun(J,\Fun'([2],\Free_n))$ to the space of functors $\Mol(D)\to\Fun(J,\Fun([1],\Free_n))$.
+Its fibre over $\Phi_X$, which is the space of pairs $(\widetilde\Phi,\eta)$, is therefore contractible.
+It suffices to prove~\mention[short]{item:mola-restriction-functorial-inert-factorization-diagram}--\mention[short]{item:mola-restriction-functorial-diagram-inert-maps-support} for one pair.
+
+\emph{Step~2: factorization over the cone $J^{\triangleright}$.}
+Since $(D,\id_D)$ is terminal in $(\Free_n)_{/D}$, the diagram $X$ extends to $\overline X\colon J^{\triangleright}\to(\Free_n)_{/D}$ with $\overline X_\infty=(D,\id_D)$.
+Let $\overline g\colon\overline X\Rightarrow\const_D$ be its cocone, so that $\overline g_\infty=\id_D$ and $\Phi_{\overline X}$ restricts to $\Phi_X$ on $J$.
+Step~1 for $\overline X$ gives a factorization
+\[
+  \overline X\xactto[\overline s]\overline F\xinertto[\overline m]\const_E,
+  \qquad
+  \overline m\circ\overline s\simeq a\circ\overline g,
+\]
+functorial in $(E,a)\in\Mol(D)$.
+Its restriction to $J$ is a pair $(\widetilde\Phi,\eta)$ for $X$.
+For every $k\in J^{\triangleright}$, the factorization $\overline X_k\xactto[\overline s_k]\overline F_k\xinertto[\overline m_k]E$ of $a\circ\overline g_k$ gives $(\overline F_k,\overline s_k)\simeq\overline g_k^!(E,a)$ (\use{lem:mola-restriction-formula}).
+For every arrow $\alpha\colon k\to k'$ in $J^{\triangleright}$, we have $\overline m_{k'}\circ\overline F(\alpha)\simeq\overline m_k$ with $\overline m_k,\overline m_{k'}\in\Inert$, so $\overline F(\alpha)\in\Inert$ by right cancellation (\use{item:cells-ofs-cancellation-factorization-classes}).
+This proves~\mention[short]{item:mola-restriction-functorial-inert-factorization-diagram}.
+Since $\overline m$ has constant target $E$, it restricts to a diagram $J\to(\Free_n)^{\Inert}_{/E}$ (\cite[text={Theorem~4.6.4.19}, tag={01KU}]{Lur18}), which proves~\mention[short]{item:mola-restriction-functorial-diagram-inert-maps-support}.
+
+\emph{Step~3: the cartesian sections compute restriction.}
+Work in the shifted universe pair of \use{def:mola-restriction}.
+For every arrow $\alpha$ of $J^{\triangleright}$, the square $(\overline X(\alpha),\overline F(\alpha))$ in $\cA_n$ has inert right leg and is therefore $\ev_0$-cartesian (\use{lem:mola-cartesian-transport}).
+Hence $\overline s$ defines a functor
+\[
+  T\colon\Mol(D)\longrightarrow\Sect^{\mathrm{cart}}_{J^{\triangleright}}\bigl(J^{\triangleright}\times_{\Free_n}\cA_n\bigr),
+  \qquad (E,a)\longmapsto(\overline F,\overline s),
+\]
+whose restriction to $J$ is $d_2\circ\widetilde\Phi$.
+At the cone point, the equivalence $\overline m_\infty\circ\overline s_\infty\simeq a\circ\id_D\simeq a$ exhibits $\overline m_\infty$ as a natural transformation $\ev_\infty\circ T\Rightarrow\id_{\Mol(D)}$.
+Its components are inert, and they are active by left cancellation because $\overline s_\infty$ and $a$ are active.
+Hence they are equivalences (\use{prop:cells-ofs}\mention[short]{item:cells-ofs-cancellation-factorization-classes}, \mention[short]{item:cells-ofs-simultaneously-active-inert-maps-equivalences}), and $\ev_\infty\circ T\simeq\id_{\Mol(D)}$.
+
+By \cite[text={Proposition~8.6.8.13}, tag={05WP}]{Lur18}, cartesian sections over $J^{\triangleright}$ and over $J$ compute the limits of $k\mapsto\Mol(\overline X_k)$ over $(J^{\triangleright})^{\op}$ and of $j\mapsto\Mol(X_j)$ over $J^{\op}$, and restriction of sections to $J$ computes the comparison map between them.
+Since $\infty$ is initial in $(J^{\triangleright})^{\op}$, the evaluation $\ev_\infty$ is an equivalence onto $\Mol(D)$, and its inverse followed by restriction to $J$ is the functor $\Mol(D)\to\lim_{j\in J^{\op}}\Mol(X_j)$ induced by $g$.
+This inverse is $T$, so $d_2\circ\widetilde\Phi$ is the functor induced by $g$.
+This proves~\mention[short]{item:mola-restriction-functorial-cartesian-section-molecular-occurrences}.
+\end{proof}
+
+\begin{lemma}[Change of dimension for molecules]
+\label[{For $0\leq m\leq n$, the inclusion $\cA_m\hookrightarrow\cA_n\times_{\Free_n}\Free_m$ is an equivalence of cartesian fibrations over $\Free_m$, so $\Mol(D)$ and its restriction functors do not depend on the ambient dimension $n\geq m$.}]{lem:mola-dimension-change}
+Let $0\leq m\leq n$.
+The inclusion $\cA_m\hookrightarrow\cA_n\times_{\Free_n}\Free_m$ of cartesian fibrations over $\Free_m$ (\use{not:mola-active-arrows}, \use{lem:mola-cartesian-transport}) is an equivalence, inducing for every $D\in\Free_m$ an equivalence $(\Free_m)^{\Act}_{D/}\xrightarrow{\simeq}(\Free_n)^{\Act}_{D/}$ natural in $D\in\Free_m^{\op}$.
+In particular, $\Mol(D)$ is independent of the ambient dimension $n\geq m$, so $\Mol_i=\Mol(c_i)$ for $0\leq i\leq n$ and $\partial\Mol_i=\Mol(\partial c_i)$ for $0\leq i\leq n+1$.
+\end{lemma}
+\begin{proof}[label={prf:mola-dimension-change}, proves={lem:mola-dimension-change}, description={Identifies the full active-arrow subcategory over $\Free_m$ by the dimension of the active support, giving an equivalence over the base compatible with cartesian transport.}]
+By \use{cor:cpd-free-dimension} and \use{item:pasting-orthogonal-marks-activeness-independent-ambient-dimension}, $\Free_m\hookrightarrow\Free_n$ is full and preserves and reflects active functors.
+Thus $\cA_m\hookrightarrow\cA_n\times_{\Free_n}\Free_m$ is fully faithful.
+For every $D\in\Free_m$ and every active $a\colon D\to E$ in $\Free_n$, $(E,a,\id_E)$ supports $a$, so \use{cor:cpd-support-truncation} gives $E\simeq\Supp(a_{\leq m})\in\Free_m$.
+This gives essential surjectivity, hence an equivalence over $\Free_m$.
+An equivalence of $\infty$-categories over $\Free_m$ preserves and reflects cartesian morphisms \cite[text={Proposition~5.1.2.1}, tag={01TL}]{Lur18}.
+Hence the induced equivalences on fibres commute with the restriction functors $g^!$ (\use{def:mola-restriction}).
+The final assertions follow from \use{lem:cpd-globes}, since $c_i\in\Free_i$ and $\partial c_i\in\Free_{\max(i-1,0)}$.
+\end{proof}
+
+\begin{definition}[Signed faces and boundary profiles]
+\label[{Defines the signed face functors $\partial_i^\epsilon\colon\Mol_n\to\Mol_i$, the boundary profile functor $\partial\colon\Mol_n\to\partial\Mol_n$, and the globular restriction diagram $\Face_n^{\op}\to\widehat{\Cat}_\infty$.}]{def:mola-faces}
+Using \use{def:mola-restriction}, \use{lem:mola-restriction-formula}, and \use{lem:mola-dimension-change}, for $0\leq i<n$ and $\epsilon\in\{-,+\}$ define the \emph{signed face functor}
+\[
+  \partial_i^\epsilon=(\sigma_i^\epsilon)^!\colon\Mol_n\longrightarrow\Mol_i,
+  \qquad (P,p)\longmapsto\bigl(\Supp(p\sigma_i^\epsilon),s_{p\sigma_i^\epsilon}\bigr),
+\]
+and for $n\geq0$ define the \emph{boundary profile functor}
+\[
+  \partial=(\partial c_n\to c_n)^!\colon\Mol_n\longrightarrow\partial\Mol_n,
+  \qquad (P,p)\longmapsto\bigl(\Supp(p|_{\partial c_n}),s_{p|_{\partial c_n}}\bigr).
+\]
+Restricting $\Mol$ along $\Face_n^{\op}\to\Free_n^{\op}$, $(i,\epsilon)\mapsto c_i$ (\use{not:globular-boundaries}, \use{lem:cpd-globes}), yields a diagram $\Face_n^{\op}\to\widehat{\Cat}_\infty$ with values $\Mol_i$ and transition functors $\partial_i^\epsilon$.
+\end{definition}
+
+\begin{lemma}[Supports are functorial over a fixed target]
+\label[{Shows that over any $C\in\Catn{n}$, morphisms over $C$ induce inert restriction maps between supports via the inert-image reflection $\im_C$.}]{lem:mola-support-reflection}
+Let $n\geq0$, let $C\in\Catn{n}$, and let $\im_C\colon(\Catn{n})_{/C}\to(\Catn{n})^{\Inert}_{/C}$ be the left adjoint of \use{lem:cells-functorial-inert-images} and \use{not:cells-inert-image} sending $(X,x)$ to $(\Supp(x),j_x)$ with unit $s_x$ (\use{def:cells-support}).
+For every morphism $\sigma\colon(X',y)\to(X,x)$ in $(\Catn{n})_{/C}$, the morphism $\im_C(\sigma)\colon\Supp(y)\to\Supp(x)$ is inert, and $(\Supp(y),s_y,\im_C(\sigma))$ is a support of $s_x\circ\sigma\colon X'\to\Supp(x)$.
+\end{lemma}
+\begin{proof}[label={prf:mola-support-reflection}, proves={lem:mola-support-reflection}, description={Reads inertness and the restriction factorization directly from the inert-image reflection and naturality of its unit.}]
+Apply \use{lem:cells-functorial-inert-images} and \use{not:cells-inert-image} to the factorization system of \use{prop:cells-ofs} with target $C$.
+The morphism $\im_C(\sigma)$ lies in $((\Catn{n})^{\Inert})_{/C}$ and hence is inert.
+Naturality of the unit gives $s_x\circ\sigma\simeq\im_C(\sigma)\circ s_y$, the required active--inert factorization.
+\end{proof}
+
+\begin{lemma}[Gluing supports in free categories]
+\label[{For every small diagram over a free category $C=\Free X$, the colimit of supports in $(\Catn{n})_{/C}$ is the image under $\Free_{/X}$ of a computad colimit over $X$ and forms the support of the colimit; this computes supports of identities, composites and spheres.}]{lem:mola-support-gluing}
+Let $X\in\Cpd_n$ and $C=\Free X\in\Free_n$.
+Let $I$ be a small $\infty$-category and let $Y\colon I\to(\Catn{n})_{/C}$, $i\mapsto(Y_i,f_i)$, be a diagram with colimit $(Y_\infty,f)$.
+Let $(G,g)=\colim_{i\in I}(\Supp(f_i),j_{f_i})$ in $(\Catn{n})_{/C}$.
+Then $(G,g)$ is the image under $\Free_{/X}\colon(\Cpd_n)_{/X}\xrightarrow{\simeq}(\Catn{n})^{\Inert}_{/C}$ of a colimit in $(\Cpd_n)_{/X}$; in particular $G\in\Free_n$ and $g\in\Inert$.
+The induced functor $a\colon Y_\infty\to G$ is active, so $(G,a,g)$ is a support of $f$, and
+\[
+  \Supp\Bigl(\colim_{i\in I}f_i\Bigr)\simeq\colim_{i\in I}\Supp(f_i).
+\]
+Supports of identities, composites, and spheres are computed as follows.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Identities.}]{item:mola-support-gluing-identities} \emph{Identities.}
+  For $1\leq k\leq n$ and $x\in\Map(c_{k-1},C)$, $(\Supp(x),s_x\circ\walkingid,j_x)$ is a support of $1_x=x\circ\walkingid$.
+  \item\label[{Composites.}]{item:mola-support-gluing-composites} \emph{Composites.}
+  For $0\leq i<k\leq n$ and a composable pair $(x_1,x_2,\theta)$ of $k$-cells of $C$ in direction $i$ (\use{def:cells-composition}), with $w=x_1\sigma_i^+$ and $\theta\colon w\simeq x_2\sigma_i^-$, the pushout
+  \[
+    \bigl(\Supp(x_1)\mathop{\amalg}_{\Supp(w)}\Supp(x_2),\ (s_{x_1}\amalg_{s_w}s_{x_2})\circ\nabla_{i,k},\ (j_{x_1},j_{x_2})\bigr)
+  \]
+  along the inert restriction maps $\Supp(w)\inertto\Supp(x_1)$ and $\Supp(w)\inertto\Supp(x_2)$ is a support of $x_2\circ_ix_1$, and its inert map $(j_{x_1},j_{x_2})$ to $C$ is the image under $\Free_{/X}$ of a pushout in $(\Cpd_n)_{/X}$.
+  \item\label[{Spheres.}]{item:mola-support-gluing-spheres} \emph{Spheres.}
+  For $1\leq k\leq n+1$ and $\beta\colon\partial c_k=c_{k-1}\amalg_{\partial c_{k-1}}c_{k-1}\to C$ with restrictions $x^-,x^+\colon c_{k-1}\to C$ and $\beta'\colon\partial c_{k-1}\to C$, the pushout
+  \[
+    \bigl(\Supp(x^-)\mathop{\amalg}_{\Supp(\beta')}\Supp(x^+),\ s_{x^-}\amalg_{s_{\beta'}}s_{x^+},\ (j_{x^-},j_{x^+})\bigr)
+  \]
+  along the support restriction maps is a support of $\beta$, and its inert map $(j_{x^-},j_{x^+})$ to $C$ is the image under $\Free_{/X}$ of a pushout in $(\Cpd_n)_{/X}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[label={prf:mola-support-gluing}, proves={lem:mola-support-gluing}, description={Combines colimit preservation of the inert-image reflection $\im_C$ with the colimit-preserving slice equivalence $(\Cpd_n)_{/X}\simeq(\Catn{n})^{\Inert}_{/C}$, then specializes to units, binary globular sums and boundary spheres.}]
+As a left adjoint (\use{lem:cells-functorial-inert-images}, \use{not:cells-inert-image}, \use{lem:mola-support-reflection}), $\im_C$ preserves small colimits \cite[text={Corollary~7.1.4.28}, tag={02KE}]{Lur18}.
+By \use{cor:cpd-free-slices}, $\Free_{/X}$ is an equivalence $(\Cpd_n)_{/X}\xrightarrow{\simeq}(\Catn{n})^{\Inert}_{/C}$.
+Since $\Free$ preserves small colimits (\use{lem:cpd-colimits}) and slice projections preserve and detect small colimits (\cite[text={Proposition~7.1.4.26}, tag={02KB}]{Lur18}, \cite[text={Corollary~7.1.4.27}, tag={02KC}]{Lur18}), the inclusion $(\Catn{n})^{\Inert}_{/C}\hookrightarrow(\Catn{n})_{/C}$ preserves small colimits and identifies them via $\Free_{/X}$ with colimits in $(\Cpd_n)_{/X}$ (\use{cor:cpd-free-slices}, \use{cor:cpd-inert-slice-colimits}).
+Hence $(G,g)\simeq\im_C(Y_\infty,f)$ has $G\in\Free_n$ and $g\in\Inert$, while $a\colon Y_\infty\to G$ is a colimit of active arrows $s_{f_i}$ in $\Fun([1],\Catn{n})$, hence active (\use{item:cells-ofs-generation-active-class}, \cite[text={Proposition~7.1.8.2}, tag={05QG}]{Lur18}).
+
+Clause~\mention[short]{item:mola-support-gluing-identities} is \use{item:cells-support-composition-active-precomposition} for $\walkingid\in\Act$ (\use{item:pasting-orthogonal-marks-globular-identity-collapses-active}).
+Clause~\mention[short]{item:mola-support-gluing-composites} applies the colimit formula to the span $(c_k,x_1)\leftarrow(c_i,w)\to(c_k,x_2)$, whose second leg lies over $C$ by $\theta$ (\use{item:cells-basic-globular-sums-simplices}, \cite[text={Proposition~7.1.4.26}, tag={02KB}]{Lur18}, \cite[text={Corollary~7.1.4.27}, tag={02KC}]{Lur18}), followed by \use{item:cells-support-composition-active-precomposition} for $\nabla_{i,k}\in\Act$ (\use{item:pasting-orthogonal-marks-globular-identity-collapses-active}).
+Clause~\mention[short]{item:mola-support-gluing-spheres} applies the colimit formula to $(c_{k-1},x^-)\leftarrow(\partial c_{k-1},\beta')\to(c_{k-1},x^+)$ (\use{not:globular-boundaries}, \use{item:cells-boundary-nerve-pushout}).
+\end{proof}
+
+\begin{notation}[Structure functors and labellings]
+\label[{Defines the inert structure functor $\operatorname{str}_C\colon C\to\Univ{n}$ and the space $X(E)=\Map_{\Cpd_n}(\Gen(E),X)$ of labellings of a free category $E$ in a computad $X$.}]{not:mola-labellings}
+For $C\in\Free_n$, the \emph{structure functor} of $C$ is $\operatorname{str}_C=\Free(!_{\Gen(C)})\colon C\to\Univ{n}$; it is inert (\use{not:cpd-generating-computad}, \use{def:cpd-universal-free-category}, \use{cor:cpd-universal-classifier}).
+For $X\in\Cpd_n$ and $E\in\Free_n$, write $X(E)=\Map_{\Cpd_n}(\Gen(E),X)$ for the space of \emph{labellings} of $E$ in $X$.
+\end{notation}
+
+\begin{notation}[Factorization spaces]
+\label[{Defines the factorization category $\Fact_{\Free_n}(D,Z)=\Mol(D)\times_{\Free_n}(\Free_n)^{\Inert}_{/Z}$ for free categories $D,Z\in\Free_n$.}]{not:mola-factorization-spaces}
+Let $n\geq0$ and let $D,Z\in\Free_n$.
+Write
+\[
+  \Fact_{\Free_n}(D,Z)=\Mol(D)\mathop{\times}_{\Free_n}(\Free_n)^{\Inert}_{/Z}.
+\]
+\end{notation}
+
+\begin{lemma}[Factorizations through free categories form the mapping space]
+\label[{Shows that $\Fact_{\Free_n}(D,Z)$ is an $\infty$-groupoid equivalent to $\Map(D,Z)$ via composition, with fibre $\Map^{\Inert}(E,Z)$ over $(E,a)\in\Mol(D)^{\simeq}$.}]{lem:mola-free-factorizations}
+Let $n\geq0$ and let $D,Z\in\Free_n$.
+The $\infty$-category $\Fact_{\Free_n}(D,Z)$ (\use{not:mola-factorization-spaces}) is an $\infty$-groupoid, composition $(E,a,m)\mapsto m\circ a$ is an equivalence
+\[
+  \Fact_{\Free_n}(D,Z)\xrightarrow{\ \simeq\ }\Map(D,Z),
+\]
+and the fibre of the first projection $\Fact_{\Free_n}(D,Z)\to\Mol(D)^{\simeq}$ over $(E,a)$ is the union of inert components $\Map^{\Inert}(E,Z)\subseteq\Map(E,Z)$.
+\end{lemma}
+\begin{proof}[label={prf:mola-free-factorizations}, proves={lem:mola-free-factorizations}, description={Takes endpoint fibres of the active--inert factorization equivalence on $\Free_n$ and identifies fibres over the active factor by pullback pasting.}]
+By \use{item:cells-ofs-contractible-active-inert-factorizations}, \use{cor:cpd-free-factorization}, \use{not:mola-active-arrows}, and \cite[text={Theorem~1.5.6.1}, tag={0079}]{Lur18}, both maps
+\begin{equations*}[rL]
+  d_1\colon\Fun'([2],\Free_n)&\xrightarrow{\ \simeq\ }\Fun([1],\Free_n),\\
+  \Fun([2],\Free_n)&\xrightarrow{\ \simeq\ }\Fun([1],\Free_n)\mathop{\times}_{\Free_n}\Fun([1],\Free_n)
+    \qquad\text{(spine restriction)}
+\end{equations*}
+are equivalences over $\Free_n\times\Free_n$ (via $(\ev_0,\ev_2)$ and $(\ev_0,\ev_1)$).
+Taking endpoint fibres over $(D,Z)$ identifies $\Fact_{\Free_n}(D,Z)$ with $\Map(D,Z)$ via $(E,a,m)\mapsto m\circ a$ \cite[text={Theorem~4.6.4.19}, tag={01KU}]{Lur18}, so $\Fact_{\Free_n}(D,Z)$ is an $\infty$-groupoid.
+Applying the pullback-preserving right adjoint $(-)^{\simeq}$ (\cite[text={Corollary~4.4.3.11}, tag={01H1}]{Lur18}, \cite[text={Proposition~4.4.3.17}, tag={01D8}]{Lur18}, \cite[text={Proposition~4.4.3.23}, tag={01DA}]{Lur18}, \cite[text={Corollary~7.1.4.28}, tag={02KE}]{Lur18}) to
+\[
+  \Fact_{\Free_n}(D,Z)\mathop{\times}_{\Mol(D)}\{(E,a)\}
+  \simeq(\Free_n)^{\Inert}_{/Z}\mathop{\times}_{\Free_n}\{E\}
+  \simeq\Map^{\Inert}(E,Z)
+\]
+identifies the fibre of $\Fact_{\Free_n}(D,Z)\to\Mol(D)^{\simeq}$ over $(E,a)$ with $\Map^{\Inert}(E,Z)$.
+\end{proof}
+
+\begin{proposition}[Molecules under $D$ are maps to $\Univ{n}$]
+\label[{Identifies $\Mol(D)^{\simeq}$ with $\Map(D,\Univ{n})$ via $(E,a)\mapsto\operatorname{str}_E\circ a$ with inverse $f\mapsto(\Supp(f),s_f)$.}]{prop:mola-molecules-classified}
+Let $n\geq0$ and $D\in\Free_n$.
+Taking $Z=\Univ{n}$ in \use{lem:mola-free-factorizations} gives an equivalence of spaces (\use{not:mola-labellings})
+\[
+  \Mol(D)^{\simeq}\xrightarrow{\ \simeq\ }\Map(D,\Univ{n}),
+  \qquad (E,a)\longmapsto\operatorname{str}_E\circ a,
+\]
+with inverse $f\mapsto(\Supp(f),s_f)$.
+\end{proposition}
+\begin{proof}[label={prf:mola-molecules-classified}, proves={prop:mola-molecules-classified}, description={Specializes \mention{lem:mola-free-factorizations} to $Z=\Univ{n}$ and trivializes the inert fibres via \mention{cor:cpd-universal-classifier}.}]
+Take $Z=\Univ{n}$ in \use{lem:mola-free-factorizations}.
+Each fibre $\Map^{\Inert}(E,\Univ{n})$ is contractible at $\operatorname{str}_E$ (\use{cor:cpd-universal-classifier}, \use{thm:past-synthesis-context-conduche}), so $\Fact_{\Free_n}(D,\Univ{n})\to\Mol(D)^{\simeq}$ is an equivalence \cite[text={Corollary~5.1.6.4}, tag={01VE}]{Lur18} with inverse $(E,a)\mapsto(E,a,\operatorname{str}_E)$, yielding $\Mol(D)^{\simeq}\xrightarrow{\simeq}\Map(D,\Univ{n})$ with inverse $f\mapsto(\Supp(f),s_f)$.
+\end{proof}
+
+\begin{corollary}[Molecule categories are essentially small]
+\label[{Deduces that $\Mol(D)$ is essentially small, $\Mol$ factors through $\CatInf$, and $\Mol(D)_k\in\Spa$ for every $k\geq0$.}]{cor:mola-molecules-small}
+Let $n\geq0$ and $D\in\Free_n$.
+The $\infty$-category $\Mol(D)$ is essentially small, the functor $\Mol$ of \use{def:mola-restriction} factors through $\CatInf\hookrightarrow\widehat{\Cat}_\infty$, and $\Mol(D)_k\in\Spa$ for every $k\geq0$.
+\end{corollary}
+\begin{proof}[label={prf:mola-molecules-small}, proves={cor:mola-molecules-small}, description={Combines smallness of $\Mol(D)^{\simeq}\simeq\Map(D,\Univ{n})$ with local smallness of $\Mol(D)$.}]
+Since $\Mol(D)^{\simeq}\simeq\Map(D,\Univ{n})\in\Spa$ (\use{prop:mola-molecules-classified}) and $\Mol(D)$ is locally small (\use{conv:cells-theory-n-categories}, \cite[text={Proposition~9.4.7.2}, tag={06K7}]{Lur18}, \cite[text={Remark~9.4.7.14}, tag={06KK}]{Lur18}, \cite[text={Corollary~4.6.8.18}, tag={02R3}]{Lur18}), $\Mol(D)$ is essentially small \cite[text={Proposition~4.9.7.7}, tag={03TW}]{Lur18}.
+Passing to an equivalent small $\infty$-category (\cite[text={Variant~4.9.5.6}, tag={03SM}]{Lur18}, \cite[text={Proposition~4.9.7.7}, tag={03TW}]{Lur18}) gives $\Mol(D)_k\in\Spa$ and factors $\Mol$ through $\CatInf$.
+\end{proof}
+
+\begin{lemma}[Molecules of spaces are trivial]
+\label[{Shows that in dimension zero, for every $D\in\Free_0=\Spa$, $\Mol(D)$ is a contractible $\infty$-groupoid spanned by the equivalences out of $D$; in particular $\Mol_0\simeq\ast$ and $\partial\Mol_0\simeq\ast$.}]{lem:mola-dimension-zero}
+Let $D\in\Free_0=\Spa$.
+Then $\Mol(D)$ is a contractible $\infty$-groupoid whose objects are the equivalences $D\xrightarrow{\simeq}E$ in $\Spa$.
+In particular, $\Mol_0\simeq\ast$ and $\partial\Mol_0\simeq\ast$.
+\end{lemma}
+\begin{proof}[label={prf:mola-dimension-zero}, proves={lem:mola-dimension-zero}, description={Identifies $\Mol(D)$ in dimension zero with the contractible subcategory of initial objects of $\Spa_{D/}$.}]
+For $n=0$, $\Free_0=\Spa$ (\use{def:pasting-free-context}) and every morphism of $\Spa$ is inert (\use{item:cells-dimension-maps-spaces-inert}), so $a\colon D\to E$ is active if and only if it is an equivalence (\use{item:cells-ofs-simultaneously-active-inert-maps-equivalences}).
+Let $(S,b)\in\Spa_{D/}$.
+If $a$ is an equivalence, then $\Map_{D/}((E,a),(S,b))\simeq\fib_b(a^*\colon\Map(E,S)\to\Map(D,S))$ is contractible \cite[text={Corollary~4.6.8.18}, tag={02R3}]{Lur18}.
+Hence $\Mol(D)\hookrightarrow\Spa_{D/}$ is the full subcategory of initial objects; it contains $(D,\id_D)$, so it is a contractible $\infty$-groupoid (\cite[text={Corollary~4.7.3.14}, tag={02HM}]{Lur18}).
+Taking $D=c_0$ and $D=\partial c_0=\varnothing$ gives $\Mol_0\simeq\ast$ and $\partial\Mol_0\simeq\ast$.
+\end{proof}
+
+\begin{proposition}[Cells are labelled molecules]
+\label[{Gives the homotopy-orbit formula for cells and proves that for $D\in\Free_r$, the marked-support projection $\varpi_{D,X}\colon\Map(D,\Free X)\to\Mol(D)^{\simeq}$ is natural in $X\in\Cpd_r$ with fibre $X(E)$ over $(D\actto E)$ via $h\mapsto\Free(h)\circ a$, and specializes at $D=\partial c_k\in\Free_{k-1}$ to the boundary family $\varpi_C\colon\Map(\partial c_k,\Free C)\to(\partial\Mol_k)^{\simeq}$ with arities $e_k(b)=\Gen(B_b)\in\Cpd_{k-1}$.}]{prop:mola-cells-labelled}
+Let $r\geq0$ and let $D\in\Free_r$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Natural relative labelling family.}]{item:mola-cells-labelled-mapping-spaces-colimits-molecular-labelings}
+    As $X$ varies in $\Cpd_r$, the factorization equivalence and first projection of \use{lem:mola-free-factorizations} assemble into a natural transformation
+    \[
+      \varpi_{D,X}\colon\Map(D,\Free X)\xleftarrow{\ \simeq\ }\Fact_{\Free_r}(D,\Free X)\longrightarrow\Mol(D)^{\simeq}
+    \]
+    in $\Fun(\Cpd_r,\Spa)$ sending $f\colon D\to\Free X$ to its marked active support $(\Supp(f),s_f)$.
+    For every $(D\xactto[a]E)\in\Mol(D)^{\simeq}$, the map $h\mapsto\Free(h)\circ a$ defines an equivalence
+    \[
+      X(E)=\Map_{\Cpd_r}\bigl(\Gen(E),X\bigr)\xrightarrow{\ \simeq\ }\fib_{(D\actto E)}\bigl(\varpi_{D,X}\bigr),
+    \]
+    natural in $((D\actto E),X)\in(\Mol(D)^{\simeq})^{\op}\times\Cpd_r$.
+    Consequently, $\Map(D,\Free X)\simeq\colim_{(D\actto E)\in\Mol(D)^{\simeq}}X(E)$ naturally in $X\in\Cpd_r$.
+  \item\label[{The homotopy-orbit formula for labeled cells.}]{item:mola-cells-labelled-homotopy-orbit-formula-labeled} For $D=c_n$ and $X\in\Cpd_n$,
+  \[
+    \Map(c_n,\Free X)\simeq\coprod_{[P]\in\pi_0\Mol_n^{\simeq}}X(P)_{h\Aut_{\Mol_n}(P)}.
+  \]
+  \item\label[{Boundary family with $(k-1)$-computad arities.}]{item:mola-cells-labelled-boundary-family}
+    For every $k\geq1$, $\partial c_k$ belongs to $\Free_{k-1}$ and the active undercategory $\Mol(\partial c_k)$ computed in $\Free_{k-1}$ coincides with $\partial\Mol_k$.
+    Writing $\mathscr B_k:=(\partial\Mol_k)^{\simeq}$, $e_k\colon\mathscr B_k\to\Cpd_{k-1}$ for $b=(\partial c_k\xactto[\beta_b]B_b)\mapsto\Gen(B_b)$, and $R_k(C):=\Map(\partial c_k,\Free C)$ ($C\in\Cpd_{k-1}$), there is a natural projection $\varpi_C\colon R_k(C)\to\mathscr B_k$ in $\Fun(\Cpd_{k-1},\Spa)$ with natural fibre equivalences
+    \[
+      \Map_{\Cpd_{k-1}}\bigl(e_k(b),C\bigr)\xrightarrow{\ \simeq\ }\fib_b\bigl(\varpi_C\colon R_k(C)\to\mathscr B_k\bigr),
+      \qquad
+      h\longmapsto\Free(h)\circ\beta_b,
+    \]
+    in $(b,C)\in\mathscr B_k^{\op}\times\Cpd_{k-1}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[
+  label={prf:mola-cells-labelled},
+  proves={prop:mola-cells-labelled},
+  description={Pulls back the factorization equivalence $d_1\colon\Fun'([2],\Free_r)\xrightarrow{\simeq}\Fun([1],\Free_r)$ to $\{D\}\times(\Free_r)^{\Inert}$ to promote \mention{lem:mola-free-factorizations} coherently in $X\in\Cpd_r$, deduces naturality of the colimit via straightening, and specializes to $D=\partial c_k\in\Free_{k-1}$ via \mention{lem:cpd-globes} and \mention{lem:mola-dimension-change}.}
+]
+\emph{Assertion~\mention[short]{item:mola-cells-labelled-mapping-spaces-colimits-molecular-labelings}.}
+By \use{thm:past-synthesis-context-conduche}, $\Free\colon\Cpd_r\xrightarrow{\simeq}(\Free_r)^{\Inert}$ is an equivalence.
+As in \mention{prf:mola-free-factorizations}, pulling back the factorization equivalence $d_1\colon\Fun'([2],\Free_r)\xrightarrow{\simeq}\Fun([1],\Free_r)$ over $\Free_r\times\Free_r$ (\use{lem:mola-free-factorizations}, \use{not:mola-factorization-spaces}) along $\{D\}\times(\Free_r)^{\Inert}\to\Free_r\times\Free_r$ yields an equivalence of left fibrations over $(\Free_r)^{\Inert}\simeq\Cpd_r$ whose fibre over $X\in\Cpd_r$ is the composition equivalence $\Fact_{\Free_r}(D,\Free X)\xrightarrow{\simeq}\Map(D,\Free X)$.
+For a morphism of factorizations over $(\id_D,r)$ with $r$ inert, let $u$ be the middle map. The relation $ua\simeq a'$ for active $a,a'$ makes $u$ active by left cancellation. The relation $m'u\simeq rm$ for inert $m',r,m$ makes $u$ inert by right cancellation (\use{item:cells-ofs-cancellation-factorization-classes}).
+Thus $u$ is an equivalence and restricting $\ev_{01}$ to this pullback lands in the core $\Mol(D)^{\simeq}$ (giving the core pullback $\Fact_{\Free_r}(D,\Free X)\simeq\Mol(D)^{\simeq}\times_{\Free_r^{\simeq}}((\Free_r)^{\Inert}_{/\Free X})^{\simeq}$ of \use{lem:mola-free-factorizations}) and straightens to the natural transformation $\varpi_{D,-}\colon\Map(D,\Free(-))\Rightarrow\const(\Mol(D)^{\simeq})$ in $\Fun(\Cpd_r,\Spa)$.
+Restricting the Yoneda right fibration $(\Free_r)^{\Inert}_{/\Free X}\to(\Free_r)^{\Inert}$ to $\Free_r^{\simeq}$ and pulling back along $\Mol(D)^{\simeq}\to\Free_r^{\simeq}$ straightens canonically to $((D\xactto[a]E),X)\mapsto\Map^{\Inert}(E,\Free X)$.
+Under $\Free\Gen(E)\simeq E$, the map $h\mapsto\Free(h)$ is an equivalence $X(E)=\Map_{\Cpd_r}(\Gen(E),X)\xrightarrow{\simeq}\Map^{\Inert}(E,\Free X)$.
+The factorization $(E,a,\Free(h))$ represents the point $\Free(h)\circ a$ of $\fib_{(D\actto E)}(\varpi_{D,X})$, so $h\mapsto\Free(h)\circ a$ is the asserted equivalence, natural in $((D\actto E),X)\in(\Mol(D)^{\simeq})^{\op}\times\Cpd_r$.
+Finally, since $\Mol(D)^{\simeq}$ is an $\infty$-groupoid, inversion identifies $\Mol(D)^{\simeq}\simeq(\Mol(D)^{\simeq})^{\op}$, and under straightening $\Spa_{/\Mol(D)^{\simeq}}\simeq\PSh(\Mol(D)^{\simeq})$ (\use{src:unival-lur09-straightening}) the forgetful left adjoint $\mathrm{dom}\dashv(-)\times\Mol(D)^{\simeq}$ corresponds to $\colim\dashv\const$, giving $\Map(D,\Free X)\simeq\colim_{(D\actto E)\in\Mol(D)^{\simeq}}X(E)$ naturally in $X\in\Cpd_r$ (\cite[text={Corollary~4.4.3.8}, tag={01NV}]{Lur18}, \cite[text={Proposition~7.4.3.1}, tag={02VE}]{Lur18}).
+
+\emph{Assertion~\mention[short]{item:mola-cells-labelled-homotopy-orbit-formula-labeled}.}
+Choosing one representative $P$ in each component $[P]\in\pi_0\Mol_n^{\simeq}$ decomposes the essentially small $\infty$-groupoid $\Mol_n^{\simeq}$ (\use{cor:mola-molecules-small}) as $\coprod_{[P]\in\pi_0\Mol_n^{\simeq}}B\Aut_{\Mol_n}(P)$; evaluating~\mention[short]{item:mola-cells-labelled-mapping-spaces-colimits-molecular-labelings} at $r=n$ and $D=c_n$ splits the colimit into homotopy orbits $X(P)_{h\Aut_{\Mol_n}(P)}$.
+
+\emph{Assertion~\mention[short]{item:mola-cells-labelled-boundary-family}.}
+By \use{lem:cpd-globes}, $\partial c_k\in\Free_{k-1}$.
+By \use{lem:mola-dimension-change}, the active undercategory $\Mol(\partial c_k)=(\Free_{k-1})^{\Act}_{\partial c_k/}$ agrees with $\partial\Mol_k$, so every $B_b$ ($b\in\mathscr B_k$) lies coherently in $\Free_{k-1}$, and $e_k=\Gen|_{\mathscr B_k}\colon\mathscr B_k\to\Cpd_{k-1}$ is well defined on the core $\mathscr B_k$ (equivalences are inert, so $\Gen$ acts on $\mathscr B_k\to\Free_{k-1}^{\simeq}\simeq((\Free_{k-1})^{\Inert})^{\simeq}$).
+Applying~\mention[short]{item:mola-cells-labelled-mapping-spaces-colimits-molecular-labelings} at $r=k-1$ and $D=\partial c_k$ yields $\varpi_C\colon R_k(C)\to\mathscr B_k$ and the fibre equivalences $h\mapsto\Free(h)\circ\beta_b$.
+\end{proof}
+
+\section{Descent, composition, and identity molecules}\label{sec:mola-descent}
+
+\begin{lemma}[Undercategories of molecule categories are molecule categories]
+\label[{For every $D\in\Free_n$ and $(E,b)\in\Mol(D)$, forgetting $D$ induces equivalences $\Mol(D)_{(E,b)/}\xrightarrow{\simeq}\Mol(E)$ and $\fib_{(E,b)}(\ev_0)\xrightarrow{\simeq}\Mol(E)^{\simeq}$.}]{lem:mola-undercategories}
+Let $n\geq0$, let $D\in\Free_n$, and let $(E,b)\in\Mol(D)$.
+Forgetting $D$ induces equivalences $\Mol(D)_{(E,b)/}\xrightarrow{\simeq}\Mol(E)$ and
+\[
+  \fib_{(E,b)}\bigl(\ev_0\colon\Fun([1],\Mol(D))^{\simeq}\to\Mol(D)^{\simeq}\bigr)\xrightarrow{\ \simeq\ }\Mol(E)^{\simeq}.
+\]
+\end{lemma}
+\begin{proof}[label={prf:mola-undercategories}, proves={lem:mola-undercategories}, description={Restricts the equivalence of iterated undercategories $(\Free_n)_{b/}\xrightarrow{\simeq}(\Free_n)_{E/}$ to active functors using composition and left cancellation, then takes maximal subgroupoids.}]
+Forgetting $D$ identifies the iterated slice $((\Free_n)_{D/})_{(E,b)/}$ with $(\Free_n)_{E/}$ by the universal property of slices \cite[text={Proposition~4.3.6.13}, tag={01C1}]{Lur18}.
+For every $g\colon E\to Z$ in $\Free_n$, $g\circ b$ is active if and only if $g$ is active (\use{item:cells-ofs-composition-retracts-equivalence-closure}, \use{item:cells-ofs-cancellation-factorization-classes}).
+Thus the equivalence of slices restricts to the full subcategories $\Mol(D)_{(E,b)/}$ and $\Mol(E)$.
+Taking maximal subgroupoids identifies $(\Mol(D)_{(E,b)/})^{\simeq}$ with $\fib_{(E,b)}(\ev_0)$ \cite[text={Theorem~4.6.4.19}, tag={01KU}]{Lur18}.
+\end{proof}
+
+\begin{lemma}[Active precomposition is a left fibration]
+\label[{For an active functor $\nu\colon D'\actto D$ in $\Free_n$, precomposition $\nu^*=\nu^!\colon\Mol(D)\to\Mol(D')$ is a left fibration whose fibre over $(E,b)\in\Mol(D')$ identifies via forgetting to $\Free_n$ with $\fib_b(\nu^*\colon\Map(D,E)\to\Map(D',E))$, compatibly with the undercategory equivalences of \mention{lem:mola-undercategories}.}]{lem:mola-active-precomposition}
+Let $n\geq0$ and let $\nu\colon D'\actto D$ be an active functor in $\Free_n$.
+Then precomposition $\nu^*=\nu^!\colon\Mol(D)\to\Mol(D')$, $(E,a)\mapsto(E,a\circ\nu)$, is a left fibration of $\infty$-categories: the map
+\[
+  \Fun([1],\Mol(D))^{\simeq}\longrightarrow\Mol(D)^{\simeq}\mathop{\times}_{\Mol(D')^{\simeq}}\Fun([1],\Mol(D'))^{\simeq},
+  \qquad f\longmapsto(\ev_0f,\nu^*f),
+\]
+is an equivalence of spaces.
+For every $(E,b)\in\Mol(D')$, the map from the fibre of $\nu^*\colon\Mol(D)\to\Mol(D')$ over $(E,b)$ to $\fib_b(\nu^*\colon\Map(D,E)\to\Map(D',E))$ induced by forgetting to $\Free_n$ is an equivalence.
+Moreover, for every $(E,b)\in\Mol(D)$, the induced undercategory functor $\nu^*_{(E,b)/}=\nu^!_{(E,b)/}$ and the forgetful equivalences $\operatorname{forg}_{(E,b)}$ and $\operatorname{forg}_{(E,b\circ\nu)}$ of \use{lem:mola-undercategories} fit into a commutative triangle
+\[
+  \begin{tikzcd}[column sep=large]
+    \Mol(D)_{(E,b)/}\arrow[r,"\nu^*_{(E,b)/}"]\arrow[dr,"\operatorname{forg}_{(E,b)}"',"\simeq"] &
+    \Mol(D')_{(E,b\circ\nu)/}\arrow[d,"\operatorname{forg}_{(E,b\circ\nu)}","\simeq"']\\
+    & \Mol(E),
+  \end{tikzcd}
+\]
+so that $\operatorname{forg}_{(E,b\circ\nu)}\circ\nu^*_{(E,b)/}\simeq\operatorname{forg}_{(E,b)}$ and $\nu^*_{(E,b)/}$ is an equivalence.
+In particular, the $\ev_0$-fibre equivalences of \use{lem:mola-undercategories} at $(E,b)\in\Mol(D)$ and at $(E,b\circ\nu)\in\Mol(D')$ commute with the equivalence on $\ev_0$-fibres induced by $\nu^*$.
+\end{lemma}
+\begin{proof}[label={prf:mola-active-precomposition}, proves={lem:mola-active-precomposition}, description={Realizes $\nu^*$ on molecules as the full base change along $\Mol(D')\hookrightarrow(\Free_n)_{D'/}$ of the undercategory left fibration $(\Free_n)_{D/}\to(\Free_n)_{D'/}$ using closure and left cancellation of active functors, computes its fibres over $\Free_n$, and compares forgetful equivalences to $\Mol(E)$.}]
+The undercategory projection $(\Free_n)_{D/}\to\Free_n$ is the left fibration represented by $D$ \cite[text={Proposition~4.3.6.8}, tag={01BZ}]{Lur18}.
+Over $\Free_n$, precomposition $\nu^*$ is the morphism of left fibrations classified by the natural transformation $\Map(D,-)\to\Map(D',-)$ (the dual of \use{src:unival-lur09-straightening} in the universe $\mathcal U_1$ of \use{conv:cells-universes}).
+Given a point in $(\Free_n)_{D/}$ and an arrow from its image in $(\Free_n)_{D'/}$, project the arrow to $\Free_n$ and take its lift from the given point in $(\Free_n)_{D/}$.
+Both represented projections have contractible spaces of such lifts, so this gives the contractible lift in $(\Free_n)_{D/}$ over the original arrow.
+The fibre over $(E,b)$ is the fibre of $\Map(D,E)\to\Map(D',E)$ over $b$.
+For $(E,a)\in(\Free_n)_{D/}$, $a\circ\nu$ is active if and only if $a$ is active (\use{item:cells-ofs-composition-retracts-equivalence-closure}, \use{item:cells-ofs-cancellation-factorization-classes}).
+Thus $\nu^*=\nu^!\colon\Mol(D)\to\Mol(D')$ (\use{lem:mola-restriction-formula}) is the base change of that left fibration along $\Mol(D')\hookrightarrow(\Free_n)_{D'/}$.
+The displayed equivalence follows by applying the arrow-lifting property of a left fibration.
+For $(E,b)\in\Mol(D)$, taking undercategories at $(E,b)$ of the commutative triangle formed by $\nu^*\colon(\Free_n)_{D/}\to(\Free_n)_{D'/}$ and the forgetful projections to $\Free_n$ yields a commutative triangle into $(\Free_n)_{E/}$.
+Restricting to the full subcategories of active functors gives $\operatorname{forg}_{(E,b\circ\nu)}\circ\nu^*_{(E,b)/}\simeq\operatorname{forg}_{(E,b)}$ (\use{lem:mola-undercategories}), so $\nu^*_{(E,b)/}$ is an equivalence by two-out-of-three.
+Passing to maximal subgroupoids (\cite[text={Theorem~4.6.4.19}, tag={01KU}]{Lur18}) yields the corresponding commutativity on $\ev_0$-fibres.
+\end{proof}
+
+\begin{theorem}[Descent, profiles, composition, and identities]
+\label[{Proves directly from Chapters~1 and~2 that $D\mapsto\Mol(D)$ carries colimits of free categories in $\Catn{n}$ to limits in $\CatInf$; deduces the globular limit presentation of $\partial\Mol_n$, the left-fibration composition on $\Mol_n\times_{\Mol_i}\Mol_n$, and the fully faithful cosieve $\walkingid^*\colon\Mol_{n-1}\hookrightarrow\Mol_n$.}]{thm:mola-descent}
+Let $n\geq0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Descent.}]{item:mola-descent-descent} \emph{Descent.}
+  Let $I$ be a small $\infty$-category and let $X\colon I^{\triangleright}\to\Catn{n}$ be a colimit diagram all of whose values, including the cone point $X_\infty$, lie in $\Free_n$.
+  Then restriction along the colimit legs $u_i\colon X_i\to X_\infty$ induces an equivalence in $\CatInf$
+  \[
+    \Mol(X_\infty)\xrightarrow{\ \simeq\ }\lim_{i\in I^{\op}}\Mol(X_i).
+  \]
+  \item\label[{Profiles.}]{item:mola-descent-profiles} \emph{Profiles.}
+  For every $n\geq1$, restriction along the hemispheres $c_{n-1}\to\partial c_n$ and the proper faces $c_i\to\partial c_n$ induces equivalences
+  \[
+    \partial\Mol_n\xrightarrow{\ \simeq\ }\Mol_{n-1}\mathop{\times}_{\partial\Mol_{n-1}}\Mol_{n-1}\xrightarrow{\ \simeq\ }\lim_{(i,\epsilon)\in\Face_n^{\op}}\Mol_i.
+  \]
+  \item\label[{Composition.}]{item:mola-descent-composition} \emph{Composition.}
+  For $0\leq i<n$, restriction along the two inclusions $c_n\to c_n\amalg_{c_i}c_n$ induces an equivalence
+  \[
+    \Mol(c_n\mathop{\amalg}_{c_i}c_n)\xrightarrow{\ \simeq\ }\Mol_n\mathop{\times}_{\Mol_i}\Mol_n,
+  \]
+  formed along $\partial_i^+$ on the first factor and $\partial_i^-$ on the second.
+  The functor $\nabla_{i,n}^*$, composed with the inverse of this equivalence, is a left fibration $\Mol_n\times_{\Mol_i}\Mol_n\to\Mol_n$.
+  For every $((P,p),(Q,q))\in\Mol_n\times_{\Mol_i}\Mol_n$ with $(R,r)=\partial_i^+(P,p)\simeq\partial_i^-(Q,q)$, its value is $(P\amalg_RQ,(p\amalg_rq)\circ\nabla_{i,n})$, with inert pushout legs $P,Q\inertto P\amalg_RQ$ and $\Gen(P\amalg_RQ)\simeq\Gen(P)\amalg_{\Gen(R)}\Gen(Q)$.
+  \item\label[{Identity extension.}]{item:mola-descent-identity-extension} \emph{Identity extension.}
+  For $n\geq1$, precomposition with the unit $\walkingid\colon c_n\actto c_{n-1}$ defines a fully faithful left fibration
+  \[
+    \walkingid^*\colon\Mol_{n-1}\hookrightarrow\Mol_n,
+    \qquad (Q,q)\longmapsto(Q,q\circ\walkingid),
+  \]
+  whose essential image is a cosieve of $\Mol_n$.
+\end{enumerate}
+\end{theorem}
+
+For cores and globular decompositions, the descent clause has the form of the active-map Segal condition in Chu and Haugseng's definition of extendability \cite[text={Definition~8.5}, label={defn:pattext}]{CH21}.
+
+\begin{proof}[label={prf:mola-descent}, proves={thm:mola-descent}, description={Restricts the undercategory left Kan extension adjunction along $\mathrm{incl}\colon I\hookrightarrow I^{\triangleright}$ to cartesian sections, identifies the counit as an equivalence via diagram-level restriction functoriality and support gluing, and specializes descent and active precomposition to spheres, binary globular sums and the unit.}]
+\emph{Assertion~\mention[short]{item:mola-descent-descent}.}
+We show that the comparison functor $H\colon\Mol(X_\infty)\to L$ is an equivalence.
+
+\emph{Step~1: $L$ and $\widetilde L$ are full subcategories of $\Fun(I,\Catn{n})_{X|_I/}$ and $\Fun(I^{\triangleright},\Catn{n})_{X/}$.}
+By \use{lem:mola-cartesian-transport}, \use{cor:mola-molecules-small}, and \cite[text={Proposition~8.6.8.13}, tag={05WP}]{Lur18}, the limit $L=\lim_{i\in I^{\op}}\Mol(X_i)$ in $\CatInf$ identifies with $\Sect^{\mathrm{cart}}_I(I\times_{\Free_n}\cA_n)$, while evaluation at the terminal vertex $\infty\in I^{\triangleright}$ identifies $\Mol(X_\infty)$ with $\widetilde L=\Sect^{\mathrm{cart}}_{I^{\triangleright}}(I^{\triangleright}\times_{\Free_n}\cA_n)$.
+Under these identifications, the comparison functor $H\colon\Mol(X_\infty)\to L$ is restriction $\mathrm{incl}^*$ along the full inclusion $\mathrm{incl}\colon I\hookrightarrow I^{\triangleright}$.
+Since $\Free_n\hookrightarrow\Catn{n}$ and $\cA_n\hookrightarrow\Fun([1],\Free_n)$ (\use{not:mola-active-arrows}) are full, \cite[text={Theorem~4.6.4.19}, tag={01KU}]{Lur18} embeds $L$ as a full subcategory of $\Fun(I,\Catn{n})_{X|_I/}$ and $\widetilde L$ as a full subcategory of $\Fun(I^{\triangleright},\Catn{n})_{X/}$.
+An object of $L$ is a natural transformation $a\colon X|_I\Rightarrow E$ with active components, free values $E_i$, and inert transition maps $E(\alpha)$ (\use{lem:mola-cartesian-transport}).
+
+\emph{Step~2: $\mathrm{incl}_!\dashv\mathrm{incl}^*$ restricts to an adjunction $G\dashv H$ with invertible unit.}
+Since $\Catn{n}$ admits small colimits, left Kan extension along the full inclusion $\mathrm{incl}$ defines a left adjoint $\mathrm{incl}_!\colon\Fun(I,\Catn{n})\rightleftarrows\Fun(I^{\triangleright},\Catn{n})\colon\mathrm{incl}^*$ whose unit $\eta\colon\id\xrightarrow{\simeq}\mathrm{incl}^*\mathrm{incl}_!$ is an equivalence and whose value at $\infty$ is $\colim_I$ (\cite[text={Corollary~7.3.6.15}, tag={030S}]{Lur18}, \cite[text={Corollary~7.3.6.3}, tag={030B}]{Lur18}).
+Because $X\colon I^{\triangleright}\to\Catn{n}$ is a colimit diagram, the counit $\mathrm{incl}_!(X|_I)\xrightarrow{\simeq}X$ is an equivalence; taking slice mapping-space fibres over $b\colon X\to F$ and $\mathrm{incl}^*b$ (\cite[text={Corollary~4.6.8.18}, tag={02R3}]{Lur18}, \cite[text={dual of Corollary~6.2.6.2}, tag={02J9}]{Lur18}) shows that $\mathrm{incl}_!$ and $\mathrm{incl}^*$ induce an adjunction $\Fun(I,\Catn{n})_{X|_I/}\rightleftarrows\Fun(I^{\triangleright},\Catn{n})_{X/}$ whose unit $\eta$ remains an equivalence.
+For every $(E,a)\in L$, the diagram $E$ lifts along $\Free\colon\Cpd_n\xrightarrow{\simeq}(\Free_n)^{\Inert}$, so $(\mathrm{incl}_!E)_\infty\simeq\colim_I E$ lies in $\Free_n$ with inert cocone legs (\use{thm:past-synthesis-context-conduche}, \use{lem:cpd-colimits}), while $(\mathrm{incl}_!a)_\infty\colon X_\infty\to(\mathrm{incl}_!E)_\infty$ is a colimit of active arrows in $\Fun([1],\Catn{n})$, hence active (\use{item:cells-ofs-generation-active-class}).
+For every $i\in I$, the naturality square of $\mathrm{incl}_!a$ over $i\to\infty$ has inert right edge $E_i\inertto(\mathrm{incl}_!E)_\infty$ and is therefore $\ev_0$-cartesian (\use{lem:mola-cartesian-transport}).
+Hence $\mathrm{incl}_!(E,a)\in\widetilde L$, and $\mathrm{incl}_!\dashv\mathrm{incl}^*$ restricts to an adjunction $G\colon L\rightleftarrows\widetilde L\colon H$ with invertible unit $\id_L\xrightarrow{\simeq}HG$.
+
+\emph{Step~3: the counit of $G\dashv H$ is invertible.}
+It remains to check that the counit $\xi_{(F,b)}\colon GH(F,b)\to(F,b)$ is an equivalence for every $(F,b)\in\widetilde L$ with cone-point value $(F_\infty,b_\infty)\in\Mol(X_\infty)$.
+On $I$, $\mathrm{incl}^*\xi_{(F,b)}$ is inverse to the equivalence $\eta_{H(F,b)}$ by the triangle identity; at $\infty$, $\xi_{(F,b)}$ is the colimit comparison map $m\colon\colim_I F_i\to F_\infty$ under $X_\infty$.
+Applying \use{lem:mola-restriction-functorial}\mention[short]{item:mola-restriction-functorial-cartesian-section-molecular-occurrences}--\mention[short]{item:mola-restriction-functorial-diagram-inert-maps-support} to $X|_I\to\const_{X_\infty}$ identifies $F|_I\to\const_{F_\infty}$ with the inert diagram $I\to(\Free_n)^{\Inert}_{/F_\infty}$ of supports of $b_\infty\circ u_i$.
+By \use{lem:mola-support-gluing}, $(\colim_I F_i,(GH(F,b))_\infty,m)$ is a support of $\colim_I(b_\infty\circ u_i)\simeq b_\infty$, so $m$ is inert; since $m\circ(GH(F,b))_\infty\simeq b_\infty$ with both $(GH(F,b))_\infty$ and $b_\infty$ active, left cancellation (\use{prop:cells-ofs}\mention[short]{item:cells-ofs-cancellation-factorization-classes}--\mention[short]{item:cells-ofs-simultaneously-active-inert-maps-equivalences}) forces $m$ to be an equivalence.
+Hence $\xi_{(F,b)}$ is a pointwise equivalence, so $H\colon\Mol(X_\infty)\xrightarrow{\simeq}L$ is an equivalence in $\CatInf$.
+
+\emph{Assertion~\mention[short]{item:mola-descent-profiles}.}
+By \use{not:globular-boundaries} and \use{item:cells-boundary-nerve-pushout}, $\partial c_n$ is both the pushout $c_{n-1}\amalg_{\partial c_{n-1}}c_{n-1}$ and the colimit $\colim_{(i,\epsilon)\in\Face_n}c_i$ in $\Catn{n}$, with all values in $\Free_n$ (\use{lem:cpd-globes}); applying~\mention[short]{item:mola-descent-descent} and \use{lem:mola-dimension-change} yields both equivalences.
+
+\emph{Assertion~\mention[short]{item:mola-descent-composition}.}
+The pushout $c_n\amalg_{c_i}c_n$ in $\Catn{n}$ (\use{item:cells-basic-globular-sums-simplices}) is formed along computad maps $\sigma_i^\pm\colon c_i\inertto c_n$ (\use{lem:cpd-globes}), so $c_n\amalg_{c_i}c_n\in\Free_n$ (\use{lem:cpd-colimits}).
+Applying~\mention[short]{item:mola-descent-descent} and \use{lem:mola-dimension-change} gives $\Mol(c_n\amalg_{c_i}c_n)\xrightarrow{\simeq}\Mol_n\times_{\Mol_i}\Mol_n$ along $\partial_i^+$ on the first factor and $\partial_i^-$ on the second (\use{not:pasting-globes}).
+The inverse $G$ sends $((P,p),(Q,q))$ over $(R,r)$ to $(P\amalg_RQ,p\amalg_rq)$, where $P\amalg_RQ\simeq\Free(\Gen(P)\amalg_{\Gen(R)}\Gen(Q))$ with inert legs $P,Q\inertto P\amalg_RQ$.
+Since $\nabla_{i,n}\in\Act$ (\use{item:pasting-orthogonal-marks-globular-identity-collapses-active}), the composite $\nabla_{i,n}^*\circ G$ is a left fibration by \use{lem:mola-active-precomposition} with the stated object formula.
+
+\emph{Assertion~\mention[short]{item:mola-descent-identity-extension}.}
+Because $\walkingid\colon c_n\actto c_{n-1}$ is active (\use{item:pasting-orthogonal-marks-globular-identity-collapses-active}), precomposition $\pi=\walkingid^*\colon\Mol_{n-1}\to\Mol_n$ is a left fibration whose fibre over every $(P,p)\in\Mol_n$ is equivalent to $\fib_p(\walkingid^*\colon\Map(c_{n-1},P)\to\Map(c_n,P))$ (\use{lem:mola-active-precomposition}, \use{lem:mola-dimension-change}).
+By \use{item:cells-basic-identities}, every such fibre is empty or contractible (\use{lem:cells-space-monomorphisms}).
+Let $e,e'\in\Mol_{n-1}$ and $f\colon\pi(e)\to\pi(e')$ in $\Mol_n$, and choose a $\pi$-cocartesian lift $\tilde f\colon e\to f_!(e)$ in $\Mol_{n-1}$ (dual of \cite[text={Proposition~5.1.4.15}, tag={01UM}]{Lur18}).
+By the dual of \cite[text={Proposition~5.1.3.11}, tag={01U8}]{Lur18}, the fibre of $\pi\colon\Map_{\Mol_{n-1}}(e,e')\to\Map_{\Mol_n}(\pi(e),\pi(e'))$ over $f$ is equivalent to $\Map_{(\Mol_{n-1})_{\pi(e')}}(f_!(e),e')$.
+Since the fibre $(\Mol_{n-1})_{\pi(e')}$ is nonempty and $(-1)$-truncated, this mapping space is contractible; hence $\pi$ is fully faithful.
+Finally, let $e_0\in\Mol_{n-1}$, let $u\colon\pi(e_0)\xrightarrow{\simeq}x$ be an equivalence in $\Mol_n$, and let $g\colon x\to y$ be a morphism of $\Mol_n$.
+A $\pi$-cocartesian lift $e_0\to e_1$ of $g\circ u$ satisfies $\pi(e_1)\simeq y$, so $y$ lies in the essential image of $\pi$.
+Hence the essential image of $\walkingid^*$ is a cosieve of $\Mol_n$.
+\end{proof}
+
+\begin{definition}[Composition of molecules]
+\label[{Names the binary composition left fibration $\circ_i\colon\Mol_n\times_{\Mol_i}\Mol_n\to\Mol_n$ and the composite molecule $Q\circ_iP$.}]{def:mola-composition}
+Let $0\leq i<n$.
+The left fibration $\Mol_n\times_{\Mol_i}\Mol_n\to\Mol_n$ of \use{item:mola-descent-composition} is denoted $\circ_i$.
+For $((P,p),(Q,q))\in\Mol_n\times_{\Mol_i}\Mol_n$ with $(R,r)=\partial_i^+(P,p)\simeq\partial_i^-(Q,q)$, we write
+\[
+  Q\circ_iP=\bigl(P\mathop{\amalg}_RQ,\,(p\amalg_rq)\circ\nabla_{i,n}\bigr)
+\]
+for its image.
+\end{definition}
+
+\begin{proposition}[Identity molecules are the molecules without top generators]
+\label[{Proves that an $n$-molecule lies in the essential image of the fully faithful identity functor $\walkingid^*\colon\Mol_{n-1}\hookrightarrow\Mol_n$ if and only if it has no $n$-generators.}]{prop:mola-identity-molecules}
+Let $n\geq1$.
+An $n$-molecule $(P,p)\in\Mol_n$ lies in the essential image of $\walkingid^*\colon\Mol_{n-1}\hookrightarrow\Mol_n$ (\use{item:mola-descent-identity-extension}) if and only if $\Gen_n(P)=\varnothing$.
+\end{proposition}
+\begin{proof}[label={prf:mola-identity-molecules}, proves={prop:mola-identity-molecules}, description={Uses truncation of computads and cell-space equivalences above the dimension to factor the mark through the unit, then applies left cancellation and dimension invariance of active functors.}]
+If $(P,p)\simeq\walkingid^*(Q,q)=(Q,q\circ\walkingid)$ with $(Q,q)\in\Mol_{n-1}$, then $P\simeq Q\in\Free_{n-1}$ (\use{lem:mola-dimension-change}), so $\Gen(P)\in\Cpd_{n-1}\hookrightarrow\Cpd_n$ (\use{not:cpd-generating-computad}, \use{not:cpd-generators}) and hence $\Gen_n(P)=\varnothing$.
+
+Conversely, suppose $\Gen_n(P)=\varnothing$.
+Then $\Gen(P)\simeq\Gen(P)_{\leq n-1}\in\Cpd_{n-1}$ (\use{not:cpd-generators}), so $P\simeq\Free\Gen(P)\in\Free_{n-1}\hookrightarrow\Catn{n-1}$ (\use{cor:cpd-free-dimension}).
+By \use{lem:cells-truncation-globes}, $\walkingid^*\colon\Map(c_{n-1},P)\to\Map(c_n,P)$ is an equivalence, so there exists $q\colon c_{n-1}\to P$ with $q\circ\walkingid\simeq p$.
+Since $\walkingid$ and $q\circ\walkingid\simeq p$ are active (\use{item:pasting-orthogonal-marks-globular-identity-collapses-active}), left cancellation (\use{item:cells-ofs-cancellation-factorization-classes}) makes $q$ active in $\Catn{n}$, hence active in $\Catn{n-1}$ (\use{item:pasting-orthogonal-marks-activeness-independent-ambient-dimension}).
+Thus $(P,q)\in\Mol_{n-1}$ and $(P,p)\simeq\walkingid^*(P,q)$.
+\end{proof}
+
+\section{Atoms and presheaves}\label{sec:mola-atoms}
+
+\begin{definition}[Atoms]
+\label[{Defines the atom $\At(B)=(B[\beta],a_\beta)$ on an $n$-profile $B$ by attaching a single top cell along its active boundary map, and defines $n$-atoms.}]{def:mola-atoms}
+Let $n\geq1$, and let $B=(\partial c_n\xactto[\beta]B)\in\partial\Mol_n$ (\use{def:mola-molecules}).
+Let $a_\beta\colon c_n\to B[\beta]=B\amalg_{\partial c_n}c_n$ be the cobase change of $\beta$ along $\partial c_n\to c_n$; it is active (\use{item:cells-ofs-generation-active-class}), and $B[\beta]\simeq\Free(\Gen(B),\ast,\beta)\in\Free_n$ (\use{def:pasting-free-context}).
+The \emph{atom} on $B$ is
+\[
+  \At(B)=\bigl(B[\beta],\,a_\beta\bigr)\in\Mol_n.
+\]
+For $n=0$ and the unique $0$-profile $\varnothing\in\partial\Mol_0\simeq\ast$ (\use{lem:mola-dimension-zero}), set $\At(\varnothing)=(c_0,\id_{c_0})\in\Mol_0$.
+An \emph{$n$-atom} is an object of $\Mol_n$ equivalent to $\At(B)$ for some $B\in\partial\Mol_n$.
+\end{definition}
+
+\begin{definition}[Atomic computads]
+\label[{Defines the full subcategory $\Atom_n\hookrightarrow\Cpd_n$ spanned by the generating computads of all $k$-atoms for $0\leq k\leq n$.}]{def:mola-atomic-computads}
+Let $n\geq0$.
+The $\infty$-category of \emph{atomic $n$-computads} is the full subcategory $\Atom_n\hookrightarrow\Cpd_n$ spanned by the generating computads $\Gen(A)$ of all $k$-atoms $A\in\Mol_k$ with $0\leq k\leq n$ (\use{def:mola-atoms}), regarded in $\Cpd_n$ via $\Cpd_k\hookrightarrow\Cpd_n$ (\use{not:cpd-generators}).
+\end{definition}
+
+\begin{theorem}[Atoms are left adjoint to boundaries]
+\label[{Constructs the fully faithful atom left adjoint $\At\dashv\partial\colon\partial\Mol_n\rightleftarrows\Mol_n$ with invertible unit exhibited by the inert pushout leg $B\inertto\At(B)$.}]{thm:mola-atom-adjunction}
+Let $n\geq0$.
+Boundary restriction $\partial\colon\Mol_n\to\partial\Mol_n$ (\use{def:mola-faces}) admits a fully faithful left adjoint $\At\colon\partial\Mol_n\hookrightarrow\Mol_n$ sending $B\mapsto\At(B)$ (\use{def:mola-atoms}), whose unit $\id_{\partial\Mol_n}\xrightarrow{\simeq}\partial\circ\At$ is an equivalence.
+For $n\geq1$ and every $B\in\partial\Mol_n$, the pushout leg $B\inertto\At(B)$ is inert and exhibits the unit equivalence $B\xrightarrow{\simeq}\partial\At(B)$.
+\end{theorem}
+\begin{proof}[label={prf:mola-atom-adjunction}, proves={thm:mola-atom-adjunction}, description={Maps the atom pushout into boundary supports via active--inert orthogonality and identifies the inert pushout leg $B\inertto\At(B)$ as the invertible unit.}]
+For $n=0$, $\Mol_0\simeq\ast\simeq\partial\Mol_0$ (\use{lem:mola-dimension-zero}), so $\At$ and $\partial$ are inverse equivalences.
+Let $n\geq1$, let $B=(\partial c_n\xactto[\beta]B)\in\partial\Mol_n$, and let $(Q,q)\in\Mol_n$.
+Mapping $\At(B)=B\amalg_{\partial c_n}c_n$ into $Q$ under $c_n$ and applying \use{lem:cells-orthogonality} to $\beta\in\Act$ (\use{def:pasting-orthogonal-marks}) and $j_{q|_{\partial c_n}}\colon\Supp(q|_{\partial c_n})\inertto Q$ gives natural equivalences
+\begin{equations*}[rL]
+  \Map_{\Mol_n}\bigl(\At(B),(Q,q)\bigr)
+  &\simeq\Map_{\partial c_n/}\bigl((B,\beta),(Q,q|_{\partial c_n})\bigr)\\
+  &\xleftarrow{\ \simeq\ }
+  \Map_{\partial c_n/}\bigl((B,\beta),(\Supp(q|_{\partial c_n}),s_{q|_{\partial c_n}})\bigr)
+  =\Map_{\partial\Mol_n}\bigl(B,\partial(Q,q)\bigr),
+\end{equations*}
+exhibiting $\At\dashv\partial$ \cite[text={dual of Corollary~6.2.6.2}, tag={02J9}]{Lur18}.
+The pushout leg $\mathrm{in}_B\colon B\to B\amalg_{\partial c_n}c_n$ realizes $(\Gen(B),\varnothing)\to(\Gen(B),\ast,\beta)$, hence is inert (\use{thm:past-synthesis-context-conduche}).
+Since $\beta\in\Act$ and $\mathrm{in}_B\circ\beta\simeq a_\beta|_{\partial c_n}$, $(B,\beta,\mathrm{in}_B)$ supports $a_\beta|_{\partial c_n}$, so the unit $B\to\partial\At(B)$ is an equivalence and $\At$ is fully faithful.
+\end{proof}
+
+\begin{proposition}[Generators are the cells supported on atoms]
+\label[{Characterizes the image of $\gamma_{X,k}$ as the $k$-cells of $\Free X$ whose marked support is a $k$-atom, and identifies the marked support of $\gamma_{X,k}(e)$ as $\At(\Supp(\beta_e),s_{\beta_e})$.}]{prop:mola-generator-supports}
+Let $n\geq0$, let $X\in\Cpd_n$, and let $0\leq k\leq n$.
+A $k$-cell $x\colon c_k\to\Free X$ lies in $\im(\gamma_{X,k})$ (\use{def:cpd-generator-maps}) if and only if its marked support $(\Supp(x),s_x)\in\Mol_k$ is a $k$-atom (\use{def:mola-atoms}).
+For $k\geq1$ and $e\in\Gen_k(X)$ with attaching sphere $\beta_e=\partial_k(e)$, the marked support of $\gamma_{X,k}(e)$ is $\At(\Supp(\beta_e),s_{\beta_e})$; for $k=0$ it is $\At(\varnothing)=(c_0,\id_{c_0})$.
+\end{proposition}
+\begin{proof}[label={prf:mola-generator-supports}, proves={prop:mola-generator-supports}, description={Computes generator supports from inert stability of free attachments and reflects atomic marked supports back into $\im(\gamma_{X,k})$ via primitivity.}]
+Let $k=0$ and $x\colon c_0\to\Free X$.
+Then $x$ factors as $c_0\to(\Free X)_{\leq0}\xrightarrow{b_0}\Free X$, a composite of inert functors (\use{item:cells-dimension-maps-spaces-inert}, \use{cor:cpd-free-dimension}), so $x$ is inert (\use{item:cells-ofs-composition-retracts-equivalence-closure}) and its marked support is $(c_0,\id_{c_0})=\At(\varnothing)$.
+Moreover, $\gamma_{X,0}$ is an equivalence (\use{def:cpd-generator-maps}, \use{cor:pasting-context-truncation}).
+
+Now let $1\leq k\leq n$.
+For $e\in\Gen_k(X)$, \use{cor:cpd-support-truncation} and \use{cor:pasting-context-truncation} reduce to $\gamma_{X_{\leq k}}(e)\colon c_k\to F[\partial_k]$ in $\Catn{k}$, where $F=\Free(X_{\leq k-1})$.
+For a support $(S,s,j)$ of $\beta_e=\partial_k(e)\colon\partial c_k\to F$ in $\Catn{k-1}$, we have $(S,s)\in\partial\Mol_k$ (\use{cor:cpd-free-factorization}).
+By \use{thm:cpd-attachment-inert} (with $\ast\xrightarrow{e}\Gen_k(X)$), the induced map $j[e]\colon S\amalg_{\partial c_k}c_k\inertto F[\partial_k]$ is inert with $j[e]\circ a_s\simeq\gamma_{X_{\leq k}}(e)$ and $a_s\in\Act$, so $(\At(S,s),j[e])$ supports $\gamma_{X_{\leq k}}(e)$.
+
+Conversely, if a $k$-cell $x\colon c_k\to\Free X$ has marked support $(\Supp(x),s_x)\simeq\At(B)$, then the mark $a_\beta$ of $\At(B)$ lies in $\im(\gamma_{\Gen(\At B)})$ and is primitive in $\At(B)$ (\use{prop:mol-primitive-generators}).
+Hence $s_x$ is primitive in $\Supp(x)$, so $x\simeq j_x\circ s_x$ is primitive in $\Free X$ (\use{lem:mol-conduche-primitive}) and lies in $\im(\gamma_{X,k})$ (\use{cor:pasting-context-truncation}, \use{prop:mol-primitive-generators}).
+\end{proof}
+
+\begin{notation}[Generator supports]
+\label[{Names the boundary profile $B_e$, atom $A_e=\At(B_e)$, and inert generator support $j_e\colon A_e\inertto P$ of a generator $e\in\Gen_k(P)$.}]{not:mola-generator-support}
+Let $1\leq k\leq n$, let $P\in\Free_n$, and let $e\in\Gen_k(P)$ with attaching sphere $\beta_e=\partial_k(e)\colon\partial c_k\to P_{\leq k-1}$.
+Write $B_e=(\Supp(\beta_e),s_{\beta_e})\in\partial\Mol_k$ and $A_e=\At(B_e)\in\Mol_k$, and write $j_e=j_{\gamma(e)}\colon A_e\inertto P$ for the inert support map of $\gamma(e)$ (\use{def:cells-support}, \use{prop:mola-generator-supports}), called the \emph{generator support} of $e$.
+\end{notation}
+
+\begin{corollary}[Atoms are the molecules with primitive mark]
+\label[{Characterizes $n$-atoms ($n\geq1$) as the $n$-molecules whose mark is primitive, equivalently those for which the counit $\At(\partial P)\to P$ is an equivalence.}]{cor:mola-atoms-primitive}
+Let $n\geq1$.
+An $n$-molecule $(P,p)\in\Mol_n$ is an $n$-atom if and only if $p$ is primitive (\use{def:mol-primitive}), if and only if the counit $\At(\partial P)\to P$ (\use{thm:mola-atom-adjunction}) is an equivalence.
+\end{corollary}
+\begin{proof}[label={prf:mola-atoms-primitive}, proves={cor:mola-atoms-primitive}, description={Combines \mention{prop:mola-generator-supports} for the self-supported mark $p$ with essential-image detection for the fully faithful left adjoint $\At$.}]
+Since $(P,p,\id_P)$ is its own support, \use{prop:mola-generator-supports} shows that $(P,p)$ is an $n$-atom if and only if $p\in\im(\gamma_{\Gen(P)})$, which holds if and only if $p$ is primitive (\use{prop:mol-primitive-generators}).
+Moreover, $\At(\partial P)\to P$ is an equivalence if and only if $P$ lies in the essential image of the fully faithful left adjoint $\At$ (\use{thm:mola-atom-adjunction}).
+\end{proof}
+
+\begin{theorem}[Atoms generate molecules]
+\label[{Proves that for $n\geq1$, $\Mol_n$ is the smallest replete full subcategory of $(\Catn{n})_{c_n/}$ containing all identity molecules and $n$-atoms and closed under binary compositions $\circ_i$.}]{thm:mola-atoms-generate}
+For $n\geq1$, $\Mol_n$ is the smallest replete full subcategory $\cW$ of $(\Catn{n})_{c_n/}$ such that $\walkingid^*Q\in\cW$ for every $Q\in\Mol_{n-1}$, $\At(B)\in\cW$ for every $B\in\partial\Mol_n$, and $Q\circ_iP\in\cW$ for every $0\leq i<n$ and every $(P,Q)\in\Mol_n\times_{\Mol_i}\Mol_n$ with $P,Q\in\cW$ (\use{def:mola-composition}, \use{def:mola-atoms}).
+\end{theorem}
+
+For regular directed complexes, Hadzihasanovic gives the corresponding inductive definition of molecules \cite[text={Definition~3.3.2}, label={auto:8dfb6b092bb7:dfn:8}]{Had24}.
+\begin{proof}[label={prf:mola-atoms-presheaves}, proves={thm:mola-atoms-generate}, description={Closes the locus of $n$-cells of $\Univ{n}$ whose marked supports lie in $\cW$ under identities, generators, and binary compositions.}]
+Closure of $\Mol_n$ under $\walkingid^*$, $\At$, and $\circ_i$ holds by \use{thm:mola-descent}\mention[short]{item:mola-descent-composition}, \mention[short]{item:mola-descent-identity-extension} and \use{def:mola-atoms}.
+Let $\cW\hookrightarrow(\Catn{n})_{c_n/}$ be a replete full subcategory containing all $\walkingid^*Q$ and $\At(B)$, and closed under $Q\circ_iP$ ($0\leq i<n$) for composable pairs in $\Mol_n$ belonging to $\cW$.
+Let $V\subseteq\Map(c_n,\Univ{n})$ be the union of components of those $z\in\Map(c_n,\Univ{n})$ with $(\Supp(z),s_z)\in\cW$.
+By \use{lem:cpd-terminal}, $\Univ{n}\simeq\Univ{n-1}[\id]$ with $\Gen_n(U_n(\{\bullet\}))\simeq\Map(\partial c_n,\Univ{n-1})$.
+We check the three closure conditions of \use{prop:cpd-attachment-generation}:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item \emph{Identities.}
+  For $w\in\Map(c_{n-1},\Univ{n})$, \use{lem:mola-dimension-change} and \use{item:mola-support-gluing-identities} give
+  \[
+    \bigl(\Supp(w\walkingid),s_{w\walkingid}\bigr)\simeq\walkingid^*\bigl(\Supp(w),s_w\bigr)\in\cW.
+  \]
+  \item \emph{Generators.}
+  For $e\in\Gen_n(U_n(\{\bullet\}))$, \use{prop:mola-generator-supports} gives
+  \[
+    \bigl(\Supp(\gamma(e)),s_{\gamma(e)}\bigr)\simeq\At\bigl(\Supp(e),s_e\bigr)\in\cW.
+  \]
+  \item \emph{Compositions.}
+  For a composable pair $(z_1,z_2,\theta)$ in $V$ in direction $0\leq i<n$, \use{lem:mola-dimension-change}, \use{lem:mola-support-reflection}, and \use{item:mola-support-gluing-composites} give
+  \[
+    \bigl(\Supp(z_2\circ_iz_1),s_{z_2\circ_iz_1}\bigr)\simeq\bigl(\Supp(z_2),s_{z_2}\bigr)\circ_i\bigl(\Supp(z_1),s_{z_1}\bigr)\in\cW.
+  \]
+\end{enumerate}
+By \use{prop:cpd-attachment-generation}, $V=\Map(c_n,\Univ{n})$; hence every $(P,p)\in\Mol_n$ satisfies (\use{prop:mola-molecules-classified})
+\[
+  (P,p)\simeq\bigl(\Supp(\operatorname{str}_P\circ p),\,s_{\operatorname{str}_P\circ p}\bigr)\in\cW. \qedhere
+\]
+\end{proof}
+
+\begin{construction}[Boundary supports and profiled generators]
+\label[{Names the boundary-support maps $\varpi_C$ and defines the profiled generator functors $\Gen_k^{\partial}\colon\Cpd_n\to\Spa_{/(\partial\Mol_k)^{\simeq}}$ and the atom functors $\Gen\At_k$.}]{con:mola-profiled-generators-setup}
+Let $n\geq0$, and fix $0\leq k\leq n$.
+The space $(\partial\Mol_k)^{\simeq}$ is small (\use{cor:mola-molecules-small}, \use{lem:mola-dimension-change}).
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item\label[{Boundary-support maps.}]{item:mola-profiled-generators-setup-varpi} \emph{Boundary-support maps.}
+  For $k\geq1$ and $C\in\Cpd_{k-1}$, the \emph{boundary-support map}
+  \[
+    \varpi_C\colon\Map(\partial c_k,\Free C)\longrightarrow(\partial\Mol_k)^{\simeq},
+    \qquad
+    f\longmapsto\bigl(\Supp(f),s_f\bigr),
+  \]
+  natural in $C\in\Cpd_{k-1}$, is the boundary family of \use{item:mola-cells-labelled-boundary-family}.
+  \item\label[{Profiled generator functors.}]{item:mola-profiled-generators-setup-genk} \emph{Profiled generator functors.}
+  Define the \emph{profiled $k$-generator functor} $\Gen_k^{\partial}\colon\Cpd_n\to\Spa_{/(\partial\Mol_k)^{\simeq}}$ on $X\in\Cpd_n$ by
+  \[
+    \Gen_k^{\partial}(X)=
+    \left\{\begin{equations*}[l'l][t]
+      \bigl(\Gen_0(X)\to(\partial\Mol_0)^{\simeq}\simeq\ast\bigr), & k=0,\\
+      \Bigl(\Gen_k(X)\xrightarrow{\ \partial_k\ }\Map\bigl(\partial c_k,\Free X_{\leq k-1}\bigr)\xrightarrow{\ \varpi_{X_{\leq k-1}}\ }(\partial\Mol_k)^{\simeq}\Bigr), & k\geq1,
+    \end{equations*}\right.
+  \]
+  where for $k=0$ the map is the unique morphism to the terminal space.
+  \item\label[{Atom functors.}]{item:mola-profiled-generators-setup-atoms} \emph{Atom functors.}
+  Let
+  \[
+    \Gen\At_k\colon(\partial\Mol_k)^{\simeq}\longrightarrow\Atom_n\hookrightarrow\Cpd_n,
+    \qquad
+    B\longmapsto\Gen(\At B),
+  \]
+  be the functor induced by $\At$ and $\Gen$ (\use{def:mola-atoms}, \use{def:mola-atomic-computads}, \use{thm:mola-atom-adjunction}, \use{not:cpd-generating-computad}).
+\end{enumerate}
+\end{construction}
+
+\begin{lemma}[Fibres of boundary supports and profiled generators are labellings]
+\label[{Evaluates $\varpi_C$ on points as taking active support factors, identifies the fibre of $\varpi_C$ over a boundary profile $B$ with $C(B)$, and identifies the fibre of $\Gen_k^{\partial}(X)$ over $B$ with $X(\At B)$ naturally in $X$.}]{lem:mola-boundary-supports}
+Let $n\geq0$, with $\varpi_C$ and $\Gen_k^{\partial}$ as in \use{con:mola-profiled-generators-setup}, and write $\mathscr B_k=(\partial\Mol_k)^{\simeq}$ for $k\geq0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{The boundary-support map.}]{item:mola-boundary-supports-support-map}
+    For $k\geq1$, $C\in\Cpd_{k-1}$, and $f\colon\partial c_k\to\Free C$, we have $\varpi_C(f)\simeq(\Supp(f),s_f)$.
+    For every $b=(\partial c_k\xactto[\beta_b]B_b)\in\mathscr B_k$, the map $h\mapsto\Free(h)\circ\beta_b$ defines an equivalence $C(B_b)\xrightarrow{\simeq}\fib_b(\varpi_C)$, natural in $(b,C)\in\mathscr B_k^{\op}\times\Cpd_{k-1}$.
+  \item\label[{Generator fibres over a boundary profile.}]{item:mola-boundary-supports-generator-fibres-profile}
+    For every $0\leq k\leq n$, $X\in\Cpd_n$, and $b\in\mathscr B_k$, there is a canonical equivalence
+    \[
+      X(\At b)\xrightarrow{\ \simeq\ }\fib_b\bigl(\Gen_k^{\partial}(X)\bigr),
+    \]
+    natural in $(b,X)\in\mathscr B_k^{\op}\times\Cpd_n$.
+    For $k\geq1$, this is the mapping-space pullback
+    \[
+      X(\At b)\simeq X_{<k}(B_b)\mathop{\times}_{R_k(X_{<k})}\Gen_k(X)
+    \]
+    from \use{lem:cpd-mapping-spaces}. For $k=0$, $X(\At\varnothing)\simeq\Gen_0(X)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[
+  label={prf:mola-boundary-supports},
+  proves={lem:mola-boundary-supports},
+  description={Obtains (i) immediately from \mention{item:mola-cells-labelled-boundary-family} and proves (ii) directly from the truncation adjunction \mention{lem:cpd-colimits}, the computad mapping-space pullback \mention{eq:cpd-maps}, and pullback pasting.}
+]
+\emph{Assertion~\mention[short]{item:mola-boundary-supports-support-map}.}
+This is \use{item:mola-cells-labelled-boundary-family}, with the pointwise formula of \use{item:mola-cells-labelled-mapping-spaces-colimits-molecular-labelings} at $D=\partial c_k$.
+
+\emph{Assertion~\mention[short]{item:mola-boundary-supports-generator-fibres-profile}.}
+When $k=0$, \use{lem:mola-dimension-zero}, \use{def:mola-atoms}, and \use{lem:cpd-colimits} give $X(\At\varnothing)\simeq\Map_{\Cpd_0}(\ast,X_{\leq0})\simeq\Gen_0(X)$.
+For $1\leq k\leq n$, the tautological natural transformation $\beta\colon\const(\partial c_k)\Rightarrow\Free\circ e_k$ on $\mathscr B_k=(\partial\Mol_k)^{\simeq}$ defines a coherent functor $q\colon\mathscr B_k\to\Cpd_k$, $b\mapsto q_b=(e_k(b),\ast,\beta_b)$, coinciding with $\Gen\At_k$ of \use{con:mola-profiled-generators-setup} because $\Free\circ q$ computes the cobase-change pushout $B_b\amalg_{\partial c_k}c_k$ representing $\At|_{\mathscr B_k}$ (\use{def:mola-atoms}, \use{thm:mola-atom-adjunction}, \use{thm:past-synthesis-context-conduche}).
+Writing the fibre over $b\in\mathscr B_k$ functorially in $b\in\mathscr B_k^{\op}$ as pullback along the contravariant undercategory functor $b\mapsto((\mathscr B_k)_{b/}\to\mathscr B_k)$ in $\Fun(\mathscr B_k^{\op},\Spa_{/\mathscr B_k})$ (with $(\mathscr B_k)_{b/}\simeq\ast$), the truncation adjunction of \use{lem:cpd-colimits}, the mapping-space pullback \use{lem:cpd-mapping-spaces} (\mention{eq:cpd-maps}), and~\mention[short]{item:mola-boundary-supports-support-map} with pullback pasting yield
+\begin{equations*}[rL]
+  X(\At b)
+  &\;\simeq\;\Map_{\Cpd_k}(q_b,X_{\leq k})
+   \;\simeq\;\Map_{\Cpd_{k-1}}\bigl(e_k(b),X_{<k}\bigr)\mathop{\times}_{R_k(X_{<k})}\Gen_k(X)\\
+  &\;\simeq\;\bigl((\mathscr B_k)_{b/}\times_{\mathscr B_k}R_k(X_{<k})\bigr)\mathop{\times}_{R_k(X_{<k})}\Gen_k(X)
+   \;\simeq\;(\mathscr B_k)_{b/}\times_{\mathscr B_k}\Gen_k(X)
+   \;\simeq\;\fib_b\bigl(\Gen_k^{\partial}(X)\bigr),
+\end{equations*}
+naturally in $(b,X)\in\mathscr B_k^{\op}\times\Cpd_n$.
+\end{proof}
+
+\needspace{8\baselineskip}
+\begin{lemma}[Space-indexed familial gluing]
+\label[{Proves that for a small $\infty$-category $A$, a small space $B$, an arity functor $E\colon B\to\PSh(A)$, and $R\colon\PSh(A)\to\Spa$ equipped with $p\colon R\Rightarrow\const(B)$ whose fibres are naturally equivalent to $\Map_{\PSh(A)}(E_b,-)$, the comma $\infty$-category $\mathcal G_R=\PSh(A)\times_{R,\Spa,\ev_1}\Fun([1],\Spa)$ is canonically equivalent via restricted Yoneda to $\PSh(C)$, where $C\subseteq\mathcal G_R$ is the essentially small intrinsic collage spanned by $i(a)=(\yo_A(a),\varnothing,!)$ and $q(b)=(E_b,\ast,\eta_b)$.}]{lem:mola-familial-gluing}
+Let $A$ be a small $\infty$-category, let $B$ be a small space ($\infty$-groupoid), let $E\colon B\to\PSh(A)$ be a functor, and let $R\colon\PSh(A)\to\Spa$ be equipped with a natural transformation $p\colon R\Rightarrow\const_{\PSh(A)}(B)$ in $\Fun(\PSh(A),\Spa)$ and a natural equivalence
+\[
+  \phi_{b,X}\colon\Map_{\PSh(A)}(E_b,X)\xrightarrow{\ \simeq\ }\fib_b\bigl(p_X\colon R(X)\to B\bigr)
+\]
+in $(b,X)\in B^{\op}\times\PSh(A)$.
+For each $b\in B$, let $\eta_b\in R(E_b)$ be the image of $\phi_{b,E_b}(\id_{E_b})\in\fib_b(p_{E_b})$ under the projection $\fib_b(p_{E_b})\to R(E_b)$.
+Form the comma $\infty$-category
+\[
+  \mathcal G_R:=\PSh(A)\mathop{\times}_{R,\,\Spa,\,\ev_1}\Fun([1],\Spa)
+\]
+of triples $(X\in\PSh(A),\,U\in\Spa,\,u\colon U\to R(X))$, and let $C\subseteq\mathcal G_R$ be the full subcategory spanned by the objects $(\yo_A(a),\varnothing,!)$ ($a\in A$) and $(E_b,\ast,\eta_b)$ ($b\in B$).
+Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Mapping spaces out of $C$ and collage structure.}]{item:mola-familial-gluing-collage}
+    There are canonical fully faithful functors $i\colon A\hookrightarrow C$ and $q\colon B\hookrightarrow C$ with $i(a)\simeq(\yo_A(a),\varnothing,!)$ and $q(b)\simeq(E_b,\ast,\eta_b)$ and canonical equivalences
+    \[
+      \Map_{\mathcal G_R}\bigl(i(a),(X,U,u)\bigr)\;\simeq\;X(a),
+      \qquad
+      \Map_{\mathcal G_R}\bigl(q(b),(X,U,u)\bigr)\;\simeq\;\fib_b\bigl(p_X\circ u\colon U\to B\bigr),
+    \]
+    natural in $(a,(X,U,u))\in A^{\op}\times\mathcal G_R$ and $(b,(X,U,u))\in B^{\op}\times\mathcal G_R$, respectively.
+    In particular, $\Map_C(i(a),q(b))\simeq E_b(a)$, $\Map_C(q(b),i(a))=\varnothing$ (so $i(A)\subseteq C$ is a sieve), and $C$ is essentially small.
+  \item\label[{Presheaf equivalence.}]{item:mola-familial-gluing-equiv}
+    The restricted Yoneda functor
+    \[
+      N_C\colon\mathcal G_R\xrightarrow{\ \simeq\ }\PSh(C),
+      \qquad
+      N_C(X,U,u)(c)=\Map_{\mathcal G_R}\bigl(c,(X,U,u)\bigr),
+    \]
+    is an equivalence of $\infty$-categories over $\PSh(A)$ (intertwining the projection $(X,U,u)\mapsto X$ with restriction $i^*\colon\PSh(C)\to\PSh(A)$), whose inverse carries $\yo_C(i(a))$ to $i(a)$ and $\yo_C(q(b))$ to $q(b)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[
+  label={prf:mola-familial-gluing},
+  proves={lem:mola-familial-gluing},
+  description={Computes mapping spaces out of $i(a)$ and $q(b)$ from the comma pullback formula, computes small colimits in $\mathcal G_R$ via left Kan extension along $K\hookrightarrow K^{\triangleright}$, deduces complete compactness of every object of $C$ from universality of colimits in $\Spa$ and conservativity of $N_C$ fibrewise over $B$, and concludes via Lurie's presheaf-recognition criterion.}
+]
+In $\Fun([1],\Spa)$, the mapping space between morphisms $u_1\colon U_1\to V_1$ and $u_2\colon U_2\to V_2$ is the pullback $\Map_{\Spa}(U_1,U_2)\times_{\Map_{\Spa}(U_1,V_2)}\Map_{\Spa}(V_1,V_2)$.
+Taking the pullback along $R\colon\PSh(A)\to\Spa$ therefore yields, for all $(X_1,U_1,u_1),(X_2,U_2,u_2)\in\mathcal G_R$, the natural pullback formula
+\begin{equation}\label{eq:mola-gluing-comma-maps}
+  \Map_{\mathcal G_R}\bigl((X_1,U_1,u_1),(X_2,U_2,u_2)\bigr)
+  \;\simeq\;
+  \Map_{\PSh(A)}(X_1,X_2)\mathop{\times}_{\Map_{\Spa}(U_1,R(X_2))}\Map_{\Spa}(U_1,U_2),
+\end{equation}
+where the left map to the base sends $\varphi\mapsto R(\varphi)\circ u_1$ and the right arrow is postcomposition with $u_2$.
+In particular, $\mathcal G_R$ is locally small.
+
+\emph{Assertion~\mention[short]{item:mola-familial-gluing-collage}.}
+First construct $i\colon A\to\mathcal G_R$ coherently as $i:=\mathrm{incl}\circ \yo_A$, where $\mathrm{incl}\colon\PSh(A)\to\mathcal G_R$, $X\mapsto(X,\varnothing,!)$, is left adjoint to the first projection $\mathrm{pr}_1\colon\mathcal G_R\to\PSh(A)$ (by~\mention{eq:mola-gluing-comma-maps} and $\Map_{\Spa}(\varnothing,-)\simeq\ast$).
+The adjunction and the Yoneda lemma (\cite[text={Proposition~8.3.1.3}, tag={03M5}]{Lur18}, \cite[text={Proposition~8.4.2.5}, tag={03W6}]{Lur18}) give
+\[
+  \Map_{\mathcal G_R}\bigl(i(a),(X,U,u)\bigr)\;\simeq\;\Map_{\PSh(A)}\bigl(\yo_A(a),X\bigr)\;\simeq\;X(a),
+\]
+naturally in $(a,(X,U,u))\in A^{\op}\times\mathcal G_R$, and evaluating at $(X,U,u)=i(a')$ exhibits $i\colon A\hookrightarrow C$ as fully faithful (as $\mathrm{pr}_1\circ\mathrm{incl}\simeq\id_{\PSh(A)}$).
+
+Next construct $q\colon B\to\mathcal G_R$ coherently.
+Define $\Pi\colon\mathcal G_R\to\Spa_{/B}\simeq\PSh(B)$ by $(X,U,u)\mapsto(p_X\circ u\colon U\to B)$ followed by straightening (\use{src:unival-lur09-straightening}), with transpose $\widetilde\Pi\colon B^{\op}\to\Fun(\mathcal G_R,\Spa)$, $\widetilde\Pi(b)(X,U,u)\simeq\fib_b(p_X\circ u)$.
+Fix $b\in B$, and set $q_0(b):=(E_b,\ast,\eta_b)\in\mathcal G_R$.
+Since $\Map_{\Spa}(\ast,-)\simeq(-)$, by naturality of $\phi_{b,-}$ and $p_{(-)}$ in $X$ the map $h\mapsto R(h)(\eta_b)$ coincides with the composite $\Map_{\PSh(A)}(E_b,X)\xrightarrow{\phi_{b,X}}\fib_b(p_X)\to R(X)$ (the Yoneda lemma on the locally small $\infty$-category $\PSh(A)$, applied in a larger universe, identifies both natural transformations $\Map_{\PSh(A)}(E_b,-)\Rightarrow R(-)$ by their common value $\eta_b$ at $\id_{E_b}$).
+Hence~\mention{eq:mola-gluing-comma-maps} and pullback pasting yield
+\[
+  \Map_{\mathcal G_R}\bigl(q_0(b),(X,U,u)\bigr)
+  \;\simeq\;
+  \bigl(\ast_b\times_B R(X)\bigr)\mathop{\times}_{R(X)}U
+  \;\simeq\;
+  \ast_b\times_B U
+  \;=\;
+  \fib_b\bigl(p_X\circ u\colon U\to B\bigr)
+  \;\simeq\;
+  \widetilde\Pi(b)(X,U,u),
+\]
+naturally in $(X,U,u)\in\mathcal G_R$.
+Thus every functor $\widetilde\Pi(b)\colon\mathcal G_R\to\Spa$ is corepresented by $q_0(b)$.
+Because $\mathcal G_R$ is locally small, full faithfulness of the contravariant Yoneda embedding $\mathcal G_R^{\op}\hookrightarrow\Fun(\mathcal G_R,\Spa)$ (\cite[text={Theorem~8.3.3.13}, tag={03NJ}]{Lur18}) factors $\widetilde\Pi$ uniquely up to contractible choice through a coherent functor $q\colon B\to\mathcal G_R$ with $q(b)\simeq(E_b,\ast,\eta_b)$ and canonical equivalences
+\[
+  \Map_{\mathcal G_R}\bigl(q(b),(X,U,u)\bigr)
+  \;\simeq\;
+  \fib_b\bigl(p_X\circ u\colon U\to B\bigr)
+  \;\simeq\;
+  \Map_{\PSh(B)}\bigl(\yo_B(b),\Pi(X,U,u)\bigr)
+\]
+natural in $(b,(X,U,u))\in B^{\op}\times\mathcal G_R$.
+
+To verify that the functor $q\colon B\to C\subseteq\mathcal G_R$ is fully faithful, fix $b'\in B$; evaluating the preceding natural equivalence at $(X,U,u)=q(b')$ sends $\id_{q(b')}$ to a morphism $\alpha_{b'}\colon \yo_B(b')\to\Pi(q(b'))$ in $\PSh(B)\simeq\Spa_{/B}$ whose underlying map in $\Spa$ is $\ast\to\ast$, hence an equivalence.
+By conservativity of $\Spa_{/B}\to\Spa$, $\alpha_{b'}$ is an equivalence in $\PSh(B)$.
+Consequently, for all $b,b'\in B$, the functorial action
+\begin{equations*}[rL]
+  q_{b,b'}\colon\Map_B(b,b')
+  &\xrightarrow[\ \simeq\ ]{\yo_B}
+  \Map_{\PSh(B)}\bigl(\yo_B(b),\yo_B(b')\bigr)\\
+  &\xrightarrow[\ \simeq\ ]{(\alpha_{b'})_*}
+  \Map_{\PSh(B)}\bigl(\yo_B(b),\Pi(q(b'))\bigr)
+  \;\simeq\;
+  \Map_{\mathcal G_R}\bigl(q(b),q(b')\bigr)
+\end{equations*}
+is an equivalence, so $q\colon B\hookrightarrow C$ is fully faithful.
+The projection $\mathrm{pr}_1$ has a right adjoint $r(X)=(X,R(X),\id_{R(X)})$.
+Naturally in $b$ and $X$,
+\[
+  \Map(\mathrm{pr}_1q(b),X)\simeq\Map_{\mathcal G_R}(q(b),r(X))
+  \simeq\fib_b(p_X)\simeq\Map(E_b,X).
+\]
+Yoneda gives $\mathrm{pr}_1\circ q\simeq E$, so $\Map_C(i(a),q(b))\simeq E_b(a)$ naturally in $a$ and $b$.
+The equivalence $\Map_C(q(b),i(a))\simeq\fib_b(\varnothing\to B)=\varnothing$ shows $i(A)\subseteq C$ is a sieve.
+Since $A$ and $B$ are small and $\mathcal G_R$ is locally small, $C$ is essentially small.
+
+\emph{Assertion~\mention[short]{item:mola-familial-gluing-equiv}.}
+We first verify that $\mathcal G_R$ admits small colimits and that every object of $C$ is completely compact in $\mathcal G_R$.
+Let $K$ be a small simplicial set and let $D=(X_\bullet,U_\bullet,u_\bullet)\colon K\to\mathcal G_R$ be a diagram; replacing $K$ by a categorically equivalent small $\infty$-category if necessary, assume $K$ is a small $\infty$-category.
+Choose a colimit cone $\overline X\colon K^{\triangleright}\to\PSh(A)$ extending $X_\bullet$ with cone point $X=\colim_K X_\alpha$, and let $\overline U:=j_!U_\bullet\colon K^{\triangleright}\to\Spa$ be the left Kan extension of $U_\bullet$ along the full inclusion $j\colon K\hookrightarrow K^{\triangleright}$ (\cite[text={Proposition~7.3.5.1}, tag={0300}]{Lur18}, \cite[text={Proposition~7.3.2.6}, tag={02YU}]{Lur18}, \cite[text={Corollary~7.3.2.8}, tag={02YW}]{Lur18}, \cite[text={Corollary~7.3.6.3}, tag={030B}]{Lur18}), which satisfies $j^*\overline U\simeq U_\bullet$ and is a colimit cone with cone point $U=\colim_K U_\alpha$.
+Under $j_!\dashv j^*$, the morphism $u_\bullet\colon U_\bullet\Rightarrow R\circ X_\bullet=j^*(R\circ\overline X)$ in $\Fun(K,\Spa)$ transposes to a morphism $\overline u\colon\overline U\Rightarrow R\circ\overline X$ in $\Fun(K^{\triangleright},\Spa)$, yielding a cone $\overline D=(\overline X,\overline u)\colon K^{\triangleright}\to\mathcal G_R$ extending $D$ with cone point $(X,U,u)$.
+For every $(Y,V,v)\in\mathcal G_R$, applying~\mention{eq:mola-gluing-comma-maps} and the commutativity of limits with pullbacks (dual of \cite[text={Variant~7.3.8.5}, tag={06AZ}]{Lur18}) gives
+\[
+  \Map_{\mathcal G_R}\bigl((X,U,u),(Y,V,v)\bigr)
+  \;\simeq\;
+  \lim_{K^{\op}}\Map_{\mathcal G_R}\bigl((X_\alpha,U_\alpha,u_\alpha),(Y,V,v)\bigr),
+\]
+so $\overline D$ is a colimit diagram in $\mathcal G_R$.
+Moreover, postcomposing $\overline u\colon\overline U\Rightarrow R\circ\overline X$ with $p_{\overline X}\colon R\circ\overline X\Rightarrow\const_{K^{\triangleright}}(B)$ gives a morphism $\overline U\Rightarrow\const_{K^{\triangleright}}(B)$ in $\Fun(K^{\triangleright},\Spa)$ exhibiting $(p_X\circ u\colon U\to B)$ as the colimit in $\Spa_{/B}$ of $(p_{X_\alpha}\circ u_\alpha\colon U_\alpha\to B)$ (\cite[text={Proposition~7.1.4.26}, tag={02KB}]{Lur18}, \cite[text={Corollary~7.1.4.27}, tag={02KC}]{Lur18}).
+
+By~\mention[short]{item:mola-familial-gluing-collage}, for every $a\in A$ we have
+\[
+  \Map_{\mathcal G_R}\bigl(i(a),\colim_K D\bigr)
+  \;\simeq\;
+  (\colim_K X_\alpha)(a)
+  \;\simeq\;
+  \colim_K X_\alpha(a)
+  \;\simeq\;
+  \colim_K\Map_{\mathcal G_R}\bigl(i(a),D\bigr)
+\]
+\cite[text={Proposition~7.1.8.2}, tag={05QG}]{Lur18}, and for every $b\in B$, universality of colimits in $\Spa$ \cite[text={Corollary~7.7.3.23}, tag={05V5}]{Lur18} gives
+\[
+  \Map_{\mathcal G_R}\bigl(q(b),\colim_K D\bigr)
+  \;\simeq\;
+  \fib_b\bigl(\colim_K U_\alpha\to B\bigr)
+  \;\simeq\;
+  \colim_K\fib_b\bigl(U_\alpha\to B\bigr)
+  \;\simeq\;
+  \colim_K\Map_{\mathcal G_R}\bigl(q(b),D\bigr).
+\]
+Hence every object of $C$ is completely compact in $\mathcal G_R$.
+
+Next, $N_C\colon\mathcal G_R\to\PSh(C)$ is conservative: if $(\varphi,\psi)\colon(X_1,U_1,u_1)\to(X_2,U_2,u_2)$ induces an equivalence $N_C(\varphi,\psi)$, then~\mention[short]{item:mola-familial-gluing-collage} implies that $\varphi(a)$ is an equivalence for every $a\in A$ (so $\varphi\colon X_1\xrightarrow{\simeq}X_2$ in $\PSh(A)$) and $\fib_b(\psi)$ is an equivalence for every $b\in B$ (so $\psi\colon U_1\xrightarrow{\simeq}U_2$ in $\Spa$ by \cite[text={Corollary~5.1.6.4}, tag={01VE}]{Lur18}); since $\varphi$ and $\psi$ (and hence $R(\varphi)$) are equivalences, $(\varphi,\psi)$ is an equivalence in $\mathcal G_R=\PSh(A)\times_{R,\Spa,\ev_1}\Fun([1],\Spa)$.
+
+Choose a small $\infty$-category $C_0$ and an equivalence $e\colon C_0\xrightarrow{\simeq}C$.
+Since $\mathcal G_R$ is locally small and admits small colimits, $C_0\xrightarrow{e}C\hookrightarrow\mathcal G_R$ extends along $\yo_{C_0}$ to a colimit-preserving functor $L_{C_0}\colon\PSh(C_0)\to\mathcal G_R$ \cite[text={Theorem~8.4.0.3}, tag={03W9}]{Lur18}, which is fully faithful because every object of $C$ is completely compact \cite[text={Lemma~8.4.8.8}, tag={03X1}]{Lur18} and left adjoint to $e^*\circ N_C$ \cite[text={Proposition~8.4.5.1}, tag={03WN}]{Lur18}.
+Thus $L_C:=L_{C_0}\circ e^*\colon\PSh(C)\to\mathcal G_R$ is a fully faithful left adjoint to $N_C$ sending $\yo_C(c)\mapsto c$.
+Since $N_C$ is conservative and the unit $\id\xrightarrow{\simeq}N_C L_C$ is an equivalence, the triangle identity forces the counit $L_C N_C\to\id_{\mathcal G_R}$ to be an equivalence.
+Therefore $N_C\colon\mathcal G_R\xrightarrow{\simeq}\PSh(C)$ is an equivalence, and~\mention[short]{item:mola-familial-gluing-collage} shows $i^*\circ N_C(X,U,u)\simeq X$.
+\end{proof}
+
+\begin{remark}[Literature attribution for \mention{lem:mola-familial-gluing}]
+\label[{Attributes \mention{lem:mola-familial-gluing} as a space-indexed $\infty$-categorical adaptation of Carboni--Johnstone gluing and compares with Henry's 1-categorical formulation.}]{rem:mola-familial-gluing-attribution}
+\mention{lem:mola-familial-gluing} is a space-indexed $\infty$-categorical adaptation of Carboni--Johnstone gluing; compare \cite[text={Theorem~2.1.6 and Remark~2.1.7}, label={Th_JohnstoneCarbonni}]{Hen19}\hiddenmention{Hen19:Discus_JohnstoneCarbonni} for the $1$-categorical set-indexed gluing criterion and its collage description.
+Notice that the indexing space $B$ enters with all its higher homotopy and automorphisms, and no compactness hypothesis on the arities $E_b$ is required.
+\end{remark}
+
+\needspace{8\baselineskip}
+\begin{theorem}[Computads are presheaves on atoms]
+\label[{Proves by induction on $n\geq0$ via \mention{lem:mola-familial-gluing} and \mention{item:mola-cells-labelled-boundary-family} that $\Atom_n$ is essentially small, restricted Yoneda $N_{\Atom_n}\colon\Cpd_n\xrightarrow{\simeq}\PSh(\Atom_n)$ is an equivalence, truncation corresponds to restriction along the sieve $i_{m,n}\colon\Atom_m\hookrightarrow\Atom_n$, and the adjoint triple $\mathrm{incl}\dashv(-)_{\leq m}\dashv\cosk_m$ corresponds to $i_{m,n,!}\dashv i_{m,n}^*\dashv i_{m,n,*}$.}]{thm:mola-computads-presheaves}
+For every $n\geq0$, the full subcategory $\Atom_n\hookrightarrow\Cpd_n$ (\use{def:mola-atomic-computads}) is essentially small and restricted Yoneda
+\[
+  N_{\Atom_n}\colon\Cpd_n\xrightarrow{\ \simeq\ }\PSh(\Atom_n),
+  \qquad
+  N_{\Atom_n}(X)(a)=\Map_{\Cpd_n}(a,X),
+\]
+is an equivalence of $\infty$-categories.
+Moreover, for every $0\leq m\leq n$, the empty-generator inclusion $i_{m,n}\colon\Atom_m\hookrightarrow\Atom_n$ is a fully faithful sieve, and under $N_{\Atom_m}$ and $N_{\Atom_n}$ the adjoint triple $\mathrm{incl}\dashv(-)_{\leq m}\dashv\cosk_m$ of \use{lem:cpd-colimits} and \use{con:cpd-coskeleton} corresponds canonically to $i_{m,n,!}\dashv i_{m,n}^*\dashv i_{m,n,*}$ (in particular $N_{\Atom_m}(X_{\leq m})\simeq i_{m,n}^*N_{\Atom_n}(X)$ naturally in $X\in\Cpd_n$ and compatibly under iteration).
+\end{theorem}
+\begin{proof}[
+  label={prf:mola-computads-presheaves},
+  proves={thm:mola-computads-presheaves},
+  description={Inducts on $n\geq0$: the base case $\Cpd_0=\Spa$ has $\Atom_0\simeq\ast$; at stage $k\geq1$, applies \mention{lem:mola-familial-gluing} to the boundary family of \mention{item:mola-cells-labelled-boundary-family}, identifies the intrinsic collage $C_k\subseteq\Cpd_k$ with $\Atom_k$, and matches the truncation adjoint triple by uniqueness of adjoints.}
+]
+We induct on $n\geq0$.
+For $n=0$, $\Cpd_0=\Spa$ (\use{def:pasting-free-context}) and by \use{lem:mola-dimension-zero} and \use{def:mola-atoms} the unique atomic $0$-computad up to equivalence is $\Gen(\At\varnothing)\simeq\ast$; hence $\Atom_0\simeq\ast$ is essentially small and $N_{\Atom_0}(X)=\Map_{\Spa}(\ast,X)\simeq X$ is an equivalence.
+
+Assume the equivalence and essential smallness in dimension $k-1$ ($k\geq1$).
+Choose an equivalence $a_k\colon A_{k-1}\xrightarrow{\simeq}\Atom_{k-1}$ with $A_{k-1}$ small.
+The space $\mathscr B_k=(\partial\Mol_k)^{\simeq}$ is essentially small (\use{cor:mola-molecules-small}), so choose an equivalence $b_k\colon B_k\xrightarrow{\simeq}\mathscr B_k$ with $B_k$ small.
+For the arity functor $e_k\colon\mathscr B_k\to\Cpd_{k-1}$ of \use{item:mola-cells-labelled-boundary-family}, set
+\[
+ E_k:=a_k^*\circ N_{\Atom_{k-1}}\circ e_k\circ b_k\colon B_k\to\PSh(A_{k-1}).
+\]
+By \use{def:pasting-free-context} and \use{item:mola-cells-labelled-boundary-family}, $\Cpd_k$ identifies with the comma $\infty$-category $\mathcal G_{R_k}$ for $R_k(C)=\Map(\partial c_k,\Free C)$ equipped with $\varpi_C\colon R_k(C)\to\mathscr B_k$ whose fibre over $b=(\partial c_k\xactto[\beta_b]B_b)$ is $\Map_{\Cpd_{k-1}}(e_k(b),C)$ via $h\mapsto\Free(h)\circ\beta_b$.
+At $C=e_k(b)$ and $h=\id_{e_k(b)}$, the universal point is $\eta_b=\beta_b\in R_k(e_k(b))$.
+
+Applying \use{lem:mola-familial-gluing} yields an essentially small full subcategory $C_k\subseteq\Cpd_k$ and an equivalence $N_{C_k}\colon\Cpd_k\xrightarrow{\simeq}\PSh(C_k)$ over $\Cpd_{k-1}$.
+The essential image of $C_k$ consists of the following objects up to equivalence.
+\begin{itemize}
+  \item $i(a)=(a,\varnothing,!)=\mathrm{incl}(a)$ for $a\in\Atom_{k-1}$ (the generating computads of $j$-atoms for $0\leq j\leq k-1$); and
+  \item $q(b)=(e_k(b),\ast,\beta_b)\simeq\Gen(\At b)$ for $b\in\mathscr B_k$ (the generating computads of $k$-atoms, \use{def:mola-atoms}, \use{thm:past-synthesis-context-conduche}).
+\end{itemize}
+By \use{def:mola-atomic-computads}, the full subcategories $C_k$ and $\Atom_k$ have the same essential image in $\Cpd_k$.
+Hence $\Atom_k$ is essentially small and $i_{k-1,k}\colon\Atom_{k-1}\hookrightarrow\Atom_k$ is a fully faithful sieve (\use{item:mola-familial-gluing-collage}).
+The equivalence of full subcategories identifies $N_{C_k}$ with $N_{\Atom_k}$, so $N_{\Atom_k}\colon\Cpd_k\xrightarrow{\simeq}\PSh(\Atom_k)$ is an equivalence (\use{item:mola-familial-gluing-equiv}).
+
+Finally, for $0\leq m\leq n$ and $a\in\Atom_m$, \use{lem:cpd-colimits} gives $\Map_{\Cpd_n}(i_{m,n}a,X)\simeq\Map_{\Cpd_m}(a,X_{\leq m})$ naturally in $(a,X)$, so $i_{m,n}^*\circ N_{\Atom_n}\simeq N_{\Atom_m}\circ(-)_{\leq m}$, compatibly under iteration.
+Since $i_{m,n}\colon\Atom_m\hookrightarrow\Atom_n$ is a composite of sieves, it is a fully faithful sieve, and uniqueness of left and right adjoints identifies $\mathrm{incl}\dashv(-)_{\leq m}\dashv\cosk_m$ with $i_{m,n,!}\dashv i_{m,n}^*\dashv i_{m,n,*}$ (\cite[text={Corollary~7.3.6.3}, tag={030B}]{Lur18} and its dual, with existence from \cite[text={Proposition~7.3.5.1}, tag={0300}]{Lur18}).
+\end{proof}
+
+\begin{lemma}[Atomic computads are completely compact]
+\label[{Deduces essential smallness and complete compactness from \mention{thm:mola-computads-presheaves} via pointwise colimits in presheaf categories.}]{lem:mola-atoms-compact}
+Let $n\geq0$.
+The $\infty$-category $\Atom_n$ is essentially small, and for every $\Gen(A)\in\Atom_n$, the corepresentable functor $X\mapsto X(A)=\Map_{\Cpd_n}(\Gen(A),X)$ on $\Cpd_n$ preserves small colimits.
+\end{lemma}
+\begin{proof}[
+  label={prf:mola-atoms-compact},
+  proves={lem:mola-atoms-compact},
+  description={Reads essential smallness from \mention{thm:mola-computads-presheaves} and complete compactness from pointwise colimits in $\PSh(\Atom_n)$.}
+]
+Essential smallness of $\Atom_n$ is proved in \use{thm:mola-computads-presheaves}.
+Under the equivalence $N_{\Atom_n}\colon\Cpd_n\xrightarrow{\simeq}\PSh(\Atom_n)$ of \use{thm:mola-computads-presheaves}, $X\mapsto X(A)$ is evaluation at $\Gen(A)\in\Atom_n$, which preserves all small colimits because colimits in presheaf categories are computed pointwise \cite[text={Proposition~7.1.8.2}, tag={05QG}]{Lur18}.
+\end{proof}
+
+\begin{counterexample}[A product of atoms whose $k$-generators vanish]
+\label[{For $2\leq k\leq n$, exhibits two non-equivalent $k$-profiles $B=\partial(c_k)$ and $B'=\partial(\walkingid^*(\walkingid^*c_{k-2}))$ whose atomic computads satisfy $\Gen_k(\Gen\At_k(B)\times\Gen\At_k(B'))=\varnothing$ while $\Gen_k(\Gen\At_k(B))\times\Gen_k(\Gen\At_k(B'))\simeq\ast$.}]{cex:mola-product-of-atoms}
+Let $2\leq k\leq n$, and set $B=\partial(c_k)$ and $B'=\partial(\walkingid^*(\walkingid^*c_{k-2}))$ in $\mathscr B_k=(\partial\Mol_k)^{\simeq}$ (\use{def:mola-faces}, \use{item:mola-descent-identity-extension}).
+Then $\Gen_k(\Gen\At_k(B)\times\Gen\At_k(B'))=\varnothing$, whereas $\Gen_k(\Gen\At_k(B))\times\Gen_k(\Gen\At_k(B'))\simeq\ast$.
+\end{counterexample}
+\begin{proof}[
+  label={prf:mola-product-of-atoms},
+  proves={cex:mola-product-of-atoms},
+  description={Separates $B$ and $B'$ by their $(k-1)$-generators and computes the product directly in $\PSh(\Atom_n)$ via the full embedding $j_k\colon\mathscr B_k\hookrightarrow\Atom_n$.}
+]
+By \use{item:mola-descent-profiles} and \use{lem:cpd-globes}, $\partial_{k-1}^-(B)\simeq c_{k-1}$ has $\Gen_{k-1}(\partial_{k-1}^-B)\simeq\ast$ (\use{def:mola-atoms}).
+On the other hand, $\walkingid\sigma_{k-1}^-=\id_{c_{k-1}}$ (\use{item:cells-basic-identity-collapse-globular-faces}, \use{item:pasting-orthogonal-marks-globular-identity-collapses-active}) yields $\partial_{k-1}^-(B')\simeq\walkingid^*c_{k-2}$ (\use{lem:mola-dimension-change}), which satisfies $\Gen_{k-1}(\partial_{k-1}^-B')=\varnothing$ (\use{prop:mola-identity-molecules}).
+Hence $B\not\simeq B'$ in $\mathscr B_k$.
+
+Let $j_k\colon\mathscr B_k\hookrightarrow\Atom_n$ be the fully faithful inclusion $d\mapsto q_d=\Gen(\At d)$ produced by the collage induction of \use{thm:mola-computads-presheaves} (\use{item:mola-familial-gluing-collage}, matching $\Gen\At_k$ via \use{item:mola-boundary-supports-generator-fibres-profile}).
+For every $d\in\mathscr B_k$, full faithfulness of $j_k$ gives $j_k^*N_{\Atom_n}(q_d)\simeq \yo_{\mathscr B_k}(d)$ in $\PSh(\mathscr B_k)\simeq\Spa_{/\mathscr B_k}$, which corresponds to $(\ast\xrightarrow{d}\mathscr B_k)\in\Spa_{/\mathscr B_k}$.
+Because $N_{\Atom_n}$ is an equivalence (\use{thm:mola-computads-presheaves}), products in $\PSh(\Atom_n)$ are pointwise (dual of \cite[text={Proposition~7.1.8.2}, tag={05QG}]{Lur18}), and \use{item:mola-boundary-supports-generator-fibres-profile} identifies $\Gen_k^{\partial}$ with $j_k^*\circ N_{\Atom_n}$ under $\PSh(\mathscr B_k)\simeq\Spa_{/\mathscr B_k}$ (\use{src:unival-lur09-straightening}), we have
+\[
+  \Gen_k(q_B\times q_{B'})
+  \;\simeq\;
+  \ast_B\mathop{\times}_{\mathscr B_k}\ast_{B'}
+  \;=\;
+  \varnothing,
+\]
+whereas $\Gen_k(q_B)\simeq\ast$ and $\Gen_k(q_{B'})\simeq\ast$, so $\Gen_k(q_B)\times\Gen_k(q_{B'})\simeq\ast$.
+\end{proof}
+
+\begin{corollary}[Generators are restriction to a dimension]
+\label[{Identifies $\Gen_k^{\partial}$ with restriction along the fully faithful embedding $j_k\colon\mathscr B_k\hookrightarrow\Atom_n$ under \mention{thm:mola-computads-presheaves}, unifying exactness of $\Gen_k^{\partial}$, the profile-colimit formula for $\Gen_k$, preservation of small colimits and weakly contractible limits by $\Gen_k$, and the exact criterion for binary product preservation.}]{cor:mola-generator-restriction}
+Let $n\geq0$, let $0\leq k\leq n$, and put $\mathscr B_k=(\partial\Mol_k)^{\simeq}$.
+The functor $j_k\colon\mathscr B_k\hookrightarrow\Atom_n$, $b\mapsto\Gen(\At b)$, is fully faithful, and under \use{thm:mola-computads-presheaves} and straightening $\PSh(\mathscr B_k)\simeq\Spa_{/\mathscr B_k}$ (\use{src:unival-lur09-straightening}),
+\[
+  \Gen_k^{\partial}
+  \;\simeq\;
+  \Bigl(\Cpd_n\xrightarrow[\ \simeq\ ]{N_{\Atom_n}}\PSh(\Atom_n)\xrightarrow{\ j_k^*\ }\PSh(\mathscr B_k)\simeq\Spa_{/\mathscr B_k}\Bigr).
+\]
+Consequently:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Exactness and joint conservativity of $\Gen_k^{\partial}$.}]{item:mola-generator-restriction-exact}
+    Each $\Gen_k^{\partial}$ preserves all small limits and colimits, and the functors $\{\Gen_k^{\partial}\}_{0\leq k\leq n}$ are jointly conservative.
+  \item\label[{Profile-colimit formula.}]{item:mola-generator-restriction-colimit}
+    Naturally in $X\in\Cpd_n$, $\Gen_k(X)\simeq\colim_{b\in\mathscr B_k^{\op}}X(\At b)$.
+  \item\label[{Limits, colimits, and products for $\Gen_k$.}]{item:mola-generator-restriction-limits}
+    Each $\Gen_k\colon\Cpd_n\to\Spa$ preserves all small colimits and all weakly contractible small limits, and for all $X,Y\in\Cpd_n$,
+    \[
+      \Gen_k(X\times Y)\;\simeq\;\Gen_k(X)\mathop{\times}_{\mathscr B_k}\Gen_k(Y).
+    \]
+    Moreover, $\Gen_k$ preserves all small limits if and only if $\mathscr B_k\simeq\ast$; this holds for $k\leq1$ and fails for $k\geq2$ (where $\Gen_k$ fails to preserve binary products).
+\end{enumerate}
+\end{corollary}
+\begin{proof}[
+  label={prf:mola-generator-restriction},
+  proves={cor:mola-generator-restriction},
+  description={Reads full faithfulness of $j_k$ from \mention{thm:mola-computads-presheaves} and the restriction identification from \mention{item:mola-boundary-supports-generator-fibres-profile}, proves weakly contractible limit preservation of $\Spa_{/\mathscr B_k}\to\Spa$ directly from slice limits, and applies \mention{cex:mola-product-of-atoms} for $k\geq2$.}
+]
+For $k=0$, full faithfulness of $j_0\colon\mathscr B_0\simeq\ast\simeq\Atom_0\hookrightarrow\Atom_n$ follows from \use{lem:mola-dimension-zero} and \use{thm:mola-computads-presheaves}; for $1\leq k\leq n$, the collage functor $q\colon\mathscr B_k\hookrightarrow\Atom_k$ of \use{item:mola-familial-gluing-collage} agrees with $\Gen\At_k$ (both corepresenting $X\mapsto\fib_b(\Gen_k^{\partial}(X))$ on $\Cpd_k$ by \use{item:mola-familial-gluing-collage} and \use{item:mola-boundary-supports-generator-fibres-profile}), so $j_k=i_{k,n}\circ q$ is fully faithful.
+The identification $\Gen_k^{\partial}\simeq j_k^*\circ N_{\Atom_n}$ under $\PSh(\mathscr B_k)\simeq\Spa_{/\mathscr B_k}$ is \use{item:mola-boundary-supports-generator-fibres-profile}.
+
+\emph{Assertion~\mention[short]{item:mola-generator-restriction-exact}.}
+Limits and colimits in presheaf categories are pointwise (\cite[text={Proposition~7.1.8.2}, tag={05QG}]{Lur18} and its dual), so $j_k^*$ preserves all small limits and colimits.
+Every object of $\Atom_n$ lies in the essential image of $j_k$ for some $0\leq k\leq n$ (\use{def:mola-atomic-computads}), so $\{j_k^*\}_{0\leq k\leq n}$ is jointly conservative.
+
+\emph{Assertion~\mention[short]{item:mola-generator-restriction-colimit}.}
+Under straightening $\Spa_{/\mathscr B_k}\simeq\PSh(\mathscr B_k)$ (\use{src:unival-lur09-straightening}), the forgetful left adjoint $U\dashv(-)\times\mathscr B_k$ corresponds to $\colim_{\mathscr B_k^{\op}}\dashv\const$, giving $\Gen_k(X)\simeq\colim_{b\in\mathscr B_k^{\op}}X(\At b)$ naturally in $X\in\Cpd_n$ (\use{item:cdict-colimit-unstraightening-right}).
+
+\emph{Assertion~\mention[short]{item:mola-generator-restriction-limits}.}
+The forgetful functor $U\colon\Spa_{/\mathscr B_k}\to\Spa$ preserves all small colimits (\cite[text={Proposition~7.1.4.26}, tag={02KB}]{Lur18}, \cite[text={Corollary~7.1.4.27}, tag={02KC}]{Lur18}).
+For any weakly contractible small simplicial set $K$ (so $\abs{K}\simeq\ast$) and diagram $p\colon K\to\Spa_{/\mathscr B_k}$, $\alpha\mapsto(U_\alpha\to\mathscr B_k)$, the limit in $\Spa_{/\mathscr B_k}$ has underlying space
+\[
+  \Bigl(\lim_K U_\alpha\Bigr)\mathop{\times}_{\lim_K\mathscr B_k}\mathscr B_k
+  \;\simeq\;
+  \Bigl(\lim_K U_\alpha\Bigr)\mathop{\times}_{\Map_{\Spa}(\abs{K},\mathscr B_k)}\mathscr B_k
+  \;\xrightarrow{\ \simeq\ }\;
+  \lim_K U_\alpha
+\]
+because the diagonal $\mathscr B_k\to\Map_{\Spa}(\abs{K},\mathscr B_k)$ is an equivalence; hence $U$ (and therefore $\Gen_k=U\circ\Gen_k^{\partial}$) preserves all weakly contractible small limits.
+Products in $\Spa_{/\mathscr B_k}$ are fibre products over $\mathscr B_k$, giving the binary-product formula.
+For the terminal computad $1_{\Cpd_n}$, $\Gen_k(1_{\Cpd_n})\simeq\mathscr B_k$, so preserving the empty limit forces $\mathscr B_k\simeq\ast$; conversely, if $\mathscr B_k\simeq\ast$ then $\Spa_{/\mathscr B_k}\simeq\Spa$ and $\Gen_k$ preserves all small limits by~\mention[short]{item:mola-generator-restriction-exact}.
+For $k=0$ and $k=1$, $\partial c_0=\varnothing$ and $\partial c_1=\ast\amalg\ast$ lie in $\Free_0=\Spa$, so \use{lem:mola-dimension-zero} and \use{lem:mola-dimension-change} give $\mathscr B_0\simeq\ast$ and $\mathscr B_1\simeq\ast$.
+For $k\geq2$, \use{cex:mola-product-of-atoms} shows that $\Gen_k$ does not preserve binary products.
+\end{proof}
+
+\begin{proposition}[Profiled generators preserve small limits and colimits]
+\label[{Proves that $\Gen_k^{\partial}\colon\Cpd_n\to\Spa_{/(\partial\Mol_k)^{\simeq}}$ preserves all small limits and colimits, yielding the exact product formula $\Gen_k(X\times Y)\simeq\Gen_k(X)\times_{(\partial\Mol_k)^{\simeq}}\Gen_k(Y)$, and that the family $(\Gen_k^{\partial})_{0\leq k\leq n}$ is jointly conservative.}]{prop:mola-profiled-generators-exact}
+Let $n\geq0$, with the notation of \use{con:mola-profiled-generators-setup}.
+For every $0\leq k\leq n$, the profiled generator functor $\Gen_k^{\partial}\colon\Cpd_n\to\Spa_{/(\partial\Mol_k)^{\simeq}}$ preserves all small limits and all small colimits; in particular, for all $X,Y\in\Cpd_n$, the projections induce a natural equivalence
+\[
+  \Gen_k(X\times Y)\xrightarrow{\ \simeq\ }\Gen_k(X)\mathop{\times}_{(\partial\Mol_k)^{\simeq}}\Gen_k(Y).
+\]
+Moreover, the family $(\Gen_k^{\partial})_{0\leq k\leq n}$ is jointly conservative.
+\end{proposition}
+\begin{proof}[label={prf:mola-profiled-generators-exact}, proves={prop:mola-profiled-generators-exact}, description={Applies the exactness and product clauses of \mention{cor:mola-generator-restriction}.}]
+Exactness and joint conservativity are \use{item:mola-generator-restriction-exact}. The product formula is \use{item:mola-generator-restriction-limits}.
+\end{proof}
+
+\begin{proposition}[Generator functors preserve weakly contractible limits but not binary products]
+\label[{Proves that $\Gen_k\colon\Cpd_n\to\Spa$ preserves all small weakly contractible limits, preserves all small limits for $k\leq1$, and fails to preserve binary products for $2\leq k\leq n$.}]{prop:mola-generators-limits}
+Let $n\geq0$ and $0\leq k\leq n$.
+The functor $\Gen_k\colon\Cpd_n\to\Spa$ preserves all small weakly contractible limits, and all small limits for $k\leq1$.
+For $2\leq k\leq n$, $\Gen_k$ does not preserve binary products.
+\end{proposition}
+\begin{proof}[label={prf:mola-generators-limits}, proves={prop:mola-generators-limits}, description={Applies the limit and product criteria of \mention{cor:mola-generator-restriction}.}]
+This is \use{item:mola-generator-restriction-limits}.
+\end{proof}
+
+\begin{corollary}[Generators are colimits of atom labellings]
+\label[{Expresses each generator space $\Gen_k(X)$ of a computad $X\in\Cpd_n$ as the colimit of atom labellings $X(\At B)$ over $(\partial\Mol_k)^{\simeq}$.}]{cor:mola-generators-profile-colimit}
+Let $n\geq0$.
+For every $X\in\Cpd_n$ and every $0\leq k\leq n$, the labelling spaces of \use{not:mola-labellings} give an equivalence
+\[
+  \Gen_k(X)\simeq\colim_{B\in(\partial\Mol_k)^{\simeq}}X(\At B).
+\]
+\end{corollary}
+\begin{proof}[label={prf:mola-generators-profile-colimit}, proves={cor:mola-generators-profile-colimit}, description={Applies the profile colimit formula of \mention{cor:mola-generator-restriction}.}]
+This is \use{item:mola-generator-restriction-colimit}, using inversion on $(\partial\Mol_k)^{\simeq}$ to identify the indexing space with its opposite.
+\end{proof}
+
+\begin{corollary}[Computads and free categories are colimits of their atoms]
+\label[{Expresses every $n$-computad $X$ and every free category $\Free X$ (in particular every $n$-molecule $P$) as the colimit of its atoms over $(\Atom_n)_{/X}$.}]{cor:mola-atom-density}
+Let $n\geq0$.
+For every $X\in\Cpd_n$, the maps $\Gen(A)\to X$ indexed by $(\Atom_n)_{/X}$ form colimit cocones, giving the equivalences
+\begin{equations*}[rL1rL]
+  X&\simeq\colim_{(\Gen(A)\to X)\in(\Atom_n)_{/X}}\Gen(A)
+  &&\text{in }\Cpd_n,\\
+  \Free X&\simeq\colim_{(\Gen(A)\to X)\in(\Atom_n)_{/X}}A
+  &&\text{in }\Catn{n}.
+\end{equations*}
+In particular, $P\simeq\colim_{(\Atom_n)_{/\Gen(P)}}A$ in $\Catn{n}$ for every $P\in\Mol_n$.
+\end{corollary}
+\begin{proof}[label={prf:mola-atom-density}, proves={cor:mola-atom-density}, description={Transports the Yoneda density formula across $\Cpd_n\simeq\PSh(\Atom_n)$ and applies colimit preservation of $\Free$.}]
+Choose a small $\infty$-category $S$ and an equivalence $e\colon S\xrightarrow{\simeq}\Atom_n$ (\use{lem:mola-atoms-compact}, \cite[text={Variant~4.9.5.6}, tag={03SM}]{Lur18}, \cite[text={Proposition~4.9.7.7}, tag={03TW}]{Lur18}), and let $L_S\colon\PSh(S)\xrightarrow{\simeq}\Cpd_n$ be inverse to $e^*\circ N_{\Atom_n}$ (\use{thm:mola-computads-presheaves}), so $L_S\circ \yo\simeq i\circ e$ for the inclusion $i\colon\Atom_n\hookrightarrow\Cpd_n$ and Yoneda $\yo\colon S\hookrightarrow\PSh(S)$.
+For $X\in\Cpd_n$ and $F=e^*N_{\Atom_n}(X)\in\PSh(S)$, applying $L_S$ to the canonical colimit $F\simeq\colim_{(s,\,\yo(s)\to F)\in S_{/F}}\yo(s)$ (\cite[text={Theorem~8.4.2.1}, tag={03W2}]{Lur18}, \cite[text={Definition~8.4.1.15}, tag={03VP}]{Lur18}) and transporting along $S_{/F}\simeq(\Atom_n)_{/X}$ yields $X\simeq\colim_{(\Atom_n)_{/X}}\Gen(A)$ in $\Cpd_n$.
+Since $\Free$ preserves small colimits (\use{lem:cpd-colimits}), $\Free X\simeq\colim_{(\Atom_n)_{/X}}A$ in $\Catn{n}$; taking $X=\Gen(P)$ gives $P\simeq\colim_{(\Atom_n)_{/\Gen(P)}}A$.
+\end{proof}
+
+\begin{definition}[Endpoint-preserving maps of ordinals]
+\label[{Defines the wide subcategory $\Delta^{\Act}\subseteq\Delta$ of endpoint-preserving monotone maps and the morphisms $a_m\colon[1]\to[m]$ sending $0\mapsto0$ and $1\mapsto m$.}]{def:mola-active-ordinals}
+Let $\Delta^{\Act}$ be the wide subcategory of $\Delta$ consisting of endpoint-preserving monotone maps $f\colon[m]\to[m']$ ($f(0)=0$, $f(m)=m'$).
+For every $m\geq0$, let $a_m\colon[1]\to[m]$ be the morphism in $\Delta^{\Act}$ sending $0\mapsto0$ and $1\mapsto m$.
+Here $a_0=\walkingid$.
+\end{definition}
+
+\needspace{10\baselineskip}
+\begin{corollary}[One-dimensional molecules]
+\label[{Identifies $\Mol_1$ with $\Delta^{\Act}$ via $[m]\mapsto([m],a_m)$, showing that $\Mol_1$ is a $1$-category without non-identity automorphisms and $\Mol_1^{\simeq}\simeq\N$.}]{cor:mola-one-molecules}
+Under $\Delta=\Theta_1\hookrightarrow\Catn{1}$ (\use{item:cells-basic-globular-sums-simplices}), the assignment $[m]\mapsto([m],a_m)$ (\use{def:mola-active-ordinals}) defines an equivalence of $\infty$-categories
+\[
+  \Delta^{\Act}\xrightarrow{\ \simeq\ }\Mol_1.
+\]
+In particular, $\Mol_1$ is a $1$-category with no non-identity automorphisms, and its core satisfies $\Mol_1^{\simeq}\simeq\Map(c_1,\Univ{1})\simeq\N$.
+\end{corollary}
+\begin{proof}[label={prf:mola-one-molecules}, proves={cor:mola-one-molecules}, description={Constructs the functor from $\Delta^{\Act}$ into $(\Catn{1})_{c_1/}$ via initiality of $[1]$ in $\Delta^{\Act}$, verifies full faithfulness from discrete ordinal hom-sets, and identifies its essential image with $\Mol_1$ by inductive generation.}]
+In the $1$-category $\Delta^{\Act}$, the object $[1]$ is initial, with unique morphism $a_m\colon[1]\to[m]$ to each $[m]$ ($m\geq0$).
+Hence the forgetful functor $(\Delta^{\Act})_{[1]/}\xrightarrow{\cong}\Delta^{\Act}$ is an isomorphism of $1$-categories, whose inverse $[m]\mapsto([m],a_m)$ composes with $(\Delta^{\Act})_{[1]/}\to\Delta_{[1]/}$ and the fully faithful embedding $\Delta=\Theta_1\hookrightarrow\Catn{1}$ (\use{item:cells-basic-globular-sums-simplices}) to define a functor $\Phi\colon\Delta^{\Act}\to(\Catn{1})_{c_1/}$ sending $[m]\mapsto([m],a_m)$.
+For every pair $[m],[m']\in\Delta^{\Act}$, full faithfulness of $\Delta\hookrightarrow\Catn{1}$ (\use{item:cells-basic-globular-sums-simplices}) and the slice mapping-space formula \cite[text={Corollary~4.6.8.18}, tag={02R3}]{Lur18} identify $\Map_{(\Catn{1})_{c_1/}}(([m],a_m),([m'],a_{m'}))$ with the discrete fibre of $a_m^*\colon\Hom_\Delta([m],[m'])\to\Hom_\Delta([1],[m'])$ over $a_{m'}$, namely $\Hom_{\Delta^{\Act}}([m],[m'])$, so $\Phi$ is fully faithful.
+
+Identity extension and atom formation in dimension one give $([0],a_0)$ and $([1],a_1)$, respectively, since $\Mol_0\simeq\partial\Mol_1\simeq\ast$ (\use{lem:mola-dimension-zero}, \use{item:mola-descent-profiles}, \use{def:mola-atoms}).
+By \use{item:mola-descent-composition} and \use{item:cells-globular-sums-ordinals} with $(q,r)=(m,m+m')$, the $0$-composite of $([m],a_m)$ and $([m'],a_{m'})$ has target $[m]\amalg_{[0]}[m']\simeq[m+m']$.
+Its mark is the composite $0\to m\to m+m'$ in $[m+m']$, that is, $a_{m+m'}$.
+By induction on $m$, it follows that $([m],a_m)\in\Mol_1$ for every $m\geq0$.
+By \use{thm:mola-atoms-generate}, every object of $\Mol_1$ is equivalent to some $([m],a_m)$.
+Hence $\Phi$ restricts to an equivalence $\Delta^{\Act}\xrightarrow{\simeq}\Mol_1$.
+The only ordinal automorphisms are identities, so \use{prop:mola-molecules-classified} gives $\Map(c_1,\Univ{1})\simeq\Mol_1^{\simeq}\simeq\N$.
+\end{proof}
+
+\begin{proposition}[Computads form a presheaf $\infty$-topos]
+\label[{Proves that $\Cpd_n$ is a cartesian closed $\infty$-topos with atomwise small limits and colimits.}]{prop:mola-computad-topos}
+Let $n\geq0$.
+The $\infty$-category $\Cpd_n$ is an $\infty$-topos, whose small limits and colimits are computed atomwise:
+\[
+  \Bigl(\lim_\lambda X_\lambda\Bigr)(A)\simeq\lim_\lambda X_\lambda(A),
+  \qquad
+  \Bigl(\colim_\lambda X_\lambda\Bigr)(A)\simeq\colim_\lambda X_\lambda(A)
+\]
+for every $\Gen(A)\in\Atom_n$.
+It is cartesian closed, with internal mapping object given by
+\[
+  \underline{\Map}(X,Y)(A)\simeq\Map_{\Cpd_n}\bigl(\Gen(A)\times X,Y\bigr).
+\]
+\end{proposition}
+\begin{proof}[label={prf:mola-computad-topos}, proves={prop:mola-computad-topos}, description={Transports $\infty$-topos, limit, colimit, and cartesian-closed properties along $\Cpd_n\simeq\PSh(\Atom_n)$.}]
+Choose a small $\infty$-category $S\xrightarrow{\simeq}\Atom_n$ (\use{lem:mola-atoms-compact}, \cite[text={Variant~4.9.5.6}, tag={03SM}]{Lur18}, \cite[text={Proposition~4.9.7.7}, tag={03TW}]{Lur18}), so \use{thm:mola-computads-presheaves} gives $\Cpd_n\simeq\PSh(S)$.
+By \cite[text={Definition~6.1.0.4}, label={itoposdef}]{Lur09}, $\PSh(S)$ is an $\infty$-topos, hence presentable with pointwise small limits and colimits (\cite[text={Theorem~6.1.0.6}, label={mainchar}]{Lur09}, \cite[text={Proposition~7.1.8.2}, tag={05QG}]{Lur18} and its dual).
+Because colimits in $\Spa$ are universal \cite[text={Corollary~7.7.3.23}, tag={05V5}]{Lur18} and limits and colimits in $\PSh(S)$ are pointwise, $(-)\times X\colon\Cpd_n\to\Cpd_n$ preserves small colimits for every $X\in\Cpd_n$, hence admits a right adjoint $\underline{\Map}(X,-)$ \cite[text={Theorem~9.5.2.1}, tag={06Q5}]{Lur18}, giving $\underline{\Map}(X,Y)(A)\simeq\Map_{\Cpd_n}(\Gen(A)\times X,Y)$.
+\end{proof}
+
+\begin{proposition}[Slices of computads are presheaves on atomic occurrences]
+\label[{Identifies every computad slice $(\Cpd_n)_{/X}$ and inert slice $(\Catn{n})^{\Inert}_{/\Free X}$ with $\PSh((\Atom_n)_{/X})$, intertwining postcomposition with left Kan extension and pullback with restriction.}]{prop:mola-computad-slices}
+Let $n\geq0$ and $X\in\Cpd_n$.
+The slice $(\Atom_n)_{/X}=\Atom_n\times_{\Cpd_n}(\Cpd_n)_{/X}$ is essentially small and there are equivalences
+\[
+  (\Catn{n})^{\Inert}_{/\Free X}\xleftarrow{\ \simeq\ }(\Cpd_n)_{/X}\simeq\PSh\bigl((\Atom_n)_{/X}\bigr).
+\]
+For every $f\colon X\to Y$ in $\Cpd_n$, these equivalences intertwine postcomposition $f_!$ on $(\Cpd_n)_{/X}$ with left Kan extension along $(\Atom_n)_{/X}\to(\Atom_n)_{/Y}$, and pullback $f^*$ with restriction along the same functor.
+\end{proposition}
+\begin{proof}[label={prf:mola-computad-slices}, proves={prop:mola-computad-slices}, description={Applies Gepner--Haugseng--Nikolaus's slice presheaf equivalence to the small right fibration $S_{/X}\to S$ and transports along $\Cpd_n\simeq\PSh(S)$ and \mention{cor:cpd-free-slices}.}]
+Choose a small $\infty$-category $S\xrightarrow{\simeq}\Atom_n$ (\use{lem:mola-atoms-compact}, \cite[text={Variant~4.9.5.6}, tag={03SM}]{Lur18}, \cite[text={Proposition~4.9.7.7}, tag={03TW}]{Lur18}), so \use{thm:mola-computads-presheaves} gives $\Cpd_n\simeq\PSh(S)$.
+For $X\in\PSh(S)$, the projection $p\colon S_{/X}=S\times_{\PSh(S)}\PSh(S)_{/X}\to S$ along Yoneda $\yo\colon S\hookrightarrow\PSh(S)$ is the right fibration classifying $X\colon S^{\op}\to\Spa$, with small fibre $\Map_{\PSh(S)}(\yo(s),X)\simeq X(s)\in\Spa$ over each $s\in S$ (\cite[text={Theorem~8.3.3.13}, tag={03NJ}]{Lur18}, \cite[text={Proposition~8.4.2.5}, tag={03W6}]{Lur18}, \cite[text={Proposition~4.3.6.1}, tag={018F}]{Lur18}, \cite[text={Theorem~4.6.4.19}, tag={01KU}]{Lur18}).
+Since $S$ and every fibre are small, $(\Atom_n)_{/X}\simeq S_{/X}$ is locally small with a small set of equivalence classes of objects, hence essentially small \cite[text={Proposition~4.9.7.7}, tag={03TW}]{Lur18}.
+Applying \cite[text={Corollary~9.8}, label={cor:FuntoSeq}]{HGN17} (following \cite[text={Proposition~9.7}, label={propn:rfibeq}]{HGN17}) yields an equivalence $p_!\colon\PSh(S_{/X})\xrightarrow{\simeq}\PSh(S)_{/X}$ intertwining left Kan extension with postcomposition and restriction with pullback along every $f\colon X\to Y$.
+Transporting along $\Cpd_n\simeq\PSh(S)$ and \use{cor:cpd-free-slices} yields the displayed equivalences.
+\end{proof}
+
+\begin{proposition}[Free categories are realizations of atom presheaves]
+\label[{Identifies the computad adjunction $\Free\dashv U_n$ with the nerve--realization adjunction of $\Atom_n\to\Catn{n}$, $\Gen(A)\mapsto A$.}]{prop:mola-free-nerve-realization}
+Let $n\geq0$.
+Under \use{thm:mola-computads-presheaves}, the adjunction $\Free\dashv U_n$ (\use{prop:past-synthesis-realization-right-adjoint}) is the nerve--realization adjunction associated to the functor $\Atom_n\to\Catn{n}$, $\Gen(A)\mapsto A$: $\Free$ is given by the atom colimit $\Free X\simeq\colim_{(\Atom_n)_{/X}}A$ of \use{cor:mola-atom-density}, and for every $D\in\Catn{n}$ and $\Gen(A)\in\Atom_n$,
+\[
+  (U_nD)(A)\simeq\Map(A,D).
+\]
+\end{proposition}
+\begin{proof}[label={prf:mola-free-nerve-realization}, proves={prop:mola-free-nerve-realization}, description={Evaluates $\Free\dashv U_n$ on atoms and identifies $\Free$ as the unique colimit-preserving extension along Yoneda.}]
+For $D\in\Catn{n}$ and $\Gen(A)\in\Atom_n$, adjunction (\use{prop:past-synthesis-realization-right-adjoint}) gives $(U_nD)(A)=\Map_{\Cpd_n}(\Gen(A),U_nD)\simeq\Map(A,D)$.
+The formula $\Free X\simeq\colim_{(\Atom_n)_{/X}}A$ is \use{cor:mola-atom-density}, exhibiting $\Free$ as the unique colimit-preserving extension of $\Atom_n\to\Catn{n}$ along Yoneda \cite[text={Theorem~8.4.0.3}, tag={03W9}]{Lur18}.
+\end{proof}
+
+\begin{remark}[Comparison with strict polygraphs]
+\label[{Compares the presheaf equivalence for $\infty$-computads with the failure for strict $n$-polygraphs when $n\geq3$ and the positive result for source-positive and positive polygraphs.}]{rem:mola-strict-polygraphs}
+The unrestricted presheaf equivalence $\Cpd_n\simeq\PSh(\Atom_n)$ of \mention{thm:mola-computads-presheaves} is an $\infty$-categorical phenomenon.
+For ordinary strict polygraphs, the attachment functor $R_3^{\mathrm{str}}(X)=\{\text{parallel pairs of }2\text{-arrows in the free strict }2\text{-category on }X\}$ is not familially representable, because it does not preserve pullbacks.
+Let $X_S$ be the polygraph with one object, no $1$-generators, and a set $S$ of $2$-generators.
+By strict unitality and the Eckmann--Hilton argument, its $2$-arrows are all parallel and form the free commutative monoid $M(S)=\coprod_{m\geq0}S^m/\Sigma_m$, so $R_3^{\mathrm{str}}(X_S)=M(S)^2$.
+For $S=\{0,1\}$, the pullback $X_S\times_{X_\ast}X_S$ is $X_{S\times S}$, but the pairs $([(0,0),(1,1)],[\,])$ and $([(0,1),(1,0)],[\,])$ in $M(S\times S)^2$ are distinct and have the same two projections to $M(S)^2$.
+Consequently, the $1$-category of strict $n$-polygraphs fails to be locally cartesian closed for every $n\geq3$, and hence cannot be a presheaf topos \cite[text={Lemma, Theorem, and following Remark}, label={thm}]{MZ08}\hiddenmention{MZ08:notcc}.
+The categories of positive (non-unital) and source-positive polygraphs are presheaf categories \cite[text={Theorem~2.4.8 and Corollary~2.4.9}, label={Th_SourcePositiveIsGood}]{Hen19}\hiddenmention{Hen19:auto:d1d1a9f00864:abstract:1}.
+In \mention{lem:mola-familial-gluing}, the indexing space $\mathscr B_k=(\partial\Mol_k)^{\simeq}$ retains automorphisms, so the attachment formula uses homotopy orbits.
+\end{remark}
+
+\section{Generator topology, incidence, and multiplicities}\label{sec:mola-topology}
+
+\begin{lemma}[Faces of identity molecules, atoms, and composites]
+\label[{Computes all signed faces of identity molecules, atoms and binary composites in $\Mol_n$, together with their inert face inclusions.}]{lem:mola-faces-constructors}
+Let $n\geq1$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Faces of identity extensions.}]{item:mola-faces-constructors-identity-extensions} For $Q\in\Mol_{n-1}$ and $\epsilon\in\{-,+\}$, $\partial_{n-1}^\epsilon(\walkingid^*Q)\simeq Q$ with inert face inclusion $\id_Q\colon Q\inertto\walkingid^*Q$, and $\partial_k^\epsilon(\walkingid^*Q)\simeq\partial_k^\epsilon Q$ for $0\leq k<n-1$ with the same inert face inclusion into $Q$.
+  \item\label[{Faces and boundary of an atom.}]{item:mola-faces-constructors-boundary-atom} For $B\in\partial\Mol_n$, $\partial(\At B)\simeq B$ with inert boundary inclusion the pushout leg $B\inertto\At B$, and for $0\leq k<n$ and $\epsilon\in\{-,+\}$, $\partial_k^\epsilon(\At B)\simeq\partial_k^\epsilon B$ with inert face inclusion the composite $\partial_k^\epsilon B\inertto B\inertto\At B$.
+  \item\label[{Faces of a binary composite.}]{item:mola-faces-constructors-binary-composite} For $0\leq i<n$ and a composite $Q\circ_iP\in\Mol_n$ along $R=\partial_i^+P\simeq\partial_i^-Q\in\Mol_i$ (\use{def:mola-composition}), with inert pushout legs $\bar u\colon P\inertto P\amalg_RQ$, $\bar v\colon Q\inertto P\amalg_RQ$ (\use{item:mola-descent-composition}), and, for each $0\leq k<n$ and $\epsilon\in\{-,+\}$, inert face inclusions $j^\epsilon_{k,P}\colon\partial_k^\epsilon P\inertto P$ and $j^\epsilon_{k,Q}\colon\partial_k^\epsilon Q\inertto Q$:
+  \begin{enumerate}[label=\textup{(\alph*)}]
+    \item\label[{Composite faces above the gluing dimension.}]{item:mola-faces-constructors-composite-above-gluing-dimension} for $i<k<n$ and $\epsilon\in\{-,+\}$,
+    \[
+      \partial_k^\epsilon(Q\circ_iP)\simeq(\partial_k^\epsilon Q)\circ_i(\partial_k^\epsilon P),
+    \]
+    glued along $R$, with inert face inclusion $j^\epsilon_{k,P}\amalg_{\id_R}j^\epsilon_{k,Q}\colon\partial_k^\epsilon P\amalg_R\partial_k^\epsilon Q\inertto P\amalg_RQ$;
+    \item\label[{Composite faces at and below the gluing dimension.}]{item:mola-faces-constructors-composite-below-gluing-dimension} for $0\leq k\leq i$,
+    \[
+      \partial_k^-(Q\circ_iP)\simeq\partial_k^-P,
+      \qquad
+      \partial_k^+(Q\circ_iP)\simeq\partial_k^+Q,
+    \]
+    with inert face inclusions $\bar u\circ j^-_{k,P}$ and $\bar v\circ j^+_{k,Q}$.
+  \end{enumerate}
+\end{enumerate}
+\end{lemma}
+\begin{proof}[label={prf:mola-faces-constructors}, proves={lem:mola-faces-constructors}, description={Combines functoriality of restriction with the globular identities of Chapter~1, the invertible unit of $\At\dashv\partial$, and inertness of pushouts of computad maps.}]
+In~\mention[short]{item:mola-faces-constructors-identity-extensions}, writing $Q=(Q,q)$, \use{item:cells-basic-identity-collapse-globular-faces} gives $(q\circ\walkingid)\sigma_{n-1}^\epsilon=q=\id_Q\circ q$ and $(q\circ\walkingid)\sigma_k^\epsilon=q\sigma_k^\epsilon$ for $0\leq k<n-1$, so \use{lem:mola-restriction-formula} gives both identifications and their inert face inclusions.
+In~\mention[short]{item:mola-faces-constructors-boundary-atom}, by \use{thm:mola-atom-adjunction}, the pushout leg $\mathrm{in}_B\colon B\inertto\At B$ is inert and exhibits the unit equivalence $B\xrightarrow{\simeq}\partial(\At B)$, so $\partial(\At B)\simeq B$ with inert leg $\mathrm{in}_B$.
+Write $B=(B,\beta)$ and let $\sigma_k^\epsilon\colon c_k\to\partial c_n$ be the structure map of \use{not:globular-boundaries}, so that $\partial_k^\epsilon B=(\sigma_k^\epsilon)^!B$.
+By the pushout of \use{def:mola-atoms}, the mark $a_\beta\colon c_n\actto\At B$ satisfies $a_\beta|_{\partial c_n}\circ\sigma_k^\epsilon\simeq\mathrm{in}_B\circ\beta\circ\sigma_k^\epsilon$.
+Postcomposing the support of $\beta\circ\sigma_k^\epsilon$ with the inert functor $\mathrm{in}_B$ (\use{item:cells-support-composition-inert-postcomposition}) identifies $\partial_k^\epsilon(\At B)\simeq\partial_k^\epsilon B$ with inert face inclusion $\partial_k^\epsilon B\inertto B\xinertto[\mathrm{in}_B]\At B$.
+
+For~\mention[short]{item:mola-faces-constructors-binary-composite}, write $p\colon c_n\actto P$, $q\colon c_n\actto Q$, and $r\colon c_i\actto R$ for the marks of $P,Q,R$, and for each $0\leq k<n$ and $\epsilon\in\{-,+\}$ write $p^\epsilon\colon c_k\actto\partial_k^\epsilon P$ and $q^\epsilon\colon c_k\actto\partial_k^\epsilon Q$ for the marks of $\partial_k^\epsilon P$ and $\partial_k^\epsilon Q$ with inert face inclusions $j^\epsilon_{k,P}\colon\partial_k^\epsilon P\inertto P$ and $j^\epsilon_{k,Q}\colon\partial_k^\epsilon Q\inertto Q$.
+In~\mention[short]{item:mola-faces-constructors-composite-above-gluing-dimension}, let $i<k<n$ and $\epsilon\in\{-,+\}$.
+By \use{item:cells-basic-composition-globular-face-inclusions}, $\sigma_k^\epsilon\sigma_i^+=\sigma_i^+$ and $\sigma_k^\epsilon\sigma_i^-=\sigma_i^-$, so \use{lem:mola-support-reflection} identifies $R$ as the common $i$-face of $\partial_k^\epsilon P$ and $\partial_k^\epsilon Q$ with inert maps $R\inertto\partial_k^\epsilon P$ and $R\inertto\partial_k^\epsilon Q$ over $P$ and $Q$.
+Under $\Free\colon\Cpd_n\xrightarrow{\simeq}(\Free_n)^{\Inert}$ (\use{thm:past-synthesis-context-conduche}), these inert functors lift to a morphism of spans in $\Cpd_n$, whose induced map on pushouts realizes $j^\epsilon_{k,P}\amalg_{\id_R}j^\epsilon_{k,Q}\colon\partial_k^\epsilon P\amalg_R\partial_k^\epsilon Q\inertto P\amalg_RQ$ (\use{lem:cpd-colimits}), which is therefore inert.
+By \use{item:cells-basic-codiagonals-globular-faces}, $\nabla_{i,n}\sigma_k^\epsilon=(\sigma_k^\epsilon\amalg_{c_i}\sigma_k^\epsilon)\nabla_{i,k}$, so
+\[
+  \bigl(j^\epsilon_{k,P}\mathop{\amalg}_{\id_R}j^\epsilon_{k,Q}\bigr)\circ(p^\epsilon\amalg_rq^\epsilon)\circ\nabla_{i,k}\simeq(p\amalg_rq)\circ\nabla_{i,n}\circ\sigma_k^\epsilon
+\]
+with $(p^\epsilon\amalg_rq^\epsilon)\circ\nabla_{i,k}\in\Act$; \use{lem:mola-restriction-formula} gives~\mention[short]{item:mola-faces-constructors-composite-above-gluing-dimension}.
+
+In~\mention[short]{item:mola-faces-constructors-composite-below-gluing-dimension}, let $0\leq k\leq i$.
+By \use{prop:cells-basic}\mention[short]{item:cells-basic-composition-globular-face-inclusions}, \mention[short]{item:cells-basic-codiagonals-globular-faces}, $\nabla_{i,n}\sigma_k^-=\mathrm{in}_1\sigma_k^-$ and $\nabla_{i,n}\sigma_k^+=\mathrm{in}_2\sigma_k^+$, so $((p\amalg_rq)\circ\nabla_{i,n})\sigma_k^-\simeq\bar u\circ(p\sigma_k^-)$ and $((p\amalg_rq)\circ\nabla_{i,n})\sigma_k^+\simeq\bar v\circ(q\sigma_k^+)$; inertness of $\bar u$ and $\bar v$ (\use{item:mola-descent-composition}) and \use{item:cells-support-composition-inert-postcomposition} give~\mention[short]{item:mola-faces-constructors-composite-below-gluing-dimension}.
+\end{proof}
+
+\begin{lemma}[Top generators of a composite are a disjoint union]
+\label[{Shows that for every binary composite $Q\circ_iP\in\Mol_n$ ($n\geq1$, $0\leq i<n$), the inert pushout legs induce an equivalence $\Gen_n(P)\amalg\Gen_n(Q)\xrightarrow{\simeq}\Gen_n(Q\circ_iP)$.}]{lem:mola-top-generators-composite}
+Let $n\geq1$, let $0\leq i<n$, and let $Q\circ_iP\in\Mol_n$ be a composite along $R\in\Mol_i$ (\use{def:mola-composition}).
+Then the inert pushout legs induce an equivalence
+\[
+  \Gen_n(P)\amalg\Gen_n(Q)\xrightarrow{\ \simeq\ }\Gen_n(Q\circ_iP).
+\]
+\end{lemma}
+\begin{proof}[label={prf:mola-top-generators-composite}, proves={lem:mola-top-generators-composite}, description={Applies colimit preservation of $\Gen_n$ to the pushout $\Gen(Q\circ_iP)\simeq\Gen(P)\amalg_{\Gen(R)}\Gen(Q)$ using $\Gen_n(R)=\varnothing$.}]
+By \use{item:mola-descent-composition}, $\Gen(Q\circ_iP)\simeq\Gen(P)\amalg_{\Gen(R)}\Gen(Q)$.
+Since the target $R$ of the $i$-molecule $\partial_i^+P\simeq\partial_i^-Q$ lies in $\Free_i$ and $i<n$, we have $\Gen_n(R)=\varnothing$ (\use{cor:cpd-free-dimension}, \use{not:cpd-generators}).
+Because $\Gen_n$ preserves small colimits (\use{lem:cpd-colimits}), the inert pushout legs induce an equivalence $\Gen_n(P)\amalg\Gen_n(Q)\xrightarrow{\simeq}\Gen_n(Q\circ_iP)$.
+\end{proof}
+
+\begin{lemma}[Top generators and weighted degrees of a mark]
+\label[{For every $n\geq1$ and $(P,p)\in\Mol_n$, $\Gen_n(P)$ is a finite discrete space and every weighted degree $\deg_w(p)$ equals $\sum_{e\in\Gen_n(P)}w(e)$; in particular $\deg_n(p)=\#\Gen_n(P)$.}]{lem:mola-top-generator-count}
+Let $n\geq1$ and $(P,p)\in\Mol_n$.
+Then $\Gen_n(P)$ is a finite discrete space, and for every map $w\colon\Gen_n(P)\to\N$ the weighted degree of \use{def:cpd-weighted-degree} satisfies
+\[
+  \deg_w(p)=\sum_{e\in\Gen_n(P)}w(e).
+\]
+In particular, $\deg_n(p)=\#\Gen_n(P)$.
+\end{lemma}
+\begin{proof}[label={prf:mola-top-generator-count}, proves={lem:mola-top-generator-count}, description={Inducts on the inductive generation of $\Mol_n$, checking empty top generators on identities, a point on atoms, and disjoint unions with additive weighted degrees on binary composites.}]
+Let $\cW\hookrightarrow(\Catn{n})_{c_n/}$ be the replete full subcategory of $(P,p)\in\Mol_n$ such that $\Gen_n(P)$ is finite discrete and $\deg_w(p)=\sum_{e\in\Gen_n(P)}w(e)$ for every $w\colon\Gen_n(P)\to\N$.
+We check the three closure conditions of \use{thm:mola-atoms-generate}.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item For an identity molecule $\walkingid^*(Q,q)$ with $(Q,q)\in\Mol_{n-1}$, $\Gen_n(\walkingid^*Q)=\varnothing$ (\use{prop:mola-identity-molecules}) and $\deg_w(q\circ\walkingid)=0$ (\use{item:cpd-degree-properties-additive}).
+  \item For an atom $\At(B)=(B\amalg_{\partial c_n}c_n,a_\beta)$, $\Gen_n(\At B)\simeq\ast$ with generator cell $a_\beta$ (\use{def:mola-atoms}), so $\deg_w(a_\beta)=w(\ast)$ (\use{item:cpd-degree-properties-additive}).
+  \item For $Q\circ_iP=(P\amalg_RQ,(p\amalg_rq)\circ\nabla_{i,n})$ along $R\in\Mol_i$ ($0\leq i<n$) with $P,Q\in\cW$, the inert legs $\bar u\colon P\inertto Q\circ_iP$ and $\bar v\colon Q\inertto Q\circ_iP$ induce $\Gen_n(P)\amalg\Gen_n(Q)\xrightarrow{\simeq}\Gen_n(Q\circ_iP)$ (\use{lem:mola-top-generators-composite}), which is finite discrete.
+  For $w\colon\Gen_n(Q\circ_iP)\to\N$ with restrictions $w_P=w\circ\Gen_n(\bar u)$ and $w_Q=w\circ\Gen_n(\bar v)$, naturality of $\gamma$ (\use{def:cpd-generator-maps}) and \use{lem:cpd-degree-properties} give
+  \[
+    \deg_w\bigl((\bar vq)\circ_i(\bar up)\bigr)=\deg_{w_Q}(q)+\deg_{w_P}(p)=\sum_{e\in\Gen_n(Q\circ_iP)}w(e).
+  \]
+\end{enumerate}
+Hence every $(P,p)\in\Mol_n$ lies in $\cW$ (\use{thm:mola-atoms-generate}).
+Taking $w=1$ gives $\deg_n(p)=\#\Gen_n(P)$.
+\end{proof}
+
+\begin{lemma}[The generator support of a top generator is an equivalence or misses generators]
+\label[{Proves that for every top generator $e\in\Gen_n(P)$ of an $n$-molecule $(P,p)$ ($n\geq1$), its generator support $j_e\colon A_e\inertto P$ is either an equivalence exhibiting $(P,p)$ as an $n$-atom with mark $\gamma(e)$ or omits a nonempty disjoint summand in a highest dimension $1\leq d\leq n$.}]{lem:mola-atomic-support-dichotomy}
+Let $n\geq1$, let $(P,p)\in\Mol_n$, and let $j_e\colon A_e\inertto P$ be the generator support of a top generator $e\in\Gen_n(P)$ (\use{not:mola-generator-support}).
+Then one of the following mutually exclusive alternatives holds:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{The generator support is an equivalence.}]{item:mola-atomic-support-dichotomy-atom} $(P,p)$ is an $n$-atom, $j_e\colon A_e\xrightarrow{\simeq}P$ is an equivalence, and $p\simeq\gamma(e)$;
+  \item\label[{The generator support misses a nonempty highest-dimensional summand.}]{item:mola-atomic-support-dichotomy-complement} there exist $1\leq d\leq n$ and a nonempty space $W\in\Spa$ such that $\Gen_d(j_e)$ identifies with the summand inclusion $\Gen_d(A_e)\to\Gen_d(A_e)\amalg W$ and, for every $d<k\leq n$, the map $\Gen_k(j_e)$ is an equivalence.
+\end{enumerate}
+In particular, if $\Gen(j_e)\colon\Gen(A_e)\xrightarrow{\simeq}\Gen(P)$ is an equivalence, then $(P,p)$ is an $n$-atom with $p\simeq\gamma(e)$.
+\end{lemma}
+\begin{proof}[label={prf:mola-atomic-support-dichotomy}, proves={lem:mola-atomic-support-dichotomy}, description={Inducts on the minimum number of binary compositions in an inductive presentation of $(P,p)$, uses unitality to find a highest positive-dimensional generator in the complementary factor, and tracks the top disjoint generator summand along $j_e\simeq\bar u\circ j_{e_1}$.}]
+Alternatives~\mention[short]{item:mola-atomic-support-dichotomy-atom} and~\mention[short]{item:mola-atomic-support-dichotomy-complement} are mutually exclusive because a summand inclusion $\Gen_d(A_e)\to\Gen_d(A_e)\amalg W$ with $W\neq\varnothing$ is not surjective on $\pi_0$, and therefore cannot be an equivalence.
+We induct on the minimum number $N\geq0$ of binary compositions in an inductive presentation of $(P,p)$ built from identity molecules and $n$-atoms under $\circ_i$ (\use{thm:mola-atoms-generate}).
+
+If $N=0$, then since $e\in\Gen_n(P)\neq\varnothing$, $(P,p)$ is not an identity molecule (\use{prop:mola-identity-molecules}), so $(P,p)$ is an $n$-atom.
+By \use{def:mola-atoms} and \use{prop:mola-generator-supports}, we have $\Gen_n(P)\simeq\ast$, $p\simeq\gamma(e)$, and $j_e\colon A_e\xrightarrow{\simeq}P$ is an equivalence; this establishes~\mention[short]{item:mola-atomic-support-dichotomy-atom}.
+
+Assume now that $N\geq1$, and write $(P,p)\simeq P_2\circ_iP_1$ for some $0\leq i<n$ along $R=\partial_i^+P_1\simeq\partial_i^-P_2\in\Mol_i$ (\use{def:mola-composition}), where $P_1$ and $P_2$ have marks $p_1$ and $p_2$ and admit inductive presentations with fewer than $N$ binary compositions.
+
+We first show that each of $P_1$ and $P_2$ has a generator of dimension greater than $i$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Suppose that $\Gen_k(P_2)=\varnothing$ for every $i<k\leq n$.
+  Iterating \use{prop:mola-identity-molecules} yields $Q_0\in\Mol_i$ with $P_2\simeq(\walkingid^{n-i})^*Q_0$, and \use{item:mola-faces-constructors-identity-extensions} gives $Q_0\simeq\partial_i^-P_2\simeq R$.
+  Hence the pushout along $R$ is $P_1$ with mark $p_1\circ r_{i,n}^+\circ\nabla_{i,n}\simeq p_1$ (\use{item:mola-descent-composition}, \use{not:pasting-globes}, \use{item:cells-basic-retractions-globular-codiagonals}), so $(P,p)\simeq P_1$.
+  \item Suppose that $\Gen_k(P_1)=\varnothing$ for every $i<k\leq n$.
+  By the same two results, $P_1\simeq(\walkingid^{n-i})^*Q_0$ with $Q_0\simeq\partial_i^+P_1\simeq R$.
+  Hence the pushout along $R$ is $P_2$ with mark $p_2\circ r_{i,n}^-\circ\nabla_{i,n}\simeq p_2$, so $(P,p)\simeq P_2$.
+\end{enumerate}
+Both conclusions contradict the minimality of $N$.
+
+By \use{lem:mola-top-generators-composite}, $\Gen_n(P)\simeq\Gen_n(P_1)\amalg\Gen_n(P_2)$, so $e$ comes from a unique top generator $e_1$ of one of the two factors.
+Write $P'$ for this factor, $P''$ for the other one, and $\bar u\colon P'\inertto P$ for the inert pushout leg (\use{item:mola-descent-composition}), and let $j_{e_1}\colon A_{e_1}\inertto P'$ be the generator support of $e_1\in\Gen_n(P')$.
+Since $\bar u$ is inert and $\bar u\circ\gamma_{P'}(e_1)\simeq\gamma_P(e)$ (\use{def:cpd-generator-maps}), \use{item:cells-support-composition-inert-postcomposition} identifies $A_e\simeq A_{e_1}$ and $j_e\simeq\bar u\circ j_{e_1}$.
+
+Let $m$ be the largest integer with $i<m\leq n$ and $\Gen_m(P'')\neq\varnothing$; in particular $m\geq1$.
+The target $R$ of the gluing molecule lies in $\Free_i$, so $\Gen_k(R)=\varnothing$ for every $k>i$ (\use{cor:cpd-free-dimension}, \use{not:cpd-generators}).
+Hence the pushout $\Gen(P)\simeq\Gen(P')\amalg_{\Gen(R)}\Gen(P'')$ (\use{item:mola-descent-composition}, \use{lem:cpd-colimits}) yields $\Gen_k(P)\simeq\Gen_k(P')\amalg\Gen_k(P'')$ for every $m\leq k\leq n$.
+Thus $\Gen_m(\bar u)$ is the summand inclusion $\Gen_m(P')\to\Gen_m(P')\amalg\Gen_m(P'')$ with $\Gen_m(P'')\neq\varnothing$, and for every $m<k\leq n$, the map $\Gen_k(\bar u)$ is an equivalence.
+
+Applying the induction hypothesis to $j_{e_1}\colon A_{e_1}\inertto P'$ yields two cases:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item If $j_{e_1}$ satisfies~\mention[short]{item:mola-atomic-support-dichotomy-atom}, then $j_{e_1}$ is an equivalence, so $j_e\simeq\bar u\circ j_{e_1}$ satisfies~\mention[short]{item:mola-atomic-support-dichotomy-complement} with $d=m$ and $W=\Gen_m(P'')$.
+  \item If $j_{e_1}$ satisfies~\mention[short]{item:mola-atomic-support-dichotomy-complement} with dimension $d_1$ and nonempty complement $W_1$, then $j_e\simeq\bar u\circ j_{e_1}$ satisfies~\mention[short]{item:mola-atomic-support-dichotomy-complement} with $(d,W)=(d_1,W_1)$ if $d_1>m$, with $(d,W)=(m,\Gen_m(P''))$ if $m>d_1$, and with $(d,W)=(m,W_1\amalg\Gen_m(P''))$ if $d_1=m$.
+\end{enumerate}
+This completes the induction.
+If $\Gen(j_e)$ is an equivalence, then for every $1\leq d\leq n$, the map $\Gen_d(j_e)$ is an equivalence, so alternative~\mention[short]{item:mola-atomic-support-dichotomy-complement} fails and alternative~\mention[short]{item:mola-atomic-support-dichotomy-atom} holds.
+\end{proof}
+
+\begin{lemma}[An atom has a contractible space of marks]
+\label[{Proves that every $n$-atom $(A,e_A)\in\Mol_n$ admits a contractible subspace $\Map^{\Act}(c_n,A)\subseteq\Map(c_n,A)$ of active marks, pointed at $e_A$.}]{lem:mola-unique-atom-mark}
+Let $n\geq0$, and let $(A,e_A)\in\Mol_n$ be an $n$-atom (\use{def:mola-atoms}).
+Then the subspace $\Map^{\Act}(c_n,A)\subseteq\Map(c_n,A)$ of active functors is contractible, with point $e_A$.
+\end{lemma}
+\begin{proof}[label={prf:mola-unique-atom-mark}, proves={lem:mola-unique-atom-mark}, description={Applies the generator-support dichotomy to an arbitrary active mark on $A$ and uses monicity of top generators to identify $\Map^{\Act}(c_n,A)\simeq\Gen_n(A)\simeq\ast$.}]
+For $n=0$, the mark $e_A\colon c_0\to A$ is an equivalence in $\Spa$ (\use{lem:mola-dimension-zero}), so $A$ is contractible and every map $c_0\to A$ is an equivalence, hence active.
+Thus $\Map^{\Act}(c_0,A)=\Map(c_0,A)\simeq\ast$ with point $e_A$.
+Assume $n\geq1$.
+By \use{def:mola-atoms} and \use{prop:mola-generator-supports}, $\Gen_n(A)\simeq\ast$ has a unique generator $e$ satisfying $\gamma(e)\simeq e_A$ and $\Supp(\gamma(e))\xrightarrow{\simeq}A$.
+For every active $p\in\Map^{\Act}(c_n,A)$, applying \use{lem:mola-atomic-support-dichotomy} to $(A,p)\in\Mol_n$ and $e\in\Gen_n(A)$ gives $p\simeq\gamma(e)\simeq e_A$.
+Because $\Map^{\Act}(c_n,A)\subseteq\Map(c_n,A)$ is a union of path components (\use{item:cells-ofs-composition-retracts-equivalence-closure}) coinciding with the image of the monomorphism $\gamma_{\Gen(A),n}\colon\Gen_n(A)\hookrightarrow\Map(c_n,A)$ (\use{prop:mol-primitive-generators}), we obtain $\Map^{\Act}(c_n,A)\simeq\Gen_n(A)\simeq\ast$ at $e_A$.
+\end{proof}
+
+\begin{definition}[Inputs, outputs, producers, and consumers]
+\label[{Defines the input and output $(n-1)$-generator loci $\operatorname{In}(e),\operatorname{Out}(e),\operatorname{In}(P),\operatorname{Out}(P)$ of top generators and of an $n$-molecule $P$, the producer and consumer relations, and the directed incidence multigraph $\operatorname{Inc}(P)$.}]{def:mola-incidence-data}
+Let $n\geq1$ and $P\in\Mol_n$.
+For every $e\in\Gen_n(P)$, let $j_e\colon A_e=\At(B_e)\inertto P$ be its generator support (\use{not:mola-generator-support}).
+Write $\operatorname{In}(e),\operatorname{Out}(e)\subseteq\Gen_{n-1}(P)$ for the images (\use{not:cells-spaces}) of $\Gen_{n-1}(\partial_{n-1}^-B_e)$ and $\Gen_{n-1}(\partial_{n-1}^+B_e)$ under $\Gen_{n-1}(j_e)$.
+Write $\operatorname{In}(P),\operatorname{Out}(P)\subseteq\Gen_{n-1}(P)$ for the images of $\Gen_{n-1}(\partial_{n-1}^-P)$ and $\Gen_{n-1}(\partial_{n-1}^+P)$.
+For $a\in\pi_0\Gen_{n-1}(P)$, a \emph{producer} of $a$ is a generator $e\in\Gen_n(P)$ with $a\in\operatorname{Out}(e)$, or the symbol $-$ when $a\in\operatorname{In}(P)$.
+A \emph{consumer} of $a$ is a generator $e\in\Gen_n(P)$ with $a\in\operatorname{In}(e)$, or the symbol $+$ when $a\in\operatorname{Out}(P)$.
+The \emph{incidence graph} $\operatorname{Inc}(P)$ is the directed multigraph with vertex set $\Gen_n(P)\amalg\{-,+\}$ and, for each $a\in\pi_0\Gen_{n-1}(P)$, one directed edge from each producer of $a$ to each consumer of $a$.
+\end{definition}
+
+\begin{theorem}[Generator topology and incidence]
+\label[{Proves finiteness and discreteness of the top two generator layers of every $n$-molecule, injectivity of immediate face inclusions and generator-support maps on $(n-1)$-generators, the finite CW dimension bound $\dim\Gen_k(P)\leq n-k-1$, and uniqueness of producers and consumers with acyclicity of $\operatorname{Inc}(P)$.}]{thm:mola-topology-incidence}
+Let $n\geq0$ and $P\in\Mol_n$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Generator topology.}]{item:mola-topology-incidence-generator} \emph{Generator topology.}
+  $\Gen_n(P)$ and, for $n\geq1$, $\Gen_{n-1}(P)$ are finite discrete spaces, and for $n\geq1$ the immediate face inclusions $\partial_{n-1}^\pm P\inertto P$ induce injections of finite sets
+  \[
+    \Gen_{n-1}(\partial_{n-1}^\pm P)\longrightarrow\Gen_{n-1}(P).
+  \]
+  For every $0\leq k<n$, $\Gen_k(P)$ has the homotopy type of a finite CW complex of dimension at most $n-k-1$.
+  \item\label[{Incidence.}]{item:mola-topology-incidence-incidence} \emph{Incidence.}
+  Assume $n\geq1$, and use the notation of \use{def:mola-incidence-data}.
+  For every $e\in\Gen_n(P)$, the map
+  \[
+    \Gen_{n-1}(j_e)\colon\Gen_{n-1}(A_e)\longrightarrow\Gen_{n-1}(P)
+  \]
+  is injective.
+  Every $a\in\Gen_{n-1}(P)$ satisfies
+  \[
+    \sum_{e\in\Gen_n(P)}\mathbf1_{a\in\operatorname{Out}(e)}+\mathbf1_{a\in\operatorname{In}(P)}=1,
+    \qquad
+    \sum_{e\in\Gen_n(P)}\mathbf1_{a\in\operatorname{In}(e)}+\mathbf1_{a\in\operatorname{Out}(P)}=1.
+  \]
+  Thus every $a\in\Gen_{n-1}(P)$ has a unique producer and a unique consumer, and the incidence graph $\operatorname{Inc}(P)$ has no directed cycles.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[label={prf:mola-topology-incidence}, proves={thm:mola-topology-incidence}, description={Inducts simultaneously on dimension $n$ for $\Mol_n$ and $\partial\Mol_n$, bounding $n$-profile generators via the one-step sphere pushout and \mention{item:cpd-finite-cw-closure-pushout}, then runs inductive generation on $\Mol_n$ to verify finite-set pushouts, CW bounds, and acyclicity of spliced incidence graphs.}]
+We prove by induction on $n\geq0$ both~\mention[short]{item:mola-topology-incidence-generator}--\mention[short]{item:mola-topology-incidence-incidence} for every $P\in\Mol_n$ and the parallel bound for every $B\in\partial\Mol_n$: $\Gen_n(B)=\varnothing$, $\Gen_{n-1}(B)$ is finite discrete with summand injections $\Gen_{n-1}(\partial_{n-1}^\pm B)\to\Gen_{n-1}(B)$ (for $n\geq1$), and $\Gen_k(B)$ has finite CW homotopy type of dimension at most $n-k-1$ for $0\leq k<n$.
+Here $\varnothing$ counts as a finite CW complex of every non-negative dimension bound.
+
+\emph{Step~1: base case $n=0$.}
+For $n=0$, every $P\in\Mol_0$ has $P\simeq c_0$ with $\Gen_0(c_0)\simeq\ast$, and every $B\in\partial\Mol_0$ has $B\simeq\varnothing$ with $\Gen_0(\varnothing)=\varnothing$ (\use{lem:mola-dimension-zero}).
+Now assume $n\geq1$ and both claims hold in all dimensions strictly below $n$.
+
+\emph{Step~2: pushout bounds in $\Spa$.}
+If $M\to K$ and $M\to L$ are injections of finite discrete sets, then $K\amalg_M L\simeq(K\setminus M)\amalg L$ in $\Spa$ is finite discrete with injective legs.
+For all integers $a,b,c\geq0$ and every span $K\leftarrow M\to L$ in $\Spa$ whose terms $K$, $L$, and $M$ have finite CW models of dimensions at most $a$, $b$, and $c$, respectively, the pushout $K\amalg_M L$ has a finite CW model of dimension at most $\max\{a,b\}$ when $M=\varnothing$ and at most $\max\{a,b,c+1\}$ when $M\neq\varnothing$ (\use{item:cpd-finite-cw-closure-pushout}).
+
+\emph{Step~3: generator bounds for profiles $B\in\partial\Mol_n$.}
+Let $\beta\colon\partial c_n\actto B$ be the mark of $B$.
+Since $(B,\beta,\id_B)$ is a support of $\beta$, \use{item:mola-support-gluing-spheres} shows that $\Gen(B)$ is the pushout of the generating computads of the supports of the two hemispheres of $\beta$ over that of the support of its equator.
+By \use{lem:cpd-colimits}, this gives the equivalences
+\[
+  \Gen_k(B)\simeq\Gen_k(\partial_{n-1}^-B)\mathop{\amalg}_{\Gen_k(B')}\Gen_k(\partial_{n-1}^+B)
+  \qquad(0\leq k\leq n)
+\]
+for $\partial_{n-1}^\pm B\in\Mol_{n-1}$ glued along $B'\in\partial\Mol_{n-1}$.
+Since $B\in\Free_{n-1}$ (\use{lem:mola-dimension-change}), $\Gen_n(B)=\varnothing$.
+For $k=n-1$, the induction hypothesis gives $\Gen_{n-1}(B')=\varnothing$ and finite discreteness of $\Gen_{n-1}(\partial_{n-1}^\pm B)$, so $\Gen_{n-1}(B)\simeq\Gen_{n-1}(\partial_{n-1}^-B)\amalg\Gen_{n-1}(\partial_{n-1}^+B)$ is finite discrete with summand injections from $\partial_{n-1}^\pm B$.
+For $0\leq k\leq n-2$, all three terms $\Gen_k(\partial_{n-1}^\pm B)$ and $\Gen_k(B')$ have finite CW dimension at most $(n-1)-k-1=n-k-2$ by induction, so the CW pushout bound of Step~2 yields dimension at most $n-k-1$.
+
+\emph{Step~4: identity molecules and atoms in $\Mol_n$.}
+For every $P\in\Mol_n$, $\Gen_n(P)$ is finite discrete by \use{lem:mola-top-generator-count}; we verify~\mention[short]{item:mola-topology-incidence-generator}--\mention[short]{item:mola-topology-incidence-incidence} simultaneously by the inductive generation of $\Mol_n$ (\use{thm:mola-atoms-generate}).
+
+For an identity molecule $P=\walkingid^*Q$ ($Q\in\Mol_{n-1}$), we have $\Gen_n(P)=\varnothing$ (\use{prop:mola-identity-molecules}), $\Gen_k(P)=\Gen_k(Q)$ for $0\leq k<n$, and $\partial_{n-1}^\pm P\simeq Q$ with face inclusions $\id_Q$ (\use{item:mola-faces-constructors-identity-extensions}).
+Thus $\Gen_{n-1}(P)$ is finite discrete with identity face maps.
+For $0\leq k<n-1$, the space $\Gen_k(P)=\Gen_k(Q)$ has a finite CW model of dimension at most $(n-1)-k-1<n-k-1$ by induction.
+In~\mention[short]{item:mola-topology-incidence-incidence}, $\operatorname{In}(P)=\operatorname{Out}(P)=\Gen_{n-1}(P)$, so every $a\in\Gen_{n-1}(P)$ runs from $-$ to $+$ and $\operatorname{Inc}(P)$ is acyclic.
+
+For an atom $P=\At(B)$ ($B\in\partial\Mol_n$), $\Gen_k(\At B)=\Gen_k(B)$ for $0\leq k<n$ (\use{def:mola-atoms}) and $\partial_{n-1}^\pm P\inertto P$ factors through $B\inertto\At B$ (\use{item:mola-faces-constructors-boundary-atom}), so assertion~\mention[short]{item:mola-topology-incidence-generator} follows from Step~3.
+In~\mention[short]{item:mola-topology-incidence-incidence}, $\Gen_n(\At B)=\{e\}$ with $j_e=\id_{\At B}$, and $\operatorname{In}(e)=\operatorname{In}(P)=\Gen_{n-1}(\partial_{n-1}^-B)$ and $\operatorname{Out}(e)=\operatorname{Out}(P)=\Gen_{n-1}(\partial_{n-1}^+B)$ partition $\Gen_{n-1}(P)$, so edges run only $-\to e$ and $e\to +$, and $\operatorname{Inc}(\At B)$ is acyclic.
+
+\emph{Step~5: generator bounds for composites $P=P_2\circ_iP_1$.}
+Let $P=P_2\circ_iP_1$ be a composite along $R\in\Mol_i$ ($0\leq i<n$) with $P_1,P_2$ satisfying~\mention[short]{item:mola-topology-incidence-generator}--\mention[short]{item:mola-topology-incidence-incidence}, and let $\bar u\colon P_1\inertto P$ and $\bar v\colon P_2\inertto P$ be the inert pushout legs (\use{item:mola-descent-composition}), so $\Gen_k(P)\simeq\Gen_k(P_1)\amalg_{\Gen_k(R)}\Gen_k(P_2)$ (\use{lem:cpd-colimits}).
+
+For $k=n-1$, the pushout splits into two cases:
+\[
+  \Gen_{n-1}(P)\simeq
+  \left\{\begin{equations*}[l'l][t]
+    \Gen_{n-1}(P_1)\amalg\Gen_{n-1}(P_2) & i<n-1,\\
+    \Gen_{n-1}(P_1)\mathop{\amalg}_{\Gen_{n-1}(R)}\Gen_{n-1}(P_2) & i=n-1.
+  \end{equations*}\right.
+\]
+When $i<n-1$, $\Gen_{n-1}(R)=\varnothing$, so $\Gen_{n-1}(P)$ is finite discrete with summand injections $\Gen_{n-1}(\bar u)$ and $\Gen_{n-1}(\bar v)$; by \use{item:mola-faces-constructors-composite-above-gluing-dimension}, each face map $\Gen_{n-1}(\partial_{n-1}^\epsilon P)\to\Gen_{n-1}(P)$ is the coproduct of the face injections of $P_1$ and $P_2$, hence injective.
+When $i=n-1$, both legs from $\Gen_{n-1}(R)$ are immediate face injections of finite sets by hypothesis, so Step~2 shows that $\Gen_{n-1}(P)$ is their finite set pushout with injective legs $\Gen_{n-1}(\bar u),\Gen_{n-1}(\bar v)$, and \use{item:mola-faces-constructors-composite-below-gluing-dimension} makes both immediate face maps of $P$ injective.
+
+For $0\leq k\leq n-2$, put $d=n-k-1\geq1$.
+If $i<k$, then $\Gen_k(R)=\varnothing$ and $\Gen_k(P)\simeq\Gen_k(P_1)\amalg\Gen_k(P_2)$ has CW dimension at most $d$.
+If $i=k$, then $\Gen_k(R)$ is finite discrete (dimension $0$) by induction for $\Mol_k$, and if $i>k$, $\Gen_k(R)$ has CW dimension at most $i-k-1\leq d-1$ by induction for $\Mol_i$; in both cases the CW pushout bound of Step~2 gives dimension at most $\max\{d,(d-1)+1\}=d$.
+
+\emph{Step~6: incidence graph of a composite $P=P_2\circ_iP_1$.}
+Every $e\in\Gen_n(P)\simeq\Gen_n(P_1)\amalg\Gen_n(P_2)$ (\use{lem:mola-top-generators-composite}) comes from a unique factor, say $e\in\Gen_n(P_1)$ with generator support $j_e^{(1)}\colon A_e\inertto P_1$.
+Inertness of $\bar u$ gives $j_e=\bar u\circ j_e^{(1)}$ (\use{item:cells-support-composition-inert-postcomposition}), so injectivity of $\Gen_{n-1}(\bar u),\Gen_{n-1}(\bar v)$ (Step~5) makes $\Gen_{n-1}(j_e)$ injective and transports $\operatorname{In}(e),\operatorname{Out}(e)$ from $P_1$ or $P_2$.
+
+If $i<n-1$, then $\Gen_{n-1}(P)\simeq\Gen_{n-1}(P_1)\amalg\Gen_{n-1}(P_2)$ with $\operatorname{In}(P)=\operatorname{In}(P_1)\amalg\operatorname{In}(P_2)$ and $\operatorname{Out}(P)=\operatorname{Out}(P_1)\amalg\operatorname{Out}(P_2)$.
+The producer--consumer equations hold on each summand.
+The graphs $\operatorname{Inc}(P_1)$ and $\operatorname{Inc}(P_2)$ cover $\operatorname{Inc}(P)$ and meet only at $-$ and $+$.
+Since $-$ has in-degree zero and $+$ has out-degree zero, every directed cycle of $\operatorname{Inc}(P)$ lies in one of the two graphs, so $\operatorname{Inc}(P)$ is acyclic.
+
+If $i=n-1$, identify $\Gen_{n-1}(P_1)$ and $\Gen_{n-1}(P_2)$ with their images in $\Gen_{n-1}(P)$, intersecting in $\Gen_{n-1}(R)=\operatorname{Out}(P_1)=\operatorname{In}(P_2)$, with $\operatorname{In}(P)=\operatorname{In}(P_1)$ and $\operatorname{Out}(P)=\operatorname{Out}(P_2)$.
+Off $\Gen_{n-1}(R)$, producers and consumers are unchanged.
+For $a\in\Gen_{n-1}(R)$, the induction hypothesis for~\mention[short]{item:mola-topology-incidence-incidence} gives $+$ as the unique consumer in $P_1$ and $-$ as the unique producer in $P_2$, since $a\in\operatorname{Out}(P_1)\cap\operatorname{In}(P_2)$.
+Hence $a$ has its producer in $\Gen_n(P_1)\amalg\{-\}$ and its consumer in $\Gen_n(P_2)\amalg\{+\}$.
+Hence every edge between $\Gen_n(P_1)$ and $\Gen_n(P_2)$ runs from $\Gen_n(P_1)$ to $\Gen_n(P_2)$, so every directed cycle lies in $\operatorname{Inc}(P_1)$ or $\operatorname{Inc}(P_2)$, contradicting induction.
+This closes both inductions.
+\end{proof}
+
+\begin{definition}[Incidence map and floating components]
+\label[{Defines the incidence map $\delta_P\colon\Z^{\Gen_n(P)}\to\Z^{\Gen_{n-1}(P)}$ and floating components of the incidence graph of an $n$-molecule.}]{def:mola-integral-incidence}
+Let $n\geq1$ and $P\in\Mol_n$, and use \use{def:mola-incidence-data}.
+The \emph{incidence map} is
+\[
+  \delta_P\colon\Z^{\Gen_n(P)}\longrightarrow\Z^{\Gen_{n-1}(P)},
+  \qquad [e]\longmapsto\sum_{a\in\operatorname{Out}(e)}[a]-\sum_{a\in\operatorname{In}(e)}[a].
+\]
+A connected component $K$ of the underlying undirected graph of $\operatorname{Inc}(P)|_{\Gen_n(P)}$ is \emph{floating} if no edge of $\operatorname{Inc}(P)$ joins $K$ to $-$ or $+$.
+\end{definition}
+
+\begin{proposition}[The incidence matrix is totally unimodular]
+\label[{Proves that the incidence matrix $\delta_P$ of an $n$-molecule is totally unimodular with free cokernel and kernel spanned by floating components, and injective after tensoring with any abelian group when every top generator has nonempty input or every top generator has nonempty output.}]{prop:mola-incidence-unimodular}
+Let $n\geq1$ and $P\in\Mol_n$, with the data of \use{def:mola-incidence-data} and \use{def:mola-integral-incidence}.
+The matrix of $\delta_P$ is totally unimodular, $\operatorname{coker}(\delta_P)$ is free abelian, and for every abelian group $A$ the kernel of $\delta_P\otimes\id_A\colon A^{\Gen_n(P)}\to A^{\Gen_{n-1}(P)}$ consists of the functions constant on each floating component and zero elsewhere; in particular $\ker(\delta_P)$ has $\Z$-basis $\{\sum_{e\in K}[e]:K\text{ floating}\}$.
+If for every $e\in\Gen_n(P)$ we have $\operatorname{In}(e)\neq\varnothing$, or if for every $e\in\Gen_n(P)$ we have $\operatorname{Out}(e)\neq\varnothing$, then no component is floating, and for every abelian group $A$, the map $\delta_P\otimes\id_A$ is injective.
+\end{proposition}
+\begin{proof}[label={prf:mola-incidence-unimodular}, proves={prop:mola-incidence-unimodular}, description={Identifies $\delta_P$ as a submatrix of the transposed vertex--edge incidence matrix of $\operatorname{Inc}(P)$ to prove total unimodularity and free cokernel, identifies the kernel by relative graph cohomology, and rules out floating components via maximal directed paths in the finite acyclic graph $\operatorname{Inc}(P)$.}]
+By \use{item:mola-topology-incidence-incidence}, $\delta_P$ is a submatrix of the transposed vertex--edge incidence matrix of the directed graph $\operatorname{Inc}(P)$: each row $a\in\Gen_{n-1}(P)$ has $+1$ in the column of its producer (omitted when the producer is $-$), $-1$ in the column of its consumer (omitted when the consumer is $+$), never in the same column by acyclicity, and $0$ elsewhere.
+We show by induction on $k\geq1$ that every $k\times k$ submatrix $M$ of $\delta_P$ has $\det M\in\{0,1,-1\}$.
+For $k=1$, every entry of $\delta_P$ lies in $\{0,1,-1\}$.
+For $k\geq2$, if $M$ has a zero row then $\det M=0$; if $M$ has a row with a single nonzero entry $\pm1$, cofactor expansion along that row gives $\det M\in\{0,1,-1\}$ by induction; otherwise every row of $M$ has one $+1$ and one $-1$, so the sum of all columns of $M$ is $0$ and $\det M=0$.
+Hence $\delta_P$ is totally unimodular.
+For \(\Gamma=\operatorname{Inc}(P)\) and \(B=\{-,+\}\), the map \(\delta_P\otimes\id_A\) is the relative cellular coboundary \(C^0(\Gamma,B;A)\to C^1(\Gamma,B;A)\), up to sign. Its kernel is \(H^0(\Gamma,B;A)\), with one copy of \(A\) for each component disjoint from \(B\). Since \(H_0(\Gamma,B;\Z)\) is free on those components and \(H_1(\Gamma,B;\Z)\) is a subgroup of a free abelian group, the universal coefficient theorem makes \(H^1(\Gamma,B;\Z)\) free. This is \(\operatorname{coker}\delta_P\).
+
+Assume $\operatorname{In}(e)\neq\varnothing$ for every $e\in\Gen_n(P)$, and let $e_0\in\Gen_n(P)$.
+Since $\operatorname{Inc}(P)$ is finite and acyclic (\use{thm:mola-topology-incidence}), there is a longest directed path $v_r\to\cdots\to v_0=e_0$ in $\operatorname{Inc}(P)$.
+If $v_r\in\Gen_n(P)$, then $\operatorname{In}(v_r)\neq\varnothing$ provides an edge into $v_r$, contradicting maximality; hence $v_r=-$, and the component of $e_0$ is not floating.
+The case $\operatorname{Out}(e)\neq\varnothing$ for every $e\in\Gen_n(P)$ is dual (forward paths end at $+$).
+\end{proof}
+
+\begin{remark}
+\label[{Announces that $\delta_P$ is the top cellular boundary of the skeletal filtration of $\abs{P}$ and that the full boundary of an $n$-cell determines the multiplicity of every top generator.}]{rem:mola-incidence-boundary-count}
+The incidence map also computes the top cellular boundary for the skeletal filtration of $\abs{P}$ (\mention{item:mola-incidence-boundary-cellular}).
+The full boundary of an $n$-cell of $P$ determines the multiplicity of every top generator in it (\mention{item:mola-incidence-boundary-multiplicities}).
+\end{remark}
+
+\section{Groupoid completion and automorphisms}\label{sec:mola-invariants}
+
+\begin{proposition}[Groupoid completion of molecules]
+\label[{Identifies the groupoid completion of a marked object with that of its marking domain, so that every molecule is weakly contractible and every $n$-profile ($n\geq1$) has the homotopy type of $S^{n-1}$.}]{prop:mola-groupoid-euler}
+Let $n\geq0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Marks induce equivalences of classifying spaces.}]{item:mola-groupoid-euler-marks-induce-equivalences-classifying-spaces} For every $D\in\Free_n$ and every $(E,a)\in\Mol(D)$, the active functor $a$ induces an equivalence $\abs{D}\xrightarrow{\simeq}\abs{E}$ (\use{not:cells-groupoid-completion}).
+  \item\label[{Classifying spaces of molecules and profiles.}]{item:mola-groupoid-euler-classifying-spaces-molecules-profiles} Every molecule $P\in\Mol_n$ satisfies $\abs{P}\simeq\ast$, and for $n\geq1$ every $n$-profile $B\in\partial\Mol_n$ satisfies $\abs{B}\simeq S^{n-1}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[label={prf:mola-groupoid-euler}, proves={prop:mola-groupoid-euler}, description={Applies invertibility of active functors under groupoid completion to globes and spheres.}]
+\emph{Assertion~\mention[short]{item:mola-groupoid-euler-marks-induce-equivalences-classifying-spaces}.}
+The functor $a$ is active, so it induces an equivalence on groupoid completions by \use{item:cells-supports-into-spaces-active-maps-induce-equivalences-classifying}.
+
+\emph{Assertion~\mention[short]{item:mola-groupoid-euler-classifying-spaces-molecules-profiles}.}
+Every $P\in\Mol_n$ has an active mark $c_n\actto P$, so~\mention[short]{item:mola-groupoid-euler-marks-induce-equivalences-classifying-spaces} and \use{item:cells-truncations-globes} give $\abs{P}\simeq\abs{c_n}\simeq c_0\simeq\ast$.
+For $n\geq1$, every $B\in\partial\Mol_n$ has an active map $\partial c_n\actto B$, so~\mention[short]{item:mola-groupoid-euler-marks-induce-equivalences-classifying-spaces} and \use{item:cpd-groupoid-completion-skeletal-pushout-formula} give $\abs{B}\simeq\abs{\partial c_n}\simeq S^{n-1}$.
+\end{proof}
+
+Integral homology turns the incidence map of \mention{def:mola-integral-incidence} into a cellular boundary.
+The relative homology $H_*(B,A)$ of a map of spaces $A\to B$ is that of its mapping cylinder, with coefficients in $\Z$.
+For every free category $C$, we write $C_{\leq-1}=\varnothing$, and we write $\partial c_0=\varnothing$.
+
+\begin{lemma}[Orientation classes of globes]
+\label[{Constructs unique generators $u_m\in H_m(\abs{c_m},\abs{\partial c_m})\cong\Z$ whose boundary in $H_{m-1}(\abs{\partial c_m},\abs{\partial c_{m-1}})$ is the output hemisphere minus the input hemisphere, starting from the point class $u_0$.}]{lem:mola-globe-orientation-classes}
+Let $u_0\in H_0(\abs{c_0})$ be the class of the point.
+There are unique classes $u_m\in H_m(\abs{c_m},\abs{\partial c_m})$ for $m\geq1$ such that the composite
+\[
+  H_m\bigl(\abs{c_m},\abs{\partial c_m}\bigr)\xrightarrow{\ \partial\ }H_{m-1}\bigl(\abs{\partial c_m}\bigr)\longrightarrow H_{m-1}\bigl(\abs{\partial c_m},\abs{\partial c_{m-1}}\bigr)
+\]
+sends $u_m$ to $(\sigma_{m-1}^+)_*u_{m-1}-(\sigma_{m-1}^-)_*u_{m-1}$.
+Each $u_m$ generates $H_m(\abs{c_m},\abs{\partial c_m})\cong\Z$.
+\end{lemma}
+\begin{proof}[label={prf:mola-globe-orientation-classes}, proves={lem:mola-globe-orientation-classes}, description={Shows by induction that the composite is injective with image spanned by the difference of the two hemisphere classes, using the exact sequences of the pairs $(\abs{c_m},\abs{\partial c_m})$ and $(\abs{\partial c_m},\abs{\partial c_{m-1}})$.}]
+Let $m\geq1$, and suppose that $u_{m-1}$ is constructed and generates $H_{m-1}(\abs{c_{m-1}},\abs{\partial c_{m-1}})\cong\Z$.
+Write $d=(\sigma_{m-1}^+)_*u_{m-1}-(\sigma_{m-1}^-)_*u_{m-1}$.
+
+\emph{The second map.}
+Groupoid completion preserves the pushout of \use{item:cells-boundary-nerve-pushout}, so $\abs{\partial c_m}$ is the union of two copies of $\abs{c_{m-1}}$ along $\abs{\partial c_{m-1}}$.
+By excision, $(\sigma_{m-1}^+)_*u_{m-1}$ and $(\sigma_{m-1}^-)_*u_{m-1}$ form a basis of $H_{m-1}(\abs{\partial c_m},\abs{\partial c_{m-1}})$.
+Since $\abs{\partial c_{m-1}}\simeq S^{m-2}$ (\use{item:cpd-groupoid-completion-skeletal-pushout-formula}), which is empty for $m=1$, we have $H_{m-1}(\abs{\partial c_{m-1}})=0$.
+Hence the second map is injective, and its image is the kernel of the connecting map $\partial'$ to $H_{m-2}(\abs{\partial c_{m-1}})$.
+Both hemispheres restrict to the identity of $\partial c_{m-1}$, so $\partial'$ sends both basis elements to $\partial u_{m-1}$.
+
+\emph{The composite.}
+Since $\abs{c_m}\simeq\ast$, the map $\partial$ is injective, and its image is the kernel of $H_{m-1}(\abs{\partial c_m})\to H_{m-1}(\ast)$.
+For $m=1$, this is the kernel of the sum map $\Z^2\to\Z$, which is $\Z d$.
+For $m\geq2$, this is all of $H_{m-1}(\abs{\partial c_m})$, so the image of the composite is $\ker\partial'$.
+By injectivity of $\partial$ in dimension $m-1$, the class $\partial u_{m-1}$ is a nonzero element of the free abelian group $H_{m-2}(S^{m-2})$, so $\ker\partial'=\Z d$.
+In both cases the composite is injective with image $\Z d$, and $d$ has infinite order.
+The preimage $u_m$ of $d$ is therefore unique and generates $H_m(\abs{c_m},\abs{\partial c_m})\cong\Z$.
+\end{proof}
+
+\begin{construction}[Relative classes of cells]
+\label[{Assigns to every $m$-cell $x$ of $C\in\Free_m$ the class $[x]=x_*u_m\in H_m(\abs{C},\abs{C_{\leq m-1}})$, the image of the orientation class of the $m$-globe, with $C_{\leq-1}=\varnothing=\partial c_0$ for $m=0$.}]{con:mola-relative-class}
+Let $m\geq0$, let $C\in\Free_m$, and let $x\colon c_m\to C$ be an $m$-cell.
+Associate to $x$ a map of pairs $(\abs{c_m},\abs{\partial c_m})\to(\abs{C},\abs{C_{\leq m-1}})$ as follows:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item for $m=0$, with $C_{\leq-1}=\varnothing$ (\use{not:cpd-generators}) and $\partial c_0=\varnothing$ (\use{not:globular-boundaries}), take the map of pairs $(\abs{c_0},\varnothing)\to(\abs{C},\varnothing)$ induced by $x$;
+  \item for $m\geq1$, take the map of pairs induced on groupoid completions (\use{not:cells-groupoid-completion}) by the naturality square of the $(m-1)$-truncation counit along $x$ (\use{not:cells-truncations}) under the equivalence $(c_m)_{\leq m-1}\simeq\partial c_m$ (\use{lem:cpd-globes}, \use{cor:cpd-attachment-truncation}).
+\end{enumerate}
+The \emph{relative class} of $x$ is the image
+\[
+  [x]=x_*u_m\in H_m\bigl(\abs{C},\abs{C_{\leq m-1}}\bigr)
+\]
+of the orientation class of \use{lem:mola-globe-orientation-classes}.
+\end{construction}
+
+\begin{lemma}[Relative classes count generators]
+\label[{For $C\in\Free_m$ with $\Gen_m(C)$ finite discrete, the classes $[\gamma(e)]$ form a basis of $H_m(\abs{C},\abs{C_{\leq m-1}})$, and for $m\geq1$ every $m$-cell satisfies $[x]=\sum_e\deg_{\mathbf1_{\{e\}}}(x)[\gamma(e)]$.}]{lem:mola-relative-class-count}
+Let $m\geq0$, and let $C\in\Free_m$ be a free category such that $\Gen_m(C)$ is finite discrete.
+Then the relative classes $[\gamma(e)]$ for $e\in\Gen_m(C)$ form a basis of $H_m(\abs{C},\abs{C_{\leq m-1}})$.
+If $m\geq1$, then every $m$-cell $x$ of $C$ satisfies
+\[
+  [x]=\sum_{e\in\Gen_m(C)}\deg_{\mathbf1_{\{e\}}}(x)\,[\gamma(e)],
+\]
+where $\deg_{\mathbf1_{\{e\}}}$ is the weighted degree of \use{def:cpd-weighted-degree} for the indicator function of $e$.
+\end{lemma}
+\begin{proof}[label={prf:mola-relative-class-count}, proves={lem:mola-relative-class-count}, description={Reads the basis from the skeletal pushout, proves $[z\circ_iy]=[y]+[z]$ with the two retractions $r_{i,m}^\pm$ of the globular sum, and concludes by top-cell generation.}]
+\emph{Step~1: the basis.}
+For $m=0$, $\abs{C}\simeq\Gen_0(C)$ is finite discrete, and the classes of its points form a basis of $H_0(\abs{C})$.
+For $m\geq1$, $\abs{C}$ is obtained from $\abs{C_{\leq m-1}}$ by attaching one copy of the pair $(\abs{c_m},\abs{\partial c_m})$ along $\gamma(e)$ for every $e\in\Gen_m(C)$ (\use{item:cpd-groupoid-completion-skeletal-pushout-formula}, \use{cor:pasting-context-truncation}, \use{def:cpd-generator-maps}).
+By excision and \use{lem:mola-globe-orientation-classes}, the classes $[\gamma(e)]=\gamma(e)_*u_m$ form a basis.
+
+\emph{Step~2: additivity.}
+Let $m\geq1$.
+The relative class $[x]$ depends only on the component of $x$, and $[f\circ x]=f_*[x]$ for every functor $f\colon C\to C'$ in $\Free_m$.
+If $x$ factors through $C_{\leq m-1}$, then $[x]$ is the image of a class in $H_m(\abs{C_{\leq m-1}},\abs{C_{\leq m-1}})=0$.
+By \use{item:cells-lower-objects-mapping-spaces-truncation-counit}, this applies to every cell that factors through a globe $c_i$ with $i<m$, in particular to every identity.
+
+Let $0\leq i<m$, and let $T=c_m\amalg_{c_i}c_m$.
+Since $c_i$ has no $m$-generators, the legs $\mathrm{in}_1$ and $\mathrm{in}_2$ are the generator cells of $T\in\Free_m$ (\use{lem:cpd-globes}, \use{lem:cpd-colimits}), so $[\mathrm{in}_1]$ and $[\mathrm{in}_2]$ form a basis of $H_m(\abs{T},\abs{T_{\leq m-1}})$ by Step~1.
+The retraction $r_{i,m}^+$ of \use{not:pasting-globes} restricts to the identity along $\mathrm{in}_1$ and factors through $c_i$ along $\mathrm{in}_2$, and $r_{i,m}^-$ does so with $\mathrm{in}_1$ and $\mathrm{in}_2$ exchanged.
+Hence $(r_{i,m}^+)_*$ and $(r_{i,m}^-)_*$ are the two coordinate projections onto $\Z u_m$.
+Since $r_{i,m}^\pm\circ\nabla_{i,m}=\id_{c_m}$ (\use{item:cells-basic-retractions-globular-codiagonals}), we obtain
+\[
+  [\nabla_{i,m}]=[\mathrm{in}_1]+[\mathrm{in}_2].
+\]
+A composable pair $(y,z)$ of $m$-cells of $C$ in direction $i$ is a functor $T\to C$, and $z\circ_iy$ is its composite with $\nabla_{i,m}$ (\use{def:cells-composition}).
+Pushing forward along this functor gives $[z\circ_iy]=[y]+[z]$.
+
+\emph{Step~3: the formula.}
+The category $C$ is the attachment of $\Gen_m(C)$ to $C_{\leq m-1}\in\Catn{m-1}$ (\use{def:pasting-free-context}, \use{cor:pasting-context-truncation}).
+Let $U\subseteq\Map(c_m,C)$ be the union of components on which the formula holds.
+By Step~2 and \use{item:cpd-degree-properties-additive}, $U$ contains the identities and the generators and is closed under composition in every direction.
+Hence $U=\Map(c_m,C)$ by \use{prop:cpd-attachment-generation}.
+\end{proof}
+
+\begin{proposition}[Incidence is the cellular boundary]
+\label[{For $n\geq1$ and $P\in\Mol_n$, identifies $\delta_P$ with the cellular boundary $H_n(\abs{P},\abs{P_{\leq n-1}})\to H_{n-1}(\abs{P_{\leq n-1}},\abs{P_{\leq n-2}})$, and proves that the full boundary $x|_{\partial c_n}$ of an $n$-cell $x$ determines every multiplicity $\deg_{\mathbf1_{\{e\}}}(x)$.}]{prop:mola-incidence-boundary}
+Let $n\geq1$ and $P\in\Mol_n$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{The incidence map is the cellular boundary.}]{item:mola-incidence-boundary-cellular}
+    In the bases of \use{lem:mola-relative-class-count}, the incidence map $\delta_P$ of \use{def:mola-integral-incidence} is the composite
+    \[
+      H_n\bigl(\abs{P},\abs{P_{\leq n-1}}\bigr)\xrightarrow{\ \partial\ }H_{n-1}\bigl(\abs{P_{\leq n-1}}\bigr)\longrightarrow H_{n-1}\bigl(\abs{P_{\leq n-1}},\abs{P_{\leq n-2}}\bigr).
+    \]
+  \item\label[{The full boundary determines the multiplicities.}]{item:mola-incidence-boundary-multiplicities}
+    If two $n$-cells $x$ and $x'$ of $P$ satisfy $x|_{\partial c_n}\simeq x'|_{\partial c_n}$ in $\Map(\partial c_n,P)$, then $\deg_{\mathbf1_{\{e\}}}(x)=\deg_{\mathbf1_{\{e\}}}(x')$ for every $e\in\Gen_n(P)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[label={prf:mola-incidence-boundary}, proves={prop:mola-incidence-boundary}, description={Evaluates the cellular boundary of a generator on its two hemispheres, whose relative classes are the sums over $\operatorname{Out}(e)$ and $\operatorname{In}(e)$, and recovers $[x]$ from $\partial[x]$ because $\abs{P}$ is contractible.}]
+The spaces $\Gen_n(P)$ and $\Gen_{n-1}(P)$ are finite discrete (\use{lem:mola-top-generator-count}, \use{item:mola-topology-incidence-generator}), so \use{lem:mola-relative-class-count} applies to $P\in\Free_n$ and to $P_{\leq n-1}\in\Free_{n-1}$.
+
+\emph{Assertion~\mention[short]{item:mola-incidence-boundary-cellular}.}
+Let $e\in\Gen_n(P)$, with attaching sphere $\beta_e\colon\partial c_n\to P_{\leq n-1}$.
+For $n=1$, we have $\partial c_0=\varnothing=P_{\leq-1}$ (\use{not:globular-boundaries}, \use{not:cpd-generators}), so $\beta_e$ induces a map of pairs $(\abs{\partial c_1},\varnothing)\to(\abs{P_{\leq0}},\varnothing)$.
+For $n\geq2$, we have $(\partial c_n)_{\leq n-2}\simeq\partial c_{n-1}$ (\use{item:cells-boundary-nerve-pushout}, \use{cor:cpd-attachment-truncation}), so naturality of the $(n-2)$-truncation counit (\use{not:cells-truncations}) yields a map of pairs $(\abs{\partial c_n},\abs{\partial c_{n-1}})\to(\abs{P_{\leq n-1}},\abs{P_{\leq n-2}})$.
+By naturality, \use{con:mola-relative-class}, and \use{lem:mola-globe-orientation-classes}, the composite sends $[\gamma(e)]=\gamma(e)_*u_n$ to
+\[
+  [\beta_e\circ\sigma_{n-1}^+]-[\beta_e\circ\sigma_{n-1}^-].
+\]
+
+Let $\epsilon\in\{-,+\}$, and let $Q^\epsilon=\partial_{n-1}^\epsilon B_e\in\Mol_{n-1}$ with mark $q^\epsilon$, in the notation of \use{not:mola-generator-support}.
+By \use{prop:mola-generator-supports} and \use{item:mola-faces-constructors-boundary-atom}, $\gamma(e)\circ\sigma_{n-1}^\epsilon$ is the composite of $q^\epsilon$ with the inert functor $Q^\epsilon\inertto A_e\xinertto[j_e]P$.
+This functor comes from a map of computads (\use{thm:past-synthesis-context-conduche}), so it factors through an inert functor $f^\epsilon\colon Q^\epsilon\inertto P_{\leq n-1}$ with $\beta_e\circ\sigma_{n-1}^\epsilon\simeq f^\epsilon\circ q^\epsilon$ (\use{cor:pasting-context-truncation}).
+We have
+\[
+  [q^\epsilon]=\sum_{b\in\Gen_{n-1}(Q^\epsilon)}[\gamma(b)],
+\]
+by \use{lem:mola-relative-class-count} and \use{lem:mola-top-generator-count} for $n\geq2$, and because $Q^\epsilon$ is a point with mark $\id_{c_0}$ for $n=1$ (\use{lem:mola-dimension-zero}).
+By \use{thm:mola-topology-incidence} for $A_e$ and $P$, the map $\Gen_{n-1}(f^\epsilon)$ is injective, with image $\operatorname{Out}(e)$ for $\epsilon=+$ and $\operatorname{In}(e)$ for $\epsilon=-$ (\use{def:mola-incidence-data}).
+Since generator maps are natural, applying $f^\epsilon_*$ gives
+\[
+  [\beta_e\circ\sigma_{n-1}^+]=\sum_{a\in\operatorname{Out}(e)}[\gamma(a)],
+  \qquad
+  [\beta_e\circ\sigma_{n-1}^-]=\sum_{a\in\operatorname{In}(e)}[\gamma(a)].
+\]
+The difference of these two classes is $\delta_P([e])$.
+
+\emph{Assertion~\mention[short]{item:mola-incidence-boundary-multiplicities}.}
+Since $\abs{P}\simeq\ast$ (\use{item:mola-groupoid-euler-classifying-spaces-molecules-profiles}) and $n\geq1$, we have $H_n(\abs{P})=0$, so $\partial$ is injective.
+For every $n$-cell $x$ of $P$, the class $\partial[x]$ is the image of $\partial u_n$ under the lift $\partial c_n\to P_{\leq n-1}$ of $x|_{\partial c_n}$.
+By \use{item:cells-lower-objects-mapping-spaces-truncation-counit}, the homotopy class of $x|_{\partial c_n}$ determines that of the lift.
+Hence $x|_{\partial c_n}\simeq x'|_{\partial c_n}$ implies $\partial[x]=\partial[x']$, so $[x]=[x']$, and \use{lem:mola-relative-class-count} gives the equality of degrees.
+\end{proof}
+
+\begin{proposition}[Automorphisms of an atom are automorphisms of its faces]
+\label[{Expresses automorphisms of an atom as the limit of automorphisms of its proper faces over $\Face_n^{\op}$.}]{prop:mola-atom-automorphisms}
+Let $n\geq0$.
+We have $\Aut_{\Mol_0}(c_0)\simeq\ast$, and for $n\geq1$ and every $n$-profile $B\in\partial\Mol_n$,
+\[
+  \Aut_{\Mol_n}(\At B)\simeq\Aut_{\partial\Mol_n}(B)\simeq\lim_{(i,\epsilon)\in\Face_n^{\op}}\Aut_{\Mol_i}(\partial_i^\epsilon B).
+\]
+In particular, if $\Aut_{\Mol_i}(\partial_i^\epsilon B)\simeq\ast$ for every $(i,\epsilon)\in\Face_n$, then $\Aut_{\Mol_n}(\At B)\simeq\ast$.
+\end{proposition}
+\begin{proof}[label={prf:mola-atom-automorphisms}, proves={prop:mola-atom-automorphisms}, description={Combines full faithfulness of $\At$ and profile descent with limit preservation of maximal subgroupoids and loop spaces.}]
+Since $\Mol_0\simeq\ast$ (\use{lem:mola-dimension-zero}), $\Aut_{\Mol_0}(c_0)\simeq\ast$.
+For $n\geq1$, full faithfulness of $\At$ (\use{thm:mola-atom-adjunction}) gives $\Aut_{\Mol_n}(\At B)\simeq\Aut_{\partial\Mol_n}(B)$, and \use{item:mola-descent-profiles} gives $\partial\Mol_n\simeq\lim_{(i,\epsilon)\in\Face_n^{\op}}\Mol_i$.
+Because both the right adjoint $(-)^{\simeq}\colon\CatInf\to\Spa$ and $\Omega$ preserve small limits (\cite[text={Corollary~4.4.3.11}, tag={01H1}]{Lur18}, \cite[text={Proposition~4.4.3.17}, tag={01D8}]{Lur18}, \cite[text={Proposition~4.4.3.23}, tag={01DA}]{Lur18}, \cite[text={Corollary~7.1.4.28}, tag={02KE}]{Lur18}, \cite[text={dual of Variant~7.3.8.5}, tag={06AZ}]{Lur18}),
+\[
+  \Aut_{\partial\Mol_n}(B)
+  \simeq\Omega_B\bigl((\partial\Mol_n)^{\simeq}\bigr)
+  \simeq\lim_{(i,\epsilon)\in\Face_n^{\op}}\Omega_{\partial_i^\epsilon B}(\Mol_i^{\simeq})
+  \simeq\lim_{(i,\epsilon)\in\Face_n^{\op}}\Aut_{\Mol_i}(\partial_i^\epsilon B).
+\]
+\end{proof}
+
+\begin{definition}[Cuts of a molecule]
+\label[{Defines the space $\Cut_i(P)$ of $i$-cuts of an $n$-molecule $P$ as the fibre of $\nabla_{i,n}^*$ over its mark, pointed by a composite presentation $P=Q'\circ_iQ$.}]{def:mola-cuts}
+Let $n\geq1$, let $0\leq i<n$, and let $(P,p)\in\Mol_n$.
+The \emph{space of $i$-cuts} of $(P,p)$ is the fibre
+\[
+  \Cut_i(P)=\fib_p\Bigl(\nabla_{i,n}^*\colon\Map\bigl(c_n\mathop{\amalg}_{c_i}c_n,P\bigr)\longrightarrow\Map(c_n,P)\Bigr).
+\]
+When $P=Q'\circ_iQ$ is given as a composite along $R=\partial_i^+Q\simeq\partial_i^-Q'\in\Mol_i$ (\use{def:mola-composition}), we point $\Cut_i(P)$ at the cut $c_n\amalg_{c_i}c_n\to P$ exhibiting $P=Q'\circ_iQ$.
+\end{definition}
+
+\begin{proposition}[Automorphisms of a composite fibre over its cuts]
+\label[{Fits automorphisms of a composite molecule $P=Q'\circ_iQ$ into a fibre sequence over the pointed space $\Cut_i(P)$ of $i$-cuts.}]{prop:mola-composite-automorphisms}
+Let $n\geq1$, let $0\leq i<n$, and let $P=Q'\circ_iQ\in\Mol_n$ be a composite along $R=\partial_i^+Q\simeq\partial_i^-Q'\in\Mol_i$ (\use{def:mola-composition}).
+Point $\Cut_i(P)$ at the given cut (\use{def:mola-cuts}).
+Then there is a fibre sequence of pointed spaces
+\[
+  \Aut_{\Mol_n}(Q)\mathop{\times}_{\Aut_{\Mol_i}(R)}\Aut_{\Mol_n}(Q')\longrightarrow\Aut_{\Mol_n}(P)\longrightarrow\Cut_i(P),
+\]
+whose second map is the orbit map of the given cut.
+\end{proposition}
+\begin{proof}[label={prf:mola-composite-automorphisms}, proves={prop:mola-composite-automorphisms}, description={Restricts the composition left fibration to maximal subgroupoids and takes loop spaces to obtain the Puppe fibre sequence over $\Cut_i(P)$.}]
+By \use{item:mola-descent-composition}, composition is the left fibration $\nabla_{i,n}^*\colon\Mol(c_n\amalg_{c_i}c_n)\to\Mol_n$ with source $\Mol_n\times_{\Mol_i}\Mol_n$.
+By \use{lem:mola-active-precomposition}, its fibre over $(P,p)$ is the space $\Cut_i(P)$ of \use{def:mola-cuts}.
+Since $(-)^{\simeq}$ preserves pullbacks and fixes spaces, the fibre over $(P,p)$ of the induced map of cores $(\Mol_n\times_{\Mol_i}\Mol_n)^{\simeq}\to\Mol_n^{\simeq}$ is again $\Cut_i(P)$, pointed at the given cut when $(\Mol_n\times_{\Mol_i}\Mol_n)^{\simeq}$ is pointed at $(Q,Q')$.
+Since $\Omega$ also preserves pullbacks, taking loop spaces yields the displayed fibre sequence with connecting map the orbit map of the given cut.
+\end{proof}
+
+\section{The walking scalar and a whiskering}\label{sec:mola-examples}
+
+\begin{lemma}[The groupoid completion of $\partial c_n$ is an $n$-profile]
+\label[{Shows that for every $n\geq2$, the groupoid-completion unit $\eta_{\partial c_n}\colon\partial c_n\actto\abs{\partial c_n}$ is the active part of the support of $\partial c_n\to c_0$ in $\Catn{n-1}$, exhibiting $(\abs{\partial c_n},\eta_{\partial c_n})$ as an $n$-profile with $\abs{\partial c_n}\simeq S^{n-1}$.}]{lem:mola-sphere-profile}
+Let $n\geq2$.
+The support of $\partial c_n\to c_0$ in $\Catn{n-1}$ is $\partial c_n\xactto[\eta_{\partial c_n}]\abs{\partial c_n}\inertto c_0$ (\use{not:cells-groupoid-completion}).
+In particular, $(\abs{\partial c_n},\eta_{\partial c_n})\in\partial\Mol_n$, and $\abs{\partial c_n}\simeq S^{n-1}$.
+\end{lemma}
+\begin{proof}[label={prf:mola-sphere-profile}, proves={lem:mola-sphere-profile}, description={Identifies the support of $\partial c_n\to c_0$ via groupoid completion and computes $\abs{\partial c_n}\simeq S^{n-1}$ from the skeletal pushout formula.}]
+By \use{prop:cells-supports-into-spaces}\mention[short]{item:cells-supports-into-spaces-groupoid-completion-unit-active}--\mention[short]{item:cells-supports-into-spaces-support-space-via-groupoid-completion} and \use{lem:cells-lower-objects}, the support of $\partial c_n\to c_0$ in $\Catn{n-1}$ is $\partial c_n\xactto[\eta_{\partial c_n}]\abs{\partial c_n}\inertto c_0$.
+Since $\abs{\partial c_n}\in\Spa=\Free_0\hookrightarrow\Free_{n-1}$ (\use{def:pasting-free-context}, \use{cor:cpd-free-dimension}), we have $(\abs{\partial c_n},\eta_{\partial c_n})\in\partial\Mol_n$ (\use{def:mola-molecules}).
+Moreover, $\abs{\partial c_n}\simeq S^{n-1}$ by \use{item:cpd-groupoid-completion-skeletal-pushout-formula}.
+\end{proof}
+
+\begin{definition}[The walking scalar $n$-cell]
+\label[{Defines the walking scalar $n$-cell $\mathsf b_n=\At(\abs{\partial c_n},\eta_{\partial c_n})\in\Mol_n$ for every $n\geq2$.}]{def:mola-walking-scalar}
+For every $n\geq2$, the \emph{walking scalar $n$-cell} is the $n$-atom (\use{def:mola-atoms}, \use{lem:mola-sphere-profile})
+\[
+  \mathsf b_n=\At\bigl(\abs{\partial c_n},\eta_{\partial c_n}\bigr)\in\Mol_n.
+\]
+\end{definition}
+
+\begin{example}[The walking scalar]
+\label[{Computes the generator spaces of the walking scalar $n$-cell $\mathsf b_n$ ($\Gen_0\simeq S^{n-1}$, $\Gen_n\simeq\ast$, all intermediate layers empty), proves $\operatorname{End}_{\Mol_n}(\mathsf b_n)\simeq\ast$ and hence $\Aut_{\Mol_n}(\mathsf b_n)\simeq\ast$, and shows that the nonemptiness hypothesis $\operatorname{In}(e)\neq\varnothing$ or $\operatorname{Out}(e)\neq\varnothing$ cannot be omitted from injectivity of $\delta_P$.}]{ex:mola-walking-scalar}
+Let $n\geq2$, and let $\mathsf b_n=\At(\abs{\partial c_n},\eta_{\partial c_n})\in\Mol_n$ be the walking scalar $n$-cell (\use{def:mola-walking-scalar}).
+Since $\abs{\partial c_n}\in\Spa=\Cpd_0\hookrightarrow\Cpd_{n-1}$, \use{def:mola-atoms}, \use{def:pasting-free-context}, and \use{lem:mola-sphere-profile} give
+\[
+  \Gen_0(\mathsf b_n)\simeq S^{n-1},
+  \qquad
+  \Gen_k(\mathsf b_n)=\varnothing\quad(0<k<n),
+  \qquad
+  \Gen_n(\mathsf b_n)\simeq\ast,
+\]
+attaining the bound $\dim\Gen_0(P)\leq n-1$ in \mention{item:mola-topology-incidence-generator}.
+For $n=2$ this gives a non-discrete generator space in the least possible dimension.
+
+By full faithfulness of $\At$ (\use{thm:mola-atom-adjunction}), \cite[text={Corollary~4.6.8.18}, tag={02R3}]{Lur18}, and the adjunction equivalence $\eta_{\partial c_n}^*$ for $\abs{-}\dashv\iota$ (\use{item:cells-basic-truncations}, \use{lem:cells-lower-objects}),
+\[
+  \operatorname{End}_{\Mol_n}(\mathsf b_n)
+  \simeq\fib_{\eta_{\partial c_n}}\Bigl(\eta_{\partial c_n}^*\colon\Map(\abs{\partial c_n},\abs{\partial c_n})\xrightarrow{\ \simeq\ }\Map(\partial c_n,\abs{\partial c_n})\Bigr)
+  \simeq\ast,
+\]
+so $\Aut_{\Mol_n}(\mathsf b_n)\simeq\ast$ (\mention{prop:mola-atom-automorphisms}).
+
+The unique $n$-generator $e\in\Gen_n(\mathsf b_n)$ has $\operatorname{In}(e)=\operatorname{Out}(e)=\varnothing$, so $\{e\}$ is floating with $\delta_{\mathsf b_n}=0$ (\use{def:mola-incidence-data}, \use{def:mola-integral-incidence}).
+Thus the hypothesis that $\operatorname{In}(e)\neq\varnothing$ for all $e\in\Gen_n(P)$, or $\operatorname{Out}(e)\neq\varnothing$ for all $e\in\Gen_n(P)$, cannot be omitted from the injectivity assertion of \mention{prop:mola-incidence-unimodular}.
+The faces $a\sigma_{n-1}^\pm$ of the mark $a\colon c_n\actto\mathsf b_n$ lie in the same component of $\Map(c_{n-1},\mathsf b_n)$, since $S^{n-1}$ is connected.
+The cells $a$ and $1_{a\sigma_{n-1}^-}$ have degrees $\deg_n(a)=1$ and $\deg_n(1_{a\sigma_{n-1}^-})=0$ (\use{item:cpd-degree-properties-additive}), and distinct full boundaries, in accordance with \mention{item:mola-incidence-boundary-multiplicities}.
+Indeed, the inclusion of the base of the atom identifies $(\mathsf b_n)_{\leq n-1}$ with $\abs{\partial c_n}\simeq S^{n-1}$ (\use{def:mola-atoms}, \use{cor:pasting-context-truncation}, \use{lem:mola-sphere-profile}), and both boundaries lift to this base, uniquely up to contractible choice (\use{item:cells-lower-objects-mapping-spaces-truncation-counit}).
+Under $\Map(\partial c_n,S^{n-1})\simeq\Map(S^{n-1},S^{n-1})$, the attaching boundary of $a$ is the identity, whereas the boundary of the identity cell factors through $\abs{c_{n-1}}\simeq\ast$.
+\end{example}
+
+\begin{example}[One top generator does not make an atom]
+\label[{Proves that the $0$-composite $P=\walkingid^*(c_1)\circ_0c_2\in\Mol_2$ (whiskering the $2$-globe by a $1$-cell) has $\Gen_2(P)\simeq\ast$ and three $1$-generators, whereas $\At(\partial P)$ has four $1$-generators, so $P$ is not an atom.}]{ex:mola-whiskering-not-atom}
+Let $P=\walkingid^*(c_1)\circ_0c_2\in\Mol_2$ be the $0$-composite along $c_0\simeq\partial_0^+c_2\simeq\partial_0^-(\walkingid^*c_1)$ (\use{lem:mola-dimension-zero}, \use{def:mola-composition}), representing whiskering a $2$-cell by a $1$-cell.
+Here $\Gen(P)\simeq\Gen(c_2)\amalg_{\Gen(c_0)}\Gen(\walkingid^*c_1)$ (\use{item:mola-descent-composition}), with $\Gen_2(c_2)\simeq\ast$, $\#\Gen_1(c_2)=2$, $\Gen_2(\walkingid^*c_1)=\varnothing$, $\#\Gen_1(\walkingid^*c_1)=1$, and $\Gen_1(c_0)=\Gen_2(c_0)=\varnothing$ (\use{def:mola-atoms}, \use{prop:mola-identity-molecules}, \use{item:mola-descent-profiles}).
+By colimit preservation of $\Gen_k$ (\use{lem:cpd-colimits}), $\Gen_2(P)\simeq\ast$ and $\#\Gen_1(P)=2+1=3$.
+By \use{lem:mola-faces-constructors}\mention[short]{item:mola-faces-constructors-identity-extensions}, \mention[short]{item:mola-faces-constructors-composite-above-gluing-dimension} and \use{cor:mola-one-molecules}, both immediate faces are $\partial_1^\epsilon(P)\simeq c_1\circ_0c_1\simeq[2]\in\Mol_1$ ($\epsilon\in\{-,+\}$), each with $\#\Gen_1([2])=2$.
+Hence $\Gen_1(\At(\partial P))\simeq\Gen_1(\partial_1^-P)\amalg\Gen_1(\partial_1^+P)$ (\use{item:mola-descent-profiles}, \use{lem:cpd-colimits}) has cardinality $2+2=4\neq3=\#\Gen_1(P)$.
+Thus $\At(\partial P)\to P$ is not an equivalence, so $P$ is not an atom (\use{cor:mola-atoms-primitive}) despite having a single $2$-generator.
+\end{example}
+
+\end{document}

@@ -1,0 +1,7 @@
+{
+  "content_type": "application/x-bibtex",
+  "doi": "10.1073/pnas.50.5.869",
+  "requested_url": "https://doi.org/10.1073/pnas.50.5.869",
+  "resolved_url": "https://api.crossref.org/v1/works/10.1073%2Fpnas.50.5.869/transform",
+  "sha256": "75974889af11c0cca0ad15af94859a704188f1e7bbcce6eb4f9dedefe8f77ff4"
+}

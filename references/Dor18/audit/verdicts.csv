@@ -1,0 +1,983 @@
+number,place,kind,title,verdict,because,counterexample,note,refereed
+"Introduction, 1.4",Picture 1 of Section I.1.4,figure,,likely true,,,,no
+"Introduction, 1.4",Picture 2 of Section I.1.4,figure,,likely true,,,,no
+"Introduction, 1.4",Picture 3 of Section I.1.4,figure,,likely true,,,,no
+"Introduction, 1.4",Picture 4 of Section I.1.4,figure,,likely true,,,,no
+"Introduction, 1.4",Picture 5 of Section I.1.4,figure,,likely true,,,,no
+"Introduction, 1.4",Remark in Section I.1.4,remark,Manifold diagrams as local models of higher categories,likely true,,,,no
+"Introduction, 1.5",Picture 1 of Section I.1.5,figure,,likely true,,,,no
+"Introduction, 1.5",Picture 2 of Section I.1.5,figure,,caveat,,,The crossing in the third diagram has the wrong sign: its framed circle is the inverse of that of the first two.,no
+"Introduction, 1.7",Definition in Section I.1.7,definition,Presented associative n-categories,likely true,,,An informal form of the definition in the chapter on presented categories.,no
+"Introduction, 2",Picture 1 of Section I.2,figure,,likely true,,,,no
+"Introduction, 2",Picture 2 of Section I.2,figure,,likely true,,,,no
+"Introduction, 2.3",Conjecture in Section I.2.3,conjecture,Simpson's conjecture,open question,,,"A conjecture of Simpson, quoted. It is not a claim of the thesis.",yes
+"Introduction, 2.4",Picture 1 of Section I.2.4,figure,,likely true,,,,no
+"Introduction, 2.4",Picture 2 of Section I.2.4,figure,,likely true,,,,no
+"Introduction, 2.4",Picture 3 of Section I.2.4,figure,,likely true,,,,no
+"Introduction, 2.4",Picture 4 of Section I.2.4,figure,,likely true,,,,no
+"Introduction, 2.4",Picture 5 of Section I.2.4,figure,,likely true,,,,no
+"Introduction, 2.4",Picture 6 of Section I.2.4,figure,,likely true,,,,no
+"Introduction, 2.4",Picture 7 of Section I.2.4,figure,,likely true,,,,no
+"Introduction, 2.4",Picture 8 of Section I.2.4,figure,,likely true,,,,no
+"Introduction, 2.4",Picture 9 of Section I.2.4,figure,,likely true,,,,no
+"Introduction, 2.4",Picture 10 of Section I.2.4,figure,,likely true,,,,no
+"Introduction, 2.4",Picture 11 of Section I.2.4,figure,,likely true,,,,no
+"Introduction, 2.4",Picture 12 of Section I.2.4,figure,,likely true,,,,no
+"Introduction, 2.4",Picture 13 of Section I.2.4,figure,,likely true,,,,no
+"Introduction, 2.4",Picture 14 of Section I.2.4,figure,,likely true,,,,no
+"Introduction, 2.4",Picture 15 of Section I.2.4,figure,,likely true,,,,no
+"Introduction, 2.4",Picture 16 of Section I.2.4,figure,,likely true,,,,no
+"Introduction, 3.1",Section I.3.1,text,"Factorisation system, fourth item of the list",disproved,Theorem in Section S.3.3,cex:dor-epi-not-collapse,"Says that the category has an (epi, mono) factorisation system in which epimorphisms are the collapses. There is an epimorphism that is no collapse. What holds: unique factorisation into a collapse that is the identity on the base and an embedding.",yes
+"Introduction, 3.3",Conjecture in Section I.3.3,conjecture,Presented categories as associative categories,inconsistent,Definition in Section 11.1.3,cex:dor-interchange-forced,"The conjecture speaks of associative $n$-categories (Section 11.1.3) and allows ""some arbitrary (contractible) choices"" on homotopies. If all other composites are composed as cubes, no choice satisfies the printed coherence law, already for two generators in dimension $2$, since the law forces strict interchange.",yes
+"Introduction, 3.3",Conjecture in Section I.3.3,conjecture,CW-complexes and presented groupoids,open question,,,The equivalence of groupoids for which the correspondence is to be one-to-one is not defined. The conjecture is neither proved nor refuted.,yes
+"Introduction, 3.3",Conjecture in Section I.3.3,conjecture,Comparison with weak n-categories,inconsistent,Definition in Section 11.1.3,cex:dor-interchange-forced,"The conjecture speaks of associative $n$-categories. As printed (Section 11.1.3) their laws force strict interchange, against the description in the text. The thesis offers ""preliminary evidence"" only.",yes
+"Introduction, 4.1",Section I.4.1,text,Associative n-categories in dimensions 0 to 3,disproved,Definition in Section 11.1.3,cex:dor-interchange-forced,"The list calls associative $3$-categories unbiased Gray categories. With generic composites as printed, the coherence law forces strict interchange for $n=3$. The thesis says of its definition: ""we do not attempt to provide rigorous evidence for its correctness"". Nothing was found against the other cases.",yes
+"Introduction, 4.1",Section I.4.1,text,Presented associative n-categories in dimensions -1 to 3,likely true,,,,no
+"Summary, 1.1",Notation in Section S.1.1,notation,Ordinal numbers,likely true,,,,no
+"Summary, 1.1",Definition in Section S.1.1,definition,Region types,likely true,,,The dimension m of M is used without being introduced.,no
+"Summary, 1.1",Picture 1 of Section S.1.1,figure,,likely true,,,,no
+"Summary, 1.1",Definition in Section S.1.1,definition,Flag-foliation-compatible stratifications,likely true,,,,no
+"Summary, 1.1",Picture 2 of Section S.1.1,figure,,likely true,,,,no
+"Summary, 1.1",Definition in Section S.1.1,definition,Untyped n-manifold diagrams,likely true,,,,no
+"Summary, 1.1",Picture 3 of Section S.1.1,figure,,likely true,,,,no
+"Summary, 1.1",Definition in Section S.1.1,definition,Flag-foliation-preserving maps and equivalences,likely true,,,"A monotone reversal in one coordinate is allowed by the wording ""monotone""; orientation is not discussed.",no
+"Summary, 1.1",Picture 4 of Section S.1.1,figure,,likely true,,,,no
+"Summary, 1.1",Picture 5 of Section S.1.1,figure,,likely true,,,,no
+"Summary, 1.2",Definition in Section S.1.2,definition,C-labelled cubes,likely true,,,,no
+"Summary, 1.2",Picture 1 of Section S.1.2,figure,,likely true,,,,no
+"Summary, 1.2",Picture 2 of Section S.1.2,figure,,likely true,,,,no
+"Summary, 1.2",Remark in Section S.1.2,remark,Singularity terminology,likely true,,,,no
+"Summary, 1.2",Definition in Section S.1.2,definition,Families of labelled cubes,likely true,,,The text states that the transition conditions between strata of the base are omitted.,no
+"Summary, 1.2",Picture 3 of Section S.1.2,figure,,likely true,,,,no
+"Summary, 1.2",Picture 4 of Section S.1.2,figure,,likely true,,,,no
+"Summary, 1.2",Definition in Section S.1.2,definition,Category of (topological) C-labelled n-cubes and open cube maps,likely true,,,,no
+"Summary, 1.2",Definition in Section S.1.2,definition,Refinements and equivalence,caveat,,cex:dor-coarsening-not-transitive,The relation is not transitive as printed: two cubes can have a common refinement and no common coarsening. The equivalence relation that it generates should be taken. The combinatorial relation of Section S.3.4 is not affected; there transitivity follows from the normal form theorem.,yes
+"Summary, 1.2",Definition in Section S.1.2,definition,Projection-stable cubes,likely true,,,The definition rests on the simplified notion of bundle; its transition conditions are not stated.,no
+"Summary, 1.2",Picture 5 of Section S.1.2,figure,,likely true,,,,no
+"Summary, 1.2",Remark in Section S.1.2,remark,Finiteness,caveat,,,Homotopy is defined for maps with the same source only. Embeddings of cubes that differ by an isomorphism of their sources have to be identified as well. Otherwise an interval with one cut already has infinitely many classes of embedded copies of itself.,yes
+"Summary, 1.2",Remark in Section S.1.2,remark,Typability,likely true,,,,no
+"Summary, 1.2",Picture 6 of Section S.1.2,figure,,likely true,,,,no
+"Summary, 1.2",Remark in Section S.1.2,remark,n-fold categories,caveat,,,"The definition of manifold diagrams asks for decreasing sequences, the remark for increasing ones. The number $n+1$ is right.",yes
+"Summary, 1.2",Picture 7 of Section S.1.2,figure,,likely true,,,,no
+"Summary, 1.3",Remark in Section S.1.3,remark,Geometric realisation,likely true,,,,no
+"Summary, 1.3",Picture 1 of Section S.1.3,figure,,likely true,,,,no
+"Summary, 1.3",Picture 2 of Section S.1.3,figure,,likely true,,,,no
+"Summary, 2.2",Example in Section S.2.2,example,Profunctorial relations,likely true,,,,no
+"Summary, 2.2",Picture 1 of Section S.2.2,figure,,likely true,,,,no
+"Summary, 2.2",Picture 2 of Section S.2.2,figure,,likely true,,,,no
+"Summary, 2.2",Remark in Section S.2.2,remark,Inverse of Grothendieck construction,likely true,,,,no
+"Summary, 2.2",Picture 3 of Section S.2.2,figure,,likely true,,,,no
+"Summary, 2.2",Picture 4 of Section S.2.2,figure,,likely true,,,,no
+"Summary, 2.3",First definition in Section S.2.3,definition,,caveat,,,"In the condition for singular heights $a$ and $c$, the height $a$ has to range over the source and $c$ over the target, and likewise for the regular segments. The definition in Section 2.1.3 has this.",yes
+"Summary, 2.3",Remark in Section S.2.3,remark,The simplex category,caveat,,,"Says that $\mathrm{SI}$ is isomorphic to the simplex category. This holds with the empty ordinal included, as the remark in Section 2.1.1 states.",yes
+"Summary, 2.3",Picture 1 of Section S.2.3,figure,,likely true,,,,no
+"Summary, 2.3",Notation in Section S.2.3,notation,SI-bundles,likely true,,,,no
+"Summary, 2.4",Definition in Section S.2.4,definition,Singular n-cube families,likely true,,,,no
+"Summary, 2.4",Notation in Section S.2.4,notation,Bundle notation,likely true,,,,no
+"Summary, 2.4",Remark in Section S.2.4,remark,Defining C-labelled singular n-cube families in terms of bundles,likely true,,,The range printed for the bundles is shifted by one against the previous notation.,no
+"Summary, 2.4",Notation in Section S.2.4,notation,Shorthand for n-cube families,likely true,,,,no
+"Summary, 2.4",Convention in Section S.2.4,convention,(-1)-cubes,likely true,,,,no
+"Summary, 2.4",Picture 1 of Section S.2.4,figure,,likely true,,,,no
+"Summary, 2.4",Picture 2 of Section S.2.4,figure,,likely true,,,,no
+"Summary, 2.4",Picture 3 of Section S.2.4,figure,,likely true,,,,no
+"Summary, 2.4",Remark in Section S.2.4,remark,Non-typability,likely true,,,,no
+"Summary, 2.5",Section S.2.5,text,"Directed triangulation, inductive step",caveat,,,"An $l$-simplex has the vertices $f(0),\dots,f(l)$; the last one is omitted in the convex closure. The simplex belongs to level $k+1$.",yes
+"Summary, 2.5",Section S.2.5,text,Linear extension of prestrata,caveat,,,"At each step the lines have to be intersected with the union of the current strata, not with the original triangulated space, and $q$ has $n-k-1$ coordinates. If that space is a single point of the square, the printed rule gives a segment or a cross and does not fill the square.",yes
+"Summary, 2.5",Example in Section S.2.5,example,Directed triangulations and prestrata,likely true,,,,no
+"Summary, 2.5",Picture 1 of Section S.2.5,figure,,likely true,,,,no
+"Summary, 2.5",Picture 2 of Section S.2.5,figure,,likely true,,,,no
+"Summary, 2.5",Example in Section S.2.5,example,Linearly extending prestrata,likely true,,,,no
+"Summary, 2.5",Picture 3 of Section S.2.5,figure,,likely true,,,,no
+"Summary, 2.5",Picture 4 of Section S.2.5,figure,,likely true,,,,no
+"Summary, 2.5",Picture 5 of Section S.2.5,figure,,likely true,,,,no
+"Summary, 2.5",Remark in Section S.2.5,remark,Different choices of norm A for given A are isomorphic,likely true,,,,no
+"Summary, 2.5",Picture 6 of Section S.2.5,figure,,likely true,,,,no
+"Summary, 2.5",Remark in Section S.2.5,remark,Combinatorial manifold diagrams,likely true,,,,no
+"Summary, 2.5",Remark in Section S.2.5,remark,Correspondence of topological cubes up to equivalence and combinatorial cubes up to normalisation,caveat,,cex:dor-epi-not-collapse; cex:dor-no-terminal-object,"Read ""epimorphism"" as collapse that is the identity on the base, the notion of the definition in Section 5.3.1. Then cubes related by cospans have the same normal form, and it is terminal in the component. For epimorphisms in the categorical sense both fail.",yes
+"Summary, 2.5",Remark in Section S.2.5,remark,Is geometric realisation a functor?,not settled,,,"The thesis says that realisation ""should give rise to a functor"" and that the construction ""lies beyond the goal of this thesis"". With exactly the displayed codomain there is no such functor. The collapse $I_1\to I_0$ has a section, so its image would be a homeomorphism whose inverse sends one stratum onto three. The thesis allows ""slight modifications of the codomain"", and that version is not settled.",yes
+"Summary, 2.6",Notation in Section S.2.6,notation,k-level labellings,caveat,,,"The truncated family has height $n-k$; ""$k$-cube family"" is printed.",yes
+"Summary, 2.6",Picture 1 of Section S.2.6,figure,,likely true,,,,no
+"Summary, 2.6",Definition in Section S.2.6,definition,Relabelling families,likely true,,,,no
+"Summary, 2.7",Definition in Section S.2.7,definition,Pullback of families,caveat,,cex:dor-reversed-fibre,"The upper maps in the pullback squares have to be monotone on fibres, as in the definition of bundle maps in Section 2.2.1. Otherwise a reversed fibre is admitted and the pullback is not determined. The recursion starts with $\mathcal G^0(AH)=Y$ and $\mathcal G^0(H)=H$, and its squares have the levels $k+1$ and $k$.",yes
+"Summary, 2.7",Picture 1 of Section S.2.7,figure,,likely true,,,,no
+"Summary, 2.7",Picture 2 of Section S.2.7,figure,,likely true,,,,no
+"Summary, 2.8",Definition in Section S.2.8,definition,Identity bundles,likely true,,,,no
+"Summary, 2.8",Definition in Section S.2.8,definition,Projections,likely true,,,,no
+"Summary, 2.8",Picture 1 of Section S.2.8,figure,,likely true,,,,no
+"Summary, 3.1",First definition in Section S.3.1,definition,The classifying category of cube bundles,likely true,,,,no
+"Summary, 3.1",Second definition in Section S.3.1,definition,The classifying category of cube bundles,likely true,,,,no
+"Summary, 3.2",Definition in Section S.3.2,definition,Category of cube bundles and multi-level base changes,likely true,,,,no
+"Summary, 3.2",Construction in Section S.3.2,construction,Decomposition into k-level base changes,caveat,,cex:dor-decomposition-order,"The decomposition is printed as $M=M_n\cdots M_1M_0$ and does not exist in this order. It exists and is unique as $M=M_0M_1\cdots M_n$, the order used in the chapter on collapse of cubes.",yes
+"Summary, 3.3",Definition in Section S.3.3,definition,"Open, collapse and embedding functors",likely true,,,,no
+"Summary, 3.3",Definition in Section S.3.3,definition,Category of cube bundles and open multi-level base changes,likely true,,,A collapse here need only be injective on the base; in chapter 5 it is the identity there.,no
+"Summary, 3.3",Theorem in Section S.3.3,theorem,Factorisation system,disproved,,cex:dor-epi-not-collapse,"Says that ""epis are exactly collapses"". There is an epimorphism that is no collapse. Factorisation into a collapse that is the identity on the base and an embedding holds. The thesis says: ""We will not need the following observation, but mention it for completeness"".",yes
+"Summary, 3.3",Notation in Section S.3.3,notation,Symbols for later computations,likely true,,,,no
+"Summary, 3.3",Picture 1 of Section S.3.3,figure,,likely true,,,,no
+"Summary, 3.3",Picture 2 of Section S.3.3,figure,,likely true,,,,no
+"Summary, 3.4",Theorem in Section S.3.4,theorem,Normal forms,likely true,,,"B is read as a cube, that is, over one point; the later chapter proves this for collapses that are the identity on the base.",yes
+"Summary, 3.4",Remark in Section S.3.4,remark,Terminal objects for epimorphisms,caveat,,cex:dor-no-terminal-object,"Read ""epimorphisms (that is, by collapses)"" as collapses that are the identity on the base, the notion of the definition in Section 5.3.1 and of the proof that is cited. Then the normal form is terminal. For epimorphisms in the categorical sense, or for collapses with any injective map of bases, a component need not have a terminal object.",yes
+"Summary, 3.4",Definition in Section S.3.4,definition,Geometric equivalence,likely true,,,,no
+"Summary, 3.4",Picture 1 of Section S.3.4,figure,,likely true,,,,no
+"Summary, 3.5",Theorem in Section S.3.5,theorem,Commutation of collapse and embedding,disproved,,cex:dor-restriction-not-pullback,"The restricted collapse and the collapsed embedding exist, and the square commutes. It is also said to be a pullback; this fails for a regular segment of an interval that is collapsed to a point.",yes
+"Summary, 3.5",Remark in Section S.3.5,remark,"(epi,mono)-factorisation system",disproved,Theorem in Section S.3.3,cex:dor-epi-not-collapse,"Derives the (epi, mono) factorisation system of Section S.3.3. Existence and uniqueness hold for collapses that are the identity on the base, followed by embeddings; there is an epimorphism that is no collapse.",yes
+"Summary, 3.5",Picture 1 of Section S.3.5,figure,,likely true,,,,no
+"Summary, 3.6",First theorem in Section S.3.6,theorem,,likely true,,,In item (i) the subcube is written with the symbol of the cube.,no
+"Summary, 4",Notation in Section S.4,notation,Test functors,likely true,,,,no
+"Summary, 4.1",Definition in Section S.4.1,definition,Globular cubes,likely true,,,,no
+"Summary, 4.1",Definition in Section S.4.1,definition,Source and target of globes,likely true,,,,no
+"Summary, 4.2",Definition in Section S.4.2,definition,Double cones,caveat,,cex:dor-vertex-label-repeated,The double cone does not exist if the label $g$ already occurs in the source or the target. In all later uses it does not occur there.,yes
+"Summary, 4.3",Construction in Section S.4.3,construction,Terminal n-globes,caveat,,,"The relation between the maps of the globe category is printed with the two indices exchanged; the uses follow the usual relation. In the recursion for the terminal globe, the labels of a cube of dimension $n-1$ are changed, so $\mathrm{SI}^{n-1}$ is meant where $\mathrm{SI}^n$ is applied to $s$ and $t$; the resulting globe is a cube of dimension $n$, not $n+1$.",yes
+"Summary, 4.3",Picture 1 of Section S.4.3,figure,,likely true,,,,no
+"Summary, 4.3",Picture 2 of Section S.4.3,figure,,likely true,,,,no
+"Summary, 5.1",First notation in Section S.5.1,notation,,likely true,,,,no
+"Summary, 5.1",Notation in Section S.5.1,notation,Namescopes,caveat,,cex:dor-empty-name-set,"The assignment of full relations is no functor if the set of names is empty in a degree between two degrees with names. The poset of names, which is what is used later, is defined in every case. Independently of this, the full relation for the identity of a degree is not the identity relation as soon as the degree has two names.",yes
+"Summary, 5.2",Definition in Section S.5.2,definition,Presented associative infinity-categories and their morphisms,likely true,,,,no
+"Summary, 5.2",Notation in Section S.5.2,notation,Minimal labelling category,likely true,,,,no
+"Summary, 5.2",Remark in Section S.5.2,remark,Comp(C) is a globular set,likely true,,,,no
+"Summary, 5.2",Second definition in Section S.5.2,definition,,likely true,,,,no
+"Summary, 5.2",Remark in Section S.5.2,remark,Functors,likely true,,,,no
+"Summary, 5.3",Definition in Section S.5.3,definition,Presented associative n-categories from globular sets,likely true,,,,no
+"Summary, 5.3",Picture 1 of Section S.5.3,figure,,likely true,,,,no
+"Summary, 5.3",Picture 2 of Section S.5.3,figure,,likely true,,,,no
+"Summary, 6.1",Section S.6.1,text,The theory of invertibility (definition in the text),likely true,,,"Equal source and target are not excluded here, but are in the main text.",no
+"Summary, 6.1",Remark in Section S.6.1,remark,r-connected coherent invertibility,caveat,,,$k$-morphisms are said to look like $(k+1)$-framed $k$-tangles; both numbers are one too large.,yes
+"Summary, 6.1",Remark in Section S.6.1,remark,Binary theory of invertibility,likely true,,,,no
+"Summary, 6.2",Construction in Section S.6.2,construction,Freely adjoining a coherently invertible generator,caveat,,cex:dor-circle-not-injective,"The maps from the theory of invertibility are called injective. They are not if $x=y$, as for the circle. The values that are prescribed remain well defined. The displayed conditions also do not exclude further generators, for example an isolated object. The construction in Section 9.1.3 says which generators are added.",yes
+"Summary, 6.3",Definition in Section S.6.3,definition,Presented associative infinity-groupoids,likely true,,,"The title announces n, the text treats infinity.",no
+"Summary, 7",Picture 1 of Section S.7,figure,,likely true,,,,no
+"Summary, 7.1",Definition in Section S.7.1,definition,Homotopies,likely true,,,,no
+"Summary, 7.1",Definition in Section S.7.1,definition,Generic composites,inconsistent,,cex:dor-two-heights; cex:dor-event-with-spectator,"Generic composites are described as ""perturbation-stable"". As printed, condition 2 excludes the composite of two generating arrows. If only subcubes at the height $a$ are compared, it admits an event beside a passing strand, which is not stable.",yes
+"Summary, 7.2",Definition in Section S.7.2,definition,Ordered sum,likely true,,,,no
+"Summary, 7.2",Construction in Section S.7.2,construction,Composite cubes and globes,caveat,,,A factor $2$ is missing in the inclusion of the upper cube: the coordinate $b$ goes to $b+2l$ if the lower interval has $l$ singular heights.,yes
+"Summary, 7.2",Picture 1 of Section S.7.2,figure,,likely true,,,,no
+"Summary, 7.2",Picture 2 of Section S.7.2,figure,,likely true,,,,no
+"Summary, 7.2",Picture 3 of Section S.7.2,figure,,likely true,,,,no
+"Summary, 7.3",Construction in Section S.7.3,construction,Generic composites functor,inconsistent,Definition in Section S.7.1,cex:dor-interchange-forced,"The set is well defined, but the second clause (elementary homotopies) admits composites that are not perturbation-stable, against the description. This is what forces strict interchange in Section S.8.2.",yes
+"Summary, 7.3",Claim in Section S.7.3,claim,Equivalence of characterisations,disproved,Definition in Section S.7.1,cex:dor-two-heights; cex:dor-event-with-spectator,"The composite of two generating arrows satisfies the second characterisation, but not the first as printed. If only subcubes at the given height are compared, an event beside a passing strand satisfies the first, but not the second.",yes
+"Summary, 8.1",Definition in Section S.8.1,definition,Algebras of GComp,likely true,,,,yes
+"Summary, 8.1",Construction in Section S.8.1,construction,Resolutions of algebras,caveat,,,"An inverse and an index are misprinted; Section 11.1.1 has them right. The set of adjoined witnesses should exclude the elements of $S_k$, whose witnesses are already prescribed as identities.",yes
+"Summary, 8.2",Definition in Section S.8.2,definition,Associative infinity-categories,inconsistent,Construction in Section S.7.3,cex:dor-interchange-forced,"The laws use generic composites, which as printed (Section S.7.3) include some that are not perturbation-stable. The coherence law then forces strict interchange for all $n\geq2$, against the list for $n=3$ that follows. The case of dimension $n+1$ is also omitted.",yes
+"Summary, 8.2",Section S.8.2,text,Associative n-categories in dimensions 0 to 3,disproved,Definition in Section S.8.2,cex:dor-interchange-forced,"The list calls associative $3$-categories unbiased Gray categories. With generic composites as printed (Section S.7.3), the coherence law forces strict interchange for $n=3$. The thesis attempts no ""rigorous evidence"" for the correctness of its definition. Nothing was found against the other cases.",yes
+"Summary, 9.2",Conjecture in Section S.9.2,conjecture,Correspondence of algebra and geometry,open question,,cex:dor-epi-not-collapse,"Stated as a conjecture, for cubes that are ""appropriately finite"". Neither proved nor refuted. The word ""epimorphisms"" has to be read as collapses on the combinatorial side and as refinements on the topological side. For epimorphisms in the categorical sense the statement fails: the inclusion of the interval with the single label $x$ in the interval with labels $x,y,z$ is a combinatorial epimorphism, while epimorphisms of topological intervals are surjective and keep the set of labels that occur.",yes
+"Summary, 9.2",Conjecture in Section S.9.2,conjecture,Translating piecewise linearity into smoothness (with framing),open question,,,"Stated as a conjecture, neither proved nor refuted. It concerns the version of the theory of invertibility from Section S.9.1, with regions that are balls. For the default version of the main text the second part fails.",yes
+"Summary, 9.3",Notation in Section S.9.3,notation,Strata names,likely true,,,,no
+"Summary, 9.3",Picture 1 of Section S.9.3,figure,,likely true,,,,no
+"Summary, 9.3",Picture 2 of Section S.9.3,figure,,likely true,,,,no
+"Summary, 9.3",Picture 3 of Section S.9.3,figure,,likely true,,,,no
+"Summary, 9.3",Picture 4 of Section S.9.3,figure,,likely true,,,,no
+"Summary, 9.3",Picture 5 of Section S.9.3,figure,,likely true,,,,no
+"Summary, 9.3",Picture 6 of Section S.9.3,figure,,likely true,,,,no
+"Summary, 9.3",Picture 7 of Section S.9.3,figure,,likely true,,,,no
+"Summary, 9.3",Picture 8 of Section S.9.3,figure,,likely true,,,,no
+"Summary, 9.3",Picture 9 of Section S.9.3,figure,,likely true,,,,no
+"Summary, 9.3",Picture 10 of Section S.9.3,figure,,likely true,,,,no
+"Summary, 9.3",Section S.9.3,text,Globular foliation (definition in the text),caveat,,,In the formula for a globular foliation the coordinate $p$ occurs on the left side only.,yes
+"Summary, 9.3",Picture 11 of Section S.9.3,figure,,likely true,,,,no
+"Summary, 9.3",Picture 12 of Section S.9.3,figure,,likely true,,,,no
+"Summary, 9.3",Picture 13 of Section S.9.3,figure,,likely true,,,,no
+"Summary, 9.3",Picture 14 of Section S.9.3,figure,,likely true,,,,no
+"Summary, 9.3",Picture 15 of Section S.9.3,figure,,likely true,,,,no
+"Summary, 9.3",Picture 16 of Section S.9.3,figure,,likely true,,,,no
+"Summary, 9.3",Picture 17 of Section S.9.3,figure,,caveat,,,The diagram is the mirror image of the one that the first foliation gives.,no
+"Summary, 9.3",Remark in Section S.9.3,remark,Different choices of foliation yield equivalent groupoids,likely true,,,,no
+"Summary, 9.3",Picture 18 of Section S.9.3,figure,,likely true,,,,no
+"Notation and prerequisites, 1.1",Notation in Section 1.1.1,notation,"Products, projections and implicit isomorphisms",likely true,,,,no
+"Notation and prerequisites, 1.1",Notation in Section 1.1.1,notation,"Bool, Set, Cat and their cartesian closed structure",likely true,,,The words naming the two lattice operations are exchanged.,no
+"Notation and prerequisites, 1.2",Remark in Section 1.1.2,remark,Foundation independence/computer implementability,likely true,,,,no
+"Notation and prerequisites, 1.2",Notation in Section 1.1.2,notation,"Subcategories, images and restrictions of functors",likely true,,,,no
+"Notation and prerequisites, 1.2",Notation in Section 1.1.2,notation,Constant functors,likely true,,,,no
+"Notation and prerequisites, 1.3",Definition in Section 1.1.3,definition,Relations and profunctors,caveat,,,"In one line the variance of the two arguments is exchanged, and so is the category in which colimits are taken.",yes
+"Notation and prerequisites, 1.4",Definition in Section 1.1.4,definition,Preorders and posets,likely true,,,,no
+"Notation and prerequisites, 1.4",Remark in Section 1.1.4,remark,Data for maps and full subposets determined on objects,likely true,,,,no
+"Notation and prerequisites, 1.4",Construction in Section 1.1.4,construction,"Z, intervals and n",likely true,,,,no
+"Notation and prerequisites, 1.5",Notation in Section 1.1.5,notation,Depicting posets and functors on posets,likely true,,,"The index range 1, 2, 3 for the three points numbered 0, 1, 2 is a slip.",no
+"Notation and prerequisites, 1.5",Picture 1 of Section 1.1.5,figure,,likely true,,,,no
+"Notation and prerequisites, 1.5",Picture 2 of Section 1.1.5,figure,,likely true,,,,no
+"Notation and prerequisites, 1.5",Picture 3 of Section 1.1.5,figure,,likely true,,,,no
+"Notation and prerequisites, 1.5",Picture 4 of Section 1.1.5,figure,,likely true,,,,no
+"Notation and prerequisites, 1.5",Example in Section 1.1.5,example,Finite totally ordered sets,likely true,,,,no
+"Notation and prerequisites, 1.5",Picture 5 of Section 1.1.5,figure,,likely true,,,,no
+"Notation and prerequisites, 1.5",Picture 6 of Section 1.1.5,figure,,likely true,,,,no
+"Notation and prerequisites, 1.6",Definition in Section 1.1.6,definition,Profunctorial relations,likely true,,,,no
+"Notation and prerequisites, 1.6",Notation in Section 1.1.6,notation,Depicting (profunctorial) relations,likely true,,,,no
+"Notation and prerequisites, 1.6",Picture 1 of Section 1.1.6,figure,,likely true,,,,no
+"Notation and prerequisites, 1.6",Construction in Section 1.1.6,construction,Composition of profunctorial relations and the category PRel,likely true,,,,no
+"Notation and prerequisites, 1.6",Example in Section 1.1.6,example,Profunctorial relations,caveat,,,Sources and targets are printed one larger than the posets that are drawn and used in the next example.,yes
+"Notation and prerequisites, 1.6",Picture 2 of Section 1.1.6,figure,,caveat,,,The text prints the source and target ordinals one larger than drawn.,no
+"Notation and prerequisites, 1.6",Picture 3 of Section 1.1.6,figure,,caveat,,,Same shift of the ordinals as in the previous picture.,no
+"Notation and prerequisites, 1.6",Picture 4 of Section 1.1.6,figure,,likely true,,,,no
+"Notation and prerequisites, 1.6",Definition in Section 1.1.6,definition,Profunctorial relations from functors of posets,caveat,,,"The composite has to start with $X^{\mathrm{op}}\times Y$ and pass through $Y^{\mathrm{op}}\times Y$; ""op"" is omitted.",yes
+"Notation and prerequisites, 1.7",Construction in Section 1.1.7,construction,Total poset of a family of profunctorial relations,caveat,,,"The total category is called a poset. This holds if the indexing category is a poset, as the text says a little later. For a category with two parallel arrows and the constant family with one point, the total category has parallel arrows too.",yes
+"Notation and prerequisites, 1.7",Remark in Section 1.1.7,remark,Poset-indexed families,likely true,,,,no
+"Notation and prerequisites, 1.7",Remark in Section 1.1.7,remark,Fibers of bundles,likely true,,,,no
+"Notation and prerequisites, 1.7",Notation in Section 1.1.7,notation,Projecting to values in fiber,likely true,,,,no
+"Notation and prerequisites, 1.7",Example in Section 1.1.7,example,Total posets and functors of bundles,likely true,,,,no
+"Notation and prerequisites, 1.7",Picture 1 of Section 1.1.7,figure,,likely true,,,,no
+"Notation and prerequisites, 1.7",Picture 2 of Section 1.1.7,figure,,likely true,,,,no
+"Notation and prerequisites, 1.7",Picture 3 of Section 1.1.7,figure,,likely true,,,,no
+"Notation and prerequisites, 1.7",Picture 4 of Section 1.1.7,figure,,likely true,,,,no
+"Notation and prerequisites, 1.7",Picture 5 of Section 1.1.7,figure,,likely true,,,,no
+"Notation and prerequisites, 1.7",Remark in Section 1.1.7,remark,Comparison to discrete Grothendieck construction,likely true,,,,no
+"Notation and prerequisites, 1.8",Notation in Section 1.1.8,notation,Restrictions and fiber restrictions,likely true,,,,no
+"Notation and prerequisites, 1.8",Construction in Section 1.1.8,construction,Base-change of bundles,likely true,,,,no
+"Notation and prerequisites, 1.8",Example in Section 1.1.8,example,Base-change of bundles,likely true,,,,no
+"Notation and prerequisites, 1.8",Picture 1 of Section 1.1.8,figure,,likely true,,,,no
+"Notation and prerequisites, 2",Definition in Section 1.2,definition,The category Pos/ C,likely true,,,,no
+"Notation and prerequisites, 2",First remark in Section 1.2,remark,,likely true,,,,no
+"Notation and prerequisites, 2.1",Definition in Section 1.2.1,definition,Poset maps with lifts,likely true,,,,no
+"Notation and prerequisites, 2.1",First example in Section 1.2.1,example,,likely true,,,,no
+"Notation and prerequisites, 2.1",Definition in Section 1.2.1,definition,Downward closed subposets,caveat,,cex:dor-discrete-subposet,The condition concerns arrows $x\to y$ of $X$ and asks only that $x\in Y$. The arrow has to lie in $Y$ too; then every later use is correct.,yes
+"Notation and prerequisites, 2.1",Remark in Section 1.2.1,remark,Images of maps with lifts,caveat,,cex:dor-image-without-lifts,"""If and only if"" has to be ""if"": maps with lifts have downward closed image, but not conversely. The construction in Section 1.2.2 uses only the true direction.",yes
+"Notation and prerequisites, 2.1",Remark in Section 1.2.1,remark,Downward closed subposets are full,caveat,,cex:dor-discrete-subposet,"Fails for the subposet $\{0,1\}$ without the arrow $0\to1$. It holds if the definition of downward closed asks that the arrow lies in the subposet, as the construction in Section 1.2.2 assumes.",yes
+"Notation and prerequisites, 2.1",First claim in Section 1.2.1,claim,,likely true,,,,yes
+"Notation and prerequisites, 2.2",Construction in Section 1.2.2,construction,Pushouts of injective maps with lifts,caveat,,,The sentence on the creation of limits has to be about colimits.,yes
+"Notation and prerequisites, 2.2",First example in Section 1.2.2,example,,likely true,,,,no
+"Notation and prerequisites, 2.2",Picture 1 of Section 1.2.2,figure,,likely true,,,,no
+"Notation and prerequisites, 2.2",Picture 2 of Section 1.2.2,figure,,likely true,,,,no
+"Notation and prerequisites, 2.3",First example in Section 1.2.3,example,,likely true,,,,no
+"Notation and prerequisites, 2.3",Picture 1 of Section 1.2.3,figure,,likely true,,,,no
+"Intervals, 1.1",Definition in Section 2.1.1,definition,Singular intervals,likely true,,,,no
+"Intervals, 1.1",Remark in Section 2.1.1,remark,Singular order and direction order,likely true,,,,no
+"Intervals, 1.1",Examples in Section 2.1.1,examples,Singular intervals,likely true,,,,no
+"Intervals, 1.1",Picture 1 of Section 2.1.1,figure,,likely true,,,,no
+"Intervals, 1.1",Notation in Section 2.1.1,notation,Depicting the direction order of singular intervals,caveat,,,Says that there are exactly two isomorphisms to a singular interval. For height $0$ there is one.,yes
+"Intervals, 1.1",Picture 2 of Section 2.1.1,figure,,likely true,,,,no
+"Intervals, 1.1",Definition in Section 2.1.1,definition,Morphisms of singular intervals,likely true,,,,no
+"Intervals, 1.1",Remark in Section 2.1.1,remark,Singular intervals and finite totally ordered sets,caveat,,,The ordinal attached to the interval of height $n$ is $n$; $n+1$ is printed. The formula and the conclusion are right.,yes
+"Intervals, 1.1",Examples in Section 2.1.1,examples,Maps between singular intervals,likely true,,,In the drawing of the regular maps two captions name the wrong intervals; the next drawing has the right ones.,no
+"Intervals, 1.1",Picture 3 of Section 2.1.1,figure,,likely true,,,,no
+"Intervals, 1.1",Picture 4 of Section 2.1.1,figure,,likely true,,,,no
+"Intervals, 1.1",Picture 5 of Section 2.1.1,figure,,likely true,,,,no
+"Intervals, 1.1",Picture 6 of Section 2.1.1,figure,,caveat,,,Two captions name the wrong intervals; the drawing of the duals has the right ones.,no
+"Intervals, 1.1",Remark in Section 2.1.1,remark,Equivalence is strict equality for elements of SI,likely true,,,,no
+"Intervals, 1.1",Definition in Section 2.1.1,definition,Extensions of singular morphisms,likely true,,,,no
+"Intervals, 1.1",First example in Section 2.1.1,example,,likely true,,,The text names the second map where the picture shows the third.,no
+"Intervals, 1.1",Picture 7 of Section 2.1.1,figure,,likely true,,,The text names the second map; the third and fourth are drawn.,no
+"Intervals, 1.2",Construction in Section 2.1.2,construction,Regular and singular regular/singular duals,likely true,,,,no
+"Intervals, 1.2",Example in Section 2.1.2,example,Regular and singular regular/singular duals,likely true,,,,no
+"Intervals, 1.2",Picture 1 of Section 2.1.2,figure,,likely true,,,,no
+"Intervals, 1.2",Picture 2 of Section 2.1.2,figure,,likely true,,,,no
+"Intervals, 1.2",Claim in Section 2.1.2,claim,Well-definedness of regular/singular duals,likely true,,,,no
+"Intervals, 1.2",Claim in Section 2.1.2,claim,Ambidexterity of regular/singular duals,caveat,,,"In the converse direction of the proof, $c\leq\widehat f(b-1)$ is printed for $c\leq b-1$. Monotonicity then gives $\widehat f(c)\leq\widehat f(b-1)<a$, as needed.",yes
+"Intervals, 1.2",First remark in Section 2.1.2,remark,,likely true,,,,no
+"Intervals, 1.2",Lemma in Section 2.1.2,lemma,Taking regular/singular duals induces an equivalence,likely true,,,,no
+"Intervals, 1.3",Definition in Section 2.1.3,definition,Profunctorial realisation,likely true,,,,no
+"Intervals, 1.3",Example in Section 2.1.3,example,Profunctorial realisation,likely true,,,,no
+"Intervals, 1.3",Picture 1 of Section 2.1.3,figure,,likely true,,,,no
+"Intervals, 1.3",Claim in Section 2.1.3,claim,Dual definition of profunctorial realisation,likely true,,,,no
+"Intervals, 1.3",Example in Section 2.1.3,example,Dual definition of profunctorial realisation,likely true,,,,no
+"Intervals, 1.3",Picture 2 of Section 2.1.3,figure,,likely true,,,,no
+"Intervals, 1.3",Third example in Section 2.1.3,example,,likely true,,,,no
+"Intervals, 1.3",Picture 3 of Section 2.1.3,figure,,likely true,,,,no
+"Intervals, 1.3",Picture 4 of Section 2.1.3,figure,,likely true,,,,no
+"Intervals, 1.3",Lemma in Section 2.1.3,lemma,Profunctorial realisation functor,caveat,,,"In the proof of the first part, $b=b'-1$ is meant where $b'+1$ is printed. In the last case of the second part, $\widehat f_2(a+1)$ has to be $\widehat f_1(a+1)$; with the printed bound the two intervals can be disjoint.",yes
+"Intervals, 1.3",Remark in Section 2.1.3,remark,SiR is an embedding of categories,likely true,,,,no
+"Intervals, 1.4",Definition in Section 2.1.4,definition,Edges of singular interval morphisms,likely true,,,,no
+"Intervals, 1.4",Example in Section 2.1.4,example,Set of edges,likely true,,,,no
+"Intervals, 1.4",Picture 1 of Section 2.1.4,figure,,likely true,,,,no
+"Intervals, 1.4",Construction in Section 2.1.4,construction,Successor edge,caveat,,,In case UR$^+$ the target of the successor is the target of the given edge; its source is printed. In case UL$^+$ the two intervals are exchanged.,yes
+"Intervals, 1.4",Picture 2 of Section 2.1.4,figure,,likely true,,,One label lacks its subscript.,no
+"Intervals, 1.4",First remark in Section 2.1.4,remark,,likely true,,,,no
+"Intervals, 1.4",Second remark in Section 2.1.4,remark,,likely true,,,,no
+"Intervals, 1.4",Construction in Section 2.1.4,construction,Predecessor edge,caveat,,,In case UR$^-$ the target of the edge has to be singular in the target interval; the source interval is printed.,yes
+"Intervals, 1.4",Picture 3 of Section 2.1.4,figure,,likely true,,,,no
+"Intervals, 1.4",Third remark in Section 2.1.4,remark,,likely true,,,,no
+"Intervals, 1.4",Fourth remark in Section 2.1.4,remark,,likely true,,,,no
+"Intervals, 1.4",First notation in Section 2.1.4,notation,,likely true,,,,no
+"Intervals, 1.4",Lemma in Section 2.1.4,lemma,Edge induction,likely true,,,,no
+"Intervals, 1.4",Example in Section 2.1.4,example,Ordering on edges,likely true,,,,no
+"Intervals, 1.4",Picture 4 of Section 2.1.4,figure,,likely true,,,,no
+"Intervals, 1.4",Corollary in Section 2.1.4,corollary,Bimonotonicity of profunctorial realisation,likely true,,,,no
+"Intervals, 1.4",Corollary in Section 2.1.4,corollary,Bisurjectivity of profunctorial realisation,likely true,,,,no
+"Intervals, 1.4",Corollary in Section 2.1.4,corollary,Filler edge bounds,likely true,,,,no
+"Intervals, 2.1",Construction in Section 2.2.1,construction,Total posets of SI-families,likely true,,,,no
+"Intervals, 2.1",Definition in Section 2.2.1,definition,SI-families,likely true,,,,no
+"Intervals, 2.1",Example in Section 2.2.1,example,SI-families,caveat,,,"The text names one of three maps; the picture uses the third, and with it all arrows agree.",yes
+"Intervals, 2.1",Picture 1 of Section 2.2.1,figure,,caveat,,,The text names a map with another target; the picture uses the third map.,no
+"Intervals, 2.1",Remark in Section 2.2.1,remark,Compositions with filler edges,likely true,,,,no
+"Intervals, 2.1",Picture 2 of Section 2.2.1,figure,,likely true,,,,no
+"Intervals, 2.1",Picture 3 of Section 2.2.1,figure,,likely true,,,,no
+"Intervals, 2.1",Notation in Section 2.2.1,notation,Implicit profunctorial realisation,likely true,,,,no
+"Intervals, 2.1",Notation in Section 2.2.1,notation,Extension notation for SI-families,likely true,,,,no
+"Intervals, 2.1",Remark in Section 2.2.1,remark,Connectedness of G(A),likely true,,,,no
+"Intervals, 2.2",Remark in Section 2.2.2,remark,Uniqueness of pullbacks for SI-families,likely true,,,,no
+"Cubes, 1.1",First notation in Section 3.1.1,notation,,likely true,,,,no
+"Cubes, 1.1",Construction in Section 3.1.1,construction,C-labelled singular intervals,likely true,,,,no
+"Cubes, 1.1",Remark in Section 3.1.1,remark,Labelling terminology,likely true,,,,no
+"Cubes, 1.1",Example in Section 3.1.1,example,A morphism in SI// C,likely true,,,,no
+"Cubes, 1.1",Picture 1 of Section 3.1.1,figure,,likely true,,,,no
+"Cubes, 1.1",Picture 2 of Section 3.1.1,figure,,likely true,,,,no
+"Cubes, 1.1",Picture 3 of Section 3.1.1,figure,,likely true,,,,no
+"Cubes, 1.1",Example in Section 3.1.1,example,Composition of morphisms in SI// C,likely true,,,,no
+"Cubes, 1.1",Picture 4 of Section 3.1.1,figure,,likely true,,,,no
+"Cubes, 1.1",Claim in Section 3.1.1,claim,Well-definedness of compostion in SI// C,likely true,,,,no
+"Cubes, 1.1",Construction in Section 3.1.1,construction,Relabelling functor,likely true,,,,no
+"Cubes, 1.1",Remark in Section 3.1.1,remark,Compositionality of relabelling for SI-families,likely true,,,,no
+"Cubes, 1.1",Example in Section 3.1.1,example,Relabelling,likely true,,,,no
+"Cubes, 1.1",Picture 5 of Section 3.1.1,figure,,likely true,,,,no
+"Cubes, 1.1",Definition in Section 3.1.1,definition,Forgetting labels,likely true,,,,no
+"Cubes, 1.1",Example in Section 3.1.1,example,Forgetting labels,likely true,,,,no
+"Cubes, 1.1",Picture 6 of Section 3.1.1,figure,,likely true,,,,no
+"Cubes, 1.1",Remark in Section 3.1.1,remark,Relation to double category PProf,likely true,,,,no
+"Cubes, 1.2",Definition in Section 3.1.2,definition,Labelled singular intervals functor,likely true,,,,no
+"Cubes, 1.2",Definition in Section 3.1.2,definition,SI// C-family,likely true,,,,no
+"Cubes, 1.2",Notation in Section 3.1.2,notation,Label and label-forgetting notation of C-labelled SI-families,likely true,,,,no
+"Cubes, 1.3",Example in Section 3.1.3,example,Unpacking SI// C-families,likely true,,,,no
+"Cubes, 1.3",Picture 1 of Section 3.1.3,figure,,likely true,,,,no
+"Cubes, 1.3",Picture 2 of Section 3.1.3,figure,,likely true,,,,no
+"Cubes, 1.3",Construction in Section 3.1.3,construction,Unpacking and repacking SI// C-families,caveat,,,"In the check of naturality the first arrow is $(x,a')\to(x,a)$. It is printed with target over $y$.",yes
+"Cubes, 1.3",Lemma in Section 3.1.3,lemma,Unpacking and repacking are inverse operations,likely true,,,,no
+"Cubes, 1.3",Lemma in Section 3.1.3,lemma,Unpacking a relabelling functor,likely true,,,,no
+"Cubes, 1.4",Example in Section 3.1.4,example,Base change for SI// C-families,likely true,,,,no
+"Cubes, 1.4",Picture 1 of Section 3.1.4,figure,,likely true,,,,no
+"Cubes, 1.4",Lemma in Section 3.1.4,lemma,Base change of C-labelled SI-families,likely true,,,,no
+"Cubes, 1.4",Picture 2 of Section 3.1.4,figure,,likely true,,,,no
+"Cubes, 1.4",Picture 3 of Section 3.1.4,figure,,likely true,,,,no
+"Cubes, 1.4",Picture 4 of Section 3.1.4,figure,,likely true,,,,no
+"Cubes, 2.1",Definition in Section 3.2.1,definition,Towers of SI-families,caveat,,,"Prints $\mathrm{cod}$ for $\mathrm{dom}$: the domain of $U^k$ is the total poset of $U^{k-1}$, as in all examples and later uses.",yes
+"Cubes, 2.1",Example in Section 3.2.1,example,Towers of SI-families,likely true,,,,no
+"Cubes, 2.1",Picture 1 of Section 3.2.1,figure,,likely true,,,,no
+"Cubes, 2.1",Picture 2 of Section 3.2.1,figure,,likely true,,,,no
+"Cubes, 2.1",Picture 3 of Section 3.2.1,figure,,likely true,,,,no
+"Cubes, 2.1",Picture 4 of Section 3.2.1,figure,,likely true,,,,no
+"Cubes, 2.1",Picture 5 of Section 3.2.1,figure,,likely true,,,,no
+"Cubes, 2.1",Picture 6 of Section 3.2.1,figure,,likely true,,,,no
+"Cubes, 2.2",First definition in Section 3.2.2,definition,,likely true,,,,no
+"Cubes, 2.2",First remark in Section 3.2.2,remark,,likely true,,,,no
+"Cubes, 2.3",Construction in Section 3.2.3,construction,Unpacking and repacking of labelled families,caveat,,,The start and the bundles in the recursion for repacking are printed with shifted indices.,yes
+"Cubes, 2.3",First remark in Section 3.2.3,remark,,likely true,,,,no
+"Cubes, 2.3",First notation in Section 3.2.3,notation,,likely true,,,,no
+"Cubes, 2.3",Remark in Section 3.2.3,remark,Relabelling cubes,likely true,,,,no
+"Cubes, 2.4",Example in Section 3.2.4,example,Labelled families,caveat,,,The base is printed as the poset with three elements; the picture and later uses have one point.,yes
+"Cubes, 2.4",Picture 1 of Section 3.2.4,figure,,likely true,,,,no
+"Cubes, 2.4",Picture 2 of Section 3.2.4,figure,,likely true,,,,no
+"Cubes, 2.4",Picture 3 of Section 3.2.4,figure,,caveat,,,The text prints the three-element ordinal as base; one point is drawn.,no
+"Cubes, 2.4",Picture 4 of Section 3.2.4,figure,,likely true,,,,no
+"Cubes, 2.5",Definition in Section 3.2.5,definition,Identities,likely true,,,,no
+"Cubes, 2.5",Example in Section 3.2.5,example,Identities,likely true,,,,no
+"Cubes, 2.5",Picture 1 of Section 3.2.5,figure,,likely true,,,,no
+"Cubes, 2.6",Construction in Section 3.2.6,construction,"Regions, dimension and projection",likely true,,,,no
+"Cubes, 2.6",Remark in Section 3.2.6,remark,Reverse sequence,likely true,,,,no
+"Cubes, 2.6",Example in Section 3.2.6,example,"Regions, projections and coloring",caveat,,,"A $k$-simplex has the $k+1$ vertices $f(0),\dots,f(k)$. The last one is omitted in the convex closure.",yes
+"Cubes, 2.6",Picture 1 of Section 3.2.6,figure,,likely true,,,,no
+"Cubes, 2.6",Picture 2 of Section 3.2.6,figure,,likely true,,,,no
+"Cubes, 2.6",Remark in Section 3.2.6,remark,Geometric realisation,likely true,,,,no
+"Cubes, 2.7",Construction in Section 3.2.7,construction,Base change for towers of SI-families,likely true,,,One domain is printed with a shifted index.,no
+"Cubes, 2.7",Picture 1 of Section 3.2.7,figure,,likely true,,,The labels at the bottom are shifted.,no
+"Cubes, 2.7",Picture 2 of Section 3.2.7,figure,,likely true,,,,no
+"Cubes, 2.7",Picture 3 of Section 3.2.7,figure,,likely true,,,,no
+"Cubes, 2.7",Definition in Section 3.2.7,definition,k-level base change,caveat,,,"The case $k=0$ is admitted, but there the truncation and the projection in the definition do not exist. For $k=0$ one has to ask for a map $H$ of the base posets with $A=BH$; this is how the case is used in the corollary that follows.",yes
+"Cubes, 2.7",Claim in Section 3.2.7,claim,k-level base change for labelled cube families,caveat,,,"In the inductive step the factorisation is that of level $k+i-1$, so the map with index $i-1$ is meant.",yes
+"Cubes, 2.7",Picture 4 of Section 3.2.7,figure,,likely true,,,,no
+"Cubes, 2.7",Picture 5 of Section 3.2.7,figure,,likely true,,,,no
+"Cubes, 2.7",Corollary in Section 3.2.7,corollary,Base change for labelled cube families,likely true,,,,no
+"Cubes, 2.7",Remark in Section 3.2.7,remark,Repacking base change for labelled cube families,caveat,,cex:dor-reversed-fibre,"The upper maps have to be monotone on fibres, as in the Summary. This is not said here, and without it a reversed fibre is admitted.",yes
+"Cubes, 2.7",Lemma in Section 3.2.7,lemma,Iterated pullbacks characterise k-level base change,caveat,,cex:dor-reversed-fibre,"The second condition admits maps that reverse a fibre, and then the first fails. With maps that are monotone on fibres, as in the definition of bundle maps, both directions hold.",yes
+"Cubes, 2.7",Notation in Section 3.2.7,notation,Base change for negative indices,likely true,,,,no
+"Cubes, 2.7",Picture 6 of Section 3.2.7,figure,,likely true,,,,no
+"Cubes, 2.8",Definition in Section 3.2.8,definition,Multi-level base change,caveat,,cex:dor-reversed-fibre; cex:dor-decomposition-order,"Monotonicity on fibres, which the Summary requires, is missing. Source and target are exchanged between text and diagrams, and the decomposition is printed with its factors in the wrong order. The exponent $k-i$ in the maps that a $k$-level base change induces has to be $i-k$.",yes
+Collapse of intervals,"Remark in Chapter 4, opening",remark,Injection terminology,likely true,,,,no
+"Collapse of intervals, 1.1",Definition in Section 4.1.1,definition,Injections,likely true,,,,no
+"Collapse of intervals, 1.1",Examples in Section 4.1.1,examples,Injections,likely true,,,,no
+"Collapse of intervals, 1.1",Picture 1 of Section 4.1.1,figure,,likely true,,,,no
+"Collapse of intervals, 1.1",Picture 2 of Section 4.1.1,figure,,likely true,,,,no
+"Collapse of intervals, 1.1",Picture 3 of Section 4.1.1,figure,,likely true,,,,no
+"Collapse of intervals, 1.1",Picture 4 of Section 4.1.1,figure,,likely true,,,,no
+"Collapse of intervals, 1.1",Picture 5 of Section 4.1.1,figure,,caveat,,,"Height 1 goes to 1 here, to 3 in the later drawings of the same injection.",no
+"Collapse of intervals, 1.1",Picture 6 of Section 4.1.1,figure,,likely true,,,,no
+"Collapse of intervals, 1.1",Picture 7 of Section 4.1.1,figure,,likely true,,,,no
+"Collapse of intervals, 1.1",Construction in Section 4.1.1,construction,Injections of subsets of singular heights,likely true,,,,no
+"Collapse of intervals, 1.1",Example in Section 4.1.1,example,Injections of subset of singular heights,likely true,,,,no
+"Collapse of intervals, 1.1",Picture 8 of Section 4.1.1,figure,,likely true,,,Labels of the two families are exchanged with respect to the text.,no
+"Collapse of intervals, 1.1",Definition in Section 4.1.1,definition,Singular subset sections,likely true,,,,no
+"Collapse of intervals, 1.1",Example in Section 4.1.1,example,Singular subset sections,likely true,,,,no
+"Collapse of intervals, 1.1",Picture 9 of Section 4.1.1,figure,,likely true,,,,no
+"Collapse of intervals, 1.1",Picture 10 of Section 4.1.1,figure,,likely true,,,,no
+"Collapse of intervals, 1.1",Remark in Section 4.1.1,remark,Images of injections are stable,likely true,,,,no
+"Collapse of intervals, 1.1",Picture 11 of Section 4.1.1,figure,,likely true,,,,no
+"Collapse of intervals, 1.1",Construction in Section 4.1.1,construction,Injections associated to stable singular subset sections and stable singular subset sections associated to injections,likely true,,,,no
+"Collapse of intervals, 1.1",Remark in Section 4.1.1,remark,Association of sub-families with injections is bijective,likely true,,,,yes
+"Collapse of intervals, 1.2",Claim in Section 4.1.2,claim,Factorisation of injections,likely true,,,,yes
+"Collapse of intervals, 1.2",Example in Section 4.1.2,example,Factorisation of injections,likely true,,,Colours and indices of the two injections are exchanged between text and pictures.,no
+"Collapse of intervals, 1.2",Picture 1 of Section 4.1.2,figure,,caveat,,,"Colours of the two injections are exchanged; height 1 goes to 1, unlike later drawings.",no
+"Collapse of intervals, 1.2",Picture 2 of Section 4.1.2,figure,,likely true,,,Colours of the two injections are exchanged with respect to the text.,no
+"Collapse of intervals, 1.2",Lemma in Section 4.1.2,lemma,Pullbacks of injections,caveat,,,In the last paragraph the factorisation between the two candidates for the pullback is written in the wrong direction.,yes
+"Collapse of intervals, 1.2",Example in Section 4.1.2,example,Pullback of injections,caveat,,,The last picture sends height $1$ to $1$ instead of $3$; with $3$ the statement holds.,yes
+"Collapse of intervals, 1.2",Picture 3 of Section 4.1.2,figure,,likely true,,,,no
+"Collapse of intervals, 1.2",Picture 4 of Section 4.1.2,figure,,caveat,,,"With this arrow the intersection over 0 is not empty, unlike in the pullback drawn.",no
+"Collapse of intervals, 1.2",Picture 5 of Section 4.1.2,figure,,likely true,,,,no
+"Collapse of intervals, 1.3",Definition in Section 4.1.3,definition,Open functors of singular intervals,likely true,,,,no
+"Collapse of intervals, 1.3",Example in Section 4.1.3,example,Open functors,likely true,,,The name and the intervals of the second example are misprinted.,no
+"Collapse of intervals, 1.3",Picture 1 of Section 4.1.3,figure,,likely true,,,,no
+"Collapse of intervals, 1.3",Picture 2 of Section 4.1.3,figure,,likely true,,,The name and intervals in the text differ from the drawing.,no
+"Collapse of intervals, 1.3",Picture 3 of Section 4.1.3,figure,,likely true,,,,no
+"Collapse of intervals, 1.3",Definition in Section 4.1.3,definition,Collapse maps of singular intervals,likely true,,,,no
+"Collapse of intervals, 1.3",Example in Section 4.1.3,example,Collapse functors,likely true,,,The picture has source height 5 where 4 is printed.,no
+"Collapse of intervals, 1.3",Picture 4 of Section 4.1.3,figure,,likely true,,,The source has height 5; the text prints 4.,no
+"Collapse of intervals, 1.3",Example in Section 4.1.3,example,Underlying monomorphism,likely true,,,,no
+"Collapse of intervals, 1.3",Picture 5 of Section 4.1.3,figure,,likely true,,,The source has height 5; the text prints 4.,no
+"Collapse of intervals, 1.3",Construction in Section 4.1.3,construction,Underlying morphism of collapse functors,caveat,,,"The word ""graph"" has to mean the graph of the function on objects. For the graph of a functor as defined in Section 1.1.6, which contains $(a,b)$ whenever $s(a)\to b$, the converse relation need not be a function: for the collapse $I_2\to I_1$ with values $0,1,2,2,2$ it contains $(1,1)$ and $(1,3)$.",yes
+"Collapse of intervals, 1.3",Claim in Section 4.1.3,claim,Underlying monomorphisms determine collapse functors,caveat,,,"The word ""graph"" has to mean the graph of the function on objects. For the graph of a functor as defined in Section 1.1.6, the constant functor $I_1\to I_1$ with value $0$ satisfies the hypothesis with $t$ the identity, and it is no collapse. The proof uses the first meaning.",yes
+"Collapse of intervals, 1.3",Claim in Section 4.1.3,claim,Singular collapse functors from monomorphisms,caveat,,,"In the proof of monotonicity the arguments of the relation are exchanged: $s(a)=b$ implies $R(t)(b,a)$, since $R(t)$ is a relation from $I$ to $J$.",yes
+"Collapse of intervals, 1.3",Remark in Section 4.1.3,remark,Collapse functors are in bijection with monomorphisms,likely true,,,,no
+"Collapse of intervals, 1.4",Definition in Section 4.1.4,definition,Family collapse functors,likely true,,,,no
+"Collapse of intervals, 1.4",Construction in Section 4.1.4,construction,Underlying injections associated to family collapse functors,caveat,,,"The proof uses an arrow from $(x_1,b_1)$ to $(x_2,b_2)$ that is not justified. There is an arrow to $(x_2,c)$ with $c$ the image of $b_1$, and $S$ sends it to an arrow that starts at $(x_1,a_1)$. So $S$ sends $c$ to $a_2$, and $c=b_2$, since a singular height has one preimage.",yes
+"Collapse of intervals, 1.4",Construction in Section 4.1.4,construction,Family collapse functors associated to injections,caveat,,,"In the first lines, source and target of the injection and of its functor are exchanged.",yes
+"Collapse of intervals, 1.4",Example in Section 4.1.4,example,family collapse functors associated to injections,caveat,,,"The second functor belongs to the injection that sends height $1$ to $3$, not to the one that is drawn.",yes
+"Collapse of intervals, 1.4",Picture 1 of Section 4.1.4,figure,,likely true,,,,no
+"Collapse of intervals, 1.4",Picture 2 of Section 4.1.4,figure,,likely true,,,,no
+"Collapse of intervals, 1.4",Picture 3 of Section 4.1.4,figure,,caveat,,,"Height 1 goes to 1 here, to 3 in the later drawings of the same injection.",no
+"Collapse of intervals, 1.4",Picture 4 of Section 4.1.4,figure,,caveat,,,"It is the collapse of the injection sending height 1 to 3, not of the one drawn before.",no
+"Collapse of intervals, 1.4",Theorem in Section 4.1.4,theorem,Injections correspond to family collapse functors,likely true,,,,yes
+"Collapse of intervals, 1.4",Corollary in Section 4.1.4,corollary,Uniqueness of collapse functors,likely true,,,One fibre is named after the wrong family.,yes
+"Collapse of intervals, 1.4",Corollary in Section 4.1.4,corollary,Functoriality of singular collapse functor assocation,likely true,,,,yes
+"Collapse of intervals, 1.5",Lemma in Section 4.1.5,lemma,Collapse has lifts,likely true,,,,yes
+"Collapse of intervals, 1.5",Example in Section 4.1.5,example,Collapse has lifts,likely true,,,,no
+"Collapse of intervals, 1.5",Picture 1 of Section 4.1.5,figure,,likely true,,,,no
+"Collapse of intervals, 1.5",Corollary in Section 4.1.5,corollary,Collapse surjective on objects and morphisms,likely true,,,,yes
+"Collapse of intervals, 1.6",Corollary in Section 4.1.6,corollary,Base change for collapse functors,likely true,,,,yes
+"Collapse of intervals, 1.6",Example in Section 4.1.6,example,Base change for collapse functors,likely true,,,,no
+"Collapse of intervals, 1.6",Picture 1 of Section 4.1.6,figure,,likely true,,,,no
+"Collapse of intervals, 1.6",First remark in Section 4.1.6,remark,,caveat,,,"The subset consists of singular heights of the larger family $A$, not of $B$. The equation $A=BH$ in the last line is no assumption of the preceding corollary.",yes
+"Collapse of intervals, 1.7",Claim in Section 4.1.7,claim,Singular heights collapse to regular neighbours,likely true,,,,yes
+"Collapse of intervals, 1.7",Example in Section 4.1.7,example,Singular heights collapse to regular neighbours,likely true,,,One membership sign is printed with the wrong polarity.,no
+"Collapse of intervals, 1.7",Picture 1 of Section 4.1.7,figure,,likely true,,,,no
+"Collapse of intervals, 1.7",Picture 2 of Section 4.1.7,figure,,likely true,,,,no
+"Collapse of intervals, 1.7",Picture 3 of Section 4.1.7,figure,,likely true,,,,no
+"Collapse of intervals, 1.7",Picture 4 of Section 4.1.7,figure,,likely true,,,,no
+"Collapse of intervals, 2.1",Definition in Section 4.2.1,definition,Collapse of labelled SI-families,likely true,,,,no
+"Collapse of intervals, 2.1",Example in Section 4.2.1,example,Collapse of labelled singular interval families,caveat,,,"The names of the two base families are exchanged between the drawings, and one index of the injection is wrong.",yes
+"Collapse of intervals, 2.1",Picture 1 of Section 4.2.1,figure,,caveat,,,Base names exchanged with the next drawing.,no
+"Collapse of intervals, 2.1",Picture 2 of Section 4.2.1,figure,,caveat,,,Base names exchanged with the previous drawing.,no
+"Collapse of intervals, 2.1",Picture 3 of Section 4.2.1,figure,,likely true,,,,no
+"Collapse of intervals, 2.1",Picture 4 of Section 4.2.1,figure,,likely true,,,,no
+"Collapse of intervals, 2.2",Definition in Section 4.2.2,definition,Normal forms,likely true,,,,no
+"Collapse of intervals, 2.2",Example in Section 4.2.2,example,Normal forms,likely true,,,,no
+"Collapse of intervals, 3.1",Construction in Section 4.3.1,construction,Category of interval families and collapses,likely true,,,The order of the composite injection is not the same in all lines.,no
+"Collapse of intervals, 3.1",Example in Section 4.3.1,example,Pushout of collapse functors,likely true,,,,no
+"Collapse of intervals, 3.1",Picture 1 of Section 4.3.1,figure,,likely true,,,,no
+"Collapse of intervals, 3.1",Picture 2 of Section 4.3.1,figure,,likely true,,,,no
+"Collapse of intervals, 3.1",Picture 3 of Section 4.3.1,figure,,likely true,,,,no
+"Collapse of intervals, 3.1",Picture 4 of Section 4.3.1,figure,,likely true,,,,no
+"Collapse of intervals, 3.1",Lemma in Section 4.3.1,lemma,Intersection of collapse gives Cat pushouts,likely true,,,,yes
+"Collapse of intervals, 3.1",Theorem in Section 4.3.1,theorem,Pushout of collapse,likely true,,,,yes
+"Collapse of intervals, 3.1",Second example in Section 4.3.1,example,,likely true,,,Two arrows and one label carry the index of the other injection.,no
+"Collapse of intervals, 3.1",Picture 5 of Section 4.3.1,figure,,likely true,,,Two arrows and one label carry the index of the other injection.,no
+"Collapse of intervals, 3.2",Lemma in Section 4.3.2,lemma,Base change for collapse,likely true,,,,yes
+"Collapse of intervals, 3.2",Example in Section 4.3.2,example,Base change for collapse,likely true,,,,no
+"Collapse of intervals, 3.2",Picture 1 of Section 4.3.2,figure,,likely true,,,,no
+"Collapse of intervals, 3.2",Corollary in Section 4.3.2,corollary,Pullback of collapses,likely true,,,Text and picture exchange the names of the two bases.,no
+"Collapse of intervals, 3.2",Picture 2 of Section 4.3.2,figure,,likely true,,,One arrow is labelled by the composite with the base map; one direction differs from the text.,no
+"Collapse of intervals, 3.2",Picture 3 of Section 4.3.2,figure,,likely true,,,,no
+"Collapse of intervals, 3.2",Picture 4 of Section 4.3.2,figure,,likely true,,,,no
+"Collapse of intervals, 3.2",Picture 5 of Section 4.3.2,figure,,likely true,,,,no
+"Collapse of intervals, 3.2",Picture 6 of Section 4.3.2,figure,,likely true,,,,no
+"Collapse of intervals, 3.2",Picture 7 of Section 4.3.2,figure,,likely true,,,,no
+"Collapse of intervals, 3.2",Picture 8 of Section 4.3.2,figure,,likely true,,,,no
+"Collapse of intervals, 3.3",Construction in Section 4.3.3,construction,Pushforward of injections,likely true,,,,yes
+"Collapse of intervals, 3.3",First remark in Section 4.3.3,remark,,likely true,,,,yes
+"Collapse of cubes, 1.1",Definition in Section 5.1.1,definition,k-level collapse,likely true,,,,no
+"Collapse of cubes, 1.1",Remark in Section 5.1.1,remark,Unwinding the definition of k-level collapse,likely true,,,One exponent is off by one.,no
+"Collapse of cubes, 1.1",Remark in Section 5.1.1,remark,Relabelling for k-level collapse,likely true,,,,no
+"Collapse of cubes, 1.2",Remark in Section 5.1.2,remark,k-level collapse is a k-level base change,likely true,,,,no
+"Collapse of cubes, 1.2",Picture 1 of Section 5.1.2,figure,,likely true,,,,no
+"Collapse of cubes, 1.3",First definition in Section 5.1.3,definition,,likely true,,,,no
+"Collapse of cubes, 1.3",Example in Section 5.1.3,example,Normal forms,likely true,,,,no
+"Collapse of cubes, 1.3",Picture 1 of Section 5.1.3,figure,,likely true,,,,no
+"Collapse of cubes, 1.3",Picture 2 of Section 5.1.3,figure,,likely true,,,,no
+"Collapse of cubes, 1.3",Picture 3 of Section 5.1.3,figure,,likely true,,,,no
+"Collapse of cubes, 1.3",Picture 4 of Section 5.1.3,figure,,likely true,,,,no
+"Collapse of cubes, 1.3",Picture 5 of Section 5.1.3,figure,,likely true,,,,no
+"Collapse of cubes, 1.3",Picture 6 of Section 5.1.3,figure,,likely true,,,,no
+"Collapse of cubes, 1.3",Picture 7 of Section 5.1.3,figure,,likely true,,,,no
+"Collapse of cubes, 1.3",Picture 8 of Section 5.1.3,figure,,likely true,,,,no
+"Collapse of cubes, 2.2",Lemma in Section 5.2.2,lemma,l-level collapses compose,likely true,,,,yes
+"Collapse of cubes, 2.2",Lemma in Section 5.2.2,lemma,k-level pullback of l-level collapse,likely true,,,,yes
+"Collapse of cubes, 2.2",Picture 1 of Section 5.2.2,figure,,likely true,,,,no
+"Collapse of cubes, 2.2",Picture 2 of Section 5.2.2,figure,,likely true,,,,no
+"Collapse of cubes, 2.2",Lemma in Section 5.2.2,lemma,k-level push-forward of l-level collapse,likely true,,,Two families and one star are misprinted.,yes
+"Collapse of cubes, 2.2",Picture 3 of Section 5.2.2,figure,,likely true,,,,no
+"Collapse of cubes, 2.2",Picture 4 of Section 5.2.2,figure,,likely true,,,,no
+"Collapse of cubes, 2.2",Corollary in Section 5.2.2,corollary,l-level normalisation independent of k-level collapse,likely true,,,,yes
+"Collapse of cubes, 2.2",Definition in Section 5.2.2,definition,Ordered collapse sequence,likely true,,,,no
+"Collapse of cubes, 2.2",Lemma in Section 5.2.2,lemma,Ordered collapse sequences for normal forms,likely true,,,,yes
+"Collapse of cubes, 2.2",Definition in Section 5.2.2,definition,Normal form collapse,likely true,,,,no
+"Collapse of cubes, 2.2",Lemma in Section 5.2.2,lemma,Uniqueness of l-level normal form collapse,likely true,,,,yes
+"Collapse of cubes, 2.2",Theorem in Section 5.2.2,theorem,Normal forms are unique,likely true,,,The category in the statement lacks the exponent n.,yes
+"Collapse of cubes, 2.2",Example in Section 5.2.2,example,Ordered collapse sequence to normal form,likely true,,,,no
+"Collapse of cubes, 2.2",Picture 5 of Section 5.2.2,figure,,likely true,,,,no
+"Collapse of cubes, 3.1",Definition in Section 5.3.1,definition,Multi-level collapse,likely true,,,,no
+"Collapse of cubes, 3.2",Construction in Section 5.3.2,construction,1-to-1 correspondence of multi-level collapse functors and ordered collapse sequences,caveat,,,"In the second half the exponent $k-l$ has to be $l-k$, as in the first half.",yes
+"Collapse of cubes, 3.2",Remark in Section 5.3.2,remark,Uniqueness of normal form collapse for multi-level functors,likely true,,,,no
+"Embedding of cubes, 1.1",Definition in Section 6.1.1,definition,Embedding functors,likely true,,,,no
+"Embedding of cubes, 1.1",Claim in Section 6.1.1,claim,Embedding functors are linear,likely true,,,,no
+"Embedding of cubes, 1.1",Construction in Section 6.1.1,construction,Endpoints determine embedding functors,caveat,,,"The lower endpoint is required to be strictly smaller than the upper one. Equality has to be allowed, as in the example that follows and in Section 6.2.3.",yes
+"Embedding of cubes, 1.1",Examples in Section 6.1.1,examples,Embedding functors,likely true,,,,no
+"Embedding of cubes, 1.1",Picture 1 of Section 6.1.1,figure,,likely true,,,,no
+"Embedding of cubes, 1.1",Picture 2 of Section 6.1.1,figure,,likely true,,,,no
+"Embedding of cubes, 1.1",Picture 3 of Section 6.1.1,figure,,likely true,,,,no
+"Embedding of cubes, 1.1",Definition in Section 6.1.1,definition,Multi-level embeddings,likely true,,,,no
+"Embedding of cubes, 1.1",Remark in Section 6.1.1,remark,Fibrewise endpoints determine embedding components,likely true,,,,no
+"Embedding of cubes, 1.1",Remark in Section 6.1.1,remark,Subfamily components are fully faithful,caveat,,cex:dor-discrete-subposet,"The components are full only over arrows of the smaller base, since the map of bases need not be full. This is the same omission as for downward closed subposets in Section 1.2.1, and all later uses need only what holds.",yes
+"Embedding of cubes, 1.2",Example in Section 6.1.2,example,Embeddings,likely true,,,One map at the lowest level carries the wrong exponent.,no
+"Embedding of cubes, 1.2",Picture 1 of Section 6.1.2,figure,,likely true,,,,no
+"Embedding of cubes, 1.2",Picture 2 of Section 6.1.2,figure,,likely true,,,,no
+"Embedding of cubes, 1.2",Picture 3 of Section 6.1.2,figure,,likely true,,,,no
+"Embedding of cubes, 1.2",Picture 4 of Section 6.1.2,figure,,likely true,,,,no
+"Embedding of cubes, 1.2",Picture 5 of Section 6.1.2,figure,,likely true,,,,no
+"Embedding of cubes, 1.2",Picture 6 of Section 6.1.2,figure,,likely true,,,,no
+"Embedding of cubes, 1.2",Picture 7 of Section 6.1.2,figure,,likely true,,,,no
+"Embedding of cubes, 1.2",Picture 8 of Section 6.1.2,figure,,likely true,,,,no
+"Embedding of cubes, 1.2",Picture 9 of Section 6.1.2,figure,,likely true,,,,no
+"Embedding of cubes, 1.2",Picture 10 of Section 6.1.2,figure,,likely true,,,The lowest map carries exponent 2 where level 0 is drawn.,no
+"Embedding of cubes, 1.2",Picture 11 of Section 6.1.2,figure,,likely true,,,,no
+"Embedding of cubes, 1.2",Picture 12 of Section 6.1.2,figure,,likely true,,,,no
+"Embedding of cubes, 1.2",Picture 13 of Section 6.1.2,figure,,likely true,,,,no
+"Embedding of cubes, 1.2",Example in Section 6.1.2,example,Composition of embeddings,likely true,,,,no
+"Embedding of cubes, 1.2",Picture 14 of Section 6.1.2,figure,,likely true,,,,no
+"Embedding of cubes, 1.2",Picture 15 of Section 6.1.2,figure,,likely true,,,,no
+"Embedding of cubes, 1.3",Construction in Section 6.1.3,construction,Subfamilies by restriction,likely true,,,,no
+"Embedding of cubes, 1.3",Example in Section 6.1.3,example,Subfamilies by restriction,likely true,,,,no
+"Embedding of cubes, 1.4",Claim in Section 6.1.4,claim,Factorisation of embeddings,likely true,,,,yes
+"Embedding of cubes, 1.4",Example in Section 6.1.4,example,Factorisation of embeddings,likely true,,,,no
+"Embedding of cubes, 1.4",Picture 1 of Section 6.1.4,figure,,likely true,,,,no
+"Embedding of cubes, 2.1",Definition in Section 6.2.1,definition,Sections and open sections,likely true,,,,no
+"Embedding of cubes, 2.1",Notation in Section 6.2.1,notation,Depicting sections,likely true,,,,no
+"Embedding of cubes, 2.1",Remark in Section 6.2.1,remark,Open sections have lifts,likely true,,,,no
+"Embedding of cubes, 2.2",Construction in Section 6.2.2,construction,Source and target endpoints,caveat,,,The target section is printed with value the height of the interval; it is twice the height. All later formulas are right.,yes
+"Embedding of cubes, 2.2",Example in Section 6.2.2,example,"Sections, open sections, source and target",likely true,,,,no
+"Embedding of cubes, 2.2",Picture 1 of Section 6.2.2,figure,,likely true,,,,no
+"Embedding of cubes, 2.2",Picture 2 of Section 6.2.2,figure,,likely true,,,,no
+"Embedding of cubes, 2.2",Remark in Section 6.2.2,remark,Base change for source and target,likely true,,,,no
+"Embedding of cubes, 2.3",Remark in Section 6.2.3,remark,Sections determining embeddings,likely true,,,,no
+"Embedding of cubes, 2.3",Picture 1 of Section 6.2.3,figure,,likely true,,,,no
+"Embedding of cubes, 2.3",Construction in Section 6.2.3,construction,Family embedding functors,caveat,,cex:dor-endpoint-edge,"The displayed equivalence of $b\in E_x$ and $b'\in E_y$ holds for singular $b$; for regular $b$ only the implication from $b'\in E_y$ to $b\in E_x$ holds. It fails for edges that leave a regular endpoint. Only the parts that hold are used, here and later, and the family is well defined.",yes
+"Embedding of cubes, 2.3",Example in Section 6.2.3,example,Family embeddings,caveat,,,"The upper endpoint in the first example is the first section, not the target section.",yes
+"Embedding of cubes, 2.3",Picture 2 of Section 6.2.3,figure,,likely true,,,,no
+"Embedding of cubes, 2.3",Claim in Section 6.2.3,claim,Endpoint embedding is functorial,likely true,,,,yes
+"Embedding of cubes, 2.4",Construction in Section 6.2.4,construction,Constructing cube family embeddings by specifying endpoints,caveat,,,The levels are shifted by one against the later uses of the same notation.,yes
+"Embedding of cubes, 2.4",Example in Section 6.2.4,example,Subfamilies from endpoints,likely true,,,,no
+"Embedding of cubes, 2.4",Remark in Section 6.2.4,remark,Source-target endpoint inclusion,likely true,,,,no
+"Embedding of cubes, 2.5",Example in Section 6.2.5,example,Factoring embedding squares by endpoint family embeddings,likely true,,,One family carries the wrong index in the picture.,no
+"Embedding of cubes, 2.5",Picture 1 of Section 6.2.5,figure,,likely true,,,One family carries the wrong index.,no
+"Embedding of cubes, 2.5",Picture 2 of Section 6.2.5,figure,,likely true,,,,no
+"Embedding of cubes, 2.5",Claim in Section 6.2.5,claim,Factoring embedding squares by endpoint family embeddings,likely true,,,"Cites full faithfulness, of which only the true part, over arrows of the smaller base, is used.",yes
+"Embedding of cubes, 2.5",Construction in Section 6.2.5,construction,Decomposing embeddings into embeddings determined by endpoints,caveat,,cex:dor-decomposition-order,The final formula lists the factors in the opposite order to the induction that defines them (the same reversal of composition order illustrated in cex:dor-decomposition-order).,yes
+"Embedding of cubes, 2.5",Remark in Section 6.2.5,remark,Analogy with levelwise decomposition of collapse,likely true,,,,no
+"Embedding of cubes, 2.5",Example in Section 6.2.5,example,Decomposing embeddings into embeddings determined from endpoints,caveat,,,In the picture the endpoints at the lower level are marked at $2$ and $4$; the embedding has $0$ and $2$.,yes
+"Embedding of cubes, 2.5",Picture 3 of Section 6.2.5,figure,,likely true,,,,no
+"Embedding of cubes, 2.5",Picture 4 of Section 6.2.5,figure,,caveat,,,Endpoints at the lower level are marked at 2 and 4; the embedding has image 0 to 2.,no
+"Embedding of cubes, 3.1",Notation in Section 6.3.1,notation,Overcategories,likely true,,,,no
+"Embedding of cubes, 3.1",Construction in Section 6.3.1,construction,Minimal endpoints,likely true,,,,no
+"Embedding of cubes, 3.1",Example in Section 6.3.1,example,Minimal endpoints,likely true,,,,no
+"Embedding of cubes, 3.1",Picture 1 of Section 6.3.1,figure,,likely true,,,,no
+"Embedding of cubes, 3.1",Picture 2 of Section 6.3.1,figure,,likely true,,,,no
+"Embedding of cubes, 3.1",Claim in Section 6.3.1,claim,Minimal endpoints delimit over-posets,caveat,,,"The hypothesis that every point of $X$ lies below $p^0$ is missing. The preceding construction of minimal endpoints asks for it, and later uses satisfy it. Without it the subfamily also has points over the rest of $X$.",yes
+"Embedding of cubes, 3.1",Picture 3 of Section 6.3.1,figure,,likely true,,,,no
+"Embedding of cubes, 3.1",Picture 4 of Section 6.3.1,figure,,caveat,,,"The point at level 1 is marked at 3, but its lift lies over 1.",no
+"Embedding of cubes, 3.2",Construction in Section 6.3.2,construction,Minimal embeddings,likely true,,,,yes
+"Embedding of cubes, 3.2",Example in Section 6.3.2,example,Minimal embeddings,likely true,,,,no
+"Embedding of cubes, 3.2",Picture 1 of Section 6.3.2,figure,,likely true,,,,no
+"Embedding of cubes, 3.2",Picture 2 of Section 6.3.2,figure,,likely true,,,,no
+"Embedding of cubes, 3.2",Picture 3 of Section 6.3.2,figure,,likely true,,,,no
+"Embedding of cubes, 3.3",Theorem in Section 6.3.3,theorem,Properties of minimal embeddings,caveat,,cex:dor-embedding-over-discrete-base,"The inclusion of the base has to have lifts, that is, the arrows into its image have to lie in it. With ""downward closed"" as printed in Section 1.2.1, which speaks of objects only, the second part fails. This is the omission in the definition of downward closed subposets.",yes
+"Embedding of cubes, 3.3",Corollary in Section 6.3.3,corollary,Downward closed embeddings,caveat,,cex:dor-embedding-over-discrete-base,"The inclusion of the base has to have lifts, that is, the arrows into its image have to lie in it. With ""downward closed"" as printed in Section 1.2.1 the conclusion fails.",yes
+"Embedding of cubes, 4.1",Example in Section 6.4.1,example,Collapse on subfamilies,likely true,,,In the second item one arrow symbol denotes a collapse where an embedding is meant.,no
+"Embedding of cubes, 4.1",Picture 1 of Section 6.4.1,figure,,likely true,,,"A lower star is printed where an upper one is meant, or conversely.",no
+"Embedding of cubes, 4.1",Picture 2 of Section 6.4.1,figure,,likely true,,,,no
+"Embedding of cubes, 4.1",Picture 3 of Section 6.4.1,figure,,likely true,,,,no
+"Embedding of cubes, 4.1",Picture 4 of Section 6.4.1,figure,,likely true,,,,no
+"Embedding of cubes, 4.1",Picture 5 of Section 6.4.1,figure,,likely true,,,,no
+"Embedding of cubes, 4.1",Picture 6 of Section 6.4.1,figure,,likely true,,,,no
+"Embedding of cubes, 4.1",Construction in Section 6.4.1,construction,Restricting a collapse to an embedding,disproved,Theorem in Section S.3.5,cex:dor-restriction-not-pullback,"The square, the restricted collapse and the collapsed embedding are correct. The square is also said to be a pullback, as in the theorem in Section S.3.5; this fails.",yes
+"Embedding of cubes, 4.2",Construction in Section 6.4.2,construction,Restricting a collapse sequence to a subfamily,disproved,Construction in Section 6.4.1,cex:dor-restriction-not-pullback,"The two rows and the commuting squares are correct. The squares are also said to be pullbacks, which fails as for the construction in Section 6.4.1.",yes
+"Embedding of cubes, 4.2",Remark in Section 6.4.2,remark,Restriction of collapse to minimal subbundle,likely true,,,The cited squares are used only through commutativity.,yes
+"Embedding of cubes, 4.2",Remark in Section 6.4.2,remark,"Unique factorisation, closing remark of the chapter",likely true,,,,no
+"Globes, 1",Example in Section 7.1,example,Encoding k-level collapse as families,likely true,,,Two letters are exchanged in the running text.,no
+"Globes, 1",Picture 1 of Section 7.1,figure,,likely true,,,,no
+"Globes, 1",Picture 2 of Section 7.1,figure,,likely true,,,,no
+"Globes, 1",Picture 3 of Section 7.1,figure,,likely true,,,,no
+"Globes, 1",Picture 4 of Section 7.1,figure,,likely true,,,,no
+"Globes, 1",Picture 5 of Section 7.1,figure,,likely true,,,,no
+"Globes, 1",Picture 6 of Section 7.1,figure,,likely true,,,,no
+"Globes, 1",Picture 7 of Section 7.1,figure,,likely true,,,,no
+"Globes, 1",Picture 8 of Section 7.1,figure,,likely true,,,,no
+"Globes, 1",Picture 9 of Section 7.1,figure,,likely true,,,,no
+"Globes, 1",Picture 10 of Section 7.1,figure,,likely true,,,,no
+"Globes, 1.1",Notation in Section 7.1.1,notation,Two-variable functors,likely true,,,,no
+"Globes, 1.1",Notation in Section 7.1.1,notation,Uncurrying natural transformations,likely true,,,,no
+"Globes, 1.1",Construction in Section 7.1.1,construction,Extended singular collapse,likely true,,,,no
+"Globes, 1.1",Remark in Section 7.1.1,remark,Restriction of extended collapses,likely true,,,,no
+"Globes, 1.1",Remark in Section 7.1.1,remark,Base change of extended collapse,likely true,,,,no
+"Globes, 1.1",Definition in Section 7.1.1,definition,Collapse limits,likely true,,,,no
+"Globes, 1.1",Construction in Section 7.1.1,construction,Correspondence of collapse limits to collapses,caveat,,,The names of the two families are exchanged; the preceding definition fixes the direction.,yes
+"Globes, 1.1",First lemma in Section 7.1.1,lemma,,caveat,,,"The names of the two families are exchanged, as in the preceding construction.",yes
+"Globes, 1.1",Remark in Section 7.1.1,remark,Base change of collapse limits,likely true,,,,no
+"Globes, 1.1",Claim in Section 7.1.1,claim,Characterising collapse limits on single morphism,caveat,,,"In the proof the edges have to be written $(a_i',a_i)$ with $a_i'$ the image of $a_i$. They lie in the relation by the two formulas that define the collapse; the graph of the collapse is not contained in this relation, as the text says.",yes
+"Globes, 1.1",First theorem in Section 7.1.1,theorem,,likely true,,,,no
+"Globes, 1.1",Theorem in Section 7.1.1,theorem,Collapse limits encode collapses,likely true,,,,no
+"Globes, 1.2",Construction in Section 7.1.2,construction,Trivial product interval families,likely true,,,,no
+"Globes, 1.2",Construction in Section 7.1.2,construction,Trivial product towers of interval families,likely true,,,,no
+"Globes, 1.2",Remark in Section 7.1.2,remark,Correspondence to pullback of towers,likely true,,,,no
+"Globes, 1.2",Claim in Section 7.1.2,claim,Repacking trivial product interval families,likely true,,,,no
+"Globes, 1.2",Corollary in Section 7.1.2,corollary,Repacking trivial product cube families,likely true,,,,no
+"Globes, 1.3",Definition in Section 7.1.3,definition,n-sequenced collapse limits,likely true,,,,no
+"Globes, 1.3",Remark in Section 7.1.3,remark,Truncations of n-sequenced collapse limits,caveat,,,Two indices are off by one.,yes
+"Globes, 1.3",Theorem in Section 7.1.3,theorem,n-sequenced collapse limits can be defined pointwise,caveat,,,"The displayed calculation uses an arrow from $(y,j+1)$ back to $(y,1)$, which does not exist for $j>0$. One can factor the arrow from $(x,1)$ to $(y,j+1)$ through $(x,i+1)$ and through $(y,1)$ instead. The arrows in the direction of time have identity images, and the equation follows.",yes
+"Globes, 1.3",Construction in Section 7.1.3,construction,n-sequenced collapse limits from ordered collapse sequences,caveat,,,"The gluing construction of Section 1.2.2 is cited, but its hypothesis fails: the inclusion of a slice of time does not have lifts, and composites across the slice are missing. Instead one can use that $X\times\mathbf{n+1}$ is the pushout, in categories, of $X\times\mathbf2$ and $X\times\mathbf n$ over the common slice. The functors on the two pieces then extend uniquely. The shorter collapse sequence ends at $A_2$, not at $A_1$, so its slice at time $i$ is $A_{i+2}$.",yes
+"Globes, 1.3",Theorem in Section 7.1.3,theorem,n-sequenced collapse limits encode ordered collapse sequences,caveat,,,"The proof uses the preceding construction, with the correction named there. In the inverse direction the witnesses are to be assigned for $1\leq k<n$; the value $k=0$ would ask for a witness of level $0$, which does not exist.",yes
+"Globes, 1.4",Lemma in Section 7.1.4,lemma,Normalisation on restriction of interval families,caveat,,cex:dor-embedding-over-discrete-base,"The inclusion of the base has to have lifts, that is, the arrows into its image have to lie in it. With ""downward closed"" as printed in Section 1.2.1 the lemma fails. The proof uses the lifts.",yes
+"Globes, 1.4",Theorem in Section 7.1.4,theorem,Normalisation on restrictions of n-cube families,caveat,,cex:dor-embedding-over-discrete-base,"The inclusion of the base has to have lifts, that is, the arrows into its image have to lie in it. With ""downward closed"" as printed in Section 1.2.1 the theorem fails, already for $n=1$. The proof uses the lifts.",yes
+"Globes, 1.4",Example in Section 7.1.4,example,Non-normalised subfamily in normalised parent family,likely true,,,,no
+"Globes, 1.4",Picture 1 of Section 7.1.4,figure,,likely true,,,,no
+"Globes, 1.5",Definition in Section 7.1.5,definition,Locally and globally trivial families,likely true,,,,no
+"Globes, 1.5",Example in Section 7.1.5,example,Locally and globally trivial families,likely true,,,,no
+"Globes, 1.5",Picture 1 of Section 7.1.5,figure,,likely true,,,,no
+"Globes, 1.5",Picture 2 of Section 7.1.5,figure,,likely true,,,,no
+"Globes, 1.5",Picture 3 of Section 7.1.5,figure,,likely true,,,,no
+"Globes, 1.5",Picture 4 of Section 7.1.5,figure,,likely true,,,,no
+"Globes, 1.5",Claim in Section 7.1.5,claim,Normalisation preserves global triviality,likely true,,,,no
+"Globes, 1.5",Definition in Section 7.1.5,definition,Locally normalised families,likely true,,,The subset sign stands for membership.,no
+"Globes, 1.5",Lemma in Section 7.1.5,lemma,Locally normalised implies normalised,likely true,,,,no
+"Globes, 1.5",Definition in Section 7.1.5,definition,Downward distance,likely true,,,,no
+"Globes, 1.5",Example in Section 7.1.5,example,Downward distance,likely true,,,,no
+"Globes, 1.5",Picture 5 of Section 7.1.5,figure,,likely true,,,,no
+"Globes, 1.5",Remark in Section 7.1.5,remark,Inductive property of downward distance,caveat,,,"The conclusion is misprinted as $\mathrm{ddist}(y)<m$ in place of $\mathrm{ddist}(y')<m$. Even with this corrected, the strict inequality requires $y'\neq y$, since equality holds when $y'=y$.",yes
+"Globes, 1.5",Theorem in Section 7.1.5,theorem,Normalised and locally trivial implies locally normalised and globally trivial,caveat,,,"In the proof the family $B_x$ is defined only for $x\to y_1$ but used for all $x$ in $Y$. The functor in time is meant to be constant for $x\neq y_1$, and for $y_1$ to be given by the ordered normalisation of $A(y_1)$. The letter $k$ stands for a distance and for a time, and in the check of functoriality the time $0$ is printed in places for $k$.",yes
+"Globes, 2",Remark in Section 7.2,remark,"Without loss of generality, assume strict globularity",not settled,,,"The remark says that the two notions of globularity can be exchanged in all results. No proof is given, and we did not check it.",yes
+"Globes, 2.1",Definition in Section 7.2.1,definition,boundary -globularity,likely true,,,,no
+"Globes, 2.1",Definition in Section 7.2.1,definition,Singular/regular content of SI-families,likely true,,,,no
+"Globes, 2.1",Example in Section 7.2.1,example,Singular/regular content,likely true,,,,no
+"Globes, 2.1",Picture 1 of Section 7.2.1,figure,,likely true,,,,no
+"Globes, 2.1",Picture 2 of Section 7.2.1,figure,,likely true,,,,no
+"Globes, 2.1",Remark in Section 7.2.1,remark,Regular content is downward closed,likely true,,,,no
+"Globes, 2.1",Definition in Section 7.2.1,definition,Globular families,likely true,,,,no
+"Globes, 2.1",Remark in Section 7.2.1,remark,"Source, target inclusions are in regular content",likely true,,,,no
+"Globes, 2.1",Example in Section 7.2.1,example,Globular families,likely true,,,One level index is misprinted.,no
+"Globes, 2.1",Picture 3 of Section 7.2.1,figure,,likely true,,,,no
+"Globes, 2.1",Picture 4 of Section 7.2.1,figure,,likely true,,,,no
+"Globes, 2.1",Picture 5 of Section 7.2.1,figure,,likely true,,,,no
+"Globes, 2.1",First claim in Section 7.2.1,claim,,caveat,,cex:dor-level-zero-globular,"The statement holds for the levels $k\geq1$, and for level $0$ if no presentation of the base as a total poset is chosen. If both bases carry such a presentation, the inclusion has to send regular points to regular points; otherwise level $0$ can fail.",yes
+"Globes, 2.1",Corollary in Section 7.2.1,corollary,Restrictions inherit globularity,caveat,,cex:dor-level-zero-globular,"The statement holds for the levels $k\geq1$, and for level $0$ if no presentation of the base as a total poset is chosen. If both bases carry such a presentation, the inclusion has to send regular points to regular points; otherwise level $0$ can fail.",yes
+"Globes, 2.2",First definition in Section 7.2.2,definition,,likely true,,,,no
+"Globes, 2.2",Remark in Section 7.2.2,remark,"Source, target inherit globularity",likely true,,,,no
+"Globes, 2.2",Remark in Section 7.2.2,remark,Boundary of a point is empty,likely true,,,,no
+"Globes, 3.1",Theorem in Section 7.3.1,theorem,Subfamilies inherit globularity,caveat,,cex:dor-level-zero-globular,"The statement holds for the levels $k\geq1$, and for level $0$ if no presentation of the base as a total poset is chosen. If both bases carry such a presentation, the inclusion has to send regular points to regular points; otherwise level $0$ can fail.",yes
+"Globes, 3.2",Theorem in Section 7.3.2,theorem,Collapse preserves globularity,likely true,,,,yes
+"Globes, 4.1",Notation in Section 7.4.1,notation,top-Monad,likely true,,,,no
+"Globes, 4.1",Construction in Section 7.4.1,construction,The monad that adjoins a terminal object,caveat,,,The case of the empty base is not covered by the formula. The later uses have a non-empty base. For the empty base and $n>0$ the characterisation is not unique either: the labels at the ends of the interval over the added point are not determined.,yes
+"Globes, 4.1",Remark in Section 7.4.1,remark,top-restriction is normalised,likely true,,,,no
+"Globes, 4.1",Example in Section 7.4.1,example,top-Monad for families,caveat,,,"One arrow would have to go from label $2$ to label $1$, while the category has only the arrow from $1$ to $2$.",yes
+"Globes, 4.1",Picture 1 of Section 7.4.1,figure,,caveat,,,"One arrow joins a point labelled 2 to a point labelled 1, against the direction of the label category.",no
+"Globes, 4.1",Picture 2 of Section 7.4.1,figure,,caveat,,,"One arrow joins a point labelled 2 to a point labelled 1, against the direction of the label category.",no
+"Globes, 4.2",Notation in Section 7.4.2,notation,Factorisation of labels,caveat,,,"The factorisation through $F$ need not be unique, so the notation depends on a choice. It is well defined if $F$ is injective and faithful, which is the case that is used.",yes
+"Globes, 4.2",Construction in Section 7.4.2,construction,Double cones of sources and targets,caveat,,cex:dor-vertex-label-repeated,"Fails when the label of the vertex already occurs in the source or the target, as in Section S.4.2. In all later uses it does not. The image of the labelling need not be closed under composition; the subcategory that it generates has to be taken.",yes
+"Globes, 4.2",Example in Section 7.4.2,example,Double cones,likely true,,,,no
+"Globes, 4.2",Picture 1 of Section 7.4.2,figure,,likely true,,,,no
+"Globes, 4.3",Notation in Section 7.4.3,notation,Globular sets,caveat,,,The indices in the relation between the maps of the globe category are exchanged; the usual relation is used everywhere later.,yes
+"Globes, 4.3",Picture 1 of Section 7.4.3,figure,,likely true,,,,no
+"Globes, 4.3",Picture 2 of Section 7.4.3,figure,,likely true,,,,no
+"Globes, 4.3",Picture 3 of Section 7.4.3,figure,,caveat,,,"The indices 1, 2, 3 are printed for 0, 1, 2.",no
+"Globes, 4.3",Notation in Section 7.4.3,notation,Sources and targets in globular sets,likely true,,,Some indices in the picture are misprinted.,no
+"Globes, 4.3",Construction in Section 7.4.3,construction,Categories of elements of globular sets,likely true,,,,no
+"Globes, 4.3",Picture 4 of Section 7.4.3,figure,,caveat,,,Two labels are interchanged.,no
+"Globes, 4.3",Picture 5 of Section 7.4.3,figure,,caveat,,,One index is misprinted.,no
+"Globes, 4.3",Picture 6 of Section 7.4.3,figure,,likely true,,,,no
+"Globes, 4.3",Picture 7 of Section 7.4.3,figure,,likely true,,,,no
+"Globes, 4.3",Picture 8 of Section 7.4.3,figure,,likely true,,,,no
+"Globes, 4.3",Picture 9 of Section 7.4.3,figure,,likely true,,,,no
+"Globes, 4.3",Picture 10 of Section 7.4.3,figure,,likely true,,,,no
+"Globes, 4.3",Construction in Section 7.4.3,construction,Terminal n-cubes,caveat,,,"The cube category has the index $n+1$; $n$ is meant. In the recursion, $\mathrm{SI}^{n-1}$ is meant where $\mathrm{SI}^n$ is applied to $s$ and $t$.",yes
+"Presented categories, 1.1",Notation in Section 8.1.1,notation,Full profunctorial relation,likely true,,,,no
+"Presented categories, 1.1",Definition in Section 8.1.1,definition,Namescope and realisation,caveat,,cex:dor-empty-name-set,"The assignment of full relations is no functor if the set of names is empty in a degree between two degrees with names. The poset of names, which is what is used later, is defined in every case. Independently of this, the full relation for the identity of a degree is not the identity relation as soon as the degree has two names.",yes
+"Presented categories, 1.1",Definition in Section 8.1.1,definition,Presented associative n-categories,caveat,,,In the condition of well-typedness the neighbourhood is printed at the vertex point instead of at $p$; every later use has $p$.,yes
+"Presented categories, 1.1",First remark in Section 8.1.1,remark,,caveat,,,"The condition at the vertex says that the type is its own normal form. This is not automatic, but it can be checked directly and does not refer to other generators, so the induction is sound.",yes
+"Presented categories, 1.2",Definition in Section 8.1.2,definition,Maps of presentations,likely true,,,,no
+"Presented categories, 1.2",Definition in Section 8.1.2,definition,Category of n-category presentations,likely true,,,,no
+"Presented categories, 1.2",Remark in Section 8.1.2,remark,Colimits of presentations,likely true,,,,no
+"Presented categories, 1.3",Construction in Section 8.1.3,construction,Globular set of morphisms of presented associative n-categories,likely true,,,,no
+"Presented categories, 1.3",Notation in Section 8.1.3,notation,(-1)-morphisms,likely true,,,,no
+"Presented categories, 1.3",Remark in Section 8.1.3,remark,Maps of presentations induce maps of morphisms,caveat,,,"The cited remark gives that relabelling keeps collapses. That it keeps normalised cubes is stated there only for injective relabellings. Maps of presentations need not be injective, so this case is not covered by the printed proof. The statement is not refuted.",yes
+"Presented categories, 1.3",Construction in Section 8.1.3,construction,Restricting m-morphism labels,caveat,,,The index $m$ is printed for $m+1$.,yes
+"Presented categories, 1.4",Construction in Section 8.1.4,construction,Adjoining a generating k-morphism,caveat,,,The case of generating equalities falls under both alternatives in the printed range of $k$.,yes
+"Presented categories, 1.4",Construction in Section 8.1.4,construction,Adjoining sets of generators,likely true,,,,no
+"Presented categories, 1.4",Construction in Section 8.1.4,construction,Adjoining generating equalities,likely true,,,,no
+"Presented categories, 1.5",Construction in Section 8.1.5,construction,Presented associative n-categories from globular sets,likely true,,,,no
+"Presented categories, 1.5",Remark in Section 8.1.5,remark,n-truncated case,likely true,,,,no
+"Presented categories, 1.5",Construction in Section 8.1.5,construction,The functor C,likely true,,,,no
+"Presented categories, 1.5",Example in Section 8.1.5,example,Presented associative infinity-categories from globular sets,likely true,,,,no
+"Presented categories, 1.5",Picture 1 of Section 8.1.5,figure,,likely true,,,,no
+"Presented categories, 1.5",Picture 2 of Section 8.1.5,figure,,likely true,,,,no
+"Presented categories, 1.5",Picture 3 of Section 8.1.5,figure,,likely true,,,,no
+"Presented categories, 1.5",Picture 4 of Section 8.1.5,figure,,likely true,,,,no
+"Presented categories, 1.5",Picture 5 of Section 8.1.5,figure,,likely true,,,,no
+"Presented categories, 1.5",Picture 6 of Section 8.1.5,figure,,likely true,,,,no
+"Presented categories, 1.5",Picture 7 of Section 8.1.5,figure,,likely true,,,,no
+"Presented categories, 2",Notation in Section 8.2,notation,n-quotients of globular sets,likely true,,,,no
+"Presented categories, 2.1",Section 8.2.1,text,Dimensions -1 and 0,likely true,,,,no
+"Presented categories, 2.1",Picture 1 of Section 8.2.1,figure,,likely true,,,,no
+"Presented categories, 2.1",Picture 2 of Section 8.2.1,figure,,likely true,,,,no
+"Presented categories, 2.1",Picture 3 of Section 8.2.1,figure,,likely true,,,,no
+"Presented categories, 2.1",Picture 4 of Section 8.2.1,figure,,likely true,,,,no
+"Presented categories, 2.1",Picture 5 of Section 8.2.1,figure,,likely true,,,,no
+"Presented categories, 2.1",Picture 6 of Section 8.2.1,figure,,likely true,,,,no
+"Presented categories, 2.1",Picture 7 of Section 8.2.1,figure,,caveat,,,The colours of the two arrows are interchanged relative to their types.,no
+"Presented categories, 2.2",Section 8.2.2,text,Dimension 1,likely true,,,,no
+"Presented categories, 2.2",Picture 1 of Section 8.2.2,figure,,likely true,,,,no
+"Presented categories, 2.2",Picture 2 of Section 8.2.2,figure,,likely true,,,,no
+"Presented categories, 2.2",Picture 3 of Section 8.2.2,figure,,likely true,,,,no
+"Presented categories, 2.2",Picture 4 of Section 8.2.2,figure,,caveat,,,The tower repeats that of the next type; it does not match its own diagram.,no
+"Presented categories, 2.2",Picture 5 of Section 8.2.2,figure,,likely true,,,,no
+"Presented categories, 2.2",Picture 6 of Section 8.2.2,figure,,likely true,,,,no
+"Presented categories, 2.2",Picture 7 of Section 8.2.2,figure,,likely true,,,,no
+"Presented categories, 2.2",Picture 8 of Section 8.2.2,figure,,likely true,,,,no
+"Presented categories, 2.2",Picture 9 of Section 8.2.2,figure,,likely true,,,,no
+"Presented categories, 2.2",Picture 10 of Section 8.2.2,figure,,likely true,,,,no
+"Presented categories, 2.2",Picture 11 of Section 8.2.2,figure,,likely true,,,,no
+"Presented categories, 2.3",Section 8.2.3,text,Dimension 2,likely true,,,,no
+"Presented categories, 2.3",Picture 1 of Section 8.2.3,figure,,likely true,,,,no
+"Presented categories, 2.3",Picture 2 of Section 8.2.3,figure,,likely true,,,,no
+"Presented categories, 2.3",Picture 3 of Section 8.2.3,figure,,likely true,,,,no
+"Presented categories, 2.3",Picture 4 of Section 8.2.3,figure,,likely true,,,,no
+"Presented categories, 2.3",Picture 5 of Section 8.2.3,figure,,likely true,,,,no
+"Presented categories, 2.3",Picture 6 of Section 8.2.3,figure,,likely true,,,,no
+"Presented categories, 2.3",Picture 7 of Section 8.2.3,figure,,likely true,,,,no
+"Presented categories, 2.3",Picture 8 of Section 8.2.3,figure,,likely true,,,,no
+"Presented categories, 2.3",Picture 9 of Section 8.2.3,figure,,likely true,,,,no
+"Presented categories, 2.3",Picture 10 of Section 8.2.3,figure,,likely true,,,,no
+"Presented categories, 2.3",Picture 11 of Section 8.2.3,figure,,likely true,,,,no
+"Presented categories, 2.3",Picture 12 of Section 8.2.3,figure,,likely true,,,,no
+"Presented categories, 2.4",Section 8.2.4,text,Dimension 3,not settled,,,"The displayed chain of cubes proves certain equalities. That every closed $3$-cube reduces to one of the listed ones, that these are all different, and that the result is $\pi_3(S^2)$ is stated without a proof, and we did not check it. The thesis itself calls a related claim on the chosen generators conjectural (Section 9.2.2). The type of an inverse is obtained by reversal and by a change of the label at the vertex; the change of label is not mentioned.",yes
+"Presented categories, 2.4",Picture 1 of Section 8.2.4,figure,,caveat,,,"The columns are headed 0, 1, 2, 4; the third and fourth hold dimensions 3 and 4.",no
+"Presented categories, 2.4",Picture 2 of Section 8.2.4,figure,,likely true,,,,no
+"Presented categories, 2.4",Picture 3 of Section 8.2.4,figure,,likely true,,,,no
+"Presented categories, 2.4",Picture 4 of Section 8.2.4,figure,,likely true,,,,no
+"Presented categories, 2.4",Picture 5 of Section 8.2.4,figure,,likely true,,,,no
+"Presented categories, 2.4",Picture 6 of Section 8.2.4,figure,,likely true,,,,no
+"Presented categories, 2.4",Picture 7 of Section 8.2.4,figure,,likely true,,,,no
+"Presented categories, 2.4",Picture 8 of Section 8.2.4,figure,,likely true,,,,no
+"Presented categories, 2.4",Picture 9 of Section 8.2.4,figure,,likely true,,,,no
+"Presented categories, 2.4",Picture 10 of Section 8.2.4,figure,,likely true,,,,no
+"Presented categories, 2.4",Picture 11 of Section 8.2.4,figure,,likely true,,,,no
+"Presented categories, 2.4",Picture 12 of Section 8.2.4,figure,,likely true,,,,no
+"Presented categories, 2.4",Picture 13 of Section 8.2.4,figure,,likely true,,,,no
+"Presented categories, 2.4",Picture 14 of Section 8.2.4,figure,,likely true,,,,no
+"Presented categories, 2.4",Picture 15 of Section 8.2.4,figure,,likely true,,,,no
+"Presented categories, 2.4",Picture 16 of Section 8.2.4,figure,,likely true,,,,no
+"Presented categories, 2.4",Picture 17 of Section 8.2.4,figure,,likely true,,,,no
+"Presented categories, 2.4",Picture 18 of Section 8.2.4,figure,,caveat,,,The crossings are drawn as mirror images of those in the chain.,no
+"Presented categories, 2.4",Picture 19 of Section 8.2.4,figure,,likely true,,,,no
+"Presented categories, 2.4",Picture 20 of Section 8.2.4,figure,,likely true,,,,no
+"Presented categories, 2.4",Picture 21 of Section 8.2.4,figure,,likely true,,,,no
+"Presented categories, 2.4",Picture 22 of Section 8.2.4,figure,,likely true,,,,no
+"Presented categories, 2.4",Picture 23 of Section 8.2.4,figure,,likely true,,,,no
+"Presented categories, 2.4",Picture 24 of Section 8.2.4,figure,,likely true,,,,no
+"Invertibility, 1.1",Section 9.1.1,text,Contractible compact manifolds and balls,caveat,,cex:dor-contractible-not-ball; cex:dor-pinched-region,"The two conditions are called ""possibly equivalent"". They are not for $k=4$: a compact contractible $4$-manifold in $\mathbb R^4$ need not be a ball (Mazur). The thesis keeps the conditions apart, so nothing depends on it. The text also says that the regions considered are compact manifolds. This fails in the default theory, where two parts of a region can meet in one point.",yes
+"Invertibility, 1.1",Construction in Section 9.1.1,construction,Manifold coherent theory of invertibility,likely true,,,The set is once indexed k for k+1; the title names one value of r only.,no
+"Invertibility, 1.1",Remark in Section 9.1.1,remark,Proof irrelevance and symmetry,likely true,,,,no
+"Invertibility, 1.1",Remark in Section 9.1.1,remark,Computability of TI,caveat,,cex:dor-connectedness-decidable,"Says that for all $r$ other than $-1$ the condition is undecidable. For $r=0$ it is decidable, since a graph search decides whether a finite complex is connected. For larger $r$ the statement is not refuted.",yes
+"Invertibility, 1.1",First notation in Section 9.1.1,notation,,likely true,,,,no
+"Invertibility, 1.2",First notation in Section 9.1.2,notation,,likely true,,,,no
+"Invertibility, 1.2",Picture 1 of Section 9.1.2,figure,,likely true,,,,no
+"Invertibility, 1.2",Picture 2 of Section 9.1.2,figure,,caveat,,,The picture shows the inverse generator: one strand below and three above.,no
+"Invertibility, 1.2",Picture 3 of Section 9.1.2,figure,,caveat,,,The words cup and cap are used in the opposite way in the Summary.,no
+"Invertibility, 1.2",Picture 4 of Section 9.1.2,figure,,likely true,,,A dimension index in the sentence below is misprinted.,no
+"Invertibility, 1.3",Construction in Section 9.1.3,construction,Freely adjoining an invertible generator,caveat,,,The compatibility with sources and targets has to be asked for $k\geq1$; for $k=0$ it is replaced by the assumption that $x$ and $y$ are parallel. In the type of an adjoined generator the boundaries are translated by the map with index $k-1$.,yes
+"Invertibility, 1.3",Construction in Section 9.1.3,construction,Adjoining sets of invertible generators,likely true,,,,no
+"Invertibility, 1.3",Notation in Section 9.1.3,notation,Invertible generators,likely true,,,,no
+"Invertibility, 1.3",Example in Section 9.1.3,example,Adjoining an invertible generator,likely true,,,,no
+"Invertibility, 1.3",Picture 1 of Section 9.1.3,figure,,likely true,,,,no
+"Invertibility, 1.3",Picture 2 of Section 9.1.3,figure,,likely true,,,,no
+"Invertibility, 2.1",Construction in Section 9.2.1,construction,Presented associative n-groupoids,likely true,,,,no
+"Invertibility, 2.2",Example in Section 9.2.2,example,Groupoids,caveat,,cex:dor-three-strands-one,"In the first item, the elements of dimension $3$ are said to be cups and caps. The default theory ($r=-1$) also has a generator with three strands below and one above. The statement holds for the $r$-connected theories with $r\geq0$.",yes
+Generic composites,"Picture 1 of Chapter 10, opening",figure,,likely true,,,,no
+"Generic composites, 1.1",Definition in Section 10.1.1,definition,Homotopies,caveat,,,"The dimension is printed as $n$ for $n+1$. The equivalence with well-typedness needs that all regular slices are well-typed, as the cited lemma assumes. It also needs that no label has the dimension of the cube, as the lemma says in its second condition. The type of a generating arrow $a\to b$ with $a\neq b$ is well-typed and is no homotopy.",yes
+"Generic composites, 1.1",Notation in Section 10.1.1,notation,Homotopies,caveat,,,"For height $k$ the slices are numbered from $0$ to $k$, not from $0$ to $2k$.",yes
+"Generic composites, 1.1",Lemma in Section 10.1.1,lemma,Technical lemma for equivalence of local-triviality and well-typedness,likely true,,,,yes
+"Generic composites, 1.2",Notation in Section 10.1.2,notation,Homotopically non-trivial sub-morphisms,likely true,,,,no
+"Generic composites, 1.2",Notation in Section 10.1.2,notation,Subcubes concentrated around a singular height,likely true,,,,no
+"Generic composites, 1.2",Definition in Section 10.1.2,definition,Generic composites,inconsistent,,cex:dor-two-heights; cex:dor-event-with-spectator,"Generic composites are described as ""perturbation-stable"". Condition 2 as printed excludes the composite of two generating arrows. If only subcubes at the height $a$ are compared, it admits an event beside a passing strand, which is not stable.",yes
+"Generic composites, 2.1",Construction in Section 10.2.1,construction,Stacking SI-families,caveat,,,A factor $2$ is missing before the heights.,yes
+"Generic composites, 2.1",Picture 1 of Section 10.2.1,figure,,likely true,,,,no
+"Generic composites, 2.1",Example in Section 10.2.1,example,Stacking SI-families,likely true,,,,no
+"Generic composites, 2.1",Picture 2 of Section 10.2.1,figure,,likely true,,,,no
+"Generic composites, 2.1",Picture 3 of Section 10.2.1,figure,,likely true,,,,no
+"Generic composites, 2.1",Construction in Section 10.2.1,construction,Isomorphism of total space of stacking and glueing of total spaces,caveat,,,A factor $2$ is missing before the heights.,yes
+"Generic composites, 2.1",Remark in Section 10.2.1,remark,Endpoints inclusions for stacking,likely true,,,,no
+"Generic composites, 2.1",Picture 4 of Section 10.2.1,figure,,likely true,,,,no
+"Generic composites, 2.1",Picture 5 of Section 10.2.1,figure,,likely true,,,,no
+"Generic composites, 2.2",Picture 1 of Section 10.2.2,figure,,likely true,,,,no
+"Generic composites, 2.2",Picture 2 of Section 10.2.2,figure,,likely true,,,,no
+"Generic composites, 2.2",Construction in Section 10.2.2,construction,Stacking C-labelled SI-families,likely true,,,,no
+"Generic composites, 2.2",Remark in Section 10.2.2,remark,Source and target for stacking,likely true,,,,no
+"Generic composites, 2.2",Remark in Section 10.2.2,remark,Base change for stacking,likely true,,,,no
+"Generic composites, 2.2",Picture 3 of Section 10.2.2,figure,,likely true,,,,no
+"Generic composites, 2.3",Definition in Section 10.2.3,definition,k-level cubical source and target,likely true,,,,no
+"Generic composites, 2.3",Example in Section 10.2.3,example,Cubical sources and targets,likely true,,,,no
+"Generic composites, 2.3",Picture 1 of Section 10.2.3,figure,,likely true,,,,no
+"Generic composites, 2.3",Picture 2 of Section 10.2.3,figure,,likely true,,,,no
+"Generic composites, 2.3",Picture 3 of Section 10.2.3,figure,,likely true,,,,no
+"Generic composites, 2.3",Picture 4 of Section 10.2.3,figure,,likely true,,,,no
+"Generic composites, 2.3",Picture 5 of Section 10.2.3,figure,,likely true,,,,no
+"Generic composites, 2.3",Picture 6 of Section 10.2.3,figure,,likely true,,,,no
+"Generic composites, 2.3",Picture 7 of Section 10.2.3,figure,,likely true,,,,no
+"Generic composites, 2.3",Picture 8 of Section 10.2.3,figure,,likely true,,,,no
+"Generic composites, 2.3",Picture 9 of Section 10.2.3,figure,,likely true,,,,no
+"Generic composites, 2.3",Picture 10 of Section 10.2.3,figure,,likely true,,,,no
+"Generic composites, 2.3",Remark in Section 10.2.3,remark,Restating the condition for stacking,likely true,,,,no
+"Generic composites, 2.3",Remark in Section 10.2.3,remark,Source and target inherit connectedness,likely true,,,,no
+"Generic composites, 2.3",Remark in Section 10.2.3,remark,Source and target inherit normalisation,likely true,,,One level index is off by one.,no
+"Generic composites, 2.3",Remark in Section 10.2.3,remark,Source and target commute with relabelling,likely true,,,,no
+"Generic composites, 2.4",Construction in Section 10.2.4,construction,k-level stacking,likely true,,,,no
+"Generic composites, 2.4",Example in Section 10.2.4,example,k-level stacking,likely true,,,,no
+"Generic composites, 2.4",Picture 1 of Section 10.2.4,figure,,likely true,,,,no
+"Generic composites, 2.4",Picture 2 of Section 10.2.4,figure,,likely true,,,,no
+"Generic composites, 2.4",Picture 3 of Section 10.2.4,figure,,likely true,,,,no
+"Generic composites, 2.4",Picture 4 of Section 10.2.4,figure,,likely true,,,,no
+"Generic composites, 2.4",Picture 5 of Section 10.2.4,figure,,likely true,,,,no
+"Generic composites, 2.4",Picture 6 of Section 10.2.4,figure,,likely true,,,,no
+"Generic composites, 2.4",Picture 7 of Section 10.2.4,figure,,likely true,,,,no
+"Generic composites, 2.4",Picture 8 of Section 10.2.4,figure,,likely true,,,,no
+"Generic composites, 2.4",Remark in Section 10.2.4,remark,Canonical subfamilies of stacked cubes,likely true,,,,no
+"Generic composites, 2.5",Lemma in Section 10.2.5,lemma,k-Level stacking preserves normalisation,likely true,,,Of the cited restriction of collapses only the commuting square is used.,yes
+"Generic composites, 2.6",Remark in Section 10.2.6,remark,Globular source and target,likely true,,,,no
+"Generic composites, 2.6",Example in Section 10.2.6,example,"""Globularity"" of globular families",likely true,,,,no
+"Generic composites, 2.6",Picture 1 of Section 10.2.6,figure,,likely true,,,,no
+"Generic composites, 2.6",Picture 2 of Section 10.2.6,figure,,likely true,,,,no
+"Generic composites, 2.6",Picture 3 of Section 10.2.6,figure,,likely true,,,,no
+"Generic composites, 2.6",Picture 4 of Section 10.2.6,figure,,likely true,,,,no
+"Generic composites, 2.6",Lemma in Section 10.2.6,lemma,Globularity conditions,caveat,,,In the proof a factor $2$ is missing before the height.,yes
+"Generic composites, 2.6",Corollary in Section 10.2.6,corollary,Globularity on the nose,likely true,,,,no
+"Generic composites, 2.6",Definition in Section 10.2.6,definition,k-level globular source and target,likely true,,,,no
+"Generic composites, 2.6",Construction in Section 10.2.6,construction,Whiskering composition,likely true,,,,yes
+"Generic composites, 2.6",Example in Section 10.2.6,example,Whiskering,likely true,,,,no
+"Generic composites, 2.6",Picture 5 of Section 10.2.6,figure,,likely true,,,,no
+"Generic composites, 2.6",Picture 6 of Section 10.2.6,figure,,likely true,,,,no
+"Generic composites, 2.6",Picture 7 of Section 10.2.6,figure,,likely true,,,,no
+"Generic composites, 2.6",Picture 8 of Section 10.2.6,figure,,likely true,,,,no
+"Generic composites, 2.6",Picture 9 of Section 10.2.6,figure,,likely true,,,,no
+"Generic composites, 2.6",Picture 10 of Section 10.2.6,figure,,likely true,,,,no
+"Generic composites, 2.6",Picture 11 of Section 10.2.6,figure,,likely true,,,,no
+"Generic composites, 2.6",Picture 12 of Section 10.2.6,figure,,likely true,,,,no
+"Generic composites, 2.7",Lemma in Section 10.2.7,lemma,Whiskering preserves normalisation,likely true,,,,yes
+"Generic composites, 2.7",Lemma in Section 10.2.7,lemma,Whiskering preserves globularity,likely true,,,,no
+"Generic composites, 2.7",Lemma in Section 10.2.7,lemma,Source and target of whiskering composition,likely true,,,,no
+"Generic composites, 2.8",Construction in Section 10.2.8,construction,Globular sets of generic composites,inconsistent,Definition in Section 10.1.2,cex:dor-interchange-forced,"The set is well defined, but the second clause (elementary homotopies) admits composites that are not perturbation-stable, against the description in Section 10.1.2. A whiskering index is shifted in the third clause.",yes
+"Generic composites, 2.8",Remark in Section 10.2.8,remark,Failure of monad structure,caveat,,,What is shown is that the suggested grafting of composites is not unique. This does not exclude every monad structure. The later definitions use generic composites as an endofunctor only.,yes
+"Generic composites, 2.9",Definition in Section 10.2.9,definition,Elementary generic morphism,likely true,,,,yes
+"Generic composites, 2.10",Picture 1 of Section 10.2.10,figure,,likely true,,,,no
+"Generic composites, 2.10",Picture 2 of Section 10.2.10,figure,,likely true,,,,no
+"Generic composites, 2.10",Picture 3 of Section 10.2.10,figure,,likely true,,,,no
+"Generic composites, 2.10",Section 10.2.10,text,Composite of x and y (formula in the text),caveat,,,The two factors as printed cannot be composed; the later display of the same picture is correct.,yes
+"Generic composites, 2.10",Picture 4 of Section 10.2.10,figure,,likely true,,,,no
+"Generic composites, 2.10",Picture 5 of Section 10.2.10,figure,,likely true,,,,no
+"Generic composites, 2.10",Picture 6 of Section 10.2.10,figure,,likely true,,,,no
+"Generic composites, 2.10",Picture 7 of Section 10.2.10,figure,,likely true,,,,no
+"Generic composites, 2.10",Notation in Section 10.2.10,notation,Theory of interchange,likely true,,,,no
+"Generic composites, 2.10",Picture 8 of Section 10.2.10,figure,,likely true,,,,no
+"Generic composites, 2.10",Picture 9 of Section 10.2.10,figure,,likely true,,,,no
+"Generic composites, 2.10",Picture 10 of Section 10.2.10,figure,,likely true,,,,no
+"Generic composites, 2.10",Picture 11 of Section 10.2.10,figure,,likely true,,,,no
+"Generic composites, 2.10",Picture 12 of Section 10.2.10,figure,,likely true,,,,no
+"Generic composites, 2.10",Picture 13 of Section 10.2.10,figure,,likely true,,,,no
+"Generic composites, 2.10",Picture 14 of Section 10.2.10,figure,,likely true,,,,no
+"Generic composites, 2.10",Picture 15 of Section 10.2.10,figure,,likely true,,,,no
+"Generic composites, 2.10",Section 10.2.10,text,Density of generic composites,caveat,,,"This needs at least that source and target are generic. A homotopy keeps source and target, and generic composites have generic ones. So the identity on a square with two events at the same height is not homotopic to a generic composite.",yes
+"Generic composites, 2.11",Claim in Section 10.2.11,claim,Equivalence of characterisations,disproved,Definition in Section 10.1.2,cex:dor-two-heights; cex:dor-event-with-spectator,"The composite of two generating arrows satisfies the second characterisation, but not the first as printed. If only subcubes at the given height are compared, an event beside a passing strand satisfies the first, but not the second.",yes
+"Associative categories, 1.1",Notation in Section 11.1.1,notation,Truncated globular sets,likely true,,,,no
+"Associative categories, 1.1",Definition in Section 11.1.1,definition,Algebras of GComp,likely true,,,,yes
+"Associative categories, 1.1",Construction in Section 11.1.1,construction,Resolutions of GComp-algebras,caveat,,,"The multiplication is defined on generic composites only, so the induction has to range over these. The set of adjoined witnesses should exclude the generators, whose witnesses are already prescribed as identities.",yes
+"Associative categories, 1.1",Definition in Section 11.1.1,definition,Compositional depth,likely true,,,,yes
+"Associative categories, 1.1",Remark in Section 11.1.1,remark,Algebras and resolutions for Comp,likely true,,,,no
+"Associative categories, 1.2",Construction in Section 11.1.2,construction,Sketch of m-iterated resolutions,caveat,,,"All composites are written once where generic composites are meant, and an index is shifted. The title calls the construction a sketch.",yes
+"Associative categories, 1.3",Definition in Section 11.1.3,definition,Associative n-categories,inconsistent,Construction in Section 10.2.8,cex:dor-interchange-forced,"The laws use generic composites, which as printed (Section 10.2.8) include some that are not perturbation-stable. The coherence law then forces strict interchange for all $n\geq2$, against Section 11.2.3. The thesis says: ""we do not attempt to provide rigorous evidence for its correctness"".",yes
+"Associative categories, 1.3",Remark in Section 11.1.3,remark,The right-hand side of the composition law is defined,likely true,,,,yes
+"Associative categories, 1.3",Section 11.1.3,text,Associative n-categories in dimensions 0 to 3,disproved,Definition in Section 11.1.3,cex:dor-interchange-forced,"The list calls associative $3$-categories unbiased Gray categories. With generic composites as printed (Section 10.2.8), the coherence law forces strict interchange for $n=3$. The thesis attempts no ""rigorous evidence"" for the correctness of its definition. Nothing was found against the other cases.",yes
+"Associative categories, 1.4",Definition in Section 11.1.4,definition,"Higher categories, weak up to depth m",inconsistent,Definition in Section 11.1.3,cex:dor-interchange-forced,"For $m=1$ and finite $n$, with the multiplication $\mathfrak M^0$ included, this is the definition of associative $n$-categories in Section 11.1.3, which as printed forces strict interchange. The case $m=0$ is not covered, and for $m=\infty$ there is no last stage at which the two laws could be required. In that case the maps in the diagram are defined on truncated generic composites. Their colimit does not give a map on all composites, as is stated.",yes
+"Associative categories, 1.5",Conjecture in Section 11.1.5,conjecture,Presented categories are categories,inconsistent,Definition in Section 11.1.3,cex:dor-interchange-forced,"The conjecture speaks of associative $n$-categories (Section 11.1.3) and allows ""arbitrary choices"" on homotopies. If all other composites are composed as cubes, no choice satisfies the printed coherence law, already for two generators in dimension $2$, since the law forces strict interchange.",yes
+"Associative categories, 1.5",Remark in Section 11.1.5,remark,Weakifications,not settled,,,The remark suggests an approach; it makes no statement that can be checked.,yes
+"Associative categories, 2",Notation in Section 11.2,notation,Omitting type brackets for types,likely true,,,,no
+"Associative categories, 2.2",Section 11.2.2,text,Dimension 1,likely true,,,,yes
+"Associative categories, 2.3",Section 11.2.3,text,Dimension 2,caveat,,cex:dor-interchange-forced,"The equation for identities does not follow from the generator $\mathrm{Id}_w$, whose source and target are both $w$. It follows from the composition law for $\mathrm{Id}_u$ followed by $w$, as in the part on values of the example. The composite of $\beta$ with itself has to be stacking, and in the last calculation both compositions need the index of whiskering, with $\mathrm{id}_g$ in place of $g$ on the left.",yes
+"Associative categories, 2.3",Picture 1 of Section 11.2.3,figure,,likely true,,,,no
+"Associative categories, 2.3",Section 11.2.3,text,Interchange is not strict above dimension 2,disproved,Definition in Section 11.1.3,cex:dor-interchange-forced,"Says that interchange ""will not hold strictly"" for $n>2$. With generic composites as printed (Section 10.2.8), the coherence law forces strict interchange for all $n\geq2$, through a homotopy that is generic as printed but not perturbation-stable.",yes
+"Associative categories, 2.4",Section 11.2.4,text,Dimension 3,disproved,Definition in Section 11.1.3,cex:dor-interchange-forced,"The example violates the printed coherence law, which would identify two of its different values. The last paragraph before the final remark concludes that associative $3$-categories are ""unbiased Gray categories""; there interchange need not be strict, while the printed law forces it.",yes
+"Associative categories, 2.4",Picture 1 of Section 11.2.4,figure,,caveat,,,"The strand ends at the witness, so its inverse is drawn; compare the picture of the type.",no
+"Associative categories, 2.4",Picture 2 of Section 11.2.4,figure,,caveat,,,The inverse witness is drawn: its source should be the identity cube and its target the named identity.,no
+"Associative categories, 2.4",Picture 3 of Section 11.2.4,figure,,caveat,,,"The strand ends at the witness, so its inverse is drawn; compare the picture of the type.",no
+"Associative categories, 2.4",Picture 4 of Section 11.2.4,figure,,likely true,,,,no
+"Associative categories, 2.4",Picture 5 of Section 11.2.4,figure,,likely true,,,,no
+"Associative categories, 2.4",Remark in Section 11.2.4,remark,Comparison to weak definitions,inconsistent,Definition in Section 11.1.3; Definition in Section 11.1.4,cex:dor-interchange-forced,"The remark compares with associative $3$-categories, whose definition in Section 11.1.3 forces strict interchange as printed. It is stated for $m>0$, but for $m=1$ the two notions in Section 11.1.4 agree.",yes
+"Associative categories, 2.5",Section 11.2.5,text,"Strict categories, functors and pseudo-natural transformations",inconsistent,Definition in Section 11.1.3,cex:dor-interchange-forced,"Called a ""conjectural example"" in the thesis. It speaks of associative $n$-categories, whose definition in Section 11.1.3 forces strict interchange as printed.",yes
+"Appendix A, 1",Picture 1 of Section A.1,figure,,likely true,,,,no
+"Appendix A, 1",Picture 2 of Section A.1,figure,,likely true,,,,no
+"Appendix A, 1",Picture 3 of Section A.1,figure,,likely true,,,,no
+"Appendix A, 1",Picture 4 of Section A.1,figure,,likely true,,,,no
+"Appendix A, 1",Remark in Section A.1,remark,Finite presentations of the theory of invertibility,not settled,,,"The thesis says that a finite presentation is ""expected"" and that work towards it is in progress. With homotopy as defined in Section 10.1.1, a label of a generator persists along a homotopy, so the type of another generator is not homotopic to a composite of the listed ones. A weaker notion of equivalence is evidently meant; it is not specified.",yes
+"Appendix A, 1",Picture 5 of Section A.1,figure,,likely true,,,,no
+"Appendix A, 1",Picture 6 of Section A.1,figure,,likely true,,,,no
+"Appendix A, 1",Remark in Section A.1,remark,Composites,likely true,,,,no
+"Appendix A, 1",Picture 7 of Section A.1,figure,,likely true,,,,no
+"Appendix A, 1",Picture 8 of Section A.1,figure,,likely true,,,,no
+"Appendix A, 1",Remark in Section A.1,remark,Connections to Morse Theory,likely true,,,,no
+"Appendix A, 1",Picture 9 of Section A.1,figure,,likely true,,,,no
+"Appendix A, 2.1",Definition in Section A.2.1,definition,Framed manifolds and cobordism,likely true,,,,no
+"Appendix A, 2.1",Construction in Section A.2.1,construction,Based Thom-Pontryagin construction,caveat,,cex:dor-hopf-base-point,"The condition $f^{-1}(\infty)=\infty$ cannot be reached for the Hopf map. The heading ""Basepoint preservation"" is right: only $f(\infty)=\infty$ is needed.",yes
+"Appendix A, 2.1",Example in Section A.2.1,example,Hopf map,caveat,,,"The Hopf map sends a whole line to $\infty$, so it does not restrict to a map $\mathbf R^3\to\mathbf R^2$ as stated. The preimage of the regular value is right.",yes
+"Appendix A, 2.1",Picture 1 of Section A.2.1,figure,,likely true,,,,no
+"Appendix A, 2.1",Picture 2 of Section A.2.1,figure,,likely true,,,,no
+"Appendix A, 2.1",Construction in Section A.2.1,construction,Unbased Thom-Pontryagin construction,likely true,,,,no
+"Appendix A, 2.1",Definition in Section A.2.1,definition,CW complexes,likely true,,,,no
+"Appendix A, 2.1",Example in Section A.2.1,example,CW complexes,likely true,,,The first example is once called a circle.,no
+"Appendix A, 2.1",Picture 3 of Section A.2.1,figure,,likely true,,,,no
+"Appendix A, 2.1",Picture 4 of Section A.2.1,figure,,likely true,,,,no
+"Appendix A, 2.1",Picture 5 of Section A.2.1,figure,,likely true,,,,no
+"Appendix A, 2.1",Definition in Section A.2.1,definition,Framed n-stratifications,caveat,,,"Section A.2.1 defines framed submanifolds as closed ones. The strata here must not be required to be closed; the text calls them open, and the examples are not closed. A cobordism is a stratification of $[0,1]\times Y$, so it has dimension $n+1$, not $n$. The union in the formula for $\partial f$ as printed contains $f$ itself.",yes
+"Appendix A, 2.1",Construction in Section A.2.1,construction,Framed dual stratifications and generalised unbased Pontraygin,not settled,,,"The thesis calls this a sketch, and it rests on a choice of which the footnote says: ""is a conjecture which we don't attempt to prove"". The cone point is given two different parameters. For the map from homotopy classes to be well defined, empty strata have to be allowed in cobordisms: a constant map and a homotopic map that crosses other cells have different sets of non-empty strata.",yes
+"Appendix A, 2.1",Section A.2.1,text,Injectivity of the generalised Thom-Pontryagin map,disproved,,cex:dor-framing-rotation,"The thesis adds this ""as an aside"" and ""without proof"". Two maps from the $2$-sphere to the projective plane have cobordant framed stratifications and are not homotopic, because the framing of one stratum can be rotated independently of the adjacent strata. A condition that relates the framings of adjacent strata is missing. The other steps of the construction are not refuted.",yes
+"Appendix A, 2.1",Example in Section A.2.1,example,Dual complexes,likely true,,,The last cell is once named d instead of h.,no
+"Appendix A, 2.1",Picture 6 of Section A.2.1,figure,,likely true,,,,no
+"Appendix A, 2.1",Picture 7 of Section A.2.1,figure,,likely true,,,,no
+"Appendix A, 2.1",Picture 8 of Section A.2.1,figure,,likely true,,,,no
+"Appendix A, 2.1",Picture 9 of Section A.2.1,figure,,likely true,,,,no
+"Appendix A, 2.1",Picture 10 of Section A.2.1,figure,,likely true,,,,no
+"Appendix A, 2.1",Picture 11 of Section A.2.1,figure,,likely true,,,,no
+"Appendix A, 2.1",Picture 12 of Section A.2.1,figure,,likely true,,,The text calls the cell d where h is meant.,no
+"Appendix A, 2.2",Picture 1 of Section A.2.2,figure,,likely true,,,,no
+"Appendix A, 2.2",Picture 2 of Section A.2.2,figure,,caveat,,,The generator named has source and target interchanged.,no
+"Appendix A, 2.2",Picture 3 of Section A.2.2,figure,,caveat,,,"Read in direction 3, the second generator creates a circle; the text calls it the death of a circle.",no
+"Appendix A, 2.2",Picture 4 of Section A.2.2,figure,,likely true,,,,no
+"Appendix A, 2.2",Picture 5 of Section A.2.2,figure,,likely true,,,,no
+"Appendix A, 2.2",Picture 6 of Section A.2.2,figure,,likely true,,,,no
+"Appendix A, 2.2",Picture 7 of Section A.2.2,figure,,likely true,,,,no
+"Appendix A, 2.2",Section A.2.2,text,Framed representatives of manifold diagrams,open question,,,"The thesis calls this its ""central conjecture"" for the section. Neither proved nor refuted.",yes
+"Appendix A, 2.3",Example in Section A.2.3,example,Building a manifold diagram from the generalised Thom-Pontryagin construction,likely true,,,Cells and generators are interchanged in one sentence.,no
+"Appendix A, 2.3",Picture 1 of Section A.2.3,figure,,likely true,,,,no
+"Appendix A, 2.3",Picture 2 of Section A.2.3,figure,,likely true,,,,no
+"Appendix A, 2.3",Picture 3 of Section A.2.3,figure,,likely true,,,,no
+"Appendix A, 2.3",Picture 4 of Section A.2.3,figure,,likely true,,,,no
+"Appendix A, 2.3",Picture 5 of Section A.2.3,figure,,likely true,,,,no
+"Appendix A, 2.3",Picture 6 of Section A.2.3,figure,,likely true,,,,no
+"Appendix A, 2.3",Picture 7 of Section A.2.3,figure,,likely true,,,,no
+"Appendix A, 2.3",Picture 8 of Section A.2.3,figure,,likely true,,,,no
+"Appendix A, 2.3",Picture 9 of Section A.2.3,figure,,likely true,,,,no
+"Appendix A, 2.3",Picture 10 of Section A.2.3,figure,,likely true,,,,no
+"Appendix A, 2.4",Conjecture in Section A.2.4,conjecture,Combinatorial representation of stratifications,open question,,cex:dor-fold-attaching-map; cex:dor-framing-rotation,"Taken literally, the complex cannot be recovered: two complexes that are not homeomorphic have the same stratifications. The conjecture in Section I.3.3 speaks of complexes ""up to homotopy of the attaching maps""; that is neither proved nor refuted. The framed stratification up to cobordism also does not determine the homotopy type (\mention{cex:dor-framing-rotation}). The groupoid may contain more, because its types also record directions.",yes
+"Appendix B, 1.1",First definition in Section B.1.1,definition,,caveat,,,"The index has $n+2$ entries and is printed as an element of the cube of dimension $n+1$. Region types of an $n$-cube over a point have only $n$ variable entries, so the types of generators have to be cubes of dimension $n+1$, with the last direction for equalities. Well-typedness is stated for the types.",yes
+"Appendix B, 1.2",Definition in Section B.1.2,definition,Morphisms in an n-fold category,caveat,,,"In the condition of well-typedness the type of $g$ is printed for the cube $D$, and one level is shifted.",yes
+"Appendix B, 2",Picture 1 of Section B.2,figure,,likely true,,,,no
+"Appendix B, 2",Picture 2 of Section B.2,figure,,likely true,,,,no
+"Appendix C, 1.1",Construction in Section C.1.1,construction,Resolutions of presentations,likely true,,,,no
+"Appendix C, 1.2",Definition in Section C.1.2,definition,Presented weak n-categories,caveat,,,"Resolutions are defined for presented $\infty$-categories only. For finite $n$ a truncation has to be specified, since the resolution adds witnesses of higher dimension. For $n=\infty$ the definition makes sense as printed.",yes
+"Appendix C, 1.2",Remark in Section C.1.2,remark,Interpretation of bracketing and bracketing witnesses,likely true,,,,no
+"Appendix C, 1.3",Definition in Section C.1.3,definition,Morphisms in weak categories,caveat,,,"The bracketing is not defined on the types of existing generators, which are excluded in the construction. One has to put $\mathrm{brkt}(|g|)=g$, and to say at which stage the bracketing of another composite is taken.",yes
+"Appendix C, 1.4",Picture 1 of Section C.1.4,figure,,likely true,,,,no
+"Appendix C, 1.4",Picture 2 of Section C.1.4,figure,,likely true,,,,no
+"Appendix C, 1.4",Picture 3 of Section C.1.4,figure,,likely true,,,,no
+"Appendix C, 1.4",Section C.1.4,text,Depth of the pentagonator,caveat,,,"With the bracketing witnesses of the associators included, the pentagonator is a generator one stage later, in $\mathcal C^5$. Nothing depends on the number.",yes
+"Appendix C, 1.4",Picture 4 of Section C.1.4,figure,,likely true,,,,no
+"Appendix C, 1.4",Remark in Section C.1.4,remark,Coherences and homotopies,likely true,,,,no
+"Appendix C, 1.4",Picture 5 of Section C.1.4,figure,,likely true,,,,no
+"Appendix C, 1.4",Picture 6 of Section C.1.4,figure,,likely true,,,,no
+"Appendix C, 2.1",Definition in Section C.2.1,definition,Weakification functor,likely true,,,,no
+"Appendix C, 2.1",Definition in Section C.2.1,definition,Forgetful functor,likely true,,,,no

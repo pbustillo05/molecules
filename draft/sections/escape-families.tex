@@ -1,0 +1,1458 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\SemanTeXContext{ctx:f683795148814dd7834c5e694d20d66d}
+
+\chapter{Escaping pasting diagrams}\label{chap:escfam}
+
+In an escape family $E$ over $\DSt{k}\times P$, a stratum may leave every compact subset of $\R^n$ as the parameter approaches a lower row of $\DSt{k}$.
+On each row, the lower skeleton projections are proper (\mention{thm:escfam-escape-properness}).
+A flagged-stratified family $E$ over $\DSt{k}\times P$ with flag-compact fibres is an escape family if and only if, for every $0\leq j\leq k$, $E$ is a stratified PL product over $\Row_j^k\times P$ (\mention{thm:escfam-escape-properness}).
+Every escape family $E$ over $\DSt{k}\times P$ admits a stratified PL isomorphism $E_{p_0}\times P\xrightarrow{\cong}E$ over $\DSt{k}\times P$ restricting to the identity over $p_0$ (\mention{thm:escfam-external-splitting}).
+For every $k\geq0$, the simplicial set $\Past^+(\FlagR{n}\times\DSt{k}\times\Delta^\bullet)$ is a Kan complex.
+The realizations of these Kan complexes form a simplicial space $\PastR[+]{n}$ with a map $\PastR{n}\to\PastR[+]{n}$ (\mention{thm:escfam-foundations}).
+For an admissible PL flag chart $e$ of $Y\in\Past(\FlagR{n})$ and a zoom parameter $\varphi\in\mathcal Z_1(e)_p$, the zoom family $Z(e,\varphi)$ is an escape family over $\DSt{1}\times\Delta^p$ with fibre $e^*Y$ at $(e_0,s)$ and $Y$ at $(e_1,s)$ for every $s\in\Delta^p$ (\mention{lem:escfam-zoom-families}).
+The inert morphisms of $\PastR[+]{n}$ are the points of the path components of $\PastR[+]{n}_1$ that contain a zoom (\mention{def:escfam-active-inert}).
+
+This chapter relies on \mention{sec:anchor-simplicial} and \mention{sec:anchor-pl} of the literature appendix.
+
+\section{Compact families, flag pullbacks, and row restrictions}\label{sec:escfam-compact-pullbacks}
+
+Compact pasting families form a bisimplicial subset of escape families (\mention{thm:escfam-compact-is-escape}).
+Escape families are stable under PL flag homeomorphisms over the base (\mention{lem:escfam-flag-automorphism-pullbacks}) and under restriction to a parameter polytope contained in one row (\mention{lem:escfam-row-polytope-restriction}).
+Let $\Phi\colon\R^n\times B\xrightarrow{\cong}\Omega$ be a PL flag isomorphism over $B=\DSt{k}\times P$ onto a union $\Omega=\bigcup_j(U_j\times\Row_j^k\times P)$ with every $U_j\subseteq\R^n$ open.
+If every fibre of $\Phi^*(Y;\Omega)$ is flag-compact, then $\Phi^*(Y;\Omega)$ is an escape family (\mention{lem:escfam-row-constant-pullbacks}).
+
+\begin{theorem}[Compact pasting families form a bisimplicial subset of escape families]
+\label[{Deduces from the levelwise compact-to-escape inclusions and shared row-refined base change that compact pasting families form a bisimplicial subset $\Past(\FlagR{n}\times\DSt{\bullet}\times\Delta^\bullet)\subseteq\Past^+(\FlagR{n}\times\DSt{\bullet}\times\Delta^\bullet)$ of escape families.}]{thm:escfam-compact-is-escape}
+For every $n\geq0$, the inclusions
+\[
+  \Past(\FlagR{n}\times\DSt{k}\times\Delta^p)\subseteq\Past^+(\FlagR{n}\times\DSt{k}\times\Delta^p)
+\]
+of \use{thm:flfam-compact-hc}, for $k,p\geq0$, commute with the face and degeneracy operators of \use{con:flfam-bisimplicial-families} (\use{item:flfam-component-pullbacks-commutation-spatial-rowwise-base-changes}); hence they form a bisimplicial subset
+\[
+  \Past(\FlagR{n}\times\DSt{\bullet}\times\Delta^\bullet)\subseteq\Past^+(\FlagR{n}\times\DSt{\bullet}\times\Delta^\bullet).
+\]
+\end{theorem}
+\begin{proof}[
+  label={prf:escfam-compact-is-escape},
+  proves={thm:escfam-compact-is-escape},
+  description={Matches the shared row-refined base-change operators on the levelwise inclusions of \mention{thm:flfam-compact-hc}.}
+]
+For every $n\geq0$, the face and degeneracy operators of both bisimplicial sets act by the same row-refined base change (\use{con:flfam-bisimplicial-families}, \use{item:flfam-component-pullbacks-commutation-spatial-rowwise-base-changes}), so the levelwise inclusions of \use{thm:flfam-compact-hc} commute with every face and degeneracy operator.
+\end{proof}
+
+\begin{notation}[Coordinate tails]
+\label[{Fixes the coordinate tails $x_{<i},x_{\leq i},x_{>i},x_{\geq i}$ of $x\in\R^n$.}]{not:escfam-coordinates}
+For $x=(x_1,\ldots,x_n)\in\R^n$ and $1\leq i\leq n$, write $x_{<i}=(x_1,\ldots,x_{i-1})$, $x_{\leq i}=(x_1,\ldots,x_i)$, $x_{>i}=(x_{i+1},\ldots,x_n)$, and $x_{\geq i}=(x_i,\ldots,x_n)$.
+\end{notation}
+
+\begin{definition}[The simplicial group of PL flag homeomorphisms]
+\label[{Defines the simplicial group $\FlHomeo_{n,k}$ whose $p$-simplices are the PL flag homeomorphisms of $\R^n\times\Delta^k\times\Delta^p$ over $\Delta^k\times\Delta^p$, with $\FlHomeo_n=\FlHomeo_{n,0}$.}]{def:escfam-flag-homeo-group}
+Let $n\geq1$ and $k\geq0$.
+Let $\FlHomeo_{n,k}$ be the simplicial group whose $p$-simplices are the PL flag homeomorphisms of $\R^n\times\Delta^k\times\Delta^p$ over $\Delta^k\times\Delta^p$ (\use{def:flfam-flag-homeomorphisms}), with composition as group law (\use{cor:flfam-flag-homeomorphism-group}) and simplicial operators given by pullback along affine maps of simplices.
+Put $\FlHomeo_n=\FlHomeo_{n,0}$.
+\end{definition}
+
+\begin{construction}[Median clamping]
+\label[{For a PL upper-triangular map $h$ with strictly increasing coordinate functions and a nonnegative PL function $r$ on the parameter polyhedron, defines the coordinatewise median clamp $\Med(h,r)\colon\R^n\times P\to\R^n$.}]{con:escfam-median-clamp}
+Let $n\geq1$ and fix the following data:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item a polyhedron $P$ (\use{def:polyhedra});
+  \item a PL map $h\colon\R^n\times P\to\R^n$ of the form $h(x,p)=(h_1(x_{\geq1},p),\ldots,h_n(x_n,p))$ (\use{not:escfam-coordinates}), with $h_i(-,x_{>i},p)$ strictly increasing for every $1\leq i\leq n$ and each fixed $(x_{>i},p)$;
+  \item a PL map $r\colon P\to[0,\infty)$.
+\end{enumerate}
+The \emph{median clamp} of $h$ by $r$ is the map $\Med(h,r)\colon\R^n\times P\to\R^n$ whose coordinates are given, for every $1\leq i\leq n$ and every $(x,p)\in\R^n\times P$, by
+\[
+  \Med(h,r)_i(x,p)=\max\bigl\{x_i-r(p),\;\min\{h_i(x_{\geq i},p),\,x_i+r(p)\}\bigr\}.
+\]
+\end{construction}
+
+\begin{lemma}[Median clamps are PL flag homeomorphisms]
+\label[{Proves that the median clamp $\Med(h,r)$ defines a PL flag homeomorphism over $P$ natural under PL pullbacks, fixes every fixed point of $h$, equals $h$ wherever every coordinate displacement is at most $r(p)$, and equals the identity wherever $r(p)=0$.}]{lem:escfam-median-clamp}
+Let $n\geq1$, $P$, $h$, $r$, and $\Med(h,r)$ be as in \use{con:escfam-median-clamp}.
+Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{PL flag homeomorphism property and naturality of median clamping.}]{item:escfam-median-clamp-homeo} The map $(x,p)\mapsto(\Med(h,r)(x,p),p)$ is a PL flag homeomorphism of $\R^n\times P$ over $P$, and for every PL map $f\colon P'\to P$ and every $(x,p')\in\R^n\times P'$,
+  \[
+    \Med(f^*h,r\circ f)(x,p')=\Med(h,r)\bigl(x,f(p')\bigr),
+  \]
+  where $(f^*h)(x,p')=h(x,f(p'))$.
+  \item\label[{Fixed-point preservation under median clamping.}]{item:escfam-median-clamp-fix} For every $(x,p)\in\R^n\times P$, if $h(x,p)=x$, then $\Med(h,r)(x,p)=x$.
+  \item\label[{Agreement locus of median clamping.}]{item:escfam-median-clamp-agree} For every $(x,p)\in\R^n\times P$, if $\abs{h_i(x_{\geq i},p)-x_i}\leq r(p)$ for every $1\leq i\leq n$, then $\Med(h,r)(x,p)=h(x,p)$.
+  \item\label[{Zero-radius evaluation of median clamping.}]{item:escfam-median-clamp-zero} For every $(x,p)\in\R^n\times P$, if $r(p)=0$, then $\Med(h,r)(x,p)=x$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[
+  label={prf:escfam-median-clamp},
+  proves={lem:escfam-median-clamp},
+  description={Verifies PL regularity from finite maxima and minima, checks upper triangularity, strict coordinatewise increase, and bounded-displacement surjectivity, and reads off naturality, agreement, fixed points, and zero radius from the coordinate formula.}
+]
+\emph{Assertion~\mention[short]{item:escfam-median-clamp-homeo}.}
+The maps $+,-,\min,\max\colon\R^2\to\R$ are linear on each of the closed half-planes $\{u\leq v\}$ and $\{u\geq v\}$, which are closed subpolyhedra of $\R^2$ (\use{lem:sp-pl-preimages}), hence are PL (\use{item:escfam-pl-gluing-closed}).
+Each coordinate $\Med(h,r)_i\colon\R^n\times P\to\R$ is obtained by composing pairings of the PL maps $(x,p)\mapsto x_i$, $(x,p)\mapsto h_i(x_{\geq i},p)$, and $(x,p)\mapsto r(p)$ (\use{lem:sp-product-pl-maps}, \use{lem:sp-pl-preimages}) with $+,-,\min,\max$ (\use{item:sp-lf-composition}), so $\Med(h,r)$ and $(x,p)\mapsto(\Med(h,r)(x,p),p)$ are PL (\use{lem:sp-pl-preimages}).
+For every $1\leq i\leq n$ and every $(x,p)\in\R^n\times P$, $\Med(h,r)_i(x,p)$ depends only on $(x_{\geq i},p)$.
+Fix $1\leq i\leq n$ and $(x_{>i},p)\in\R^{n-i}\times P$.
+The map $x_i\mapsto\Med(h,r)_i(x_i,x_{>i},p)$ is a pointwise maximum and minimum of the three strictly increasing continuous functions $x_i-r(p)$, $h_i(x_i,x_{>i},p)$, and $x_i+r(p)$, hence is continuous and strictly increasing.
+Because $r(p)\geq0$, for every $x_i\in\R$ we have $\abs{\Med(h,r)_i(x_i,x_{>i},p)-x_i}\leq r(p)$, so $\lim_{x_i\to\pm\infty}\Med(h,r)_i(x_i,x_{>i},p)=\pm\infty$.
+Hence $x_i\mapsto\Med(h,r)_i(x_i,x_{>i},p)$ is surjective onto $\R$.
+Given a target $(y,p)\in\R^n\times P$, solve $y_i=\Med(h,r)_i(x_{\geq i},p)$ successively from $i=n$ down to $i=1$.
+Each equation has a unique solution for $x_i$ by the strict increase and surjectivity at the fixed suffix and parameter.
+The map $(x,p)\mapsto(\Med(h,r)(x,p),p)$ is therefore a surjective PL flag isomorphism over $P$ into the open box $\R^n$ (\use{def:flfam-flag-homeomorphisms}).
+Applying \use{lem:flfam-flag-isomorphism-inverse} to that map gives its PL inverse over $P$.
+For every PL map $f\colon P'\to P$ and every $(x,p')\in\R^n\times P'$, substituting $(x,f(p'))$ into the coordinate formula of \use{con:escfam-median-clamp} gives $\Med(f^*h,r\circ f)(x,p')=\Med(h,r)(x,f(p'))$.
+
+\emph{Assertion~\mention[short]{item:escfam-median-clamp-agree}.}
+Let $(x,p)\in\R^n\times P$ satisfy $\abs{h_i(x_{\geq i},p)-x_i}\leq r(p)$ for every $1\leq i\leq n$.
+For every $1\leq i\leq n$, we have $x_i-r(p)\leq h_i(x_{\geq i},p)\leq x_i+r(p)$, so $\min\{h_i(x_{\geq i},p),x_i+r(p)\}=h_i(x_{\geq i},p)$ and $\Med(h,r)_i(x,p)=\max\{x_i-r(p),h_i(x_{\geq i},p)\}=h_i(x_{\geq i},p)$.
+Hence $\Med(h,r)(x,p)=h(x,p)$.
+
+\emph{Assertion~\mention[short]{item:escfam-median-clamp-fix}.}
+If $h(x,p)=x$, then for every $1\leq i\leq n$ we have $\abs{h_i(x_{\geq i},p)-x_i}=0\leq r(p)$, so~\mention[short]{item:escfam-median-clamp-agree} gives $\Med(h,r)(x,p)=h(x,p)=x$.
+
+\emph{Assertion~\mention[short]{item:escfam-median-clamp-zero}.}
+If $r(p)=0$, then for every $1\leq i\leq n$ we have $x_i\leq\Med(h,r)_i(x,p)\leq x_i$, so $\Med(h,r)(x,p)=x$.
+\end{proof}
+
+\begin{construction}[Bounded-displacement clamping]
+\label[{Defines the piecewise-linear growth function $a\colon[0,1)\to[0,\infty)$ and the bounded-displacement clamping map $\operatorname{Clamp}(h,s)\colon\R^n\times P\to\R^n$ attached to a PL flag homeomorphism $h$ over a polyhedron $P$ and a PL map $s\colon P\to[0,1]$.}]{con:escfam-clamping-operator}
+Let $a\colon[0,1)\to[0,\infty)$ be the locally finite PL function that, for every integer $m\geq1$, is affine on $[1-\tfrac1m,1-\tfrac1{m+1}]$ with
+\[
+  a\Bigl(1-\frac1m\Bigr)=m-1.
+\]
+Let $n\geq1$ and fix the following data:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item a polyhedron $P$ (\use{def:polyhedra});
+  \item a PL map $h\colon\R^n\times P\to\R^n$ such that $(x,p)\mapsto(h(x,p),p)$ is a PL flag homeomorphism of $\R^n\times P$ over $P$ (\use{def:flfam-flag-homeomorphisms}), with upper-triangular form $h(x,p)=(h_1(x_{\geq1},p),\ldots,h_n(x_n,p))$ (\use{not:escfam-coordinates});
+  \item a PL map $s\colon P\to[0,1]$.
+\end{enumerate}
+The \emph{bounded-displacement clamping} of $h$ by $s$ is the map $\operatorname{Clamp}(h,s)\colon\R^n\times P\to\R^n$ given, for every $(x,p)\in\R^n\times P$, by
+\[
+  \operatorname{Clamp}(h,s)(x,p)=
+  \left\{\begin{equations*}[l'l][t]
+    \Med\bigl(h(-,p),\,a(s(p))\bigr)(x), & s(p)<1,\\
+    h(x,p), & s(p)=1,
+  \end{equations*}\right.
+\]
+where $h(-,p)\colon\R^n\to\R^n$ is viewed as a PL flag isomorphism over $\{\bullet\}$ (\use{con:escfam-median-clamp}).
+\end{construction}
+
+\begin{lemma}[Clamping is a PL flag homeomorphism from the identity to $h$]
+\label[{Proves that the bounded-displacement clamping map $\operatorname{Clamp}(h,s)$ defines a PL flag homeomorphism over $P$ natural under PL pullbacks, fixes every point $(x,p)$ with $h(x,p)=x$, equals the identity where $s(p)=0$, and equals $h$ where $s(p)=1$.}]{lem:escfam-clamping-properties}
+Let $n\geq1$, $P$, $h$, $s$, and $\operatorname{Clamp}(h,s)$ be as in \use{con:escfam-clamping-operator}.
+Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{PL flag homeomorphism property and naturality of clamping.}]{item:escfam-clamping-properties-pl-homeo} The map $(x,p)\mapsto(\operatorname{Clamp}(h,s)(x,p),p)$ is a PL flag homeomorphism of $\R^n\times P$ over $P$, and for every PL map $f\colon P'\to P$ and every $(x,p')\in\R^n\times P'$,
+  \[
+    \operatorname{Clamp}(f^*h,s\circ f)(x,p')=\operatorname{Clamp}(h,s)\bigl(x,f(p')\bigr),
+  \]
+  where $(f^*h)(x,p')=h(x,f(p'))$.
+  \item\label[{Pointwise preservation of fixed points under clamping.}]{item:escfam-clamping-properties-fix} For every $(x,p)\in\R^n\times P$, if $h(x,p)=x$, then $\operatorname{Clamp}(h,s)(x,p)=x$.
+  \item\label[{Endpoint evaluations of clamping at zero and one.}]{item:escfam-clamping-properties-endpoints} For every $(x,p)\in\R^n\times P$, if $s(p)=0$ then $\operatorname{Clamp}(h,s)(x,p)=x$, and if $s(p)=1$ then $\operatorname{Clamp}(h,s)(x,p)=h(x,p)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[
+  label={prf:escfam-clamping-properties},
+  proves={lem:escfam-clamping-properties},
+  description={Verifies PL regularity near $s(p_0)=1$ by bounding $\abs{h_i-x_i}$ on a compact neighbourhood, applies \mention{lem:escfam-median-clamp} for local PL regularity, fibrewise PL flag bijectivity, fixed points, and endpoint values, and checks pullback naturality pointwise.}
+]
+By \use{con:escfam-clamping-operator}, $a(0)=0$, for every $u\in[0,1)$ we have $a(u)\geq0$, and $\lim_{u\to1^-}a(u)=+\infty$.
+
+\emph{Assertion~\mention[short]{item:escfam-clamping-properties-pl-homeo}.}
+\emph{Step~1: $\operatorname{Clamp}(h,s)$ is PL.}
+Fix $(x_0,p_0)\in\R^n\times P$; there are two cases:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item If $s(p_0)<1$, choose an open neighbourhood $V\subseteq P$ of $p_0$ and an integer $m\geq2$ such that, for every $p\in V$, $s(p)\leq1-\tfrac1m$.
+  Then $s|_V\colon V\to[0,1]$ is PL for the induced PL structure on $V$ (\use{def:sp-open-pl-structure}, \use{item:sp-lf-composition}) and corestricts to a PL map $V\to[0,1-\tfrac1m]$ (\use{lem:sp-pl-preimages}), while $a|_{[0,1-\tfrac1m]}\colon[0,1-\tfrac1m]\to[0,\infty)$ is a finite compact gluing of affine maps, hence PL (\use{src:conpl-finite-pl-calculus}).
+  Therefore $a\circ s|_V\colon V\to[0,\infty)$ is PL (\use{item:sp-lf-composition}), and $\operatorname{Clamp}(h,s)|_{\R^n\times V}=\Med(h|_{\R^n\times V},a\circ s|_V)$.
+  Hence $\operatorname{Clamp}(h,s)$ is PL on $\R^n\times V$ (\use{item:escfam-median-clamp-homeo}).
+  \item If $s(p_0)=1$, note that $P$ has a locally finite triangulation (\use{def:polyhedra}) and is therefore locally compact; choose compact neighbourhoods $K_x\subseteq\R^n$ of $x_0$ and $K_p\subseteq P$ of $p_0$.
+  Since for every $1\leq i\leq n$ the displacement $(x,p)\mapsto\abs{h_i(x_{\geq i},p)-x_i}$ is continuous on the compact set $K_x\times K_p$, there exists $M>0$ such that, for every $(x,p)\in K_x\times K_p$ and every $1\leq i\leq n$, $\abs{h_i(x_{\geq i},p)-x_i}\leq M$.
+  Since $\lim_{u\to1^-}a(u)=+\infty$ and $s(p_0)=1$, choose an open neighbourhood $V\subseteq K_p$ of $p_0$ such that, for every $p\in V$, either $s(p)=1$ or $a(s(p))>M$.
+  For every $(x,p)\in\operatorname{int}(K_x)\times V$ with $s(p)<1$, \use{item:escfam-median-clamp-agree} gives $\operatorname{Clamp}(h,s)(x,p)=h(x,p)$; the same equality holds when $s(p)=1$.
+  Hence $\operatorname{Clamp}(h,s)=h$ on the open neighbourhood $\operatorname{int}(K_x)\times V$ of $(x_0,p_0)$, so $\operatorname{Clamp}(h,s)$ is PL there (\use{def:sp-open-pl-structure}, \use{item:sp-lf-composition}).
+\end{enumerate}
+Since $\operatorname{Clamp}(h,s)$ agrees with a PL map on an open neighbourhood of every point of $\R^n\times P$, it is continuous and therefore PL on $\R^n\times P$ (\use{item:escfam-pl-gluing-open}).
+
+\emph{Step~2: $(x,p)\mapsto(\operatorname{Clamp}(h,s)(x,p),p)$ is a PL flag homeomorphism.}
+For every $p\in P$, the slice $\operatorname{Clamp}(h,s)(-,p)\colon\R^n\to\R^n$ equals $h(-,p)$ when $s(p)=1$ and $\Med(h(-,p),a(s(p)))$ when $s(p)<1$.
+In both cases, it is a PL flag homeomorphism of $\R^n$ (\use{def:flfam-flag-homeomorphisms}, \use{item:escfam-median-clamp-homeo}).
+Together with Step~1, this shows that $(x,p)\mapsto(\operatorname{Clamp}(h,s)(x,p),p)$ is a PL flag homeomorphism of $\R^n\times P$ over $P$ (\use{def:flfam-flag-homeomorphisms}, \use{lem:flfam-flag-isomorphism-inverse}).
+
+\emph{Step~3: naturality.}
+For every PL map $f\colon P'\to P$ and every $(x,p')\in\R^n\times P'$, substituting $(x,f(p'))$ into \use{con:escfam-clamping-operator} gives $\operatorname{Clamp}(f^*h,s\circ f)(x,p')=\operatorname{Clamp}(h,s)(x,f(p'))$.
+
+\emph{Assertion~\mention[short]{item:escfam-clamping-properties-fix}.}
+Let $(x,p)\in\R^n\times P$ satisfy $h(x,p)=x$.
+If $s(p)=1$, then $\operatorname{Clamp}(h,s)(x,p)=h(x,p)=x$.
+If $s(p)<1$, then \use{item:escfam-median-clamp-fix} gives $\operatorname{Clamp}(h,s)(x,p)=x$.
+
+\emph{Assertion~\mention[short]{item:escfam-clamping-properties-endpoints}.}
+Let $(x,p)\in\R^n\times P$.
+If $s(p)=0$, then $a(0)=0$, so \use{item:escfam-median-clamp-zero} gives $\operatorname{Clamp}(h,s)(x,p)=x$.
+If $s(p)=1$, then $\operatorname{Clamp}(h,s)(x,p)=h(x,p)$ by \use{con:escfam-clamping-operator}.
+\end{proof}
+
+\begin{lemma}[Simplicial groups closed under clamping are contractible]
+\label[{Proves that every simplicial subgroup $\mathcal G$ of PL flag homeomorphisms over $Q\times\Delta^\bullet$ closed under bounded-displacement clamping along maps $\Delta^p\to\Delta^1$ projects to $\Delta^0$ by a trivial Kan fibration.}]{lem:escfam-clamping-contraction}
+Let $n\geq1$, let $Q$ be a polyhedron (\use{def:polyhedra}), and let $\mathcal G$ be a simplicial subgroup of the simplicial group whose $p$-simplices are the PL flag homeomorphisms of $\R^n\times Q\times\Delta^p$ over $Q\times\Delta^p$ (\use{def:flfam-flag-homeomorphisms}, \use{cor:flfam-flag-homeomorphism-group}), with simplicial operators given by pullback along affine maps of simplices.
+Identify $\Delta^1$ with $[0,1]$ via $t\mapsto t_1$.
+Suppose that, for every $p\geq0$, every $\Phi\in\mathcal G_p$ with spatial component $h=\pr_{\R^n}\circ\Phi$, and every $\alpha\in(\Delta^1)_p$, the PL flag homeomorphism
+\[
+  (x,v,s)\longmapsto\bigl(\operatorname{Clamp}(h,\abs{\alpha}\circ\pr_{\Delta^p})(x,v,s),\,v,\,s\bigr)
+\]
+of \use{con:escfam-clamping-operator} and \use{item:escfam-clamping-properties-pl-homeo} belongs to $\mathcal G_p$.
+Then $\mathcal G\to\Delta^0$ is a trivial Kan fibration.
+\end{lemma}
+\begin{proof}[
+  label={prf:escfam-clamping-contraction},
+  proves={lem:escfam-clamping-contraction},
+  description={Contracts $\mathcal G$ by a simplicial homotopy built from bounded-displacement clamping and applies Moore's theorem for Kan fibrancy.}
+]
+By \use{src:escfam-moore-kan}, $\mathcal G$ is a Kan complex, and it is nonempty since it contains $\id_{\R^n\times Q\times\Delta^0}$.
+For every $p\geq0$, every $\Phi\in\mathcal G_p$ with spatial component $h=\pr_{\R^n}\circ\Phi$, and every $\alpha\in(\Delta^1)_p$, define $F(\Phi,\alpha)\in\mathcal G_p$ by setting, for every $(x,v,s)\in\R^n\times Q\times\Delta^p$,
+\[
+  F(\Phi,\alpha)(x,v,s)=\bigl(\operatorname{Clamp}(h,\abs{\alpha}\circ\pr_{\Delta^p})(x,v,s),\,v,\,s\bigr).
+\]
+For every monotone map $\theta\colon[p']\to[p]$, we have $\abs{\alpha}\circ\abs{\theta}=\abs{\theta^*\alpha}$ (\use{lem:conpl-ordinal-maps}), so \use{item:escfam-clamping-properties-pl-homeo} gives $\theta^*(F(\Phi,\alpha))=F(\theta^*\Phi,\theta^*\alpha)$.
+By \use{item:escfam-clamping-properties-endpoints}, $F\colon\mathcal G\times\Delta^1\to\mathcal G$ is a simplicial homotopy from the constant map at the identity to $\id_{\mathcal G}$.
+Since realization preserves finite products (\use{src:ehres-realization}), $\abs{F}\colon\abs{\mathcal G}\times[0,1]\to\abs{\mathcal G}$ is a homotopy from a constant map to the identity, and $\abs{\mathcal G}$ is contractible.
+Hence the Kan fibration $\mathcal G\to\Delta^0$ is a weak equivalence (\use{src:ehres-realization-equivalence}), and therefore a trivial Kan fibration.
+\end{proof}
+
+\begin{lemma}[PL flag homeomorphism groups are contractible]
+\label[{Proves that $\FlHomeo_{n,k}\to\Delta^0$ is a trivial Kan fibration.}]{lem:escfam-flag-homeo-contractible}
+Let $n\geq1$ and $k\geq0$, and use \use{def:escfam-flag-homeo-group}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{The projection of PL flag homeomorphisms to a point is a trivial Kan fibration.}]{item:escfam-flag-homeo-contractible-trivial} The map $\FlHomeo_{n,k}\to\Delta^0$ is a trivial Kan fibration.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[
+  label={prf:escfam-flag-homeo-contractible},
+  proves={lem:escfam-flag-homeo-contractible},
+  description={Applies clamping contraction to $\FlHomeo_{n,k}$ over $\Delta^k$ by checking closure of the clamping operation.}
+]
+By \use{item:escfam-clamping-properties-pl-homeo}, the simplicial group $\FlHomeo_{n,k}$ satisfies the closure hypothesis of \use{lem:escfam-clamping-contraction} with $Q=\Delta^k$.
+Hence $\FlHomeo_{n,k}\to\Delta^0$ is a trivial Kan fibration.
+In particular, $\FlHomeo_{n,k}$ and $\FlHomeo_n=\FlHomeo_{n,0}$ are contractible Kan complexes.
+
+\end{proof}
+
+\begin{construction}[The clamping path of a flag homeomorphism]
+\label[{For $\Phi\in(\FlHomeo_{n,k})_p$ with spatial component $h$, constructs the bounded-displacement clamping path $H_u$ over $P=\Delta^k\times\Delta^p\times[0,1]_u$ using $s(\lambda,q,u)=\min\{1,2u\}$.}]{con:escfam-clamping-path}
+Let $n\geq1$, $k,p\geq0$, and let $\Phi\in(\FlHomeo_{n,k})_p$ (\use{def:escfam-flag-homeo-group}) with spatial component $h=\pr_{\R^n}\circ\Phi$.
+Put $P=\Delta^k\times\Delta^p\times[0,1]_u$, and define $h'\colon\R^n\times P\to\R^n$ and $s\colon P\to[0,1]$ by setting, for every $(x,\lambda,q,u)\in\R^n\times P$,
+\[
+  h'(x,\lambda,q,u)=h(x,\lambda,q),
+  \qquad
+  s(\lambda,q,u)=\min\{1,2u\}.
+\]
+The \emph{clamping path} of $\Phi$ is the family $H_u(x,\lambda,q)=\operatorname{Clamp}(h',s)(x,\lambda,q,u)$ (\use{con:escfam-clamping-operator}).
+\end{construction}
+
+\begin{lemma}[The clamping path joins the identity to $h$ and fixes the fixed points of $h$]
+\label[{Proves that the clamping path $H_u$ defines a PL flag homeomorphism over $\Delta^k\times\Delta^p\times[0,1]_u$ equal to the identity at $u=0$, equal to $h$ on $[\tfrac12,1]$, and fixing every fixed point of $h$ throughout $[0,1]$.}]{lem:escfam-clamping-path}
+Let $n\geq1$, $k,p\geq0$, $\Phi$, $h$, $P$, and $H_u$ be as in \use{con:escfam-clamping-path}.
+Then the map $(x,\lambda,q,u)\mapsto(H_u(x,\lambda,q),\lambda,q,u)$ is a PL flag homeomorphism of $\R^n\times P$ over $P$, and for every $(x,\lambda,q)\in\R^n\times\Delta^k\times\Delta^p$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Initial value of the clamping path.}]{item:escfam-clamping-path-initial} $H_0(x,\lambda,q)=x$;
+  \item\label[{Stationary terminal half of the clamping path.}]{item:escfam-clamping-path-terminal} for every $u\in[\tfrac12,1]$, $H_u(x,\lambda,q)=h(x,\lambda,q)$;
+  \item\label[{Preservation of fixed points along the clamping path.}]{item:escfam-clamping-path-fix} if $h(x,\lambda,q)=x$, then for every $u\in[0,1]$, $H_u(x,\lambda,q)=x$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[
+  label={prf:escfam-clamping-path},
+  proves={lem:escfam-clamping-path},
+  description={Verifies that $P$ is a polyhedron and $s$ is PL, then applies \mention{lem:escfam-clamping-properties} at $s=0$, $s=1$, and fixed points.}
+]
+The product $P=\Delta^k\times\Delta^p\times[0,1]_u$ is a polyhedron, and $s\colon P\to[0,1]$ is PL.
+Since $h'$ is the spatial component of the pullback of $\Phi$ along the projection $P\to\Delta^k\times\Delta^p$, it defines a PL flag homeomorphism of $\R^n\times P$ over $P$.
+By \use{item:escfam-clamping-properties-pl-homeo}, $(x,\lambda,q,u)\mapsto(H_u(x,\lambda,q),\lambda,q,u)$ is a PL flag homeomorphism of $\R^n\times P$ over $P$.
+Let $(x,\lambda,q)\in\R^n\times\Delta^k\times\Delta^p$.
+Since $s(\lambda,q,0)=0$ and, for every $u\in[\tfrac12,1]$, $s(\lambda,q,u)=1$, \use{item:escfam-clamping-properties-endpoints} gives~\mention[short]{item:escfam-clamping-path-initial} and~\mention[short]{item:escfam-clamping-path-terminal}.
+If $h(x,\lambda,q)=x$, then for every $u\in[0,1]$, \use{item:escfam-clamping-properties-fix} gives $H_u(x,\lambda,q)=x$, proving~\mention[short]{item:escfam-clamping-path-fix}.
+\end{proof}
+
+\begin{notation}[Directed base and rows]
+\label[{For $k\geq0$, a parameter polytope $P$, and $0\leq j\leq k$, fixes the base $B=\DSt{k}\times P$ and its rows $S_j=\Row_j^k\times P$.}]{not:escfam-base}
+For $k\geq0$, a parameter polytope $P$ (\use{def:flfam-parameter-polytope}), and $0\leq j\leq k$, write $B=\DSt{k}\times P$ and $S_j=\Row_j^k\times P$.
+\end{notation}
+
+\begin{lemma}[Pullbacks of open restrictions along PL flag isomorphisms are flagged-stratified]
+\label[{Proves that pulling back the restriction of a flagged-stratified family to the image $\Omega$ of a PL flag isomorphism $\Phi$ over $B$ yields a flagged-stratified family whose rowwise skeleta are the preimages $\Phi^{-1}(E_{S_j}^{\leq d}\cap\Omega)$.}]{lem:escfam-flag-open-pullback}
+Let $n\geq1$, let $k\geq0$ and $P$ be as in \use{not:escfam-base}, let $E$ be a flagged-stratified family over $B$ (\use{def:flfam-flagged-families}), and let $\Phi\colon\R^n\times B\to\R^n\times B$ be a PL flag isomorphism over $B$ (\use{def:flfam-flag-homeomorphisms}) with image $\Omega=\Phi(\R^n\times B)$.
+Then $\Omega$ is open in $\R^n\times B$, the partition $\widetilde E=\Phi^*(E|_\Omega)$ (\use{def:flfam-component-pullback}) is a flagged-stratified family over $B$, and for every $0\leq j\leq k$ and every $-1\leq d\leq n$,
+\[
+  \widetilde E_{S_j}^{\leq d}=\Phi^{-1}\bigl(E_{S_j}^{\leq d}\cap\Omega\bigr)
+\]
+(\use{not:escfam-skeleta}).
+\end{lemma}
+\begin{proof}[
+  label={prf:escfam-flag-open-pullback},
+  proves={lem:escfam-flag-open-pullback},
+  description={Shrinks row charts of $E$ inside the open image $\Omega$ and transports flagged-stratified structure and relative spatial dimensions along $\Phi$ via \mention{prop:flfam-flag-transport}.}
+]
+By \use{lem:flfam-flag-isomorphism-inverse}, $\Omega$ is open in $\R^n\times B$ and $\Phi\colon\R^n\times B\xrightarrow{\cong}\Omega$ is a PL homeomorphism.
+By \use{cor:flfam-naive-families-agree} and \use{lem:conical-open-restrictions}, $E|_\Omega\in\PLStrat$ is a substratification of $(\R^n\times B)|_\Omega$.
+For every $0\leq j\leq k$, each stratum of $(E|_\Omega)_{S_j}$ is a connected component of $A\cap\Omega$ for a stratum $A$ of $E_{S_j}$, hence an open subset of the PL manifold $A$ of the same relative spatial dimension (\use{item:conpl-strata-frontier-local-polyhedrality-manifold-structure}, \use{def:flfam-relative-dimension}).
+Consequently, for every $0\leq j\leq k$ and every $-1\leq d\leq n$, we have $(E|_\Omega)_{S_j}^{\leq d}=E_{S_j}^{\leq d}\cap\Omega$.
+
+Let $0\leq j\leq k$ and let $e\in\Omega\cap(\R^n\times S_j)$.
+Let $\varphi\colon V\times\Cone(L)\xrightarrow{\cong}W$ be a row chart of $E_{S_j}$ at $e$ of spatial dimension $a$ (\use{def:flfam-row-chart}, \use{cor:flfam-naive-families-agree}).
+Since $L$ is compact, $\varphi^{-1}(W\cap\Omega)$ contains $V'\times\Cone_{<\varepsilon}(L)$ for a connected relatively open neighbourhood $V'\subseteq V$ of $(\last_a,\pr_{S_j})(e)$ and some $\varepsilon>0$.
+Restricting $\varphi$ to $V'\times\Cone_{<\varepsilon}(L)$ and re-expanding $\Cone_{<\varepsilon}(L)\xrightarrow{\cong}\Cone(L)$ via \use{lem:sp-cone-shrinking}\mention[short]{item:sp-cone-shrinking-labelled}, \mention[short]{item:sp-cone-shrinking-labels} yields a row chart of $(E|_\Omega)_{S_j}$ at $e$ of spatial dimension $a$.
+Hence $E|_\Omega$ is flagged-stratified (\use{cor:flfam-naive-families-agree}).
+By \use{item:flfam-flag-compatible-examples-flag-iso}, $\Phi\colon\R^n\times B\xrightarrow{\cong}\Omega$ is flag-compatible over $B$.
+By \use{prop:flfam-flag-transport}, $\widetilde E=\Phi^*(E|_\Omega)$ is a flagged-stratified family over $B$ with identical rows and relative spatial dimensions.
+Therefore, for every $0\leq j\leq k$ and every $-1\leq d\leq n$, we have $\widetilde E_{S_j}^{\leq d}=\Phi^{-1}((E|_\Omega)_{S_j}^{\leq d})=\Phi^{-1}(E_{S_j}^{\leq d}\cap\Omega)$.
+\end{proof}
+
+\begin{lemma}[Flag isomorphisms preserve skeleton properness]
+\label[{Proves that conjugating the trailing projection $(\last_d,\pr_S)$ by a PL flag isomorphism $\Phi\colon\R^n\times S\xrightarrow{\cong}U$ and its suffix $\Phi^{(d)}$ preserves properness of a subset $\Sigma\subseteq U$.}]{lem:escfam-suffix-conjugation}
+Let $n\geq1$, let $S$ be a polyhedron (\use{def:polyhedra}), let $\Phi\colon\R^n\times S\to\R^n\times S$ be a PL flag isomorphism over $S$ (\use{def:flfam-flag-homeomorphisms}) with image $U=\Phi(\R^n\times S)$, let $\Sigma\subseteq U$, and let $0\leq d\leq n-1$.
+Then the map
+\[
+  (\last_d,\pr_S)\colon\Phi^{-1}(\Sigma)\longrightarrow\R^d\times S
+\]
+is proper if and only if the map
+\[
+  (\last_d,\pr_S)\colon\Sigma\longrightarrow(\last_d\times\id_S)(U)
+\]
+is proper.
+\end{lemma}
+\begin{proof}[
+  label={prf:escfam-suffix-conjugation},
+  proves={lem:escfam-suffix-conjugation},
+  description={Displays the commuting square formed by $\Phi|_{\Phi^{-1}(\Sigma)}$ and the suffix homeomorphism $\Phi^{(d)}$ from \mention{lem:flfam-flag-isomorphism-inverse}.}
+]
+By \use{lem:flfam-flag-isomorphism-inverse}, $\Phi\colon\R^n\times S\xrightarrow{\cong}U$ is a PL homeomorphism, and for $1\leq d\leq n-1$ its suffix $\Phi^{(d)}\colon\R^d\times S\xrightarrow{\cong}(\last_d\times\id_S)(U)$ is a PL homeomorphism onto the open subset $(\last_d\times\id_S)(U)\subseteq\R^d\times S$ satisfying $(\last_d,\pr_S)\circ\Phi=\Phi^{(d)}\circ(\last_d,\pr_S)$.
+For $d=0$, since $\Phi$ is over $S$, we have $(\last_0\times\id_S)(U)=\R^0\times S$ and the same identity holds with $\Phi^{(0)}=\id_{\R^0\times S}$.
+This yields the commuting square
+\[
+  \begin{tikzcd}[column sep=3.4em, row sep=2em]
+    \Phi^{-1}(\Sigma) \arrow[r, "\Phi|_{\Phi^{-1}(\Sigma)}", "\cong"'] \arrow[d, "{(\last_d,\pr_S)}"'] & \Sigma \arrow[d, "{(\last_d,\pr_S)}"] \\
+    \R^d\times S \arrow[r, "\Phi^{(d)}", "\cong"'] & (\last_d\times\id_S)(U),
+  \end{tikzcd}
+\]
+whose horizontal arrows are homeomorphisms.
+Because preimages of compact subsets correspond under homeomorphisms, the left vertical map is proper if and only if the right vertical map is proper.
+\end{proof}
+
+\begin{lemma}[Escape families are invariant under PL flag homeomorphisms]
+\label[{Proves that pulling back an escape family along a PL flag homeomorphism of $\R^n\times B$ over $B$ yields an escape family.}]{lem:escfam-flag-automorphism-pullbacks}
+Let $n\geq1$, let $k\geq0$ and $P$ be as in \use{not:escfam-base}, let $E\in\Past^+(\FlagR{n}\times B)$ (\use{def:flfam-escape-families}), and let $\Gamma\colon\R^n\times B\xrightarrow{\cong}\R^n\times B$ be a PL flag homeomorphism over $B$ (\use{def:flfam-flag-homeomorphisms}).
+Then the partition $\Gamma^*E=\{\Gamma^{-1}(A):A\in E\}$ belongs to $\Past^+(\FlagR{n}\times B)$.
+\end{lemma}
+\begin{proof}[
+  label={prf:escfam-flag-automorphism-pullbacks},
+  proves={lem:escfam-flag-automorphism-pullbacks},
+  description={Verifies flagged-stratified structure via \mention{lem:escfam-flag-open-pullback}, fibrewise flag-compactness by composing with $\Gamma_b$, and rowwise skeleton properness by \mention{lem:escfam-suffix-conjugation}.}
+]
+By \use{def:flfam-escape-families}, it suffices to show that $\Gamma^*E$ is a flagged-stratified family over $B$, that its fibres are flag-compact, and that its rowwise skeleton projections are proper.
+
+\emph{Step~1: $\Gamma^*E$ is flagged-stratified.}
+By \use{lem:escfam-flag-open-pullback} applied with $\Omega=\R^n\times B$, $\Gamma^*E$ is a flagged-stratified family over $B$, and for every $0\leq j\leq k$ and every $0\leq d\leq n-1$, we have $(\Gamma^*E)_{S_j}^{\leq d}=\Gamma^{-1}(E_{S_j}^{\leq d})$ (\use{not:escfam-skeleta}).
+
+\emph{Step~2: the fibres are flag-compact.}
+Let $b\in B$ and put $\Gamma_b=\pr_{\R^n}\circ\Gamma(-,b)\colon\R^n\xrightarrow{\cong}\R^n$.
+By \use{lem:flfam-component-pullbacks}\mention[short]{item:flfam-component-pullbacks-composition}, \mention[short]{item:flfam-component-pullbacks-pullback-piecewise-linear-homeomorphisms}, we have $i_b^*(\Gamma^*E)=\Gamma_b^*(i_b^*E)$.
+By \use{item:flfam-escape-families-flag-compact-fibres}, there exist a compact pasting diagram $Z\in\Past(\FlagR{n})$ and a PL flag homeomorphism $h$ of $\R^n$ with $\{h(\sigma):\sigma\in i_b^*E\}=Z$.
+Then $h\circ\Gamma_b$ is a PL flag homeomorphism of $\R^n$ (\use{cor:flfam-flag-homeomorphism-group}) with $\{(h\circ\Gamma_b)(\sigma):\sigma\in i_b^*(\Gamma^*E)\}=Z$.
+Hence $i_b^*(\Gamma^*E)$ is flag-compact (\use{def:flfam-flag-compact}).
+
+\emph{Step~3: the skeleton projections are proper.}
+Fix $0\leq j\leq k$ and $0\leq d\leq n-1$.
+By \use{item:flfam-escape-families-rowwise-properness}, $(\last_d,\pr_{S_j})\colon E_{S_j}^{\leq d}\to\R^d\times S_j$ is proper.
+Applying \use{lem:escfam-suffix-conjugation} to $\Gamma|_{S_j}\colon\R^n\times S_j\xrightarrow{\cong}\R^n\times S_j$ and $\Sigma=E_{S_j}^{\leq d}$ shows that $(\last_d,\pr_{S_j})\colon(\Gamma^*E)_{S_j}^{\leq d}\to\R^d\times S_j$ is proper.
+Hence $\Gamma^*E\in\Past^+(\FlagR{n}\times B)$ (\use{def:flfam-escape-families}).
+\end{proof}
+
+\begin{construction}[Pullbacks of row-constant restrictions]
+\label[{For a flagged-stratified family $Y$ over a point, open sets $U_0,\ldots,U_k\subseteq\R^n$ with row-constant union $\Omega=\bigcup_j U_j\times S_j$, and a continuous map $\Phi\colon\R^n\times B\to\Omega$ over $B$, constructs the partition $\Phi^*(Y;\Omega)$ into the connected components of the sets $\Phi^{-1}(\sigma\times S_j)$.}]{con:escfam-row-constant-pullback}
+Let $n\geq1$, let $k\geq0$ and $P$ be as in \use{not:escfam-base}, and let $Y$ be a flagged-stratified family over $\{\bullet\}$ (\use{def:flfam-flagged-families}).
+Let $U_0,\ldots,U_k\subseteq\R^n$ be open subsets, and put
+\[
+  \Omega=\bigcup_{j=0}^k(U_j\times S_j).
+\]
+For every continuous map $\Phi\colon\R^n\times B\to\Omega$ over $B$, let $\Phi^*(Y;\Omega)=\Phi^*((Y\times B)|_\Omega)$ be the partition of $\R^n\times B$ whose parts are, for $\sigma\in Y$ and $0\leq j\leq k$, the connected components of $\Phi^{-1}(\sigma\times S_j)$ (\use{def:flfam-component-pullback}).
+\end{construction}
+
+\begin{lemma}[Flag-compact pullbacks of row-constant restrictions are escape families]
+\label[{Proves that pulling back a row-constant open restriction of a constant flagged-stratified family along a PL flag isomorphism onto it yields an escape family whenever every component-refined fibre is flag-compact.}]{lem:escfam-row-constant-pullbacks}
+Let $n\geq1$, let $k\geq0$ and $P$ be as in \use{not:escfam-base}, and let $Y$, $U_0,\ldots,U_k$, and $\Omega$ be as in \use{con:escfam-row-constant-pullback}.
+Let $\Phi\colon\R^n\times B\xrightarrow{\cong}\Omega$ be a PL flag isomorphism over $B$ onto $\Omega$ (\use{def:flfam-flag-homeomorphisms}).
+For every $b\in B$, write $\Phi_b=\pr_{\R^n}\circ\Phi(-,b)$, and assume that every component pullback $\Phi_b^*Y$ is flag-compact (\use{def:flfam-flag-compact}).
+Then $\Phi^*(Y;\Omega)\in\Past^+(\FlagR{n}\times B)$, and for every $b\in B$, $i_b^*(\Phi^*(Y;\Omega))=\Phi_b^*Y$.
+\end{lemma}
+\begin{proof}[
+  label={prf:escfam-row-constant-pullbacks},
+  proves={lem:escfam-row-constant-pullbacks},
+  description={Shows $Y\times B$ is flagged-stratified and applies \mention{lem:escfam-flag-open-pullback}, checks fibrewise flag-compactness from $\Phi_b$, and deduces rowwise properness from one compactified fibre via \mention{lem:escfam-suffix-conjugation}.}
+]
+By \use{def:flfam-escape-families}, it suffices to show that $\Phi^*(Y;\Omega)$ is a flagged-stratified family over $B$, that its fibres are $i_b^*(\Phi^*(Y;\Omega))=\Phi_b^*Y$ and hence flag-compact, and that its rowwise skeleton projections are proper.
+
+\emph{Step~1: $\Phi^*(Y;\Omega)$ is flagged-stratified.}
+Since $Y\in\PLStrat$ (\use{cor:flfam-naive-families-agree}) and $B\in\PLStrat$ (\use{lem:conpl-standard-simplex-conical}, \use{lem:sp-convex-polytope-manifold}), we have $Y\times B\in\PLStrat$ (\use{prop:pl-toolbox-conical-products}).
+For every $0\leq j\leq k$, since $S_j$ is connected, the strata of $(Y\times B)_{S_j}$ are $\sigma\times S_j$ for $\sigma\in Y$, each of relative spatial dimension $\dim\sigma$.
+For every $0\leq j\leq k$ and every $(x,b)\in\R^n\times S_j$, crossing a row chart of $Y$ at $x$ (\use{def:flfam-row-chart}, \use{cor:flfam-naive-families-agree}) with $\id_{S_j}$ yields a row chart of $(Y\times B)_{S_j}$ at $(x,b)$.
+Hence $Y\times B$ is a flagged-stratified family over $B$ (\use{cor:flfam-naive-families-agree}) with $(Y\times B)_{S_j}^{\leq d}=Y^{\leq d}\times S_j$ for every $0\leq d\leq n-1$.
+By \use{lem:escfam-flag-open-pullback} applied to $Y\times B$ and $\Phi$, $\Phi^*(Y;\Omega)=\Phi^*((Y\times B)|_\Omega)$ is a flagged-stratified family over $B$, and for every $0\leq j\leq k$ and every $0\leq d\leq n-1$, we have
+\[
+  \bigl(\Phi^*(Y;\Omega)\bigr)_{S_j}^{\leq d}=\Phi^{-1}\bigl((Y^{\leq d}\times S_j)\cap\Omega\bigr)=\Phi^{-1}\bigl((Y|_{U_j})^{\leq d}\times S_j\bigr),
+\]
+where $(Y|_{U_j})^{\leq d}=Y^{\leq d}\cap U_j$ because every stratum of $Y|_{U_j}$ is a connected component of $\sigma\cap U_j$ for some $\sigma\in Y$, hence an open subset of the PL manifold $\sigma$ of dimension $\dim\sigma$ (\use{item:conpl-strata-frontier-local-polyhedrality-manifold-structure}).
+
+\emph{Step~2: the fibres are flag-compact.}
+For every $0\leq j\leq k$ and every $b\in S_j$, the slice $\Phi_b\colon\R^n\xrightarrow{\cong}U_j$ is a PL homeomorphism (\use{lem:flfam-flag-isomorphism-inverse}), so \use{item:flfam-component-pullbacks-composition} gives $i_b^*(\Phi^*(Y;\Omega))=\Phi_b^*Y$, which is flag-compact by hypothesis.
+
+\emph{Step~3: the skeleton projections are proper.}
+Fix $0\leq j\leq k$, pick $b\in S_j$, and fix $0\leq d\leq n-1$.
+By \use{def:flfam-flag-compact}, choose a compact pasting diagram $Z\in\Past(\FlagR{n})$ and a PL flag homeomorphism $h\colon\R^n\xrightarrow{\cong}\R^n$ with $\{h(\sigma):\sigma\in\Phi_b^*Y\}=Z$, so that $\Phi_b^*Y=h^*Z$.
+By \use{thm:flfam-compact-hc} and \use{item:flfam-escape-families-rowwise-properness}, $\last_d\colon Z^{\leq d}\to\R^d$ is proper.
+By \use{lem:escfam-flag-open-pullback} applied to $Z$ with $h$ and to $Y$ with $\Phi_b\colon\R^n\xrightarrow{\cong}U_j$, we have
+\[
+  h^{-1}(Z^{\leq d})=(\Phi_b^*Y)^{\leq d}=\Phi_b^{-1}\bigl((Y|_{U_j})^{\leq d}\bigr).
+\]
+Applying \use{lem:escfam-suffix-conjugation} over $\{\bullet\}$ first to $h$ and $Z^{\leq d}$, then to $\Phi_b$ and $(Y|_{U_j})^{\leq d}$, shows that $\last_d\colon(\Phi_b^*Y)^{\leq d}\to\R^d$ is proper and therefore $\last_d\colon(Y|_{U_j})^{\leq d}\to\last_d(U_j)$ is proper.
+Crossing with $\id_{S_j}$ shows that the product map
+\[
+  \last_d\times\id_{S_j}\colon(Y|_{U_j})^{\leq d}\times S_j\longrightarrow\last_d(U_j)\times S_j
+\]
+is proper.
+Applying \use{lem:escfam-suffix-conjugation} to $\Phi|_{S_j}\colon\R^n\times S_j\xrightarrow{\cong}U_j\times S_j$ and $\Sigma=(Y|_{U_j})^{\leq d}\times S_j$ shows that $(\last_d,\pr_{S_j})\colon(\Phi^*(Y;\Omega))_{S_j}^{\leq d}\to\R^d\times S_j$ is proper.
+Thus $\Phi^*(Y;\Omega)\in\Past^+(\FlagR{n}\times B)$ by \use{def:flfam-escape-families}.
+\end{proof}
+
+\begin{proposition}[{Skeleton properness of $\Phi^*(E|_\Omega)$ is a closedness condition}]
+\label[{Proves that for an escape family $E$ and a PL flag isomorphism $\Phi$ onto an open subset $\Omega$, rowwise skeleton properness of $\widetilde E=\Phi^*(E|_\Omega)$ is equivalent to closedness of $\Sigma\cap\Omega$ inside $\Sigma\cap p_d^{-1}(V)$, and holds whenever $\Sigma\cap p_d^{-1}(V)\subseteq\Omega$.}]{prop:escfam-flag-open-skeleta}
+Let $n\geq1$, let $k\geq0$ and $P$ be as in \use{not:escfam-base}, let $E\in\Past^+(\FlagR{n}\times B)$ (\use{def:flfam-escape-families}), let $\Phi\colon\R^n\times B\xrightarrow{\cong}\Omega\subseteq\R^n\times B$ be a PL flag isomorphism over $B$ onto an open subset $\Omega$, and put $\widetilde E=\Phi^*(E|_\Omega)$ (\use{lem:escfam-flag-open-pullback}).
+Fix $0\leq j\leq k$ and $0\leq d\leq n-1$, and put
+\[
+  \Sigma=E_{S_j}^{\leq d},
+  \qquad
+  p_d=(\last_d,\pr_{S_j})\colon\R^n\times S_j\longrightarrow\R^d\times S_j,
+  \qquad
+  V=p_d\bigl(\Omega\cap(\R^n\times S_j)\bigr)
+\]
+(\use{not:escfam-skeleta}).
+Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Closedness criterion for skeleton properness.}]{item:escfam-flag-open-skeleta-criterion} The map $(\last_d,\pr_{S_j})\colon\widetilde E_{S_j}^{\leq d}\to\R^d\times S_j$ is proper if and only if $\Sigma\cap\Omega$ is closed in $\Sigma\cap p_d^{-1}(V)$.
+  \item\label[{Sufficient inclusion condition for skeleton properness.}]{item:escfam-flag-open-skeleta-inclusion} If $\Sigma\cap p_d^{-1}(V)\subseteq\Omega$, then $(\last_d,\pr_{S_j})\colon\widetilde E_{S_j}^{\leq d}\to\R^d\times S_j$ is proper.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[
+  label={prf:escfam-flag-open-skeleta},
+  proves={prop:escfam-flag-open-skeleta},
+  description={Identifies $\widetilde E_{S_j}^{\leq d}$ by \mention{lem:escfam-flag-open-pullback}, reduces properness to $p_d|_{\Sigma\cap\Omega}\to V$ by \mention{lem:escfam-suffix-conjugation}, and checks the properness criterion on compact subsets.}
+]
+\emph{Assertion~\mention[short]{item:escfam-flag-open-skeleta-criterion}.}
+By \use{lem:escfam-flag-open-pullback}, we have $\widetilde E_{S_j}^{\leq d}=\Phi^{-1}(\Sigma\cap\Omega)$.
+By \use{lem:escfam-suffix-conjugation} applied to $\Phi|_{S_j}\colon\R^n\times S_j\xrightarrow{\cong}\Omega\cap(\R^n\times S_j)$ and $\Sigma\cap\Omega$, the map $(\last_d,\pr_{S_j})\colon\widetilde E_{S_j}^{\leq d}\to\R^d\times S_j$ is proper if and only if $p_d|_{\Sigma\cap\Omega}\colon\Sigma\cap\Omega\to V$ is proper.
+Since $p_d|_\Sigma\colon\Sigma\to\R^d\times S_j$ is proper (\use{item:flfam-escape-families-rowwise-properness}), its restriction
+\[
+  p_d|_{\Sigma\cap p_d^{-1}(V)}\colon\Sigma\cap p_d^{-1}(V)\longrightarrow V
+\]
+is proper: every compact subset $C\subseteq V$ has preimage $p_d^{-1}(C)\cap\Sigma$ contained in $\Sigma\cap p_d^{-1}(V)$ and compact.
+By \use{lem:flfam-flag-isomorphism-inverse}, $V$ is open in $\R^d\times S_j$ (and equals $\R^0\times S_j$ when $d=0$).
+Because $\Sigma$ is closed in $\R^n\times S_j$ (\use{lem:flfam-closed-skeleta}), the open subset $\Sigma\cap p_d^{-1}(V)$ of $\Sigma$ and the open subset $V$ of $\R^d\times S_j$ are locally compact Hausdorff spaces, and $\Sigma\cap\Omega$ is open in $\Sigma\cap p_d^{-1}(V)$.
+If $\Sigma\cap\Omega$ is closed in $\Sigma\cap p_d^{-1}(V)$, its intersection with each compact preimage is compact.
+Conversely, suppose $p_d|_{\Sigma\cap\Omega}$ is proper.
+Let $z$ be in the closure of $\Sigma\cap\Omega$ in $\Sigma\cap p_d^{-1}(V)$.
+Choose a compact neighbourhood $K$ of $z$ in $\Sigma\cap p_d^{-1}(V)$.
+The inverse image of the compact set $p_d(K)$ under $p_d|_{\Sigma\cap\Omega}$ is compact, so its closed subset $K\cap\Omega$ is compact.
+Thus $K\cap\Omega$ is closed in $\Sigma\cap p_d^{-1}(V)$.
+Since $z$ belongs to its closure, $z\in\Omega$.
+
+\emph{Assertion~\mention[short]{item:escfam-flag-open-skeleta-inclusion}.}
+If $\Sigma\cap p_d^{-1}(V)\subseteq\Omega$, then $\Sigma\cap\Omega=\Sigma\cap p_d^{-1}(V)$, which is closed in itself; hence~\mention[short]{item:escfam-flag-open-skeleta-criterion} applies.
+\end{proof}
+
+\begin{lemma}[Skeleta of fibres are fibres of skeleta]
+\label[{Proves that for every flagged-stratified family $F$ over $B=\DSt{k}\times P$, every point $b\in B$, and every $-1\leq d\leq n$, the slice $F^{\leq d}\cap(\R^n\times\{b\})$ equals $(i_b^*F)^{\leq d}\times\{b\}$.}]{lem:escfam-fibre-skeleta}
+Let $n,k\geq0$ and $P$ be as in \use{not:escfam-base}, let $F$ be a flagged-stratified family over $B$ (\use{def:flfam-flagged-families}), let $b\in B$, and let $-1\leq d\leq n$.
+Then (\use{not:escfam-skeleta})
+\[
+  F^{\leq d}\cap(\R^n\times\{b\})=(i_b^*F)^{\leq d}\times\{b\}.
+\]
+\end{lemma}
+\begin{proof}[
+  label={prf:escfam-fibre-skeleta},
+  proves={lem:escfam-fibre-skeleta},
+  description={Matches stratum dimensions of the component-refined fibre $i_b^*F$ with relative spatial dimensions of $F$ via \mention{lem:flfam-fibre-dimension}.}
+]
+For $n=0$, both sides equal $\R^0\times\{b\}$ if $d\geq0$ and $\varnothing$ if $d<0$ (\use{not:escfam-skeleta}).
+Assume $n\geq1$, and let $S_j$ be the row of $B$ containing $b$.
+Since the rows of $B$ are pairwise disjoint, $F^{\leq d}\cap(\R^n\times\{b\})=F_{S_j}^{\leq d}\cap(\R^n\times\{b\})$.
+By \use{def:flfam-component-pullback} and \use{item:flfam-base-change-flagged-families}, $i_b^*F$ is a flagged-stratified partition of $\FlagR{n}$ whose strata are the projections to $\R^n$ of the connected components of the nonempty intersections $A\cap(\R^n\times\{b\})$ as $A$ ranges over the strata of $F_{S_j}$.
+By \use{lem:flfam-fibre-dimension}, every connected component of $A\cap(\R^n\times\{b\})$ has dimension equal to the relative spatial dimension of $A$.
+Hence, for every $x\in\R^n$, we have $(x,b)\in F_{S_j}^{\leq d}$ if and only if $x\in(i_b^*F)^{\leq d}$.
+\end{proof}
+
+\needspace{7\baselineskip}
+\begin{lemma}[Restriction to a single-row polytope]
+\label[{Proves that restricting a flagged-stratified family to a parameter polytope inside a single row yields a flagged-stratified family whose skeleta are the intersections, and preserves escape families.}]{lem:escfam-row-polytope-restriction}
+Let $n,k\geq0$ and $P$ be as in \use{not:escfam-base}, let $E$ be a flagged-stratified family over $B$ (\use{def:flfam-flagged-families}), let $0\leq j\leq k$, and let $K\subseteq S_j$ be a parameter polytope (\use{def:flfam-parameter-polytope}).
+Then the component-refined restriction $E|_K=\iota^*E$ along the inclusion $\iota\colon\DSt{0}\times K\to B$ is a flagged-stratified family over $K$, and for every $-1\leq d\leq n$,
+\[
+  (E|_K)^{\leq d}=E_{S_j}^{\leq d}\cap(\R^n\times K)
+\]
+(\use{not:escfam-skeleta}).
+Moreover, if $E\in\Past^+(\FlagR{n}\times B)$, then $E|_K\in\Past^+(\FlagR{n}\times K)$.
+\end{lemma}
+\begin{proof}[
+  label={prf:escfam-row-polytope-restriction},
+  proves={lem:escfam-row-polytope-restriction},
+  description={Applies stratified PL base change along $\iota$ and compares skeleta fibre by fibre using \mention{lem:escfam-fibre-skeleta}.}
+]
+The inclusion $\iota\colon\DSt{0}\times K\to B$ maps the single stratum of $\DSt{0}\times K$ into $S_j$.
+By \use{item:flfam-base-change-flagged-families}, $E|_K=\iota^*E$ is a flagged-stratified family over $K$, and if $E\in\Past^+(\FlagR{n}\times B)$ then $E|_K\in\Past^+(\FlagR{n}\times K)$ by \use{item:flfam-base-change-escape}.
+Let $-1\leq d\leq n$ and let $b\in K$.
+By \use{item:flfam-component-pullbacks-composition}, $i_b^*(E|_K)=i_b^*E$.
+Applying \use{lem:escfam-fibre-skeleta} to $E|_K$ and to $E$ at $b$ gives
+\[
+  (E|_K)^{\leq d}\cap(\R^n\times\{b\})
+  =\bigl(i_b^*(E|_K)\bigr)^{\leq d}\times\{b\}
+  =(i_b^*E)^{\leq d}\times\{b\}
+  =E_{S_j}^{\leq d}\cap(\R^n\times\{b\}).
+\]
+Taking the union over $b\in K$ yields $(E|_K)^{\leq d}=E_{S_j}^{\leq d}\cap(\R^n\times K)$.
+\end{proof}
+
+\section{Rowwise properness and row products}\label{sec:escfam-properness-clamping}
+
+The main result of this section, \mention{thm:escfam-escape-properness}, characterizes escape families by products over rows.
+\mention{thm:escfam-external-splitting} splits every escape family globally over its parameter polytope.
+\mention{lem:escfam-staircase-exhaustion} constructs such products from properness, and \mention{lem:escfam-product-properness} proves the converse.
+
+\begin{lemma}[Global products over a polytope from stratumwise properness]
+\label[{Constructs an exhaustion of $\R^n\times X$ by compact stratum-adapted polyhedra $K_\nu=\bigcup_{j=0}^k(C_j^{(\nu)}\times\{f_j\geq\varepsilon_j^{(\nu)}\})$ avoiding lower skeleta on active boundary faces and glues prescribed local products into a global normalized PL product over a compact convex polytope $Q$ preserving $\pr_X$ and $\mathcal L$.}]{lem:escfam-staircase-exhaustion}
+Let $n\geq1$ and $k\geq0$, let $X$ be a nonempty compact polyhedron (\use{def:polyhedra}) equipped with PL functions $1\equiv f_0\geq f_1\geq\cdots\geq f_k\geq f_{k+1}\equiv0$ from $X$ to $[0,1]$, and let $Q$ be a nonempty compact convex polytope with basepoint $q_0\in Q$.
+Let $\mathcal L$ be a partition of $\R^n\times X\times Q$ such that only finitely many parts meet each compact subpolyhedron and each intersection is locally closed and locally polyhedral, and let $\varnothing=\Sigma_{-1}\subseteq\Sigma_0\subseteq\cdots\subseteq\Sigma_{n-1}\subseteq\R^n\times X\times Q$ be closed subsets.
+For every $0\leq j\leq k$ and every $\varepsilon>0$, put
+\[
+  K_j^{\mathrm{row}}(\varepsilon)=\bigl\{z\in X:f_j(z)\geq\varepsilon\text{ and }f_{j+1}(z)=0\bigr\}.
+\]
+Assume:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item\label[{Stratumwise properness.}]{item:escfam-staircase-exhaustion-stratumwise-properness} for every $0\leq j\leq k$, every $\varepsilon>0$, and every $0\leq d\leq n-1$, the map
+  \[
+    (\last_d,\pr_X,\pr_Q)\colon\Sigma_d\cap\bigl(\R^n\times K_j^{\mathrm{row}}(\varepsilon)\times Q\bigr)
+    \longrightarrow\R^d\times K_j^{\mathrm{row}}(\varepsilon)\times Q
+  \]
+  is proper;
+  \item\label[{Coordinate-flag local products.}]{item:escfam-staircase-exhaustion-coordinate-flag-local-products} for every point $w=(x_0,z_0,q'_0)\in\R^n\times X\times Q$, let $a(w)\in\{0,\ldots,n\}$ be the largest integer with $w\notin\Sigma_{a(w)-1}$; then $(\pr_Q,\last_{a(w)}\circ\pr_{\R^n})\colon\R^n\times X\times Q\to Q\times\R^{a(w)}$ has a chart near $w$ preserving $\pr_X$ and $\mathcal L$ in the sense of \use{def:ehres-local-products}.
+\end{enumerate}
+Here and in the applications of this lemma, we identify $\R^n\times X\times\{q_0\}$ with $\R^n\times X$ by projection.
+Then there exists a global PL homeomorphism $G\colon(\R^n\times X)\times Q\xrightarrow{\cong}\R^n\times X\times Q$ over $X\times Q$ such that, for every $(x,z)\in\R^n\times X$, $G(x,z,q_0)=(x,z,q_0)$, and, for every $L\in\mathcal L$,
+\[
+  G\Bigl(\bigl(L\cap(\R^n\times X\times\{q_0\})\bigr)\times Q\Bigr)=L.
+\]
+\end{lemma}
+\begin{proof}[
+  label={prf:escfam-staircase-exhaustion},
+  proves={lem:escfam-staircase-exhaustion},
+  description={Inductively constructs strictly nested boxes alternating with thresholds $\varepsilon_j^{(\nu)}\downarrow0$ so every active boundary face of $K_\nu$ avoids $\Sigma_{n-i}$, verifies local products of $K_\nu\times Q\to Q$ preserving $\pr_X$, $\mathcal L$, and the ambient interior $B_\nu\times Q$, and chains prescribed polytope products inductively across $K_\nu$.}
+]
+We construct an exhaustion $K_1\subset K_2\subset\cdots$ of $\R^n\times X$ by compact subpolyhedra such that $\pr_Q\colon K_\nu\times Q\to Q$ has local products preserving $\pr_X$ and $\mathcal L$ (Steps~1 and~2), and glue products $G_\nu$ of these maps into $G$ (Step~3).
+
+\emph{Step~1: an exhaustion by unions of boxes whose facets in direction $i$ avoid $\Sigma_{n-i}$ over $\{f_j\geq\varepsilon_j^{(\nu)},\,f_{j+1}\leq\varepsilon_{j+1}^{(\nu)}\}$.}
+We construct an exhaustion $K_1\subset\operatorname{int}_{\R^n\times X}(K_2)\subset K_2\subset\cdots$ of $\R^n\times X$ by compact subpolyhedra
+\[
+  K_\nu=\bigcup_{j=0}^k\Bigl(C_j^{(\nu)}\times\bigl\{z\in X:f_j(z)\geq\varepsilon_j^{(\nu)}\bigr\}\Bigr),
+  \qquad
+  C_j^{(\nu)}=\prod_{i=1}^n\bigl[-R_{j,i}^{(\nu)},R_{j,i}^{(\nu)}\bigr],
+\]
+with $1=\varepsilon_0^{(\nu)}>\varepsilon_1^{(\nu)}>\cdots>\varepsilon_k^{(\nu)}>0$, $\varepsilon_{k+1}^{(\nu)}=0$, $R_{j,i}^{(\nu)}\geq\nu$, and $C_0^{(\nu)}\boxin C_1^{(\nu)}\boxin\cdots\boxin C_k^{(\nu)}\boxin C_0^{(\nu+1)}$.
+For $1\leq i\leq n$, set $R_{k,i}^{(0)}=0$.
+Given step $\nu-1$, construct step $\nu\geq1$ for $j=0,1,\ldots,k$ in turn:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item With $\varepsilon_j^{(\nu)}>0$ fixed (taking $\varepsilon_0^{(\nu)}=1$), set $M_i^{\mathrm{prev}}=R_{k,i}^{(\nu-1)}$ if $j=0$ and $M_i^{\mathrm{prev}}=R_{j-1,i}^{(\nu)}$ if $j\geq1$, for every $1\leq i\leq n$.
+  Choose $R_{j,n}^{(\nu)},\ldots,R_{j,1}^{(\nu)}$ in descending order.
+  Once $R_{j,n}^{(\nu)},\ldots,R_{j,i+1}^{(\nu)}$ are fixed, put
+  \[
+    D_{>i}=\prod_{h=i+1}^n\bigl[-R_{j,h}^{(\nu)},R_{j,h}^{(\nu)}\bigr].
+  \]
+  By~\mention[short]{item:escfam-staircase-exhaustion-stratumwise-properness} at $d=n-i$, the set
+  \[
+    \Sigma_{n-i}\cap
+    \bigl(\R^i\times D_{>i}\times
+      K_j^{\mathrm{row}}(\varepsilon_j^{(\nu)})\times Q\bigr)
+  \]
+  is compact.
+  Choose $R_{j,i}^{(\nu)}>\max\{\nu,M_i^{\mathrm{prev}}\}+1$ such that $\abs{x_i}<R_{j,i}^{(\nu)}$ for every point $(x,z,q)$ of this set.
+  For every $1\leq i\leq n$, the union of two opposite facets
+  \[
+    W_{j,i}^{(\nu)}
+    =\bigl\{x\in C_j^{(\nu)}:\abs{x_i}=R_{j,i}^{(\nu)}\bigr\}
+  \]
+  therefore satisfies
+  \[
+    \bigl(W_{j,i}^{(\nu)}\times
+      K_j^{\mathrm{row}}(\varepsilon_j^{(\nu)})\times Q\bigr)
+      \cap\Sigma_{n-i}=\varnothing.
+  \]
+  \item If $j<k$, for every $1\leq i\leq n$, put
+  \[
+    T_{j,i}
+    =\bigl(W_{j,i}^{(\nu)}\times
+      \{z\in X:f_j(z)\geq\varepsilon_j^{(\nu)}\}\times Q\bigr)
+      \cap\Sigma_{n-i}.
+  \]
+  Each $T_{j,i}$ is compact, and by item~\textup{(1)}, every $(x,z,q)\in T_{j,i}$ satisfies $f_{j+1}(z)>0$.
+  Choose $\varepsilon_{j+1}^{(\nu)}$ such that $0<\varepsilon_{j+1}^{(\nu)}<\min\{\varepsilon_j^{(\nu)},2^{-\nu}\}$ and, for every $1\leq i\leq n$ with $T_{j,i}\neq\varnothing$,
+  \[
+    \varepsilon_{j+1}^{(\nu)}<\min_{T_{j,i}}f_{j+1}.
+  \]
+  Then for every $1\leq i\leq n$,
+  \begin{equations*}[rL]
+      \Bigl(W_{j,i}^{(\nu)}\times
+        \bigl\{z\in X:
+          &f_j(z)\geq\varepsilon_j^{(\nu)},\\
+          &f_{j+1}(z)\leq\varepsilon_{j+1}^{(\nu)}\bigr\}
+        \times Q\Bigr)\cap\Sigma_{n-i}
+      =\varnothing.
+    \end{equations*}
+\end{enumerate}
+Since $C_k^{(\nu)}\boxin C_0^{(\nu+1)}$ and $f_0\equiv1$, we have
+\begin{equations*}[rL]
+    K_\nu
+      &\subseteq C_k^{(\nu)}\times X
+       \subset\operatorname{int}(C_0^{(\nu+1)})\times X\\
+      &\subseteq\operatorname{int}_{\R^n\times X}(K_{\nu+1}),
+    \qquad
+    \bigcup_{\nu\geq1}K_\nu=\R^n\times X.
+  \end{equations*}
+
+\emph{Step~2: $\pr_Q\colon K_\nu\times Q\to Q$ has local products preserving $\pr_X$ and $\mathcal L$.}
+Fix $\nu\geq1$ and $w_0=(x_0,z_0,q'_0)\in K_\nu\times Q$, and put $a=a(w_0)\in\{0,\ldots,n\}$ as in~\mention[short]{item:escfam-staircase-exhaustion-coordinate-flag-local-products}.
+Because $C_0^{(\nu)}\boxin\cdots\boxin C_k^{(\nu)}$ have pairwise disjoint boundaries, $x_0\in\partial C_r^{(\nu)}$ holds for at most one $r\in\{0,\ldots,k\}$.
+Choose an open box $U_x\subseteq\R^n$ containing $x_0$ and an open neighbourhood $U_z\subseteq X$ of $z_0$ so small that, for every $0\leq s\leq k$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item if $x_0\notin C_s^{(\nu)}$, then $(C_s^{(\nu)}\times\{f_s\geq\varepsilon_s^{(\nu)}\})\cap(U_x\times U_z)=\varnothing$;
+  \item if $x_0\in\operatorname{int}(C_s^{(\nu)})$, then $(C_s^{(\nu)}\times\{f_s\geq\varepsilon_s^{(\nu)}\})\cap(U_x\times U_z)=U_x\times(\{f_s\geq\varepsilon_s^{(\nu)}\}\cap U_z)$;
+  \item if $f_s(z_0)<\varepsilon_s^{(\nu)}$, then $f_s(z)<\varepsilon_s^{(\nu)}$ for every $z\in U_z$, and if $f_s(z_0)>\varepsilon_s^{(\nu)}$, then $f_s(z)>\varepsilon_s^{(\nu)}$ for every $z\in U_z$;
+  \item if $x_0\in\partial C_s^{(\nu)}$ and $1\leq i\leq n$ satisfies $\abs{x_{0,i}}<R_{s,i}^{(\nu)}$, then $\abs{x_i}<R_{s,i}^{(\nu)}$ for every $x\in U_x$.
+\end{enumerate}
+If $x_0\in\partial C_r^{(\nu)}$, then one of the following holds:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $f_r(z_0)<\varepsilon_r^{(\nu)}$, so the $r$-th member $C_r^{(\nu)}\times\{f_r\geq\varepsilon_r^{(\nu)}\}$ is disjoint from $U_x\times U_z$;
+  \item $f_s(z_0)>\varepsilon_s^{(\nu)}$ for some $s>r$, so $x_0\in\operatorname{int}(C_s^{(\nu)})$ gives $U_x\times U_z\subseteq K_\nu$;
+  \item $f_r(z_0)\geq\varepsilon_r^{(\nu)}$ and $f_{r+1}(z_0)\leq\varepsilon_{r+1}^{(\nu)}$, where $f_{k+1}=0$ when $r=k$.
+\end{enumerate}
+In case~\textup{(3)}, let $1\leq i\leq n$ satisfy $\abs{x_{0,i}}=R_{r,i}^{(\nu)}$.
+Then $x_0\in W_{r,i}^{(\nu)}$.
+By Step~1, $(x_0,z_0,q'_0)\notin\Sigma_{n-i}$.
+Hence $a\geq n-i+1$, and $x_i$ is a coordinate of $\last_a x$.
+By item~\textup{(4)}, every coordinate $1\leq i\leq n$ with $\abs{x_{0,i}}<R_{r,i}^{(\nu)}$ satisfies $\abs{x_i}<R_{r,i}^{(\nu)}$ for every $x\in U_x$.
+In every case, there is a closed subpolyhedron $T\subseteq\R^a\times X$ such that
+\[
+  K_\nu\cap(U_x\times U_z)=\bigl\{(x,z)\in U_x\times U_z:(\last_a x,z)\in T\bigr\}.
+\]
+
+Let $\phi\colon F\times V\xrightarrow{\cong}O$ be a chart at $w_0$ from~\mention[short]{item:escfam-staircase-exhaustion-coordinate-flag-local-products} over a relatively open $V\subseteq Q\times\R^a$ with $\pr_X\circ\phi(y,v)=u(y)$.
+Shrink $F\times V$ to $F'\times(J\times W_x)\subseteq\phi^{-1}(U_x\times U_z\times Q)$ with $F'\subseteq F$ open polyhedral, $J\subseteq Q$ relatively open, and $W_x\subseteq\R^a$ open.
+Put $\widetilde V=\{(y,w)\in F'\times W_x:(w,u(y))\in T\}$, a closed subpolyhedron of $F'\times W_x$ (\use{def:sp-open-pl-structure}, \use{def:sp-product-pl-structure}, \use{lem:sp-product-pl-maps}, \use{lem:sp-pl-preimages}).
+Then the map
+\[
+  \psi\colon\widetilde V\times J\longrightarrow K_\nu\times Q,
+  \qquad
+  \psi\bigl((y,w),q\bigr)=\phi\bigl(y,(q,w)\bigr),
+\]
+is a chart of $\pr_Q\colon K_\nu\times Q\to Q$ over $J$ preserving $\pr_X$ and the finitely many parts of $\mathcal L$ meeting $K_\nu\times Q$ (\use{def:ehres-local-products}).
+
+Put $B_\nu=\operatorname{int}_{\R^n\times X}(K_\nu)$.
+On $U_x\times U_z$, the coordinate projection $(x,z)\mapsto(\last_a x,z)$ is open onto $\last_a(U_x)\times U_z$.
+Therefore $B_\nu\cap(U_x\times U_z)$ is the preimage of the relative interior of $T\cap(\last_a(U_x)\times U_z)$ in $\last_a(U_x)\times U_z$.
+Because $\psi$ preserves $(\last_a x,z)$, it also preserves the subset $B_\nu\times Q$ (\use{def:ehres-local-products}).
+
+\emph{Step~3: the products $G_\nu$ glue to $G$.}
+For every $\nu\geq1$, we inductively construct a normalized product $G_\nu\colon K_\nu\times Q\xrightarrow{\cong}K_\nu\times Q$ of $\pr_Q\colon K_\nu\times Q\to Q$ at $q_0$ preserving $\pr_X$, $\mathcal L$, and $B_\nu\times Q$ (\use{def:ehres-normalized-product}).
+The compact convex polytope $Q$ is PL contractible to $q_0$ (\use{lem:ehres-stationary-contraction}, \use{def:ehres-pl-contractible}).
+For $\nu=1$, applying \use{thm:ehres-isotopy} to $\pr_Q\colon K_1\times Q\to Q$ at $q_0$ yields $G_1$.
+Put $K_0=\varnothing$.
+Given $G_\nu$, the subset $B_\nu=\operatorname{int}_{K_{\nu+1}}(K_\nu)$ is an open subpolyhedron of $K_{\nu+1}$ (\use{lem:sp-open-subset-triangulation}, \use{def:sp-open-pl-structure}).
+Since $K_{\nu-1}\times Q\subset B_\nu\times Q$, the preimage $G_\nu^{-1}(K_{\nu-1}\times Q)$ is a closed subpolyhedron of $K_\nu\times Q$ (\use{item:sp-pl-inverse-homeo}, \use{lem:sp-pl-preimages}), so its projection to $K_\nu$ is a compact polyhedron (\use{src:conpl-compact-images}); hence the prescribed locus
+\[
+  A_\nu
+    =K_{\nu-1}\cup
+      \pr_{\R^n\times X}\bigl(G_\nu^{-1}(K_{\nu-1}\times Q)\bigr)
+    \subset B_\nu
+\]
+is a compact subpolyhedron of $K_\nu$ (\use{src:conpl-polyhedral-operations}, \use{src:conpl-compact-images}) and therefore a compact subpolyhedron of $B_\nu$ (\use{def:sp-open-pl-structure}, \use{lem:sp-pl-preimages}).
+Because $B_\nu\subseteq B_{\nu+1}$, the product $G_\nu|_{B_\nu\times Q}$ preserves the subset $B_{\nu+1}\times Q$.
+Applying \use{thm:ehres-isotopy} to $\pr_Q\colon K_{\nu+1}\times Q\to Q$ at $q_0$ with prescribed product $\Theta_\nu=G_\nu|_{B_\nu\times Q}$ around $A_\nu\subset B_\nu$ (\use{def:ehres-prescribed-product}) yields $G_{\nu+1}\colon K_{\nu+1}\times Q\xrightarrow{\cong}K_{\nu+1}\times Q$ agreeing with $G_\nu$ on $A_\nu\times Q$.
+The stabilization inclusions are
+\[
+  K_{\nu-1}\subseteq A_\nu\subset K_\nu\subseteq A_{\nu+1},
+  \qquad
+  G_\nu^{-1}(K_{\nu-1}\times Q)\subseteq A_\nu\times Q.
+\]
+Thus every $G_\mu$ with $\mu\geq\nu$ agrees with $G_\nu$ on $K_{\nu-1}\times Q$ and on $G_\nu^{-1}(K_{\nu-1}\times Q)$.
+They define a bijection
+\[
+  G\colon(\R^n\times X)\times Q\longrightarrow\R^n\times X\times Q
+\]
+over $X\times Q$ with $G(x,z,q_0)=(x,z,q_0)$ for every $(x,z)\in\R^n\times X$.
+For every $\nu\geq2$, the map and its inverse satisfy
+\[
+  G|_{K_{\nu-1}\times Q}=G_\nu|_{K_{\nu-1}\times Q},
+  \qquad
+  G^{-1}|_{K_{\nu-1}\times Q}=G_\nu^{-1}|_{K_{\nu-1}\times Q}.
+\]
+The open sets
+\[
+  \bigl\{\operatorname{int}_{\R^n\times X}(K_{\nu-1})\times Q\bigr\}_{\nu\geq2}
+\]
+cover $\R^n\times X\times Q$, and on each of them the induced PL structures from $K_\nu\times Q$ and from $\R^n\times X\times Q$ coincide (\use{lem:sp-locally-polyhedral-well-defined}).
+Hence $G$ is a homeomorphism and is globally PL (\use{item:escfam-pl-gluing-open}), with PL inverse $G^{-1}$ (\use{item:sp-pl-inverse-homeo}).
+For every $L\in\mathcal L$, we have $G\bigl((L\cap(\R^n\times X\times\{q_0\}))\times Q\bigr)=L$.
+\end{proof}
+
+\begin{lemma}[Products on the ends of a coordinate]
+\label[{For a flagged-stratified partition $F$ of $\R^n$ with proper maps $\last_d\colon F^{\leq d}\to\R^d$ and an end $W=\R^{j-1}\times\{\epsilon t\geq M\}\times D$ disjoint from $F^{\leq n-j}$, constructs a PL homeomorphism $\Psi$ of $W$ over $(t,z)$, equal to the identity at $t=\epsilon M$, with $\Psi(v,t,z)\in A$ if and only if $(v,\epsilon M,z)\in A$ for every $A\in F$.}]{lem:escfam-end-products}
+Let $2\leq j\leq n$, and let $F$ be a flagged-stratified family on $\R^n$ over $\{\bullet\}$ (\use{def:flfam-flagged-families}) such that $\last_d\colon F^{\leq d}\to\R^d$ is proper for every $0\leq d\leq n-1$ (\use{not:escfam-skeleta}).
+Let $D\subseteq\R^{n-j}$ be a compact box, let $M>0$ and $\epsilon\in\{-1,1\}$, put $c=\epsilon M$, and suppose that the end
+\[
+  W=\bigl\{(v,t,z)\in\R^{j-1}\times\R\times D:\epsilon t\geq M\bigr\}
+\]
+satisfies $F^{\leq n-j}\cap W=\varnothing$.
+Then there is a PL homeomorphism $\Psi\colon W\xrightarrow{\cong}W$ preserving the coordinates $(t,z)$ such that, for every $(v,t,z)\in W$ and every $A\in F$, $\Psi(v,c,z)=(v,c,z)$ and
+\[
+  \Psi(v,t,z)\in A
+  \quad\Longleftrightarrow\quad
+  (v,c,z)\in A.
+\]
+\end{lemma}
+\begin{proof}[
+  label={prf:escfam-end-products},
+  proves={lem:escfam-end-products},
+  description={Applies \mention{lem:escfam-staircase-exhaustion} with $k=0$ in spatial dimension $j-1$ over the unit intervals of the coordinate $t$, with the shifted skeleta $\Sigma_r=F^{\leq n-j+1+r}$, and composes the resulting normalized products along the end.}
+]
+For every integer $m\geq0$, put $c_m=\epsilon(M+m)$, let $J_m$ be the closed interval with endpoints $c_m$ and $c_{m+1}$, and put $W_m=\R^{j-1}\times J_m\times D$.
+
+\emph{Step~1: a PL homeomorphism $G_m$ of $W_m$ over $J_m\times D$, equal to the identity at $t=c_m$, with $G_m(v,t,z)\in A$ if and only if $(v,c_m,z)\in A$ for every $A\in F$.}
+After interchanging the last two factors of $W_m$, we apply \use{lem:escfam-staircase-exhaustion} in spatial dimension $j-1$ with $k=0$, $X=D$, $f_0\equiv1$, $f_1\equiv0$, $Q=J_m$, $q_0=c_m$, the partition
+\[
+  \mathcal L=\{A\cap W_m:A\in F,\ A\cap W_m\neq\varnothing\},
+\]
+and the closed sets $\Sigma_{-1}=\varnothing$ and $\Sigma_r=F^{\leq n-j+1+r}\cap W_m$ for $0\leq r\leq j-2$ (\use{lem:flfam-closed-skeleta}).
+Its hypotheses hold:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item By \use{cor:flfam-naive-families-agree} and \use{prop:conpl-strata-frontier}, the strata of $F$ are locally finite, locally closed, and locally polyhedral, and so are their intersections with every compact subpolyhedron of $W_m$ (\use{lem:sp-pl-preimages}, \use{def:sp-locally-polyhedral-subset}).
+  \item For every $0\leq r\leq j-2$, the map $(v,t,z)\mapsto(\last_r(v),t,z)$ on $\Sigma_r$ is the restriction of the proper map $\last_{n-j+1+r}\colon F^{\leq n-j+1+r}\to\R^{n-j+1+r}$ to the preimage of $\R^r\times J_m\times D$.
+  This verifies~\mention[short]{item:escfam-staircase-exhaustion-stratumwise-properness}.
+  \item Let $w\in W_m$ lie in a stratum of $F$ of dimension $b$.
+  Since $W\cap F^{\leq n-j}=\varnothing$, $b\geq n-j+1$, and $a=b-(n-j+1)$ is the largest integer in $\{0,\ldots,j-1\}$ with $w\notin\Sigma_{a-1}$.
+  By \use{item:flfam-flag-equivalences-open-skeleton-submersion}, the map $\last_b(v,t,z)=(\last_a(v),t,z)$ on $F^{\geq b}$ has a stratified PL product near $w$ over a product $V\times I\times Z$ of open boxes in $\R^a\times\R\times\R^{n-j}$, with some fibre $N$.
+  Over $V\times(I\cap J_m)\times(Z\cap D)$, it restricts to a chart of $(v,t,z)\mapsto(t,\last_a(v))$ with fibre $N\times(Z\cap D)$ that preserves $z$ and $\mathcal L$.
+  This verifies~\mention[short]{item:escfam-staircase-exhaustion-coordinate-flag-local-products}.
+\end{enumerate}
+
+\emph{Step~2: the composite $\Psi$.}
+Write $G_m(v,t,z)=(g_{m,t,z}(v),t,z)$, and define homeomorphisms $\psi_{t,z}$ of $\R^{j-1}$ by $\psi_{c,z}=\id$ and, successively for $m\geq0$,
+\[
+  \psi_{t,z}=g_{m,t,z}\circ\psi_{c_m,z}
+  \qquad(t\in J_m,\ z\in D).
+\]
+Both formulas for $\psi_{c_{m+1},z}$ agree since $g_{m+1,c_{m+1},z}=\id$.
+Put $\Psi(v,t,z)=(\psi_{t,z}(v),t,z)$.
+By induction on $m$, $\Psi$ restricts to a PL homeomorphism of $W_m$ (\use{lem:sp-product-pl-maps}, \use{item:sp-lf-composition}), and $\Psi(v,t,z)\in A$ if and only if $(v,c,z)\in A$ for every $(v,t,z)\in W_m$ and every $A\in F$.
+Hence $\Psi$ is PL on $W_0\cup\cdots\cup W_m$ for every $m$ (\use{item:escfam-pl-gluing-closed}), and therefore on $W$ (\use{item:escfam-pl-gluing-open}), with PL inverse (\use{item:sp-pl-inverse-homeo}).
+\end{proof}
+
+\begin{lemma}[Global products force skeleton properness]
+\label[{Proves that a flagged-stratified family with flag-compact fibres over a parameter polytope $Q$ that admits a global stratified PL product $E_{q_0}\times Q\cong E$ over $Q$ has proper skeleton projections $(\last_d,\pr_Q)\colon E^{\leq d}\to\R^d\times Q$ for every $0\leq d\leq n-1$.}]{lem:escfam-product-properness}
+Let $n\geq1$, let $Q$ be a parameter polytope (\use{def:flfam-parameter-polytope}), and let $E$ be a flagged-stratified family over $Q=\DSt{0}\times Q$ (\use{def:flfam-flagged-families}) such that, for every $q\in Q$, the fibre $i_q^*E$ is flag-compact (\use{def:flfam-flag-compact}).
+Suppose that for some $q_0\in Q$ there exists a stratified PL isomorphism
+\[
+  G\colon E_{q_0}\times Q\xrightarrow{\;\cong\;}E
+  \qquad\text{over }Q,
+\]
+where $E_{q_0}=i_{q_0}^*E$.
+Then for every $0\leq d\leq n-1$, the map (\use{not:escfam-skeleta})
+\[
+  (\last_d,\pr_Q)\colon E^{\leq d}\longrightarrow\R^d\times Q
+\]
+is proper.
+\end{lemma}
+\begin{proof}[
+  label={prf:escfam-product-properness},
+  proves={lem:escfam-product-properness},
+  description={Normalizes $G$ at $q_0$, establishes single-fibre properness from end dimension bounds and $d=0$ from the product, and inducts on $d$: assuming an escaping sequence in a $d$-stratum $T$, builds a reverse-order box excluding lower skeleta on its outer wings, separates inside and outside parts of a fibre $T_u$ over the box, and extends the clopen partition coordinate by coordinate via \mention{lem:escfam-end-products} to contradict connectedness of $T_u$.}
+]
+We prove by induction on $0\leq d\leq n-1$ that $(\last_d,\pr_Q)\colon E^{\leq d}\to\R^d\times Q$ is proper.
+By \use{lem:flfam-closed-skeleta}, for every $0\leq d\leq n-1$, $E^{\leq d}$ is a closed subpolyhedron of $\R^n\times Q$.
+
+\emph{Step~1: $G$ may be normalized, and $E_u^{\leq d}=E^{\leq d}\cap(\R^n\times\{u\})$ for every $u\in Q$.}
+Because $G\colon E_{q_0}\times Q\xrightarrow{\cong}E$ is a stratified PL isomorphism over $Q$, the strata of $E$ are the images $T_A=G(A\times Q)$ for $A\in E_{q_0}$, of relative spatial dimension $\dim T_A-\dim Q=\dim A$.
+For every $u\in Q$ and every $A\in E_{q_0}$, the PL homeomorphism $G(-,u)\colon\R^n\xrightarrow{\cong}\R^n$ satisfies $G(A\times\{u\})=(T_A)_u$, where $(T_A)_u=T_A\cap(\R^n\times\{u\})$ is nonempty and connected.
+Hence, for every $u\in Q$, the strata of the component-refined fibre $E_u=i_u^*E$ are the slices $(T_A)_u$ for $A\in E_{q_0}$.
+By \use{lem:escfam-fibre-skeleta}, for every $u\in Q$ and every $0\leq d\leq n-1$, we have $E_u^{\leq d}\times\{u\}=E^{\leq d}\cap(\R^n\times\{u\})$, which we write $E_u^{\leq d}=E^{\leq d}\cap(\R^n\times\{u\})$ upon identifying $\R^n\times\{u\}$ with $\R^n$.
+At $u=q_0$, the slice $g_0=\pr_{\R^n}\circ G(-,q_0)$ is a stratified PL automorphism of $E_{q_0}$.
+Replacing $G$ by $G\circ(g_0^{-1}\times\id_Q)$ normalizes $G$ so that $G(x,q_0)=(x,q_0)$ for every $x\in\R^n$.
+
+\emph{Step~2: each $\last_d\colon E_u^{\leq d}\to\R^d$ is proper.}
+Fix $u\in Q$ and $0\leq d\leq n-1$, and choose a PL flag homeomorphism $h_u\colon\R^n\xrightarrow{\cong}\R^n$ such that $Y_u=\{h_u(A):A\in E_u\}$ is a compact pasting diagram with end radius $R_u>0$ (\use{def:flfam-pasting-families}, \use{def:flfam-flag-compact}).
+Then $E_u=h_u^*Y_u$, so \use{lem:escfam-flag-open-pullback} gives $E_u^{\leq d}=h_u^{-1}(Y_u^{\leq d})$.
+By \use{item:flfam-native-ends-dimension-bounds-bounded-heads}, for every $1\leq r\leq n-d$, every stratum of $Y_u$ meeting $\{\abs{y_r}>R_u\}$ has dimension at least $n-r+1\geq d+1>d$, so $Y_u^{\leq d}\subseteq[-R_u,R_u]^{n-d}\times\R^d$.
+As a closed subset of $[-R_u,R_u]^{n-d}\times\R^d$ (\use{lem:flfam-closed-skeleta}), $Y_u^{\leq d}$ projects properly to $\R^d$.
+By \use{lem:escfam-suffix-conjugation} applied to $h_u$ over $\{\bullet\}$ with $\Sigma=Y_u^{\leq d}$, the map $\last_d\colon E_u^{\leq d}\to\R^d$ is proper.
+
+\emph{Step~3: the base case $d=0$.}
+Because $Y_{q_0}$ has finitely many strata (\use{lem:flfam-finitely-many-strata}), $E_{q_0}$ and $E$ have finitely many strata, and $E_{q_0}^{\leq0}$ is finite.
+Hence $E^{\leq0}=G(E_{q_0}^{\leq0}\times Q)$ is compact, so $(\last_0,\pr_Q)\colon E^{\leq0}\to\R^0\times Q$ is proper.
+
+\emph{Step~4: a box $B_d$ and a clopen partition of $T_u\cap(\R^{n-d}\times B_d)$.}
+Let $1\leq d\leq n-1$ and assume that $(\last_r,\pr_Q)\colon E^{\leq r}\to\R^r\times Q$ is proper for every $0\leq r<d$.
+Suppose, for a contradiction, that $(\last_d,\pr_Q)\colon E^{\leq d}\to\R^d\times Q$ is not proper.
+Then some compact subset $K_0\subseteq\R^d\times Q$ has unbounded preimage in $E^{\leq d}$.
+Hence there is a sequence $(x^{(\nu)},u^{(\nu)})\in E^{\leq d}$ with $(\last_d x^{(\nu)},u^{(\nu)})\in K_0$ and $\norm{x^{(\nu)}_{\leq n-d}}_\infty\to\infty$.
+Passing to a subsequence by compactness of $K_0$ and finiteness of the strata of $E$, we may assume that $(\last_d x^{(\nu)},u^{(\nu)})\to(y^*,u^*)\in\R^d\times Q$ and that every $(x^{(\nu)},u^{(\nu)})$ lies in a single stratum $T$ of $E$; write $y^*=(y^*_{n-d+1},\ldots,y^*_n)$.
+By the induction hypothesis at $d-1$, $T\not\subseteq E^{\leq d-1}$, so $\dim T-\dim Q=d$.
+
+Pick $z_0\in T_{u^*}$.
+We choose $M_n,M_{n-1},\ldots,M_{n-d+1}>0$ in this order.
+Let $n-d+1\leq j\leq n$, put $r=n-j$, and assume $M_m$ has been chosen for $j<m\leq n$.
+By the induction hypothesis at $r$, the set
+\[
+  E^{\leq r}\cap\Bigl(\R^j\times\prod_{m=j+1}^n[-M_m,M_m]\times Q\Bigr)
+\]
+is compact.
+Choose $M_j>1+\max\{\abs{y^*_j},\abs{z_{0,j}}\}$ such that $\abs{x_j}<M_j$ for every point $(x,u)$ of this set.
+Define the box
+\[
+  B_d=\prod_{m=n-d+1}^n[-M_m,M_m]\subseteq\R^d.
+\]
+Then $y^*,\last_d(z_0)\in\operatorname{int}(B_d)$, and for every $u\in Q$ and every $n-d+1\leq j\leq n$,
+\[
+  E_u^{\leq n-j}\cap\Bigl(\R^{j-1}\times\{\abs{x_j}\geq M_j\}\times\prod_{m=j+1}^n[-M_m,M_m]\Bigr)=\varnothing.
+\]
+By Step~2 at $u^*$, $E_{u^*}^{\leq d}\cap(\R^{n-d}\times B_d)$ is compact.
+Choose $R>1+\norm{z_{0,\leq n-d}}_\infty$ such that $\norm{x_{\leq n-d}}_\infty<R$ for every $x\in E_{u^*}^{\leq d}\cap(\R^{n-d}\times B_d)$.
+The set $(\partial[-R,R]^{n-d})\times B_d\times\{u^*\}$ is compact and disjoint from the closed set $E^{\leq d}$.
+Hence there is a neighbourhood $V_1\subseteq Q$ of $u^*$ with $E^{\leq d}\cap((\partial[-R,R]^{n-d})\times B_d\times V_1)=\varnothing$.
+Since $G(\{\pr_{E_{q_0}}G^{-1}(z_0,u^*)\}\times Q)\subseteq T$, there is a neighbourhood $V_{u^*}\subseteq V_1$ of $u^*$ such that, for every $u\in V_{u^*}$, $T_u$ meets $(-R,R)^{n-d}\times\operatorname{int}(B_d)$.
+Fix $\nu$ large enough that $u^{(\nu)}\in V_{u^*}$, $\last_d(x^{(\nu)})\in\operatorname{int}(B_d)$, and $\norm{x^{(\nu)}_{\leq n-d}}_\infty>R$, put $u=u^{(\nu)}$, and pick $z_{\mathrm{in}}\in T_u\cap((-R,R)^{n-d}\times\operatorname{int}(B_d))$.
+Because $T_u\cap((\partial[-R,R]^{n-d})\times B_d)=\varnothing$, we obtain a nonempty clopen partition $T_u\cap(\R^{n-d}\times B_d)=U_{\mathrm{in}}^{(0)}\sqcup U_{\mathrm{out}}^{(0)}$ with
+\[
+  U_{\mathrm{in}}^{(0)}=T_u\cap\bigl((-R,R)^{n-d}\times B_d\bigr),
+  \qquad
+  U_{\mathrm{out}}^{(0)}=T_u\cap\bigl((\R^{n-d}\setminus[-R,R]^{n-d})\times B_d\bigr).
+\]
+
+\emph{Step~5: the partition extends to $T_u$, contradicting connectedness.}
+By \use{item:flfam-base-change-flagged-families}, $E_u=i_u^*E$ is a flagged-stratified partition of $\FlagR{n}$.
+For $0\leq s\leq d$, put $D_{>n-d+s}=\prod_{r=n-d+s+1}^n[-M_r,M_r]$ (with $D_{>n}=\R^0$).
+We construct by induction on $0\leq s\leq d$ a clopen partition $T_u\cap(\R^{n-d+s}\times D_{>n-d+s})=U_{\mathrm{in}}^{(s)}\sqcup U_{\mathrm{out}}^{(s)}$ with $z_{\mathrm{in}}\in U_{\mathrm{in}}^{(s)}$ and $x^{(\nu)}\in U_{\mathrm{out}}^{(s)}$.
+The base case $s=0$ is given by Step~4.
+For the inductive step, let $0\leq s\leq d-1$, assume $U_{\mathrm{in}}^{(s)}\sqcup U_{\mathrm{out}}^{(s)}$ has been constructed, and set $j=n-d+1+s\in\{n-d+1,\ldots,n\}$, so that $j-1\geq n-d\geq1$ and $T_u\cap(\R^{j-1}\times[-M_j,M_j]\times D_{>j})=U_{\mathrm{in}}^{(s)}\sqcup U_{\mathrm{out}}^{(s)}$.
+
+Put $W_j^+=\R^{j-1}\times[M_j,\infty)\times D_{>j}$ and $W_j^-=\R^{j-1}\times(-\infty,-M_j]\times D_{>j}$.
+By Step~4, $E_u^{\leq n-j}\cap(W_j^+\cup W_j^-)=\varnothing$.
+By Step~2, \use{lem:escfam-end-products} applies to $F=E_u$, the box $D_{>j}$, and the two ends $x_j\geq M_j$ and $x_j\leq-M_j$, and gives homeomorphisms $\Psi_j^\pm\colon W_j^\pm\xrightarrow{\cong}W_j^\pm$, equal to the identity on $\{x_j=\pm M_j\}$, with
+\[
+  \Psi_j^\pm(v,t,z)\in T_u
+  \quad\Longleftrightarrow\quad
+  (v,\pm M_j,z)\in T_u.
+\]
+For $\star\in\{\mathrm{in},\mathrm{out}\}$, define
+\begin{equations*}[rL]
+  U_\star^{(s+1)}
+    &=U_\star^{(s)}
+      \cup\Psi_j^+\bigl(\bigl\{(v,t,z)\in W_j^+:(v,M_j,z)\in U_\star^{(s)}\bigr\}\bigr)\\
+    &\quad
+      \cup\Psi_j^-\bigl(\bigl\{(v,t,z)\in W_j^-:(v,-M_j,z)\in U_\star^{(s)}\bigr\}\bigr).
+\end{equations*}
+The space $T_u\cap(\R^j\times D_{>j})$ is covered by the three closed subsets $T_u\cap(\R^{j-1}\times[-M_j,M_j]\times D_{>j})$, $T_u\cap W_j^+$, and $T_u\cap W_j^-$, whose only pairwise intersections lie on $\{x_j=\pm M_j\}$, where $\Psi_j^\pm$ restrict to the identity.
+Since $U_{\mathrm{in}}^{(s)}$ and $U_{\mathrm{out}}^{(s)}$ form a clopen partition of $T_u\cap(\R^{j-1}\times[-M_j,M_j]\times D_{>j})$ and $\Psi_j^\pm$ are homeomorphisms, $U_{\mathrm{in}}^{(s+1)}$ and $U_{\mathrm{out}}^{(s+1)}$ are disjoint, cover $T_u\cap(\R^j\times D_{>j})$, and have closed intersection with each of those three closed subsets; hence both are closed, and therefore also open, in $T_u\cap(\R^j\times D_{>j})$.
+This completes the induction on $s$.
+
+At $s=d$, we obtain a clopen partition $T_u=U_{\mathrm{in}}^{(d)}\sqcup U_{\mathrm{out}}^{(d)}$ with $z_{\mathrm{in}}\in U_{\mathrm{in}}^{(d)}$ and $x^{(\nu)}\in U_{\mathrm{out}}^{(d)}$, contradicting connectedness of $T_u$.
+\end{proof}
+
+\begin{notation}[Parameter fibres and vertex fibres]
+\label[{For a flagged-stratified family $E$ over $B=\DSt{k}\times P$ and $p_0\in P$, writes $E_{p_0}$ for the base change along $\DSt{k}\times\{p_0\}\hookrightarrow B$ and $E_{(e_j,p_0)}=i_{(e_j,p_0)}^*E$ for the vertex fibres.}]{not:escfam-parameter-fibre}
+Let $n,k\geq0$ and $P$ be as in \use{not:escfam-base}, let $E$ be a flagged-stratified family over $B$ (\use{def:flfam-flagged-families}), and fix $p_0\in P$.
+Write $E_{p_0}$ for the base change of $E$ along $\DSt{k}\times\{p_0\}\hookrightarrow B$ (\use{def:flfam-base-change}), and for every $0\leq j\leq k$, write $E_{(e_j,p_0)}=i_{(e_j,p_0)}^*E$.
+\end{notation}
+
+\needspace{16\baselineskip}
+\begin{theorem}[Escape families are the families with row products]
+\label[{Proves for every $n,k\geq0$, parameter polytope $P$, and $p_0\in P$ that a flagged-stratified family $E$ over $\DSt{k}\times P$ with flag-compact fibres is an escape family if and only if its skeleton projections are proper over every row, if and only if it admits a stratified PL product over every row $\Row_j^k\times P$; moreover each row product may be chosen normalized at $(e_j,p_0)$.}]{thm:escfam-escape-properness}
+Let $n,k\geq0$ and $P$ be as in \use{not:escfam-base}, and fix $p_0\in P$.
+Let $E$ be a flagged-stratified family over $B$ (\use{def:flfam-flagged-families}) such that, for every $b\in B$, the fibre $i_b^*E$ is flag-compact (\use{def:flfam-flag-compact}).
+Use \use{not:escfam-parameter-fibre}.
+Then the following three conditions are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Escape family membership.}]{item:escfam-escape-properness-escape-family} $E\in\Past^+(\FlagR{n}\times B)$ (\use{def:flfam-escape-families});
+  \item\label[{Rowwise skeleton properness.}]{item:escfam-escape-properness-rowwise-properness} for every $0\leq j\leq k$ and every $0\leq d\leq n-1$, the map (\use{not:escfam-skeleta})
+  \[
+    (\last_d,\pr_{S_j})\colon E_{S_j}^{\leq d}\longrightarrow\R^d\times S_j
+  \]
+  is proper;
+  \item\label[{Stratified PL products over every row.}]{item:escfam-escape-properness-row-products} for every $0\leq j\leq k$, there exists a stratified PL isomorphism
+  \[
+    G_j\colon E_{(e_j,p_0)}\times S_j\xrightarrow{\;\cong\;}E|_{\R^n\times S_j}
+    \qquad\text{over }S_j.
+  \]
+\end{enumerate}
+Moreover, when $E\in\Past^+(\FlagR{n}\times B)$, each $G_j$ in~\mention[short]{item:escfam-escape-properness-row-products} may be chosen normalized so that $G_j(x,e_j,p_0)=(x,e_j,p_0)$ for every $x\in\R^n$.
+\end{theorem}
+\begin{proof}[
+  label={prf:escfam-escape-properness},
+  proves={thm:escfam-escape-properness},
+  description={Obtains compact row-polytope products from \mention{lem:escfam-staircase-exhaustion}, glues successive row products along PL retractions via \mention{lem:flfam-comparison-substitution} with an open-exhaustion connectedness check for the stratum bijection, and deduces rowwise properness from row products via \mention{lem:escfam-row-polytope-restriction} and \mention{lem:escfam-product-properness}.}
+]
+For $n=0$, every row $S$ of $B$ is connected (\use{lem:conpl-standard-simplex-conical}, \use{lem:sp-convex-polytope-manifold}) and every stratum of $E_S$ admits a row chart of spatial dimension $0$ (\use{cor:flfam-naive-families-agree}), hence is open in $S$, so $E$ is the row partition of $B$ and satisfies~\mention[short]{item:escfam-escape-properness-escape-family}--\mention[short]{item:escfam-escape-properness-row-products} (\use{def:flfam-escape-families}) with $G_j=\id_{S_j}$.
+Assume $n\geq1$.
+Since $E$ is flagged-stratified with flag-compact fibres, the equivalence~\mention[short]{item:escfam-escape-properness-escape-family}$\;\Leftrightarrow\;$\mention[short]{item:escfam-escape-properness-rowwise-properness} is \use{item:flfam-escape-families-rowwise-properness}.
+Recall the cumulative heights $1\equiv T_0\geq T_1\geq\cdots\geq T_k\geq T_{k+1}\equiv0$ on $\DSt{k}$ (\use{def:flfam-row-data}, \use{lem:flfam-cumulative-heights}), so that $\Row_j^k=\{t\in\Delta^k:T_j(t)>0,\ T_{j+1}(t)=0\}$.
+
+\emph{Step~1: \mention[short]{item:escfam-escape-properness-rowwise-properness} implies \mention[short]{item:escfam-escape-properness-row-products} with normalized $G_j$.}
+Assume~\mention[short]{item:escfam-escape-properness-rowwise-properness}, so $E\in\Past^+(\FlagR{n}\times B)$, and fix $0\leq j\leq k$.
+Put $F=E_{(e_j,p_0)}=i_{(e_j,p_0)}^*E$.
+
+\emph{Step~1a: for every $m\geq0$, $U_m\colon F\times K_m\xrightarrow{\cong}E|_{K_m}$ is a normalized stratified PL isomorphism.}
+For each integer $m\geq0$, define
+\[
+  K_m=\bigl\{t\in\Row_j^k:T_j(t)\geq 2^{-m}\bigr\}\times P,
+  \qquad
+  O_m=\bigl\{t\in\Row_j^k:T_j(t)>2^{-m}\bigr\}\times P.
+\]
+In the cumulative coordinates of \use{lem:flfam-cumulative-heights}, each $K_m$ is a parameter polytope containing $(e_j,p_0)$.
+By \use{lem:escfam-row-polytope-restriction}, for every $m\geq0$ we have $E|_{K_m}\in\Past^+(\FlagR{n}\times K_m)$, and for every $0\leq d\leq n-1$ the skeleton $(E|_{K_m})^{\leq d}=E_{S_j}^{\leq d}\cap(\R^n\times K_m)$ is closed (\use{lem:flfam-closed-skeleta}).
+For each $m\geq0$, apply \use{lem:escfam-staircase-exhaustion} in base degree~$0$ with $X=\{\bullet\}$, parameter polytope $K_m$, basepoint $(e_j,p_0)$, $f_0\equiv1$, $f_1\equiv0$, $\mathcal L=E|_{K_m}$, and, for every $0\leq d\leq n-1$, $\Sigma_d=(E|_{K_m})^{\leq d}$.
+Hypothesis~\mention[short]{item:escfam-staircase-exhaustion-stratumwise-properness} holds by \use{item:flfam-escape-families-rowwise-properness}, and hypothesis~\mention[short]{item:escfam-staircase-exhaustion-coordinate-flag-local-products} holds by \use{cor:flfam-naive-families-agree} and \use{prop:flfam-flagged-criteria}.
+Hence \use{lem:escfam-staircase-exhaustion} yields a global PL homeomorphism $U_m\colon\R^n\times K_m\xrightarrow{\cong}\R^n\times K_m$ over $K_m$ with $U_m(x,e_j,p_0)=(x,e_j,p_0)$ for every $x\in\R^n$ and $U_m((A'\cap(\R^n\times\{(e_j,p_0)\}))\times K_m)=A'$ for every $A'\in E|_{K_m}$.
+Since each $A'\in E|_{K_m}$ is connected, these intersections are the strata of $i_{(e_j,p_0)}^*(E|_{K_m})=F$ (\use{item:flfam-component-pullbacks-composition}), so $U_m\colon F\times K_m\xrightarrow{\cong}E|_{K_m}$ is a normalized stratified PL isomorphism over $K_m$.
+When $j=0$, we have $T_0\equiv1$ and $K_0=S_0$, so $G_0=U_0$ already proves Step~1.
+Assume henceforth that $j\geq1$; then each $O_m$ is open in $S_j$, $K_m\subseteq O_{m+1}\subseteq K_{m+1}$, and $\bigcup_{m\geq1}O_m=S_j$.
+
+\emph{Step~1b: there are normalized stratified PL isomorphisms $H_m\colon F\times K_m\xrightarrow{\cong}E|_{K_m}$ with $H_{m+1}|_{F\times K_m}=H_m$.}
+In cumulative coordinates (\use{lem:flfam-cumulative-heights}), the PL maps (\use{src:conpl-convex-cell-cuts}, \use{src:conpl-finite-pl-calculus})
+\[
+  r_m\colon K_{m+1}\longrightarrow K_m,
+  \qquad
+  r_m(T_1,\ldots,T_k,p)=\bigl(\max\{T_1,2^{-m}\},\ldots,\max\{T_j,2^{-m}\},0,\ldots,0,p\bigr),
+\]
+are retractions onto $K_m$.
+We construct $H_m$ inductively for $m\geq0$.
+Set $H_0=U_0$.
+Given $H_m$, for every $A\in F$ the connected intersection $U_{m+1}(A\times K_{m+1})\cap(\R^n\times K_m)=U_{m+1}(A\times K_m)$ is the unique stratum of $E|_{K_m}$ containing $A\times\{(e_j,p_0)\}$ (\use{item:flfam-component-pullbacks-composition}), which also equals $H_m(A\times K_m)$.
+Thus $D_m=(U_{m+1}|_{F\times K_m})^{-1}\circ H_m\colon\R^n\times K_m\xrightarrow{\cong}\R^n\times K_m$, written $D_m(x,b)=(d_{m,b}(x),b)$, is a PL homeomorphism over $K_m$ satisfying $D_m(A\times K_m)=A\times K_m$ for every $A\in F$.
+Applying \use{lem:flfam-comparison-substitution} with base $\{\bullet\}$ and parameter substitution $r_m\colon K_{m+1}\to K_m$ yields a PL homeomorphism $\widetilde D_m\colon\R^n\times K_{m+1}\xrightarrow{\cong}\R^n\times K_{m+1}$ over $K_{m+1}$,
+\[
+  \widetilde D_m(x,b)=\bigl(d_{m,r_m(b)}(x),b\bigr),
+\]
+satisfying $\widetilde D_m(A\times K_{m+1})=A\times K_{m+1}$ for every $A\in F$ and $\widetilde D_m|_{F\times K_m}=D_m$.
+Put $H_{m+1}=U_{m+1}\circ\widetilde D_m$.
+Then $H_{m+1}\colon F\times K_{m+1}\xrightarrow{\cong}E|_{K_{m+1}}$ is a normalized stratified PL isomorphism over $K_{m+1}$ with $H_{m+1}|_{F\times K_m}=H_m$.
+
+\emph{Step~1c: the $H_m$ glue to a normalized PL homeomorphism $G_j$ over $S_j$.}
+Because $H_{m+1}|_{F\times K_m}=H_m$ for every $m\geq0$, the family $\{H_m\}_{m\geq0}$ glues to a bijection $G_j\colon\R^n\times S_j\to\R^n\times S_j$ over $S_j$ satisfying $G_j(x,e_j,p_0)=(x,e_j,p_0)$ for every $x\in\R^n$.
+On each member of the open cover $\{\R^n\times O_m\}_{m\geq1}$ of $\R^n\times S_j$, the induced PL structures from $\R^n\times K_m$ and from $\R^n\times S_j$ coincide (\use{lem:sp-locally-polyhedral-well-defined}), and $G_j$ and $G_j^{-1}$ coincide with $H_m$ and $H_m^{-1}$.
+Hence $G_j$ is a PL homeomorphism over $S_j$ (\use{item:escfam-pl-gluing-open}, \use{item:sp-pl-inverse-homeo}).
+
+\emph{Step~1d: $G_j$ maps the strata of $F\times S_j$ bijectively onto the strata of $E|_{\R^n\times S_j}$.}
+For each $A\in F$, denote by $T(A)$ the unique stratum of $E|_{\R^n\times S_j}$ containing $A\times\{(e_j,p_0)\}$.
+For every $A\in F$ and every $m\geq0$, the connected stratum $H_m(A\times K_m)$ of $E|_{K_m}$ contains $A\times\{(e_j,p_0)\}$ and therefore lies in $T(A)$; hence $G_j(A\times S_j)\subseteq T(A)$.
+Conversely, let $T$ be a stratum of $E|_{\R^n\times S_j}$.
+Every point of $T$ lies in $\R^n\times O_m$ for some $m\geq1$ and hence in $H_m(A\times O_m)\subseteq G_j(A\times S_j)\subseteq T(A)$ for a unique $A\in F$; thus $T(A)=T$, and therefore
+\[
+  T=\bigsqcup_{\substack{A\in F\\ T(A)=T}}G_j(A\times S_j).
+\]
+For every $A\in F$ with $T(A)=T$ and every $m\geq1$, since $T$ is a PL manifold (\use{item:conpl-strata-frontier-local-polyhedrality-manifold-structure}), every point of $H_m(A\times O_m)$ admits a connected open neighbourhood $U\subseteq T\cap(\R^n\times O_m)$, which meets the connected component $H_m(A\times K_m)$ of $T\cap(\R^n\times K_m)$ and therefore satisfies $U\subseteq H_m(A\times K_m)\cap(\R^n\times O_m)=H_m(A\times O_m)$.
+Hence, for every $A\in F$ with $T(A)=T$, the set $G_j(A\times S_j)=\bigcup_{m\geq1}H_m(A\times O_m)$ is open in the connected space $T$.
+Consequently, there is a unique $A\in F$ with $T(A)=T$, and $T=G_j(A\times S_j)$.
+Thus $G_j\colon F\times S_j\xrightarrow{\cong}E|_{\R^n\times S_j}$ is a normalized stratified PL isomorphism over $S_j$.
+
+\emph{Step~2: \mention[short]{item:escfam-escape-properness-row-products} implies \mention[short]{item:escfam-escape-properness-rowwise-properness}.}
+Assume~\mention[short]{item:escfam-escape-properness-row-products}, fix $0\leq j\leq k$ and $0\leq d\leq n-1$, and let $C\subseteq\R^d\times S_j$ be a nonempty compact subset.
+Put $K=\{e_0\}$ if $j=0$; if $j\geq1$, pick $\varepsilon\in(0,1)$ with $\varepsilon\leq\min_{t\in\pr_{\Row_j^k}(C)}T_j(t)$ and set $K=\{t\in\Delta^k:T_j(t)\geq\varepsilon,\ T_{j+1}(t)=0\}\subseteq\Row_j^k$.
+Then $Q=K\times P\subseteq S_j$ is a parameter polytope containing $\pr_{S_j}(C)$ and $q_0=(e_j,p_0)$ (\use{lem:flfam-cumulative-heights}).
+By \use{lem:escfam-row-polytope-restriction}, $E|_Q$ is a flagged-stratified family over $Q$ with $(E|_Q)^{\leq d}=E_{S_j}^{\leq d}\cap(\R^n\times Q)$, and for every $q\in Q$, its fibre $i_q^*(E|_Q)=i_q^*E$ is flag-compact (\use{item:flfam-component-pullbacks-composition}).
+For every stratum $A\in E_{(e_j,p_0)}$, the intersection $G_j(A\times S_j)\cap(\R^n\times Q)=G_j(A\times Q)$ is connected, so the strata of $E|_Q$ are the sets $G_j(A\times Q)$ for $A\in E_{(e_j,p_0)}$.
+Hence $G_j|_Q\colon E_{(e_j,p_0)}\times Q\xrightarrow{\cong}E|_Q$ is a stratified PL isomorphism over $Q$.
+By \use{lem:escfam-product-properness} at $q_0=(e_j,p_0)$, the map $(\last_d,\pr_Q)\colon(E|_Q)^{\leq d}\to\R^d\times Q$ is proper, so the preimage of $C$ in $E_{S_j}^{\leq d}$ is compact.
+Since $\R^d\times S_j$ is locally compact Hausdorff, $(\last_d,\pr_{S_j})\colon E_{S_j}^{\leq d}\to\R^d\times S_j$ is proper.
+\end{proof}
+
+\begin{theorem}[Escape families split over the parameter polytope]
+\label[{Proves that every escape family $E$ over $\DSt{k}\times P$ admits a stratified PL isomorphism $J\colon E_{p_0}\times P\xrightarrow{\cong}E$ over $\DSt{k}\times P$ restricting to the identity over $p_0$.}]{thm:escfam-external-splitting}
+Let $n,k\geq0$ and $P$ be as in \use{not:escfam-base}, let $E\in\Past^+(\FlagR{n}\times B)$ (\use{def:flfam-escape-families}), and fix $p_0\in P$.
+With $E_{p_0}$ as in \use{not:escfam-parameter-fibre}, there exists a stratified PL isomorphism
+\[
+  J\colon E_{p_0}\times P\xrightarrow{\;\cong\;}E
+  \qquad\text{over }B
+\]
+such that, for every $(x,t)\in\R^n\times\DSt{k}$, $J(x,t,p_0)=(x,t,p_0)$.
+\end{theorem}
+\begin{proof}[
+  label={prf:escfam-external-splitting},
+  proves={thm:escfam-external-splitting},
+  description={Applies \mention{lem:escfam-staircase-exhaustion} to $E$ with $X=\DSt{k}$ and cumulative heights $T_j$, using \mention{thm:flfam-across-row-tails} for coordinate-flag local products.}
+]
+For $n=0$, $E=B$ and $J=\id_B$; assume $n\geq1$.
+Recall the cumulative heights $1\equiv T_0\geq T_1\geq\cdots\geq T_k\geq T_{k+1}\equiv0$ on $\DSt{k}$ (\use{def:flfam-row-data}, \use{lem:flfam-cumulative-heights}), so that $\Row_j^k=\{t\in\Delta^k:T_j(t)>0,\ T_{j+1}(t)=0\}$.
+By \use{lem:flfam-closed-skeleta}, for every $0\leq d\leq n-1$, $E^{\leq d}$ is closed in $\R^n\times B$.
+Apply \use{lem:escfam-staircase-exhaustion} to $E$ with $X=\DSt{k}$, $Q=P$, $q_0=p_0$, $f_j=T_j$, $\mathcal L=E$, and $\Sigma_d=E^{\leq d}$.
+For every $0\leq j\leq k$ and every $\varepsilon>0$, the set $K_j^{\mathrm{row}}(\varepsilon)=\{t\in\Row_j^k:T_j(t)\geq\varepsilon\}$ is closed in $\Row_j^k$, so \use{item:flfam-escape-families-rowwise-properness} verifies~\mention[short]{item:escfam-staircase-exhaustion-stratumwise-properness}, and \use{thm:flfam-across-row-tails} verifies~\mention[short]{item:escfam-staircase-exhaustion-coordinate-flag-local-products} (\use{lem:flfam-flagged-germs}).
+Thus \use{lem:escfam-staircase-exhaustion} yields a global PL homeomorphism $J\colon(\R^n\times\DSt{k})\times P\xrightarrow{\cong}\R^n\times\DSt{k}\times P$ over $B$ with $J(x,t,p_0)=(x,t,p_0)$ for every $(x,t)\in\R^n\times\DSt{k}$ and $J((A\cap(\R^n\times\DSt{k}\times\{p_0\}))\times P)=A$ for every stratum $A\in E$.
+Since $J$ is a homeomorphism and each stratum $A\in E$ is connected, every intersection $A\cap(\R^n\times\DSt{k}\times\{p_0\})$ is nonempty and connected.
+These intersections are therefore the strata of the base change $E_{p_0}$ of $E$ along $\DSt{k}\times\{p_0\}\hookrightarrow B$.
+Hence $J\colon E_{p_0}\times P\xrightarrow{\cong}E$ is a stratified PL isomorphism over $B$ restricting to the identity over $p_0$.
+\end{proof}
+
+\begin{example}[Escape depends on the stratification of the base]
+\label[{Exhibits a point escaping to infinity at $t\to0^+$ over $[0,1]$, which defines an escape family over $\DSt{1}$ but fails skeleton properness and is not an escape family over the one-stratum interval $[0,1]$.}]{ex:escfam-properness-contrast}
+Let $f\colon(0,1]\to\R$ be the locally finite PL function affine on each $[\tfrac{1}{m+1},\tfrac1m]$ with $f(\tfrac1m)=m$ for every $m\geq1$; then $f(t)\to+\infty$ as $t\to0^+$.
+Put
+\begin{equations*}[rCl]
+  \Gamma_f & = & \bigl\{(f(t),t):t\in(0,1]\bigr\},\\
+  U_- & = & \bigl\{(x,t)\in\R\times(0,1]:x<f(t)\bigr\},\\
+  U_+ & = & \bigl\{(x,t)\in\R\times(0,1]:x>f(t)\bigr\}.
+\end{equations*}
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{An escaping point over the directed interval.}]{item:escfam-properness-contrast-escaping-point-directed-interval} Over $\DSt{1}$, identified with $[0,1]$ stratified into $\{0\}$ and $(0,1]$, the partition $E_1=\{\R\times\{0\},\,\Gamma_f,\,U_-,\,U_+\}$ of $\R\times\DSt{1}$ belongs to $\Past^+(\FlagR{1}\times\DSt{1})$: a $1$-simplex of $\PastR[+]{1}$ whose point $f(t)$ escapes to $+\infty$ as $t\to0^+$.
+  \item\label[{Failure of properness over an unmarked interval.}]{item:escfam-properness-contrast-failure-unmarked-interval} Over $P=[0,1]$ with one unmarked stratum, the partition $E_0=\{\Gamma_f,\,U_-\cup(\R\times\{0\}),\,U_+\}$ of $\R\times P$ is a flagged-stratified family with compact fibres in $\Past(\FlagR{1})$, yet $E_0\notin\Past^+(\FlagR{1}\times P)$.
+\end{enumerate}
+\end{example}
+\begin{proof}[
+  label={prf:escfam-properness-contrast},
+  proves={ex:escfam-properness-contrast},
+  description={Subdivides the convex cells cut by $\Gamma_f$ on integer vertical strips without new vertices to get a compatible locally finite triangulation, verifies conicality and open-skeleton submersion locally, and applies the stratumwise properness characterization to both bases.}
+]
+Since $f$ is the piecewise-affine interpolant of the convex function $1/t$ at $t=1/m$ for $m\geq1$, we have $f(t)\geq1/t$ for every $t\in(0,1]$.
+Hence, for every $M>0$, the compact box $[-M,M]\times[0,1]$ meets $\Gamma_f$ only on $t\geq\tfrac{1}{M+1}$, where $\Gamma_f$ is a finite union of closed segments, so $\Gamma_f$ is closed in $\R\times[0,1]$ and disjoint from $\R\times\{0\}$.
+In particular, for every $x_0\in\R$ and $0<\varepsilon<(1+\max\{0,x_0+1\})^{-1}$, the open neighbourhood $(x_0-1,x_0+1)\times[0,\varepsilon)$ avoids $\Gamma_f$ and lies in $U_-\cup(\R\times\{0\})$.
+For $M\in\Z$, put $S_M=[M,M+1]\times[0,1]$.
+Then $\Gamma_f\cap S_M$ is:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item empty if $M<0$;
+  \item the point $(1,1)$ if $M=0$;
+  \item the segment from $(M,\tfrac1M)$ to $(M+1,\tfrac{1}{M+1})$ if $M\geq1$.
+\end{enumerate}
+Thus $\Gamma_f\cap S_M$ cuts $S_M$ into at most two compact convex cells.
+The cells of $S_{M-1}$ and those of $S_M$ subdivide the common edge $\{M\}\times[0,1]$ in the same way, with vertices $(M,0)$, $(M,1)$ and, when $M\geq2$, $(M,\tfrac1M)$.
+Hence these compact convex cells and their faces across all $M\in\Z$ form a locally finite complex of compact convex cells on $\R\times[0,1]$ (\use{src:conpl-convex-cell-cuts}); choosing a total vertex order and subdividing without new vertices (\use{src:lf-pl-structures}) yields a locally finite triangulation of $\R\times[0,1]$ compatible with both $E_1$ and $E_0$.
+
+Over $(0,1]$, $(x,t)\mapsto(x-f(t),t)$ identifies both $E_1$ and $E_0$ locally with $(\{0\}\subset\R)\times(0,1]\in\PLStrat$.
+Near $(x_0,0)$, $E_1$ restricts to $(x_0-1,x_0+1)\times[0,\varepsilon)_{\mathrm{st}}\in\PLStrat$ and $E_0$ to unstratified $(x_0-1,x_0+1)\times[0,\varepsilon)\in\PLStrat$.
+Thus $E_1$ and $E_0$ are flagged-stratified families (\use{lem:pl-toolbox-component-recognition}, \use{prop:flfam-flagged-criteria}) with fibre $\R\in\Past(\FlagR{1})$ at $t=0$ and $\{f(t)\}\subset\R$ in $\Past(\FlagR{1})$ for $t>0$.
+For~\mention[short]{item:escfam-properness-contrast-escaping-point-directed-interval}, $(E_1)_{\{0\}}^{\leq0}=\varnothing$ is proper over $\{0\}$ and $\pr_{(0,1]}\colon(E_1)_{(0,1]}^{\leq0}=\Gamma_f\to(0,1]$ is a homeomorphism, so $E_1\in\Past^+(\FlagR{1}\times\DSt{1})$ by \use{thm:escfam-escape-properness}.
+For~\mention[short]{item:escfam-properness-contrast-failure-unmarked-interval}, $E_0^{\leq0}=\Gamma_f$ is noncompact over compact $P=[0,1]$, so $E_0\notin\Past^+(\FlagR{1}\times P)$ by \use{thm:escfam-escape-properness}.
+\end{proof}
+
+In dimensions one and two, the first condition of \mention{def:flfam-escape-families} follows from the second.
+
+\begin{lemma}[In dimensions one and two, proper skeleta give flag-compact fibres]
+\label[{For $n\in\{1,2\}$, every flagged-stratified family over $B=\DSt{k}\times P$ whose rowwise skeleton projections $(\last_d,\pr_{S_j})\colon E_{S_j}^{\leq d}\to\R^d\times S_j$ are proper has flag-compact fibres and is an escape family.}]{lem:escfam-low-dimensional-flag-compactness}
+Let $n\in\{1,2\}$, let $k\geq0$ and $P$ be as in \use{not:escfam-base}, and let $E$ be a flagged-stratified family over $B$ (\use{def:flfam-flagged-families}) such that, for every $0\leq j\leq k$ and every $0\leq d\leq n-1$, the map $(\last_d,\pr_{S_j})\colon E_{S_j}^{\leq d}\to\R^d\times S_j$ is proper (\use{not:escfam-skeleta}).
+Then every fibre of $E$ is flag-compact (\use{def:flfam-flag-compact}), and $E\in\Past^+(\FlagR{n}\times B)$ (\use{def:flfam-escape-families}).
+\end{lemma}
+\begin{proof}[
+  label={prf:escfam-low-dimensional-flag-compactness},
+  proves={lem:escfam-low-dimensional-flag-compactness},
+  description={For $n=2$, glues the products of \mention{lem:escfam-end-products} on the two ends of the last coordinate to a PL flag homeomorphism $H$ such that membership of $(x,y)$ in a stratum of $H^*F$ depends only on $x$ and the projection of $y$ to $[-M,M]$.}
+]
+Let $b\in B$, and put $F=i_b^*E$, a flagged-stratified family over $\{\bullet\}$ (\use{item:flfam-base-change-flagged-families}).
+By \use{lem:escfam-fibre-skeleta}, $\last_d\colon F^{\leq d}\to\R^d$ is proper for every $0\leq d\leq n-1$.
+In particular, $F^{\leq0}$ is compact; choose $M>0$ with $F^{\leq0}\subseteq(-M,M)^n$.
+The $n$-dimensional strata of a flagged-stratified partition of $\R^n$ are open (\use{item:flfam-naive-open-skeleton-submersion-trivial}), so every connected subset disjoint from its $(n-1)$-skeleton lies in one stratum.
+
+Let $n=1$.
+Each of the rays $\{x>M\}$ and $\{x<-M\}$ is disjoint from $F^{\leq0}$ and therefore lies in one stratum of $F$.
+Hence $M$ is an end radius of $F$ (\use{def:flfam-pasting-families}), and $F$ is flag-compact.
+
+Let $n=2$, and write $(x,y)$ for the coordinates of $\R^2$.
+Since $F^{\leq0}\cap\{\abs{y}\geq M\}=\varnothing$, \use{lem:escfam-end-products} with $j=2$ and $D=\R^0$ gives PL homeomorphisms of $\{y\geq M\}$ and of $\{y\leq-M\}$.
+Together with the identity on $\{\abs{y}\leq M\}$, they glue to a PL homeomorphism $H(x,y)=(H_y(x),y)$ of $\R^2$ (\use{item:escfam-pl-gluing-closed}, \use{item:sp-pl-inverse-homeo}) such that, for every $(x,y)\in\R^2$ and every $A\in F$,
+\[
+  H(x,y)\in A
+  \quad\Longleftrightarrow\quad
+  \bigl(x,\max\{-M,\min\{y,M\}\}\bigr)\in A.
+\]
+For $x<x'$, the continuous function $y\mapsto H_y(x')-H_y(x)$ has no zero and is positive at $y=0$.
+Hence every $H_y$ is increasing, and $H$ is a PL flag homeomorphism (\use{def:flfam-flag-homeomorphisms}).
+By \use{lem:escfam-flag-open-pullback}, $H^*F=\{H^{-1}(A):A\in F\}$ is flagged-stratified with $(H^*F)^{\leq1}=H^{-1}(F^{\leq1})$.
+
+By the displayed equivalence, $H^*F$ is invariant under translation in $y$ on $\{y>M\}$ and on $\{y<-M\}$.
+Since $\last_1\colon F^{\leq1}\to\R$ is proper, there is $R>M$ with $F^{\leq1}\cap(\R\times[-M,M])\subseteq(-R,R)\times[-M,M]$, and the displayed equivalence gives $(H^*F)^{\leq1}\subseteq(-R,R)\times\R$.
+Therefore each of the half-planes $\{x>R\}$ and $\{x<-R\}$ lies in one stratum of $H^*F$.
+Hence $R$ is an end radius of $H^*F$ (\use{def:flfam-pasting-families}), and $H^{-1}$ shows that $F$ is flag-compact.
+\end{proof}
+
+\section{Zooms along admissible PL flag charts}\label{sec:escfam-zooms}
+
+For an admissible PL flag chart $e$ of $Y$, a zoom parameter $\varphi\in\mathcal Z_1(e)_0$ deforms $e$ to the identity, and the zoom $Z(e,\varphi)$ is an escape family from $e^*Y$ to $Y$ (\mention{lem:escfam-zoom-families}).
+The path components of zooms are the inert morphisms of $\PastR[+]{n}$ (\mention{def:escfam-active-inert}).
+
+\begin{definition}[Admissible PL flag charts]
+\label[{Defines an admissible PL flag chart of a compact pasting diagram $Y$ as a PL flag embedding $e$ whose component pullback $e^*Y$ is again a compact pasting diagram.}]{def:escfam-admissible-chart}
+Let $n\geq1$ and let $Y\in\Past(\FlagR{n})$ be a compact pasting diagram (\use{def:flfam-pasting-families}).
+An \emph{admissible PL flag chart} of $Y$ is a PL flag embedding $e\colon\R^n\to\R^n$ (\use{def:flfam-flag-homeomorphisms}) such that the component pullback $e^*Y$ belongs to $\Past(\FlagR{n})$.
+\end{definition}
+
+\begin{definition}[Zoom parameters]
+\label[{For a PL flag embedding $e$ of $\R^n$, defines the simplicial set $\mathcal Z(e)$ of zoom parameters, PL flag homeomorphisms over $(0,1]\times\Delta^p$ agreeing with $e$ on each compact set for small $t$, and its subcomplex $\mathcal Z_1(e)$ of zoom parameters ending at the identity.}]{def:escfam-zoom-parameters}
+Let $n\geq1$ and let $e\colon\R^n\to\R^n$ be a PL flag embedding (\use{def:flfam-flag-homeomorphisms}).
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item\label[{The simplicial set of zoom parameters.}]{item:escfam-zoom-parameters-simplicial-set} The \emph{simplicial set of zoom parameters} $\mathcal Z(e)$ has as its $p$-simplices ($p\geq0$) the PL maps
+  \[
+    \varphi\colon\R^n\times(0,1]\times\Delta^p\longrightarrow\R^n
+  \]
+  satisfying the following two conditions, where $\varphi_{t,s}=\varphi(-,t,s)$ for every $(t,s)\in(0,1]\times\Delta^p$: the map $(x,t,s)\mapsto(\varphi(x,t,s),t,s)$ is a PL flag homeomorphism of $\R^n\times(0,1]\times\Delta^p$ over $(0,1]\times\Delta^p$, and for every compact subset $C\subseteq\R^n$ there exists $\varepsilon\in(0,1]$ such that, for every $t\in(0,\varepsilon]$ and every $s\in\Delta^p$, $\varphi_{t,s}|_C=e|_C$.
+  Simplicial operators act by pullback along affine maps of simplices.
+  \item\label[{Zoom parameters ending at the identity.}]{item:escfam-zoom-parameters-ending-identity} The subcomplex $\mathcal Z_1(e)\subseteq\mathcal Z(e)$ of \emph{zoom parameters ending at the identity} consists of those $p$-simplices $\varphi\in\mathcal Z(e)_p$ satisfying $\varphi(x,1,s)=x$ for every $(x,s)\in\R^n\times\Delta^p$.
+\end{enumerate}
+\end{definition}
+
+\begin{construction}[Zoom families]
+\label[{For a PL flag embedding $e$, a zoom parameter $\varphi\in\mathcal Z(e)_p$, and a flagged-stratified family $Y$ over a point, constructs the map $\Phi_\varphi$ equal to $e$ over $e_0$ and to $\varphi$ over $\Row_1^1$, the row-constant subset $\Omega_e$, and the zoom family $Z(e,\varphi)=\Phi_\varphi^*(Y;\Omega_e)$ over $\DSt{1}\times\Delta^p$.}]{con:escfam-zoom-family}
+Let $n\geq1$, let $e\colon\R^n\to\R^n$ be a PL flag embedding, let $\varphi\in\mathcal Z(e)_p$ (\use{def:escfam-zoom-parameters}), and let $Y$ be a flagged-stratified family over $\{\bullet\}$ (\use{def:flfam-flagged-families}).
+Identify $\DSt{1}$ with $[0,1]$ via $t=T_1(t_0,t_1)=t_1$ (\use{def:flfam-row-data}), so that $e_0$ corresponds to $0$ and $e_1$ to $1$.
+Define $\widetilde\varphi\colon\R^n\times\DSt{1}\times\Delta^p\to\R^n$ by
+\[
+  \widetilde\varphi(x,t,s)=
+  \left\{\begin{equations*}[l'l][t]
+    e(x), & t=0,\\
+    \varphi(x,t,s), & t\in(0,1],
+  \end{equations*}\right.
+\]
+put
+\[
+  \Omega_e=\bigl(e(\R^n)\times\{e_0\}\times\Delta^p\bigr)\cup\bigl(\R^n\times\Row_1^1\times\Delta^p\bigr),
+\]
+the set $\Omega$ of \use{con:escfam-row-constant-pullback} for $U_0=e(\R^n)$ and $U_1=\R^n$, and define $\Phi_\varphi\colon\R^n\times\DSt{1}\times\Delta^p\to\Omega_e$ by
+\[
+  \Phi_\varphi(x,t,s)=\bigl(\widetilde\varphi(x,t,s),\,t,\,s\bigr).
+\]
+The \emph{zoom family} is $Z(e,\varphi)=\Phi_\varphi^*(Y;\Omega_e)$ (\use{con:escfam-row-constant-pullback}).
+\end{construction}
+
+\begin{convention}[Zero-dimensional zooms]
+\label[{Fixes the degenerate case $n=0$: the identity of $\R^0$ is the sole PL flag embedding, PL flag homeomorphism, and admissible PL flag chart, both simplicial sets of zoom parameters are $\Delta^0$, and the zoom family over $\DSt{1}\times\Delta^p$ is the row partition.}]{conv:escfam-zero-dimensional-zooms}
+For $n=0$, $e=\id_{\R^0}$ is the sole \emph{PL flag embedding} and \emph{PL flag homeomorphism} of $\R^0$, and the sole \emph{admissible PL flag chart} of $Y=\R^0$.
+Put $\mathcal Z(e)=\mathcal Z_1(e)=\Delta^0$, and write its unique $p$-simplex as the map $\varphi\colon\R^0\times(0,1]\times\Delta^p\to\R^0$ with $\varphi_{t,s}=\id_{\R^0}$ for every $(t,s)\in(0,1]\times\Delta^p$.
+Put $\Omega_e=\R^0\times\DSt{1}\times\Delta^p$ and $\Phi_\varphi=\id_{\Omega_e}$; the \emph{zoom family} $Z(e,\varphi)=\Phi_\varphi^*(Y;\Omega_e)$ is the row partition $\DSt{1}\times\Delta^p$.
+\end{convention}
+
+\begin{construction}[The median zoom]
+\label[{For a PL flag embedding $e$ of $\R^n$, defines the radius function $R(t)=a(1-t)$ on $(0,1]$ and the median zoom $\Med_e\colon\R^n\times(0,1]\to\R^n$ as the median clamp of $e$ by $R(t)$.}]{con:escfam-median-zoom}
+Let $n\geq1$, let $e\colon\R^n\to\R^n$ be a PL flag embedding (\use{def:flfam-flag-homeomorphisms}, \use{not:escfam-coordinates}), and let $a\colon[0,1)\to[0,\infty)$ be the growth function of \use{con:escfam-clamping-operator}.
+Define $R\colon(0,1]\to[0,\infty)$ by setting $R(t)=a(1-t)$ for every $t\in(0,1]$.
+The \emph{median zoom} of $e$ is the map $\Med_e\colon\R^n\times(0,1]\to\R^n$ given, for every $(x,t)\in\R^n\times(0,1]$, by
+\[
+  \Med_e(x,t)=\Med(e\circ\pr_{\R^n},R)(x,t)
+\]
+using \use{con:escfam-median-clamp} over the parameter polyhedron $(0,1]$.
+\end{construction}
+
+\begin{lemma}[The median zoom is a zoom parameter]
+\label[{Proves that the radius function $R$ is locally finite PL on $(0,1]$ with $R(1)=0$ and $\lim_{t\to0^+}R(t)=+\infty$, and that the median zoom $\Med_e$ of a PL flag embedding $e$ belongs to $\mathcal Z_1(e)_0$ and fixes every fixed point of $e$ for every $t\in(0,1]$.}]{lem:escfam-median-zoom}
+Let $n\geq1$, $e$, $R$, and $\Med_e$ be as in \use{con:escfam-median-zoom}.
+Then the function $R$ is locally finite PL on $(0,1]$ with $R(1)=0$ and $\lim_{t\to0^+}R(t)=+\infty$, and $\Med_e\in\mathcal Z_1(e)_0$ (\use{item:escfam-zoom-parameters-ending-identity}).
+Moreover, for every $t\in(0,1]$ and every $x\in\R^n$ with $e(x)=x$, we have $\Med_e(x,t)=x$.
+\end{lemma}
+\begin{proof}[
+  label={prf:escfam-median-zoom},
+  proves={lem:escfam-median-zoom},
+  description={Verifies that $R$ is locally finite PL with $R(1)=0$ and $\lim_{t\to0^+}R(t)=+\infty$, then applies \mention{lem:escfam-median-clamp} to obtain the PL flag homeomorphism, endpoint, compact-agreement, and fixed-point properties.}
+]
+By \use{con:escfam-clamping-operator}, $a$ is locally finite PL on $[0,1)$, and for every integer $m\geq1$, $a(1-\tfrac1m)=m-1$.
+Hence $R(t)=a(1-t)$ is locally finite PL on $(0,1]$ with $R(\tfrac1m)=m-1$ for every $m\geq1$; in particular, $R(1)=0$, $R(t)\geq0$ for every $t\in(0,1]$, and $\lim_{t\to0^+}R(t)=+\infty$.
+The PL map $e\circ\pr_{\R^n}$ is upper triangular with strictly increasing coordinate functions since $e$ is a flag embedding (\use{def:flfam-flag-homeomorphisms}).
+It is thus an input to \use{con:escfam-median-clamp} with $P=(0,1]$, and the resulting map is $\Med_e$ by \use{con:escfam-median-zoom}.
+By \use{item:escfam-median-clamp-homeo}, $(x,t)\mapsto(\Med_e(x,t),t)$ is a PL flag homeomorphism of $\R^n\times(0,1]$ over $(0,1]$.
+Since $R(1)=0$, \use{item:escfam-median-clamp-zero} gives $\Med_e(x,1)=x$ for every $x\in\R^n$.
+Let $K\subseteq\R^n$ be compact.
+Because for every $1\leq i\leq n$ the displacement $x\mapsto\abs{e_i(x_{\geq i})-x_i}$ is continuous on $K$, choose $M\geq0$ such that $\abs{e_i(x_{\geq i})-x_i}\leq M$ for every $x\in K$ and every $1\leq i\leq n$.
+Since $\lim_{t\to0^+}R(t)=+\infty$, choose $\varepsilon\in(0,1]$ such that $R(t)\geq M$ for every $t\in(0,\varepsilon]$.
+By \use{item:escfam-median-clamp-agree}, $\Med_e(x,t)=e(x)$ for every $(x,t)\in K\times(0,\varepsilon]$.
+Hence $\Med_e\in\mathcal Z_1(e)_0$ (\use{item:escfam-zoom-parameters-simplicial-set}, \use{item:escfam-zoom-parameters-ending-identity}).
+Finally, for every $t\in(0,1]$ and every $x\in\R^n$ with $e(x)=x$, \use{item:escfam-median-clamp-fix} gives $\Med_e(x,t)=x$.
+\end{proof}
+
+\begin{lemma}[The median zoom of a product is the product of the median zooms]
+\label[{Proves that the median zoom of a Cartesian product $e=e^{(1)}\times\cdots\times e^{(r)}$ of PL flag embeddings splits as the Cartesian product $\Med_e(-,t)=\Med_{e^{(1)}}(-,t)\times\cdots\times\Med_{e^{(r)}}(-,t)$ for every $t\in(0,1]$.}]{lem:escfam-median-zoom-products}
+Let $r\geq1$, let $n_1,\ldots,n_r\geq1$ with $n=n_1+\cdots+n_r$, and for every $1\leq j\leq r$, let $e^{(j)}\colon\R^{n_j}\to\R^{n_j}$ be a PL flag embedding (\use{def:flfam-flag-homeomorphisms}).
+Put $e=e^{(1)}\times\cdots\times e^{(r)}\colon\R^n\to\R^n$.
+Then for every $t\in(0,1]$ (\use{con:escfam-median-zoom}),
+\[
+  \Med_e(-,t)=\Med_{e^{(1)}}(-,t)\times\cdots\times\Med_{e^{(r)}}(-,t).
+\]
+\end{lemma}
+\begin{proof}[
+  label={prf:escfam-median-zoom-products},
+  proves={lem:escfam-median-zoom-products},
+  description={Reads coordinatewise independence across blocks and dimension-independence of $R(t)$ from \mention{con:escfam-median-clamp} and \mention{con:escfam-median-zoom}.}
+]
+For every $t\in(0,1]$, every $1\leq j\leq r$, and every coordinate index $i$ in the $j$-th block, $e_i$ depends only on the coordinates in the $j$-th block, and $R(t)$ does not depend on the dimension (\use{con:escfam-median-clamp}, \use{con:escfam-median-zoom}).
+Hence $\Med_e(-,t)=\Med_{e^{(1)}}(-,t)\times\cdots\times\Med_{e^{(r)}}(-,t)$.
+\end{proof}
+
+\begin{lemma}[Agreement locus of the median zoom]
+\label[{Proves that the median zoom $\Med_e(-,t)$ equals $e$ at every point where every coordinate displacement $\abs{e_i-x_i}$ is at most $R(t)$, and deduces for a one-dimensional PL flag embedding onto an open interval $(\ell_J,r_J)$ fixing $[\alpha_0,\beta_0]$ that $\Med_e(-,t)=e$ on $[\beta_0,\beta_0+R(t)-c]$ and on $[\alpha_0-R(t)+c,\alpha_0]$ whenever $c$ bounds the distances from $\beta_0$ and $\alpha_0$ to the finite endpoints.}]{lem:escfam-median-zoom-agreement}
+Let $n\geq1$, $e$, $R$, and $\Med_e$ be as in \use{con:escfam-median-zoom}.
+Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Agreement of the median zoom where displacements are bounded by the radius.}]{item:escfam-median-zoom-agreement-general} For every $t\in(0,1]$ and every $x\in\R^n$ satisfying $\abs{e_i(x_{\geq i})-x_i}\leq R(t)$ for every $1\leq i\leq n$, we have $\Med_e(x,t)=e(x)$.
+  \item\label[{One-dimensional agreement of the median zoom beyond a fixed interval.}]{item:escfam-median-zoom-agreement-interval} Assume $n=1$, let $J=(\ell_J,r_J)=e(\R)$ with $-\infty\leq\ell_J<r_J\leq+\infty$, let $\ell_J<\alpha_0<\beta_0<r_J$ satisfy $e|_{[\alpha_0,\beta_0]}=\id_{[\alpha_0,\beta_0]}$, and let $c>0$ satisfy $c\geq r_J-\beta_0$ if $r_J<+\infty$ and $c\geq\alpha_0-\ell_J$ if $\ell_J>-\infty$.
+  Then for every $t\in(0,1]$:
+  \begin{enumerate}[label=\textup{(\alph*)}]
+    \item if $r_J<+\infty$, then for every $y\in[\beta_0,\beta_0+R(t)-c]$, we have $\Med_e(y,t)=e(y)$;
+    \item if $\ell_J>-\infty$, then for every $y\in[\alpha_0-R(t)+c,\alpha_0]$, we have $\Med_e(y,t)=e(y)$.
+  \end{enumerate}
+\end{enumerate}
+\end{lemma}
+\begin{proof}[
+  label={prf:escfam-median-zoom-agreement},
+  proves={lem:escfam-median-zoom-agreement},
+  description={Specializes \mention{item:escfam-median-clamp-agree} to $\Med_e$ for (i), and bounds the displacement of a one-dimensional embedding beyond $\beta_0$ by $\max\{y-\beta_0,\,r_J-\beta_0\}$ for (ii).}
+]
+\emph{Assertion~\mention[short]{item:escfam-median-zoom-agreement-general}.}
+This is \use{item:escfam-median-clamp-agree} applied to $\Med_e(x,t)=\Med(e,R(t))(x)$ (\use{con:escfam-median-zoom}).
+
+\emph{Assertion~\mention[short]{item:escfam-median-zoom-agreement-interval}.}
+Fix $t\in(0,1]$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Assume $r_J<+\infty$ and let $y\in[\beta_0,\beta_0+R(t)-c]$, which requires $R(t)\geq c$.
+  Since $e\colon\R\xrightarrow{\cong}(\ell_J,r_J)$ is strictly increasing with $e(\beta_0)=\beta_0$, we have $\beta_0\leq e(y)<r_J$.
+  If $e(y)\geq y$, then $0\leq e(y)-y<r_J-\beta_0\leq c\leq R(t)$.
+  If $e(y)<y$, then $0<y-e(y)\leq y-\beta_0\leq R(t)-c<R(t)$.
+  Thus $\abs{e(y)-y}\leq R(t)$, so~\mention[short]{item:escfam-median-zoom-agreement-general} gives $\Med_e(y,t)=e(y)$.
+  \item Assume $\ell_J>-\infty$ and let $y\in[\alpha_0-R(t)+c,\alpha_0]$.
+  Define $\bar e\colon\R\to\R$ by $\bar e(z)=-e(-z)$ for every $z\in\R$.
+  Then $\bar e$ is a PL flag embedding with image $(-r_J,-\ell_J)$ and $\bar e|_{[-\beta_0,-\alpha_0]}=\id_{[-\beta_0,-\alpha_0]}$, and for every $z\in\R$ we have $\Med_{\bar e}(z,t)=-\Med_e(-z,t)$.
+  Since $-y\in[-\alpha_0,-\alpha_0+R(t)-c]$ and $(-\ell_J)-(-\alpha_0)=\alpha_0-\ell_J\leq c$, applying case~\textup{(a)} to $\bar e$ at $z=-y$ gives $\Med_{\bar e}(-y,t)=\bar e(-y)$, hence $\Med_e(y,t)=e(y)$.\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{lemma}[Existence and contractibility of zoom parameters]
+\label[{Proves that $\mathcal Z(\id_{\R^n})$ and $\mathcal Z_1(\id_{\R^n})$ are simplicial groups isomorphic via postcomposition with the median zoom $\Med_e$ to $\mathcal Z(e)$ and $\mathcal Z_1(e)$, and applies \mention{lem:escfam-clamping-contraction} to show that $\mathcal Z(e)$ and $\mathcal Z_1(e)$ are nonempty contractible Kan complexes.}]{lem:escfam-zoom-contractible}
+Let $n\geq1$ and let $e\colon\R^n\to\R^n$ be a PL flag embedding (\use{def:flfam-flag-homeomorphisms}).
+Use \use{def:escfam-zoom-parameters} and the median zoom $\Med_e\in\mathcal Z_1(e)_0$ (\use{con:escfam-median-zoom}, \use{lem:escfam-median-zoom}).
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Simplicial-group structure and basepoint isomorphisms for zoom parameters.}]{item:escfam-zoom-contractible-isomorphisms} Under fibrewise composition, $\mathcal Z(\id_{\R^n})$ is a simplicial group and $\mathcal Z_1(\id_{\R^n})\subseteq\mathcal Z(\id_{\R^n})$ is a simplicial subgroup.
+  The maps $h\mapsto\Med_e\circ h$, given for $p\geq0$, $h\in\mathcal Z(\id_{\R^n})_p$, and $(x,t,s)\in\R^n\times(0,1]\times\Delta^p$ by
+  \[
+    (\Med_e\circ h)(x,t,s)=\Med_e\bigl(h(x,t,s),\,t\bigr),
+  \]
+  form an isomorphism of simplicial sets $\mathcal Z(\id_{\R^n})\xrightarrow{\cong}\mathcal Z(e)$ restricting to an isomorphism $\mathcal Z_1(\id_{\R^n})\xrightarrow{\cong}\mathcal Z_1(e)$.
+  \item\label[{Contractibility of zoom parameters.}]{item:escfam-zoom-contractible-contractibility} The simplicial sets $\mathcal Z(e)$ and $\mathcal Z_1(e)$ are nonempty contractible Kan complexes.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[
+  label={prf:escfam-zoom-contractible},
+  proves={lem:escfam-zoom-contractible},
+  description={Verifies simplicial-group closure and the basepoint isomorphisms $h\mapsto\Med_e\circ h$, then checks closure of $\mathcal Z(\id_{\R^n})$ and $\mathcal Z_1(\id_{\R^n})$ under bounded-displacement clamping and applies \mention{lem:escfam-clamping-contraction}.}
+]
+\emph{Assertion~\mention[short]{item:escfam-zoom-contractible-isomorphisms}.}
+Fix $p\geq0$; for every map $f\colon\R^n\times(0,1]\times\Delta^p\to\R^n$ and every $(t,s)\in(0,1]\times\Delta^p$, write $f_{t,s}=f(-,t,s)$ (\use{item:escfam-zoom-parameters-simplicial-set}).
+Let $h_1,h_2\in\mathcal Z(\id_{\R^n})_p$.
+By \use{cor:flfam-flag-homeomorphism-group}, the fibrewise composite $(x,t,s)\mapsto(h_1(h_2(x,t,s),t,s),t,s)$ and the fibrewise inverse $(x,t,s)\mapsto((h_1)_{t,s}^{-1}(x),t,s)$ are PL flag homeomorphisms of $\R^n\times(0,1]\times\Delta^p$ over $(0,1]\times\Delta^p$.
+For every compact subset $K\subseteq\R^n$, choose $\varepsilon\in(0,1]$ such that, for every $(t,s)\in(0,\varepsilon]\times\Delta^p$, $(h_1)_{t,s}|_K=\id_K$ and $(h_2)_{t,s}|_K=\id_K$.
+Then for every $(t,s)\in(0,\varepsilon]\times\Delta^p$, we have $((h_1)_{t,s}\circ(h_2)_{t,s})|_K=\id_K$, and because $(h_1)_{t,s}$ is a bijection fixing $K$ pointwise, $(h_1)_{t,s}^{-1}|_K=\id_K$.
+These operations commute with pullback along affine maps of simplices, so $\mathcal Z(\id_{\R^n})$ is a simplicial group.
+If moreover $h_1,h_2\in\mathcal Z_1(\id_{\R^n})_p$, then for every $s\in\Delta^p$ we have $(h_1)_{1,s}=(h_2)_{1,s}=\id_{\R^n}$, hence $(h_1)_{1,s}\circ(h_2)_{1,s}=(h_1)_{1,s}^{-1}=\id_{\R^n}$; thus $\mathcal Z_1(\id_{\R^n})\subseteq\mathcal Z(\id_{\R^n})$ is a simplicial subgroup.
+
+Write $\Med_{e,t}=\Med_e(-,t)$ for every $t\in(0,1]$.
+Let $h\in\mathcal Z(\id_{\R^n})_p$.
+By \use{cor:flfam-flag-homeomorphism-group}, $(x,t,s)\mapsto(\Med_e(h(x,t,s),t),t,s)$ is a PL flag homeomorphism over $(0,1]\times\Delta^p$.
+For every compact subset $K\subseteq\R^n$, choose $\varepsilon\in(0,1]$ such that, for every $(t,s)\in(0,\varepsilon]\times\Delta^p$, $h_{t,s}|_K=\id_K$ and $\Med_{e,t}|_K=e|_K$; then $(\Med_{e,t}\circ h_{t,s})|_K=e|_K$, so $\Med_e\circ h\in\mathcal Z(e)_p$.
+Conversely, let $\varphi\in\mathcal Z(e)_p$, and define $g\colon\R^n\times(0,1]\times\Delta^p\to\R^n$ by $g(x,t,s)=\Med_{e,t}^{-1}(\varphi(x,t,s))$.
+Then $(x,t,s)\mapsto(g(x,t,s),t,s)$ is a PL flag homeomorphism over $(0,1]\times\Delta^p$ (\use{lem:flfam-flag-isomorphism-inverse}, \use{cor:flfam-flag-homeomorphism-group}).
+For every compact subset $K\subseteq\R^n$, choose $\varepsilon\in(0,1]$ such that, for every $(t,s)\in(0,\varepsilon]\times\Delta^p$, $\varphi_{t,s}|_K=e|_K=\Med_{e,t}|_K$; by bijectivity of $\Med_{e,t}$, we obtain $g_{t,s}|_K=\id_K$, so $g\in\mathcal Z(\id_{\R^n})_p$.
+These mutually inverse assignments commute with pullback along affine maps of simplices and therefore define an isomorphism $\mathcal Z(\id_{\R^n})\xrightarrow{\cong}\mathcal Z(e)$.
+Since $\Med_{e,1}=\id_{\R^n}$, for every $s\in\Delta^p$ we have $(\Med_e\circ h)_{1,s}=h_{1,s}$, so $\Med_e\circ h\in\mathcal Z_1(e)_p$ if and only if $h\in\mathcal Z_1(\id_{\R^n})_p$.
+Hence the isomorphism restricts to $\mathcal Z_1(\id_{\R^n})\xrightarrow{\cong}\mathcal Z_1(e)$.
+
+\emph{Assertion~\mention[short]{item:escfam-zoom-contractible-contractibility}.}
+By~\mention[short]{item:escfam-zoom-contractible-isomorphisms}, it suffices to prove that $\mathcal Z(\id_{\R^n})$ and $\mathcal Z_1(\id_{\R^n})$ are nonempty contractible Kan complexes.
+Via $h\mapsto\bigl((x,t,s)\mapsto(h(x,t,s),t,s)\bigr)$, both identify with simplicial subgroups of the simplicial group of PL flag homeomorphisms of $\R^n\times(0,1]\times\Delta^\bullet$ over $(0,1]\times\Delta^\bullet$.
+Fix $p\geq0$, $h\in\mathcal Z(\id_{\R^n})_p$, and $\alpha\in(\Delta^1)_p$, and put $F=\operatorname{Clamp}(h,\abs{\alpha}\circ\pr_{\Delta^p})$ on $\R^n\times(0,1]\times\Delta^p$ (\use{con:escfam-clamping-operator}).
+By \use{item:escfam-clamping-properties-pl-homeo}, $(x,t,s)\mapsto(F(x,t,s),t,s)$ is a PL flag homeomorphism over $(0,1]\times\Delta^p$.
+For every compact subset $K\subseteq\R^n$, choose $\varepsilon\in(0,1]$ such that $h(x,t,s)=x$ for every $(x,t,s)\in K\times(0,\varepsilon]\times\Delta^p$; then \use{item:escfam-clamping-properties-fix} gives $F(x,t,s)=x$ for every $(x,t,s)\in K\times(0,\varepsilon]\times\Delta^p$.
+Hence $F\in\mathcal Z(\id_{\R^n})_p$.
+If moreover $h\in\mathcal Z_1(\id_{\R^n})_p$, then $h(x,1,s)=x$ for every $(x,s)\in\R^n\times\Delta^p$, so \use{item:escfam-clamping-properties-fix} gives $F(x,1,s)=x$ for every $(x,s)\in\R^n\times\Delta^p$, whence $F\in\mathcal Z_1(\id_{\R^n})_p$.
+Applying \use{lem:escfam-clamping-contraction} with $Q=(0,1]$ shows that $\mathcal Z(\id_{\R^n})\to\Delta^0$ and $\mathcal Z_1(\id_{\R^n})\to\Delta^0$ are trivial Kan fibrations.
+Hence $\mathcal Z(\id_{\R^n})$ and $\mathcal Z_1(\id_{\R^n})$ are nonempty contractible Kan complexes.
+\end{proof}
+
+\begin{lemma}[Zoom families are escape families]
+\label[{Proves that for every flag-compact pasting diagram $Y\in\Past^+(\FlagR{n})$, every PL flag embedding $e$ with $e^*Y\in\Past^+(\FlagR{n})$, and every zoom parameter $\varphi\in\mathcal Z(e)_p$, the map $\Phi_\varphi$ is a PL flag isomorphism onto $\Omega_e$ and the zoom family $Z(e,\varphi)=\Phi_\varphi^*(Y;\Omega_e)$ belongs to $\Past^+(\FlagR{n}\times\DSt{1}\times\Delta^p)$, assembling into a simplicial map sending $\mathcal Z_1(e)$ into $\Past^+(\FlagR{n}\times\DSt{1}\times\Delta^\bullet)_{e^*Y,Y}$.}]{lem:escfam-zoom-families}
+Let $n\geq0$, let $Y\in\Past^+(\FlagR{n})$, and let $e\colon\R^n\to\R^n$ be a PL flag embedding such that $e^*Y\in\Past^+(\FlagR{n})$.
+For $\varphi\in\mathcal Z(e)_p$ (\use{def:escfam-zoom-parameters}), let $Z(e,\varphi)=\Phi_\varphi^*(Y;\Omega_e)$ be the zoom family of \use{con:escfam-zoom-family} and \use{conv:escfam-zero-dimensional-zooms}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Zoom maps and admissible escape families.}]{item:escfam-zoom-families-maps-admissible-escape} For every $p\geq0$ and every $\varphi\in\mathcal Z(e)_p$, when $n\geq1$ the map $\Phi_\varphi\colon\R^n\times\DSt{1}\times\Delta^p\to\Omega_e$ is a PL flag isomorphism over $\DSt{1}\times\Delta^p$ onto $\Omega_e$; for every $n\geq0$, the zoom family $Z(e,\varphi)$ belongs to $\Past^+(\FlagR{n}\times\DSt{1}\times\Delta^p)$, with component-refined fibres $e^*Y$ over $\{e_0\}\times\Delta^p$ and $\varphi_{t,s}^*Y$ over $(t,s)$ for $t\in(0,1]$.
+  \item\label[{The simplicial assignment of zoom families.}]{item:escfam-zoom-families-simplicial-assignment} The assignment $\varphi\mapsto Z(e,\varphi)$ is a map of simplicial sets
+  \[
+    \mathcal Z(e)\longrightarrow\Past^+(\FlagR{n}\times\DSt{1}\times\Delta^\bullet)
+  \]
+  mapping $\mathcal Z_1(e)$ into the simplicial subset $\Past^+(\FlagR{n}\times\DSt{1}\times\Delta^\bullet)_{e^*Y,Y}$ of escape families $E$ with $i_{(e_0,s)}^*E=e^*Y$ and $i_{(e_1,s)}^*E=Y$ for every $s\in\Delta^p$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[
+  label={prf:escfam-zoom-families},
+  proves={lem:escfam-zoom-families},
+  description={Verifies PL regularity of $\Phi_\varphi$ near $t=0$ from uniform agreement with $e$ on compact subsets, applies \mention{lem:escfam-row-constant-pullbacks} for (i), and checks commutation with affine simplex pullbacks for (ii).}
+]
+For $n=0$, both claims follow from \use{conv:escfam-zero-dimensional-zooms}; assume $n\geq1$.
+
+\emph{Assertion~\mention[short]{item:escfam-zoom-families-maps-admissible-escape}.}
+The map $\Phi_\varphi$ is PL on $\{t>0\}$ (\use{item:escfam-zoom-parameters-simplicial-set}).
+At every point $(x_0,0,s_0)$, choose $C=[-m,m]^n$ with $x_0\in\operatorname{int}(C)$ and $\varepsilon\in(0,1]$ such that $\varphi_{t,s}|_C=e|_C$ for every $t\in(0,\varepsilon]$ and every $s\in\Delta^p$.
+On the open neighbourhood $\operatorname{int}(C)\times[0,\varepsilon)\times\Delta^p$, we have $\Phi_\varphi(x,t,s)=(e(x),t,s)$, which is PL (\use{lem:sp-product-pl-maps}, \use{def:sp-open-pl-structure}); hence $\Phi_\varphi$ is continuous and PL everywhere (\use{item:escfam-pl-gluing-open}).
+Since $e$ is a PL flag embedding and each slice $\varphi_{t,s}$ of a PL flag homeomorphism over $(0,1]\times\Delta^p$ is a PL flag homeomorphism of $\R^n$ (\use{def:flfam-flag-homeomorphisms}), $\Phi_\varphi$ is a PL flag isomorphism onto $\Omega_e$ (\use{lem:flfam-flag-isomorphism-inverse}).
+Its component pullbacks are $e^*Y$ over $t=0$, flag-compact by hypothesis, and $\varphi_{t,s}^*Y$ for $t>0$, flag-compact by \use{lem:escfam-flag-automorphism-pullbacks}.
+Applying \use{lem:escfam-row-constant-pullbacks} with $U_0=e(\R^n)$ and $U_1=\R^n$ shows that $Z(e,\varphi)=\Phi_\varphi^*(Y;\Omega_e)\in\Past^+(\FlagR{n}\times\DSt{1}\times\Delta^p)$ with the stated fibres.
+
+\emph{Assertion~\mention[short]{item:escfam-zoom-families-simplicial-assignment}.}
+For every monotone map $\alpha\colon[q]\to[p]$ and $g=\id_{\DSt{1}}\times\abs{\alpha}$, the identity $(\id_{\R^n}\times g)\circ\Phi_{\alpha^*\varphi}=\Phi_\varphi\circ(\id_{\R^n}\times g)$ and connectedness of each $\Row_j^1\times\Delta^q$ give $g^*Z(e,\varphi)=Z(e,\alpha^*\varphi)$ (\use{lem:flfam-component-pullbacks}\mention[short]{item:flfam-component-pullbacks-composition}, \mention[short]{item:flfam-component-pullbacks-commutation-spatial-rowwise-base-changes}).
+When $\varphi\in\mathcal Z_1(e)_p$, the identity $\varphi_{1,s}=\id_{\R^n}$ yields fibre $Y$ over $\{e_1\}\times\Delta^p$, so $Z(e,\varphi)\in\Past^+(\FlagR{n}\times\DSt{1}\times\Delta^p)_{e^*Y,Y}$.
+\end{proof}
+
+\begin{remark}[Examples satisfying the zoom-family hypotheses]
+\label[{Notes that the hypotheses of \mention{lem:escfam-zoom-families} hold for every admissible PL flag chart of a compact pasting diagram and for every PL flag homeomorphism of $\R^n$ and flag-compact pasting diagram.}]{rem:escfam-zoom-families-examples}
+The hypotheses of \mention{lem:escfam-zoom-families} hold when $Y\in\Past(\FlagR{n})$ and $e$ is an admissible PL flag chart of $Y$ (\mention{def:escfam-admissible-chart}, \mention{thm:flfam-compact-hc}), and when $Y\in\Past^+(\FlagR{n})$ and $e$ is a PL flag homeomorphism of $\R^n$ (\mention{lem:escfam-flag-automorphism-pullbacks}).
+\end{remark}
+
+\section[Foundations of escaping pasting diagrams]{Foundations of escape families and escaping pasting diagrams}\label{sec:escfam-foundations}
+
+For every $k\geq0$, the simplicial set $\Past^+(\FlagR{n}\times\DSt{k}\times\Delta^\bullet)$ is a Kan complex with realization $\PastR[+]{n}_k$ (\mention{thm:escfam-foundations}).
+Zooms define the inert morphisms of $\PastR[+]{n}$ (\mention{def:escfam-active-inert}).
+
+\begin{lemma}[Horn fillers for escape families]
+\label[{Proves that every external horn $\Lambda_i^p\to\Past^+(\FlagR{n}\times\DSt{k}\times\Delta^\bullet)$ is filled by pulling the glued horn family back along the PL horn retraction $R\colon\Delta^p\to\abs{\Lambda_i^p}$, commuting strictly with restriction to every directed face.}]{lem:escfam-horn-retraction}
+Let $n,k\geq0$, $p\geq1$, and $0\leq i\leq p$, let $K=\abs{\Lambda_i^p}$, and let $R\colon\Delta^p\to K$ be the PL horn retraction of \use{con:flfam-horn-retraction}.
+For every horn $E_K\colon\Lambda_i^p\to\Past^+(\FlagR{n}\times\DSt{k}\times\Delta^\bullet)$, viewed as a partition of $\R^n\times\DSt{k}\times K$, the component pullback $E^R=(\id_{\R^n\times\DSt{k}}\times R)^*E_K$ belongs to $\Past^+(\FlagR{n}\times\DSt{k}\times\Delta^p)$ and extends $E_K$.
+For every injective monotone map $\delta\colon[\ell]\to[k]$, the directed face $\alpha=\abs{\delta}\colon\DSt{\ell}\to\DSt{k}$ (\use{lem:conpl-ordinal-maps}) satisfies
+\[
+  (\id_{\R^n}\times\alpha\times\id_{\Delta^p})^*E^R=\bigl((\id_{\R^n}\times\alpha\times\id_K)^*E_K\bigr)^R.
+\]
+\end{lemma}
+\begin{proof}[
+  label={prf:escfam-horn-retraction},
+  proves={lem:escfam-horn-retraction},
+  description={Supplies facet external splittings from \mention{thm:escfam-external-splitting}, applies horn-retraction gluing on $(\R^n,\R^n)$, compares fibre skeleta via \mention{lem:escfam-fibre-skeleta}, and checks rowwise skeleton properness over the finite closed cover $R^{-1}(F_j)$.}
+]
+For $n=0$, $E^R=\DSt{k}\times\Delta^p$; assume $n\geq1$.
+For every $0\leq j\leq p$ with $j\neq i$, let $F_j\subseteq\Delta^p$ be the $j$-th facet, and let $E_{F_j}\in\Past^+(\FlagR{n}\times\DSt{k}\times F_j)$ be the restriction of $E_K$ to it.
+The restriction $E_*=E_{F_j}|_{\R^n\times\DSt{k}\times\{e_i\}}$ is the same for every $j\neq i$, and $E_*\in\Past^+(\FlagR{n}\times\DSt{k})$ (\use{item:flfam-base-change-escape}).
+By \use{thm:escfam-external-splitting}, each $E_{F_j}$ admits a stratified PL isomorphism $G_j\colon E_*\times F_j\xrightarrow{\cong}E_{F_j}$ over $\DSt{k}\times F_j$ equal to $\id_{E_*}$ over $e_i$.
+Applying \use{lem:flfam-horn-trivialization} and \use{lem:flfam-horn-row-charts} with $(M,M^\circ)=(\R^n,\R^n)$ and $r=0$ shows that $E^R$ is a flagged-stratified family over $\DSt{k}\times\Delta^p$ extending $E_K$, that for every $(t,q)\in\DSt{k}\times\Delta^p$ the fibre $i_{(t,q)}^*E^R=i_{(t,R(q))}^*E_K$ is flag-compact, and that for every directed face $\alpha\colon\DSt{\ell}\to\DSt{k}$, $(\id_{\R^n}\times\alpha\times\id_{\Delta^p})^*E^R=((\id_{\R^n}\times\alpha\times\id_K)^*E_K)^R$.
+
+Fix $0\leq m\leq k$, put $S_m=\Row_m^k\times\Delta^p$, fix $0\leq d\leq n-1$, and let $C\subseteq\R^d\times S_m$ be compact.
+For each $0\leq j\leq p$ with $j\neq i$, the subsets $C_j=C\cap(\R^d\times\Row_m^k\times R^{-1}(F_j))$ and $C'_j=(\id_{\R^d\times\Row_m^k}\times R)(C_j)\subseteq\R^d\times\Row_m^k\times F_j$ are compact (\use{lem:flfam-horn-retraction}), and by \use{item:flfam-escape-families-rowwise-properness} the subset
+\[
+  M_j=(E_{F_j})_{\Row_m^k\times F_j}^{\leq d}\cap(\last_d,\pr_{\Row_m^k\times F_j})^{-1}(C'_j)
+\]
+is compact.
+For each $j\neq i$, by \use{lem:escfam-fibre-skeleta} and the fibre formula $i_{(t,q)}^*E^R=i_{(t,R(q))}^*E_{F_j}$ on $R^{-1}(F_j)$, every $(x,t,q)\in(E^R)_{S_m}^{\leq d}\cap(\last_d,\pr_{S_m})^{-1}(C_j)$ satisfies $(x,t,R(q))\in M_j$.
+Hence for each $j\neq i$, the set $(E^R)_{S_m}^{\leq d}\cap(\last_d,\pr_{S_m})^{-1}(C_j)$ is closed (\use{lem:flfam-closed-skeleta}) in the compact product $\pr_{\R^n\times\Row_m^k}(M_j)\times\pr_{\Delta^p}(C_j)$ and therefore compact.
+Taking the finite union over $j\neq i$, the preimage $(E^R)_{S_m}^{\leq d}\cap(\last_d,\pr_{S_m})^{-1}(C)$ is compact.
+Thus $E^R\in\Past^+(\FlagR{n}\times\DSt{k}\times\Delta^p)$ by \use{def:flfam-escape-families}.
+In particular, if $E_K$ is constant along a directed face $\alpha$ with value $E'$ (\use{def:flfam-external-constant}), then so is $E^R$.
+\end{proof}
+
+\begin{theorem}[{Escape families form Kan complexes with realizations $\PastR[+]{n}_k$}]
+\label[{Establishes the Kan property and stratified PL base-change stability for escape families, assembling the simplicial space $\PastR[+]{n}$ receiving a map from $\PastR{n}$.}]{thm:escfam-foundations}
+Let $n\geq0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Kan property.}]{item:escfam-foundations-kan-property} For every $k\geq0$, the simplicial set $\Past^+(\FlagR{n}\times\DSt{k}\times\Delta^\bullet)$ is a Kan complex.
+  \item\label[{Base change for escape families.}]{item:escfam-foundations-base-change} For every stratified PL map $g\colon\DSt{\ell}\times P'\to\DSt{k}\times P$ (\use{def:flfam-row-preserving-map}) and every $E\in\Past^+(\FlagR{n}\times\DSt{k}\times P)$, the base change $g^*E$ belongs to $\Past^+(\FlagR{n}\times\DSt{\ell}\times P')$.
+  \item\label[{The simplicial space of escape families and the map from compact families.}]{item:escfam-foundations-simplicial-space} The realization $\PastR[+]{n}$ (\use{def:flfam-moduli-spaces}) is a simplicial space, and the inclusions of \use{thm:escfam-compact-is-escape} define a map of simplicial spaces $\PastR{n}\to\PastR[+]{n}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[
+  label={prf:escfam-foundations},
+  proves={thm:escfam-foundations},
+  description={Reads the Kan property from external horn filling, applies stratified PL base change (noting simplicial operators and sequential PL rescalings), and realizes the bisimplicial inclusion from \mention{thm:escfam-compact-is-escape}.}
+]
+Assertion~\mention[short]{item:escfam-foundations-kan-property} is \use{lem:escfam-horn-retraction}.
+Assertion~\mention[short]{item:escfam-foundations-base-change} is \use{item:flfam-base-change-escape}.
+In particular, for monotone maps $\alpha\colon[\ell]\to[k]$ and $\sigma\colon[p']\to[p]$, the identity $\max\circ\abs{\alpha}=\alpha\circ\max$ (\use{lem:conpl-ordinal-maps}) shows that $\abs{\alpha}\times\abs{\sigma}$ is a stratified PL map sending each row $\Row_j^\ell\times\Delta^{p'}$ into $\Row_{\alpha(j)}^k\times\Delta^p$.
+For every weakly decreasing weight tuple $1=\lambda_0\geq\lambda_1\geq\cdots\geq\lambda_k>0$, the sequential rescaling
+\[
+  \DSt{k}\times P\times[0,1]\longrightarrow\DSt{k}\times P,
+  \qquad
+  (t,u,s)\longmapsto\bigl(b_{\lambda,s}(t),u\bigr)
+\]
+(\use{con:flfam-sequential-rescaling}, \use{lem:flfam-sequential-rescaling}) sends each row $\Row_m^k\times P\times[0,1]$ into $\Row_m^k\times P$ (\use{item:flfam-sequential-rescaling-piecewise-linear-endpoints}).
+Hence base change along both maps preserves escape families.
+For assertion~\mention[short]{item:escfam-foundations-simplicial-space}, \use{con:flfam-bisimplicial-families}, \use{item:flfam-component-pullbacks-commutation-spatial-rowwise-base-changes}, and \use{thm:escfam-compact-is-escape} yield a map of bisimplicial sets $\Past(\FlagR{n}\times\DSt{\bullet}\times\Delta^\bullet)\to\Past^+(\FlagR{n}\times\DSt{\bullet}\times\Delta^\bullet)$, whose realization in the polytope direction is a map of simplicial spaces $\PastR{n}\to\PastR[+]{n}$ (\use{def:flfam-moduli-spaces}).
+\end{proof}
+
+\begin{definition}[Escaping pasting diagrams]
+\label[{Names the simplicial space $\PastR[+]{n}$ of escaping pasting diagrams on $\FlagR{n}$ and its points.}]{def:escfam-escaping-diagrams}
+Let $n\geq0$.
+The simplicial space $\PastR[+]{n}$ of \use{def:flfam-moduli-spaces} and \use{thm:escfam-foundations} is the simplicial space of \emph{escaping pasting diagrams} on $\FlagR{n}$.
+\end{definition}
+
+\begin{definition}[Zooms]
+\label[{Defines the zoom $Z(e,\varphi)\colon e^*Y\to Y$ along an admissible PL flag chart $e$ of $Y\in\Past(\FlagR{n})$ and a zoom parameter $\varphi\in\mathcal Z_1(e)_0$ as a $1$-simplex of $\PastR[+]{n}$.}]{def:escfam-zoom}
+Let $n\geq0$, let $Y\in\Past(\FlagR{n})$, let $e$ be an admissible PL flag chart of $Y$ (\use{def:escfam-admissible-chart}, \use{conv:escfam-zero-dimensional-zooms}), and let $\varphi\in\mathcal Z_1(e)_0$ (\use{item:escfam-zoom-parameters-ending-identity}).
+The \emph{zoom}
+\[
+  Z(e,\varphi)\colon e^*Y\to Y
+\]
+is the $1$-simplex $Z(e,\varphi)\in\Past^+(\FlagR{n}\times\DSt{1})$ of \use{con:escfam-zoom-family} and \use{item:escfam-zoom-families-simplicial-assignment}.
+\end{definition}
+
+\begin{definition}[Active and inert morphisms]
+\label[{Defines the active morphisms of $\PastR[+]{n}$ from the image of $\PastR{n}_1$, the inert morphisms as morphisms in path components of zooms, the subspaces $(\PastR[+]{n})_1^{\Act}$ and $(\PastR[+]{n})_1^{\Inert}$, and the wide-subcategory notation $\mathcal C^S$ (in particular $(\PastR[+]{n})^{\Act}$ and $(\PastR[+]{n})^{\Inert}$) for the classes of an orthogonal factorization system.}]{def:escfam-active-inert}
+Let $n\geq0$.
+A morphism of $\PastR[+]{n}$, that is, a point of $\PastR[+]{n}_1$, is:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item\label[{Active morphisms of $\PastR[+]{n}$.}]{item:escfam-active-inert-active} \emph{active} if it lies in a path component of $\PastR[+]{n}_1$ meeting the image of $\PastR{n}_1\to\PastR[+]{n}_1$ (\use{item:escfam-foundations-simplicial-space});
+  \item\label[{Inert morphisms of $\PastR[+]{n}$.}]{item:escfam-active-inert-inert} \emph{inert} if it lies in the same path component of $\PastR[+]{n}_1$ as a zoom $Z(e,\varphi)$ (\use{def:escfam-zoom}) for some $Y\in\Past(\FlagR{n})$, some admissible PL flag chart $e$ of $Y$, and some $\varphi\in\mathcal Z_1(e)_0$.
+\end{enumerate}
+Write $(\PastR[+]{n})_1^{\Act}\subseteq\PastR[+]{n}_1$ and $(\PastR[+]{n})_1^{\Inert}\subseteq\PastR[+]{n}_1$ for the subspaces of active and inert morphisms.
+For a complete Segal space $\mathcal C$ equipped with an orthogonal factorization system $(L,R)$ and $S\in\{L,R\}$, write $\mathcal C^S$ for the wide subcategory of $\mathcal C$ whose morphisms belong to $S$; in particular, when $(\Act,\Inert)$ forms an orthogonal factorization system on $\PastR[+]{n}$, write $(\PastR[+]{n})^{\Act}$ and $(\PastR[+]{n})^{\Inert}$ for the wide subcategories of active and inert morphisms.
+\end{definition}
+
+\begin{lemma}[PL flag homeomorphism action on escape families]
+\label[{Proves that pulling back along PL flag homeomorphisms defines a strict right action of $\FlHomeo_n$ on $([k],[p])\mapsto\Past^+(\FlagR{n}\times\DSt{k}\times\Delta^p)$ whose external realization $a\colon\abs{\FlHomeo_n}\times\PastR[+]{n}\to\PastR[+]{n}$ is homotopic to $\pr_2$ in $\Fun(\Delta^{\op},\Spa)$.}]{lem:escfam-flag-homeo-action}
+Let $n\geq1$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Strict right action of $\FlHomeo_n$ on escape families.}]{item:escfam-flag-homeo-action-strict} The assignment $(\varphi,E)\mapsto(\varphi\times\id_{\DSt{k}})^*E$ defines a strict right action of the simplicial group $\FlHomeo_n$ (\use{def:escfam-flag-homeo-group}) on the bisimplicial set $([k],[p])\mapsto\Past^+(\FlagR{n}\times\DSt{k}\times\Delta^p)$.
+  \item\label[{Triviality of the realized action.}]{item:escfam-flag-homeo-action-realized} Its external realization
+  \[
+    a\colon\abs{\FlHomeo_n}\times\PastR[+]{n}\longrightarrow\PastR[+]{n}
+  \]
+  is homotopic to $\pr_2$ in $\Fun(\Delta^{\op},\Spa)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[
+  label={prf:escfam-flag-homeo-action},
+  proves={lem:escfam-flag-homeo-action},
+  description={Combines \mention{lem:escfam-flag-automorphism-pullbacks} with contravariant composition and base-change commutation of component pullbacks, and identifies the realized action with $\pr_2$ via contractibility of $\FlHomeo_n$.}
+]
+\emph{Assertion~\mention[short]{item:escfam-flag-homeo-action-strict}.}
+For $\varphi\in(\FlHomeo_n)_p$, write $\varphi\times\id_{\DSt{k}}$ as the PL flag homeomorphism $H_\varphi(x,t,s)=(\varphi_s(x),t,s)$ over $B=\DSt{k}\times\Delta^p$.
+Pullback along $H_\varphi$ preserves $\Past^+(\FlagR{n}\times B)$ (\use{lem:escfam-flag-automorphism-pullbacks}).
+Since $H_\varphi\circ H_\chi=H_{\varphi\circ\chi}$, we have $H_\chi^*H_\varphi^*=H_{\varphi\circ\chi}^*$ for all $\varphi,\chi\in(\FlHomeo_n)_p$ (\use{item:flfam-component-pullbacks-composition}).
+Let $\alpha\colon[\ell]\to[k]$ and $\beta\colon[p']\to[p]$ be monotone maps, and put $F=\id_{\R^n}\times\abs{\alpha}\times\abs{\beta}$ (\use{con:flfam-bisimplicial-families}).
+Then $H_\varphi\circ F=F\circ H_{\beta^*\varphi}$, so $F^*H_\varphi^*E=H_{\beta^*\varphi}^*F^*E$ over every row of $\DSt{\ell}\times\Delta^{p'}$ (\use{def:flfam-base-change}, \use{item:flfam-component-pullbacks-composition}), and $F^*E$ is an escape family (\use{item:escfam-foundations-base-change}).
+Hence $(\varphi,E)\mapsto(\varphi\times\id_{\DSt{k}})^*E$ defines a strict right action of $\FlHomeo_n$ on $([k],[p])\mapsto\Past^+(\FlagR{n}\times\DSt{k}\times\Delta^p)$.
+
+\emph{Assertion~\mention[short]{item:escfam-flag-homeo-action-realized}.}
+Realizing externally yields $a\colon\abs{\FlHomeo_n}\times\PastR[+]{n}\to\PastR[+]{n}$ in $\Fun(\Delta^{\op},\Spa)$.
+Because realization preserves finite products (\use{src:ehres-realization}) and $\FlHomeo_n$ is a contractible Kan complex (\use{lem:escfam-flag-homeo-contractible}), the inclusion $\{\id_{\R^n}\}\times\PastR[+]{n}\xrightarrow{\simeq}\abs{\FlHomeo_n}\times\PastR[+]{n}$ is an equivalence in $\Fun(\Delta^{\op},\Spa)$.
+Both $a$ and $\pr_2$ restrict along this equivalence to $\id_{\PastR[+]{n}}$, so $a\simeq\pr_2$ in $\Fun(\Delta^{\op},\Spa)$.
+\end{proof}
+
+\begin{corollary}[Pullback along a PL flag homeomorphism is homotopic to the identity]
+\label[{Deduces from \mention{lem:escfam-flag-homeo-action} that every PL flag homeomorphism $g$ of $\R^n$ acts on $\PastR[+]{n}$ by pullback through an autoequivalence homotopic to $\id_{\PastR[+]{n}}$.}]{cor:escfam-flag-homeo-pullback-trivial}
+Let $n\geq1$, and let $g$ be a PL flag homeomorphism of $\R^n$ (\use{def:flfam-flag-homeomorphisms}).
+Then the pullback action $g^*\colon\PastR[+]{n}\to\PastR[+]{n}$ induced by $E\mapsto(g\times\id_{\DSt{k}\times\Delta^p})^*E$ is homotopic to $\id_{\PastR[+]{n}}$ in $\Fun(\Delta^{\op},\Spa)$.
+\end{corollary}
+\begin{proof}[
+  label={prf:escfam-flag-homeo-pullback-trivial},
+  proves={cor:escfam-flag-homeo-pullback-trivial},
+  description={Restricts the homotopy $a\simeq\pr_2$ of \mention{lem:escfam-flag-homeo-action} to the vertex $g\in(\FlHomeo_n)_0$.}
+]
+Viewing $g$ as a vertex of $\FlHomeo_n$ (\use{def:escfam-flag-homeo-group}), restricting the homotopy $a\simeq\pr_2$ of \use{item:escfam-flag-homeo-action-realized} along $\{g\}\times\PastR[+]{n}\hookrightarrow\abs{\FlHomeo_n}\times\PastR[+]{n}$ yields $g^*\simeq\id_{\PastR[+]{n}}$ in $\Fun(\Delta^{\op},\Spa)$.
+\end{proof}
+
+\end{document}

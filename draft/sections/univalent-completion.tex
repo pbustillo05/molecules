@@ -1,0 +1,1703 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\SemanTeXContext{ctx:f4be9ea167284e38bba07ffe1ee0a382}
+
+\chapter{Univalent completion}\label{chap:unival}
+
+A Segal presheaf $F\in\Seg(\Mol_n^+)$ corresponds to a flagged $(\infty,n)$-category $\Flag(F)$, and its univalent completion $\Luniv F$ is the top level of this flag (\mention{thm:unival-flagged-segal}).
+The value of $\Luniv F$ at a molecule $X$ is therefore a colimit over all flags with top level~$X$ (\mention{prop:unival-roof-resolution}).
+A \emph{localization presentation} of $X$ is a morphism of molecules $r\colon A\actto X$ that exhibits $X$ as the localization $A[S^{-1}]$ at a set $S$ of positive-dimensional generators of~$A$ (\mention{def:unival-localization-presentation}).
+The Localization Formula shows that localization presentations suffice to compute the completion (\mention{thm:unival-localization-formula}): if the generator spaces of $X$ are discrete, and in particular if $X\in\Theta_n$, then
+\[
+  (\Luniv F)(X)\;\simeq\;\colim_{(r\colon A\actto X,\,S)\,\in\,\Res_{\mathrm{loc}}(X)^{\op}}F(A)_{S\textup{-inv}},
+\]
+where $F(A)_{S\textup{-inv}}\subseteq F(A)$ is the space of elements that send every generator in $S$ to an invertible cell of $F$.
+Countably many localization presentations already compute this colimit (\mention{cor:unival-countable-presentations}).
+
+Throughout this chapter, $S$ denotes a set of inverted generators or a family of cells to be inverted, $\mathbb S^r$ denotes the $r$-sphere, with $\mathbb S^{-1}:=\varnothing$, and $\Gamma$ denotes a path component of a generator space.
+We write $A$ for both an $n$-molecule and its underlying category.
+
+This chapter relies on \mention{sec:anchor-infty-categories} and \mention{sec:anchor-models} of the literature appendix.
+
+\section{Flagged higher categories and resolution by roofs}\label{sec:unival-flagged-roofs}
+
+We work in the $\infty$-category $\fCatn{n}$ of flagged $(\infty,n)$-categories of Ayala--Francis \cite[text={Definition~0.12 and Theorem~0.26}, label={main.result.1}]{AF18}\hiddenmention{AF18:def.flagged.n.cat}.
+By the Flagged--Segal Equivalence (\mention{thm:unival-flagged-segal}), univalent completion is evaluation $\ev_n$ at the top level.
+The canonical flag functor embeds $\Catn{n}$ in $\fCatn{n}$ as a reflective subcategory with reflector $\ev_n$.
+This reflector does not preserve all pullbacks (\mention{rem:unival-bg-example}).
+It preserves pullbacks of its units (\mention{prop:unival-stable-units}), and this suffices to compute it as a colimit over roofs (\mention{prop:unival-roof-resolution}).
+
+\begin{proposition}[Pullback stability of canonical flag units]
+\label[{Computes pullbacks of the canonical flag unit along canonical flags levelwise and identifies their top evaluation.}]{prop:unival-stable-units}
+Let $\ev_n\dashv(-)_{\leq\bullet}$ be the canonical flag localization (\use{lem:unival-canonical-flag-functor}).
+For every flag $C_\bullet\in\fCatn{n}$ and every functor $f\colon T\to C_n$ in $\Catn{n}$, the pullback $P_\bullet:=C_\bullet\times_{(C_n)_{\leq\bullet}}T_{\leq\bullet}$ of the unit $C_\bullet\to(C_n)_{\leq\bullet}$ along $f_{\leq\bullet}$ exists in $\fCatn{n}$ and is computed levelwise by $P_i=C_i\times_{(C_n)_{\leq i}}T_{\leq i}$.
+Its projection $P_\bullet\to T_{\leq\bullet}$ is an $\ev_n$-equivalence.
+\end{proposition}
+\begin{proof}[label={prf:unival-stable-units}, proves={prop:unival-stable-units}, description={Uses pullback stability and truncation detection of connectivity to check that the levelwise pullback is a flag, then evaluates it at the top level.}]
+Form the pullback $P_\bullet:=C_\bullet\times_{(C_n)_{\leq\bullet}}T_{\leq\bullet}$ in $\Fun([n],\Catn{n})$.
+It is computed pointwise as $P_i=C_i\times_{(C_n)_{\leq i}}T_{\leq i}\in\Catn{i}$ (duals of \cite[text={Corollary~7.1.10.2}, tag={06AQ}]{Lur18} and \cite[text={Proposition~7.1.8.2}, tag={05QG}]{Lur18}, \use{item:cells-basic-truncations}).
+Let $0\leq i\leq j\leq n$.
+Since $(-)_{\leq i}$ preserves limits and $((-)_{\leq j})_{\leq i}\simeq(-)_{\leq i}$ (\use{item:cells-basic-truncations}), we have $(P_j)_{\leq i}\simeq(C_j)_{\leq i}\times_{(C_n)_{\leq i}}T_{\leq i}$.
+By pullback pasting (\cite[text={Proposition~7.6.2.40}, tag={03FZ}]{Lur18}), the functor $P_i\to(P_j)_{\leq i}$ is a pullback of the $i$-connective functor $C_i\to(C_j)_{\leq i}$ (\use{item:unival-flag-core-connectivity-appropriate-truncation}).
+By \use{lem:unival-flag-core-connectivity}\mention[short]{item:unival-flag-core-connectivity-pullback-stability-connective-functors}--\mention[short]{item:unival-flag-core-connectivity-appropriate-truncation}, $P_i\to P_j$ is $i$-connective.
+Hence $P_\bullet\in\fCatn{n}$, and $P_n=C_n\times_{C_n}T\simeq T$.
+\end{proof}
+
+\begin{remark}[Pullbacks of flags]
+\label[{Shows with the flags $(c_0\to BG)$ and $(\{-,+\}\to c_0)$ that for $n\geq1$ pullbacks in $\fCatn{n}$ are in general neither computed levelwise nor preserved by $\ev_n=\Luniv$.}]{rem:unival-bg-example}
+For $n=0$, a flag is a space and $\ev_0$ is the identity.
+For $n\geq1$, pullbacks in $\fCatn{n}$ are in general neither computed levelwise nor preserved by $\ev_n$.
+To see this, write $(K\to K')$ for the flag with level $K$ in degree $0$ and level $K'$ in every positive degree, where $K\to K'$ is a map of spaces that is surjective on $\pi_0$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Let $G$ be a nontrivial discrete group.
+  The levelwise self-pullback of $(c_0\to c_0)\to(c_0\to BG)$ is $(c_0\to G)$, because $c_0\times_{BG}c_0\simeq G$.
+  This diagram fails $0$-connectivity, and the pullback in $\fCatn{n}$ is $(c_0\to c_0)$.
+  \item The two points of $\{-,+\}$ define maps $(c_0\to c_0)\to(\{-,+\}\to c_0)$.
+  Their pullback in $\fCatn{n}$ is empty, whereas the pullback of their top levels is $c_0\times_{c_0}c_0\simeq c_0$.
+\end{enumerate}
+\end{remark}
+
+\begin{definition}[Resolution indices]
+\label[{For a reflective localization $L$ and a local object $T$, the resolution index $\Res_L(T)\hookrightarrow\mathcal M_{/T}$ is spanned by the roofs $(N,\nu\colon N\to T)$ that are $L$-equivalences; $\Res_{\Luniv}(T):=\Res_{\ev_n}(T_{\leq\bullet})$.}]{def:unival-roof-index}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item\label[{The resolution index of a reflective localization.}]{item:unival-roof-index-reflective-localization} Let $\mathcal M$ be a locally small $\infty$-category, let $L\colon\mathcal M\rightleftarrows\mathcal M_{\mathrm{loc}}\colon\iota$ be a reflective localization, and let $T\in\mathcal M_{\mathrm{loc}}$.
+  The \emph{resolution index} $\Res_L(T)\hookrightarrow\mathcal M_{/T}$ is the full subcategory spanned by the $L$-equivalences $\nu\colon N\to T$, whose objects $(N,\nu)$ we call \emph{roofs}.
+  \item\label[{The resolution index for univalent completion.}]{item:unival-roof-index-univalent-completion} For $n\geq0$ and $T\in\Catn{n}$, set $\Res_{\Luniv}(T):=\Res_{\ev_n}(T_{\leq\bullet})$ for the reflective localization $\ev_n\dashv(-)_{\leq\bullet}$ of \use{lem:unival-canonical-flag-functor}.
+  Its objects are the flags $R\in\fCatn{n}$ with a map $\nu\colon R\to T_{\leq\bullet}$ such that $\nu_n\colon R_n\xrightarrow{\simeq}T$ is an equivalence.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Roof colimits for reflective localizations]
+\label[{If the pullback of $F\to LF$ along every $T\to LF$ is an $L$-equivalence over $T$, then the colimit of $\Map(N,F)$ over $\Res_L(T)^{\op}$ maps by an equivalence to $\Map(T,LF)$.}]{lem:unival-roof-colimit}
+Let $L\colon\mathcal M\rightleftarrows\mathcal M_{\mathrm{loc}}\colon\iota$ and $T\in\mathcal M_{\mathrm{loc}}$ be as in \use{item:unival-roof-index-reflective-localization}, and let $F\in\mathcal M$ with unit $\eta_F\colon F\to LF$.
+Assume that $\Res_L(T)$ is small in $\mathcal U_1$ (\use{conv:cells-universes}), and that for every $f\colon T\to LF$, the pullback $P_f:=T\times_{LF}F$ exists in $\mathcal M$ and its projection $P_f\to T$ is an $L$-equivalence.
+For $(N,\nu)\in\Res_L(T)$, let $\Map_{\mathcal M}(N,F)\to\Map_{\mathcal M}(T,LF)$ be the composite of $(\eta_F)_*$ with the inverse of the equivalence $\nu^*\colon\Map_{\mathcal M}(T,LF)\xrightarrow{\simeq}\Map_{\mathcal M}(N,LF)$.
+These maps induce an equivalence, natural in $F$,
+\[
+  \colim_{(N\xrightarrow{\nu}T)\in\Res_L(T)^{\op}}\Map_{\mathcal M}(N,F)
+  \xrightarrow{\;\simeq\;}
+  \Map_{\mathcal M}(T,LF).
+\]
+\end{lemma}
+\begin{proof}[label={prf:unival-roof-colimit}, proves={lem:unival-roof-colimit}, description={Identifies the colimit with the groupoid completion of the right fibration $\mathcal R(T,F)$ of roofs and shows that the comparison $q$ has a right adjoint built from the pullbacks $P_f=T\times_{LF}F$.}]
+Pass to the universe $\mathcal U_1$ of \use{conv:cells-universes}, in which $\Res_L(T)$ is small.
+Let $\mathcal R(T,F):=\Res_L(T)\times_{\mathcal M}\mathcal M_{/F}\to\Res_L(T)$ be the right fibration classifying $\Map_{\mathcal M}(-,F)$.
+Then $\abs{\mathcal R(T,F)}\simeq\colim_{\Res_L(T)^{\op}}\Map_{\mathcal M}(N,F)$ naturally in $F$ (\use{item:cdict-colimit-unstraightening-right}).
+Form the composite
+\[
+  q\colon\mathcal R(T,F)
+  \xrightarrow{\;\id\times(\eta_F)_*\;}
+  \Res_L(T)\mathop{\times}_{\mathcal M}\mathcal M_{/LF}
+  \xleftarrow{\;\simeq\;}
+  \Res_L(T)\times\Map_{\mathcal M}(T,LF)
+  \xrightarrow{\;\pr_2\;}
+  \Map_{\mathcal M}(T,LF).
+\]
+The middle map $((N,\nu),f)\mapsto(N,\nu,f\circ\nu)$ is a fibrewise equivalence of right fibrations over $\Res_L(T)$, because $LF$ is local and $\nu$ is an $L$-equivalence.
+It is therefore an equivalence (\cite[text={Theorem~5.1.6.1}, tag={023M}]{Lur18}).
+For each $f\colon T\to LF$, the pullback roof $r(f):=(T\xleftarrow{\pi_T}P_f\xrightarrow{\pi_F}F)$ satisfies
+\[
+  \Map_{\mathcal R(T,F)}\bigl((\nu,g),r(f)\bigr)
+  \;\simeq\;
+  \operatorname{Path}_{\Map(N,LF)}(\eta_F g,f\nu)
+  \xleftarrow{\;\simeq\;}
+  \operatorname{Path}_{\Map(T,LF)}\bigl(q(\nu,g),f\bigr),
+\]
+so \cite[text={dual of Corollary~6.2.6.2}, tag={02J9}]{Lur18} supplies a right adjoint $r$ to $q$ with $q\circ r\simeq\id$.
+Since groupoid completion preserves finite products, $q\dashv r$ induces an equivalence $\abs{q}\colon\abs{\mathcal R(T,F)}\xrightarrow{\simeq}\Map_{\mathcal M}(T,LF)$.
+\end{proof}
+
+We apply this lemma to Segal presheaves on $\Mol_n^+$, which the nerve theorems identify with flagged categories.
+
+\begin{notation}[Flags of Segal presheaves on molecules]
+\label[{$\Flag\colon\Seg(\Mol_n^+)\simeq\fCatn{n}$ denotes the composite of the Flagged--Segal Equivalence with $\Seg(\Mol_n^+)\simeq\Seg(\underline{\Mol}_n)\simeq\Seg(\Theta_n)$, $\Luniv=\ev_n\circ\Flag$ is univalent completion, and $C(X)=\Map(X,C)$ for $C\in\Catn{n}$.}]{not:unival-flag-molecules}
+Let $n\geq0$.
+We also write $\Flag\colon\Seg(\Mol_n^+)\xrightarrow{\simeq}\fCatn{n}$ for the composite of the Flagged--Segal Equivalence (\use{thm:unival-flagged-segal}) with the equivalences
+\[
+  \Seg(\Mol_n^+)\xleftarrow[\;\rho_n^*\;]{\;\simeq\;}\Seg(\underline{\Mol}_n)\xrightarrow[\;j_\Theta^*\;]{\;\simeq\;}\Seg(\Theta_n)
+\]
+of \use{thm:mocc-nerve} and \use{item:nerve-algebraic-density-globular-category}, and we write $\Luniv:=\ev_n\circ\Flag\colon\Seg(\Mol_n^+)\to\Catn{n}$.
+For $C\in\Catn{n}$ and $X\in\Mol_n$, we write $C(X):=\Map_{\Catn{n}}(X,C)$.
+\end{notation}
+
+\begin{lemma}[Elements of a Segal presheaf are maps of flags]
+\label[{For $F\in\Seg(\Mol_n^+)$ and $A\in\Mol_n^+$, identifies $F(A)$ with the space of maps of flags $A_{\leq\bullet}\to\Flag(F)$, and the completion unit $F(A)\to(\Luniv F)(A)$ with evaluation at the top level.}]{lem:unival-flag-evaluation}
+Let $n\geq0$ and $F\in\Seg(\Mol_n^+)$.
+For $A\in\Mol_n^+$, there is an equivalence, natural in $A$ and $F$,
+\[
+  F(A)\;\simeq\;\Map_{\fCatn{n}}\bigl(A_{\leq\bullet},\Flag(F)\bigr).
+\]
+Under this equivalence, the unit $F(A)\to(\Luniv F)(A)$ of univalent completion is evaluation at level~$n$.
+\end{lemma}
+\begin{proof}[label={prf:unival-flag-evaluation}, proves={lem:unival-flag-evaluation}, description={Evaluates the corresponding Segal presheaf on $\underline{\Mol}_n$ by Yoneda, restricts to $\Theta_n$, and applies the nerve compatibility of the Flagged--Segal Equivalence.}]
+Let $H\in\Seg(\underline{\Mol}_n)$ correspond to $F$, so that $F\simeq H\circ\rho_n$ (\use{thm:mocc-nerve}).
+The presheaf on $\underline{\Mol}_n$ represented by $A$ is the nerve of the category $A$, so it is Segal and restricts to $N_{\Theta_n}(A)$ on $\Theta_n$ (\use{item:nerve-algebraic-univalence-free-algebras}).
+By the Yoneda lemma, \use{item:nerve-algebraic-density-globular-category}, and \use{item:unival-flagged-segal-joint-nerve}, we obtain natural equivalences
+\[
+  F(A)\;\simeq\;H(A)\;\simeq\;\Map_{\Seg(\Theta_n)}\bigl(N_{\Theta_n}(A),j_\Theta^*H\bigr)\;\simeq\;\Map_{\fCatn{n}}\bigl(A_{\leq\bullet},\Flag(F)\bigr).
+\]
+By \use{item:unival-flagged-segal-joint-nerve}, $\Flag$ carries the nerve embedding of $\Catn{n}$ to the functor $(-)_{\leq\bullet}$.
+Hence it carries the unit of univalent completion to the unit $\Flag(F)\to(\Luniv F)_{\leq\bullet}$ of the adjunction $\ev_n\dashv(-)_{\leq\bullet}$ (\use{item:unival-canonical-flag-functor-adjoint}).
+Composition with this unit, followed by the adjunction equivalence
+\[
+  \Map_{\fCatn{n}}\bigl(A_{\leq\bullet},(\Luniv F)_{\leq\bullet}\bigr)\simeq\Map_{\Catn{n}}(A,\Luniv F),
+\]
+is evaluation at level~$n$.
+\end{proof}
+
+\begin{proposition}[Fixed-target resolution by roofs]
+\label[{For $X\in\Mol_n$ and $F\in\Seg(\Mol_n^+)$, the colimit of $\Map_{\fCatn{n}}(R,\Flag(F))$ over $\Res_{\Luniv}(X)^{\op}$ computes $(\Luniv F)(X)$.}]{prop:unival-roof-resolution}
+Let $n\geq0$, let $X\in\Mol_n$, and let $F\in\Seg(\Mol_n^+)$.
+Sending a map of flags $\varphi\colon R\to\Flag(F)$ on a roof $(R,\nu)\in\Res_{\Luniv}(X)$ (\use{item:unival-roof-index-univalent-completion}) to the functor $\varphi_n\circ\nu_n^{-1}\colon X\to\Luniv F$ induces an equivalence, natural in $F$,
+\[
+  \colim_{(R,\nu)\in\Res_{\Luniv}(X)^{\op}}\Map_{\fCatn{n}}\bigl(R,\Flag(F)\bigr)
+  \xrightarrow{\;\simeq\;}
+  (\Luniv F)(X).
+\]
+\end{proposition}
+\begin{proof}[label={prf:unival-roof-resolution}, proves={prop:unival-roof-resolution}, description={Applies \mention{lem:unival-roof-colimit} to $\ev_n\dashv(-)_{\leq\bullet}$, whose hypothesis is \mention{prop:unival-stable-units}.}]
+The $\infty$-category $\fCatn{n}$ is locally small because $\Catn{n}$ is presentable (\use{src:cells-segal-model}), and $\Res_{\Luniv}(X)$ is small in $\mathcal U_1$ (\use{conv:cells-universes}).
+By \use{prop:unival-stable-units}, \use{lem:unival-roof-colimit} applies to the localization $\ev_n\dashv(-)_{\leq\bullet}$ with $T=X_{\leq\bullet}$, and identifies the colimit with
+\[
+  \Map_{\fCatn{n}}\bigl(X_{\leq\bullet},(\ev_n\Flag(F))_{\leq\bullet}\bigr)
+  \;\simeq\;
+  \Map_{\Catn{n}}(X,\Luniv F)
+  \;=\;(\Luniv F)(X)
+\]
+(\use{lem:unival-canonical-flag-functor}, \use{not:unival-flag-molecules}).
+\end{proof}
+
+\section{Inverting generators}\label{sec:unival-inverting-generators}
+
+Localizing an $(\infty,j)$-category $C$ at a family $S$ of cells forces these cells to become invertible (\mention{def:unival-localization}, \mention{lem:unival-localization-universal}).
+For an $n$-molecule $A$ and a set $S$ of its positive-dimensional generators, the localizations $A_{\leq j}[S_{\leq j}^{-1}]$ of the truncations of $A$ form a flag $P_{A,S}$ (\mention{not:unival-presentation-flag}).
+This flag corepresents the functor that sends a Segal presheaf $F$ to the space $F(A)_{S\textup{-inv}}$ of elements of $F(A)$ that invert $S$ (\mention{prop:unival-presentation-flag-universal}).
+
+\begin{definition}[Invertible cells]
+\label[{For $j\geq1$, $C\in\Catn{j}$, and $1\leq i\leq j$, defines an $i$-cell of $C$ to be invertible if it lies in the image of the monomorphism $\walkingid^*\colon\Map(c_{i-1},C)\to\Map(c_i,C)$.}]{def:unival-invertible-cell}
+Let $1\leq i\leq j$ and $C\in\Catn{j}$.
+An $i$-cell $x\in\Map(c_i,C)$ is \emph{invertible} if it lies in the image of the monomorphism $\walkingid^*\colon\Map(c_{i-1},C)\to\Map(c_i,C)$ (\use{item:cells-basic-identities}).
+\end{definition}
+
+\begin{definition}[Localization at cells]
+\label[{For $C\in\Catn{j}$ and a family $S=(S_i\to\Map(c_i,C))_{1\leq i\leq j}$ of positive-dimensional cells, defines $C[S^{-1}]$ as the pushout of $C$ along the identity collapses $\coprod_iS_i\times\walkingid$, and regards a set of components of positive-dimensional generators as a family of cells.}]{def:unival-localization}
+Let $j\geq0$ and $C\in\Catn{j}$, and let $S=(S_i\to\Map(c_i,C))_{1\leq i\leq j}$ be a family of positive-dimensional cells of $C$ indexed by spaces $S_i$.
+The \emph{localization} of $C$ at $S$ is the pushout in $\Catn{j}$
+\[
+  C[S^{-1}]
+  \;:=\;
+  C\mathop{\amalg}_{\coprod_{i=1}^j (S_i\times c_i)}\coprod_{i=1}^j(S_i\times c_{i-1})
+\]
+formed along $\coprod_{i=1}^j(S_i\times\walkingid)$.
+If $C$ is free, we regard a set $S$ of path components of $\coprod_{i=1}^j\Gen_i(C)$ as the family with $S_i\subseteq\Gen_i(C)$ the union of its elements of degree $i$, mapping to $\Map(c_i,C)$ by the generator map $\gamma$ (\use{def:cpd-generator-maps}).
+\end{definition}
+
+The inclusions $\Catn{j}\hookrightarrow\Catn{n}$ preserve colimits, globes, and the functors $\walkingid$ (\mention{item:cells-lower-objects-dimensional-inclusion-preserves-limits-colimits}, \mention{item:cells-lower-objects-dimensional-inclusion-preserves-globular-structure}), so $C[S^{-1}]$ does not depend on the dimension in which it is formed.
+
+\begin{lemma}[Universal property of localization at cells]
+\label[{In $\Catn{j}$, restriction along $C\to C[S^{-1}]$ is a monomorphism on mapping spaces onto the functors sending every cell of $S$ to an invertible cell, and localizations compose.}]{lem:unival-localization-universal}
+Let $j\geq0$, let $C\in\Catn{j}$, and let $S$ be a family of positive-dimensional cells of $C$ (\use{def:unival-localization}).
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Mapping spaces out of a localization.}]{item:unival-localization-universal-mapping} For every $\mathcal D\in\Catn{j}$, restriction $\Map(C[S^{-1}],\mathcal D)\to\Map(C,\mathcal D)$ is a monomorphism onto the union of the path components of functors that carry every cell of $S$ to an invertible cell (\use{def:unival-invertible-cell}).
+  \item\label[{Composition of localizations.}]{item:unival-localization-universal-composition} Let $S'$ be a family of positive-dimensional cells of $C$.
+  If every cell of $S$ lies in the path component of a cell of $S'$, then the canonical functor $C[(S')^{-1}]\xrightarrow{\simeq}C[S^{-1}][(S')^{-1}]$ is an equivalence, where $S'$ also denotes its image in $C[S^{-1}]$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[label={prf:unival-localization-universal}, proves={lem:unival-localization-universal}, description={Expresses mapping spaces out of the pushout of \mention{def:unival-localization} as a base change of the monomorphism $\walkingid^*$ (\mention{item:cells-basic-identities}) and applies Yoneda for composition of localizations.}]
+\emph{Assertion~\mention[short]{item:unival-localization-universal-mapping}.}
+Fix $\mathcal D\in\Catn{j}$.
+Mapping out of the pushout of \use{def:unival-localization} yields the equivalence
+\[
+  \Map\bigl(C[S^{-1}],\mathcal D\bigr)
+  \;\simeq\;
+  \Map(C,\mathcal D)
+  \mathop{\times}_{\prod_{i=1}^j\Map(S_i,\Map(c_i,\mathcal D))}
+  \prod_{i=1}^j\Map\bigl(S_i,\Map(c_{i-1},\mathcal D)\bigr).
+\]
+For every $1\leq i\leq j$, the map $\walkingid^*\colon\Map(c_{i-1},\mathcal D)\to\Map(c_i,\mathcal D)$ is a monomorphism (\use{item:cells-basic-identities}), and hence so is the induced map on $\Map(S_i,-)$.
+Monomorphisms are stable under base change, so restriction is a monomorphism onto the union of the path components of functors that send every cell of $S$ into the image of $\walkingid^*$, that is, to an invertible cell (\use{def:unival-invertible-cell}).
+
+\emph{Assertion~\mention[short]{item:unival-localization-universal-composition}.}
+Invertibility of a cell depends only on its path component.
+Hence, for every $\mathcal D\in\Catn{j}$, both $C[(S')^{-1}]$ and $C[S^{-1}][(S')^{-1}]$ corepresent the same union of path components of $\Map(C,\mathcal D)$ by~\mention[short]{item:unival-localization-universal-mapping}, and the Yoneda lemma identifies them.
+\end{proof}
+
+For $j=1$, \mention{item:unival-localization-universal-mapping} is the universal property of Dwyer--Kan localization.
+
+\begin{lemma}[Localization distributes over pushouts]
+\label[{In $\Catn{j}$, localization at compatible families of positive-dimensional cells commutes with pushouts.}]{lem:unival-localization-pushout}
+Let $j\geq0$, let $X\leftarrow B\to Y$ be functors in $\Catn{j}$ with pushout $P:=X\amalg_B Y$, and let $S_X$, $S_B$, and $S_Y$ be families of positive-dimensional cells of $X$, $B$, and $Y$.
+Suppose that every cell of $S_B$ maps into the path component of a cell of $S_X$ in $X$ and into the path component of a cell of $S_Y$ in $Y$.
+Let $S_P$ be the family of cells of $P$ given by $S_X$ and $S_Y$.
+Then the canonical functor is an equivalence
+\[
+  X\bigl[S_X^{-1}\bigr]\mathop{\amalg}_{B[S_B^{-1}]}Y\bigl[S_Y^{-1}\bigr]\xrightarrow{\;\simeq\;}P\bigl[S_P^{-1}\bigr].
+\]
+\end{lemma}
+\begin{proof}[label={prf:unival-localization-pushout}, proves={lem:unival-localization-pushout}, description={Identifies fibre products over $\Map(B,\mathcal D)$ and over its monomorphic subspace $\Map(B[S_B^{-1}],\mathcal D)$ via \mention{lem:unival-localization-universal}.}]
+Fix $\mathcal D\in\Catn{j}$, and for each $Z\in\{X,B,Y,P\}$ write $\Map_{S_Z}(Z,\mathcal D)\subseteq\Map(Z,\mathcal D)$ for the image described in \use{item:unival-localization-universal-mapping}.
+A functor out of $P$ inverts $S_P$ if and only if its restrictions to $X$ and $Y$ invert $S_X$ and $S_Y$.
+Since $\Map(P,\mathcal D)\simeq\Map(X,\mathcal D)\times_{\Map(B,\mathcal D)}\Map(Y,\mathcal D)$, we obtain
+\[
+  \Map_{S_P}(P,\mathcal D)
+  \;\simeq\;
+  \Map_{S_X}(X,\mathcal D)\mathop{\times}_{\Map(B,\mathcal D)}\Map_{S_Y}(Y,\mathcal D).
+\]
+Invertibility of a cell depends only on its path component, so the hypothesis on $S_B$ shows that both factors map into the monomorphic subspace $\Map_{S_B}(B,\mathcal D)\hookrightarrow\Map(B,\mathcal D)$.
+The fibre product over $\Map(B,\mathcal D)$ therefore agrees with the fibre product over $\Map_{S_B}(B,\mathcal D)$.
+By \use{item:unival-localization-universal-mapping}, the latter is $\Map(X[S_X^{-1}]\amalg_{B[S_B^{-1}]}Y[S_Y^{-1}],\mathcal D)$ naturally in $\mathcal D$, and the Yoneda lemma yields the equivalence.
+\end{proof}
+
+\begin{lemma}[Inverting every generator]
+\label[{If every positive-dimensional generator of a free category $A$ becomes invertible in $A[S^{-1}]$, then $A[S^{-1}]\simeq\abs{A}$, which is $c_0$ for a molecule.}]{lem:unival-localization-groupoid}
+Let $n\geq0$, let $A\in\Free_n$, and let $S$ be a family of positive-dimensional cells of $A$ such that every positive-dimensional generator of $A$ becomes invertible in $A[S^{-1}]$.
+Then the canonical functor is an equivalence $A[S^{-1}]\xrightarrow{\simeq}\abs{A}$.
+If $A$ is the underlying category of an $n$-molecule, then $A[S^{-1}]\simeq c_0$.
+\end{lemma}
+\begin{proof}[label={prf:unival-localization-groupoid}, proves={lem:unival-localization-groupoid}, description={Shows by induction over the skeleta of $A$ that a functor inverting every positive-dimensional generator factors through the maximal subgroupoid of its target, and compares corepresented subspaces of $\Map(A,\mathcal D)$.}]
+Fix $\mathcal D\in\Catn{n}$, and let $u\colon\mathcal D_{\leq0}\to\mathcal D$ be the truncation counit, which is a monomorphism (\use{item:cells-lower-objects-truncation-counit-monomorphism}).
+Restriction along $A\to\abs{A}$ identifies $\Map(\abs{A},\mathcal D)$ with $\Map(A,\mathcal D_{\leq0})$ (\use{item:cells-basic-truncations}, \use{not:cells-groupoid-completion}), which is the union of the path components of functors $A\to\mathcal D$ that factor through~$u$.
+By \use{item:unival-localization-universal-mapping} and the Yoneda lemma, it suffices to show that a functor $f\colon A\to\mathcal D$ inverts $S$ if and only if it factors through~$u$.
+
+Every positive-dimensional cell of a space is invertible (\use{item:cells-basic-spaces}), so a functor that factors through $u$ inverts $S$.
+Conversely, suppose that $f$ inverts $S$.
+Then $f$ factors through $A[S^{-1}]$ and inverts every positive-dimensional generator of $A$.
+We show by induction on $0\leq i\leq n$ that $f|_{A_{\leq i}}$ factors through~$u$.
+For $i=0$, this holds because $A_{\leq0}$ is a space (\use{item:cells-lower-objects-mapping-spaces-truncation-counit}).
+Let $i\geq1$, put $E:=\Gen_i(A)$, and recall that $A_{\leq i}\simeq A_{\leq i-1}\amalg_{E\times\partial c_i}(E\times c_i)$ (\use{cor:pasting-context-truncation}, \use{def:pasting-free-context}).
+For $e\in E$, the $i$-cell $f(\gamma(e))$ is invertible, so it is $y\circ\walkingid$ for some $y\colon c_{i-1}\to\mathcal D$.
+Precomposing with $\sigma_{i-1}^-$ identifies $y$ with the source face of $f(\gamma(e))$ (\use{item:cells-basic-identity-collapse-globular-faces}), which factors through $u$ by the induction hypothesis.
+Hence $f(\gamma(e))$ factors through~$u$ for every $e\in E$.
+Since $u$ is a monomorphism, the factorizations on $A_{\leq i-1}$ and on $E\times c_i$ agree on $E\times\partial c_i$, and $f|_{A_{\leq i}}$ factors through~$u$.
+This completes the induction.
+
+The last assertion holds because $\abs{A}\simeq\ast$ for every molecule $A$ (\use{item:mola-groupoid-euler-classifying-spaces-molecules-profiles}).
+\end{proof}
+
+\begin{lemma}[Connectivity of globular boundaries and identity collapses]
+\label[{For $0\leq k\leq n$ the boundary inclusion $\partial c_k\to c_k$, and for $k\geq1$ the collapse $\walkingid\colon c_k\to c_{k-1}$, are $i$-connective for every $0\leq i<k$.}]{lem:unival-globe-connectivity}
+Let $0\leq i<k\leq n$.
+The boundary inclusion $\partial c_k\to c_k$ and the functor $\walkingid\colon c_k\to c_{k-1}$ are $i$-connective (\use{def:unival-connective}).
+\end{lemma}
+\begin{proof}[label={prf:unival-globe-connectivity}, proves={lem:unival-globe-connectivity}, description={Identifies the boundary inclusion with a truncation counit and fills spheres over an identity collapse by its section $\sigma_{k-1}^-$.}]
+The globe $c_k$ is free with a single $k$-generator, and $\partial c_k\to c_k$ is its $(k-1)$-truncation counit (\use{lem:cpd-globes}, \use{cor:pasting-context-truncation}).
+It is therefore $(k-1)$-connective by \use{item:unival-flag-core-connectivity-appropriate-truncation}, and hence $i$-connective.
+
+The functor $\sigma_{k-1}^-\colon c_{k-1}\to c_k$ is a section of $\walkingid$ (\use{item:cells-basic-identity-collapse-globular-faces}) and comes from a map of computads that is an equivalence in degrees at most $k-2$ (\use{lem:cpd-globes}).
+For $0\leq j\leq i$, the sphere $\partial c_j$ is empty or has dimension at most $k-2$, so $\walkingid_*\colon\Map(\partial c_j,c_k)\to\Map(\partial c_j,c_{k-1})$ is an equivalence (\use{item:cells-lower-objects-mapping-spaces-truncation-counit}).
+The target of $\Lift_j(\walkingid)$ is therefore $\Map(c_j,c_{k-1})$, and composition with $\sigma_{k-1}^-$ is a section of $\Lift_j(\walkingid)$.
+\end{proof}
+
+\needspace{8\baselineskip}
+\begin{notation}[Flags of localized molecules]
+\label[{For an $n$-molecule $A$ and a set $S$ of inverted generators, $P_{A,S}$ is the flag with levels $A_{\leq j}[S_{\leq j}^{-1}]$, a pushout of $A_{\leq\bullet}$ along identity collapses placed in levels at least their dimension.}]{not:unival-presentation-flag}
+Let $A\in\Mol_n$, and let $S=\coprod_{k=1}^nS_k\subseteq\pi_0\Gen_{>0}(A)$ be a set of \emph{inverted generators}, where $S_k\subseteq\pi_0\Gen_k(A)$.
+For $0\leq j\leq n$, write $S_{\leq j}\subseteq S$ for the subset of elements of degree at most~$j$.
+For $1\leq k\leq n$ and $D\in\Catn{k}$, write $D_{[k,n]}\in\Fun([n],\Catn{n})$ for the diagram that is empty in levels below $k$ and constant with value $D$ from level $k$ on.
+We write $P_{A,S}$ for the pushout in $\Fun([n],\Catn{n})$
+\[
+  P_{A,S}:=A_{\leq\bullet}\mathop{\amalg}_{\coprod_{k=1}^n(S_k\times(c_k)_{[k,n]})}\coprod_{k=1}^n\bigl(S_k\times(c_{k-1})_{[k,n]}\bigr),
+\]
+formed along $\walkingid$ and the generator maps $S_k\to\Map(c_k,A_{\leq k})$ (\use{def:unival-localization}).
+\end{notation}
+
+\begin{lemma}[Levels of the flag of a localized molecule]
+\label[{Computes $(P_{A,S})_j\simeq A_{\leq j}[S_{\leq j}^{-1}]$ and shows that $P_{A,S}$ is a flagged $(\infty,n)$-category.}]{lem:unival-presentation-flag-levels}
+Let $A\in\Mol_n$ and $S\subseteq\pi_0\Gen_{>0}(A)$.
+Then $P_{A,S}$ is a flagged $(\infty,n)$-category (\use{def:unival-flagged-categories}) with levels
+\[
+  (P_{A,S})_j\;\simeq\;A_{\leq j}\bigl[S_{\leq j}^{-1}\bigr]\in\Catn{j}\qquad(0\leq j\leq n).
+\]
+\end{lemma}
+\begin{proof}[label={prf:unival-presentation-flag-levels}, proves={lem:unival-presentation-flag-levels}, description={Computes the pushout pointwise and factors each structural functor into a cobase change of a truncation counit and cobase changes of identity collapses.}]
+Pushouts in $\Fun([n],\Catn{n})$ are computed pointwise, and level $j$ of the pushout of \use{not:unival-presentation-flag} is the pushout defining $A_{\leq j}[S_{\leq j}^{-1}]$ (\use{def:unival-localization}).
+For $0\leq i\leq j\leq n$, the structural functor is the composite
+\[
+  A_{\leq i}\bigl[S_{\leq i}^{-1}\bigr]\longrightarrow A_{\leq j}\bigl[S_{\leq i}^{-1}\bigr]\longrightarrow A_{\leq j}\bigl[S_{\leq j}^{-1}\bigr].
+\]
+The first functor is a cobase change of $A_{\leq i}\to A_{\leq j}$, which is $i$-connective (\use{item:unival-flag-core-connectivity-appropriate-truncation}).
+The second is a cobase change of a coproduct of functors $S_k\times\walkingid$ with $k>i$ (\use{item:unival-localization-universal-composition}), which are $i$-connective by \use{lem:unival-globe-connectivity}.
+Since $i$-connective functors are closed under pushouts, small colimits, and composition (\use{item:unival-connective-factorization-closure}), the composite is $i$-connective.
+\end{proof}
+
+\begin{definition}[Elements that invert a set of generators]
+\label[{Defines invertible $k$-cells of a Segal presheaf $F$ on $\Mol_n^+$ through level $k$ of $\Flag(F)$, and the subspace $F(A)_{S\textup{-inv}}\subseteq F(A)$ of elements carrying every generator in $S$ to an invertible cell.}]{def:unival-inverting-elements}
+Let $F\in\Seg(\Mol_n^+)$, and put $C_\bullet:=\Flag(F)$ (\use{not:unival-flag-molecules}).
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item\label[{Invertible cells of a Segal presheaf.}]{item:unival-inverting-elements-cells} For $1\leq k\leq n$, a \emph{$k$-cell} of $F$ is an element $x\in F((\walkingid^{n-k})^*c_k)$, that is, a map of flags $x\colon(c_k)_{\leq\bullet}\to C_\bullet$ (\use{lem:unival-flag-evaluation}).
+  It is \emph{invertible} if the $k$-cell $x_k\colon c_k\to C_k$ is invertible in $C_k$ (\use{def:unival-invertible-cell}).
+  \item\label[{Elements inverting a set of generators.}]{item:unival-inverting-elements-space} Let $A\in\Mol_n$, let $x\in F(A)$, and let $e\in\Gen_k(A)$.
+  We write $x|_e$ for the $k$-cell $x\circ\gamma(e)_{\leq\bullet}$ of~$F$.
+  For a set $S\subseteq\pi_0\Gen_{>0}(A)$, we write
+  \[
+    F(A)_{S\textup{-inv}}\subseteq F(A)
+  \]
+  for the union of the path components of elements $x$ such that $x|_e$ is invertible for every $\Gamma\in S$ and every $e\in\Gamma$.
+\end{enumerate}
+\end{definition}
+
+The $k$-cells of $F$ between two given parallel $(k-1)$-cells form the same space as the corresponding $k$-cells of $C_k$.
+Hence a $k$-cell $x$ of $F$ is invertible if and only if it has an inverse in $F$, that is, a $k$-cell $y$ such that $y\circ_{k-1}x$ and $x\circ_{k-1}y$ are equivalent to identities relative to their boundaries.
+The generator $e$ determines a unique occurrence of $(\walkingid^{n-k})^*\gamma(e)$ in $A$ (\mention{thm:mocc-occurrences}), and $x|_e$ is the restriction of $x$ along it.
+
+\begin{proposition}[The flag of a localized molecule corepresents inverting elements]
+\label[{For every $F\in\Seg(\Mol_n^+)$, restriction along $A_{\leq\bullet}\to P_{A,S}$ identifies $\Map(P_{A,S},\Flag(F))$ with $F(A)_{S\textup{-inv}}$.}]{prop:unival-presentation-flag-universal}
+Let $A\in\Mol_n$ and $S\subseteq\pi_0\Gen_{>0}(A)$, and let $F\in\Seg(\Mol_n^+)$.
+Restriction along $A_{\leq\bullet}\to P_{A,S}$ and \use{lem:unival-flag-evaluation} induce an equivalence, natural in $F$,
+\[
+  \Map_{\fCatn{n}}\bigl(P_{A,S},\Flag(F)\bigr)\xrightarrow{\;\simeq\;}F(A)_{S\textup{-inv}}.
+\]
+\end{proposition}
+\begin{proof}[label={prf:unival-presentation-flag-universal}, proves={prop:unival-presentation-flag-universal}, description={Maps the pushout defining $P_{A,S}$ into $\Flag(F)$ and uses that maps out of a diagram supported in levels at least $k$ are determined by level $k$.}]
+Put $C_\bullet:=\Flag(F)$.
+For $1\leq k\leq n$ and $D\in\Catn{k}$, the diagram $D_{[k,n]}$ is left Kan extended from level $k$, so $\Map(D_{[k,n]},C_\bullet)\simeq\Map(D,C_k)$.
+Since $\fCatn{n}$ is a full subcategory of $\Fun([n],\Catn{n})$ (\use{def:unival-flagged-categories}), mapping the pushout of \use{not:unival-presentation-flag} into $C_\bullet$ gives the pullback square
+\[
+  \begin{tikzcd}
+    \Map\bigl(P_{A,S},C_\bullet\bigr)\arrow[r]\arrow[d]\arrow[dr,pb] & \prod_{k=1}^n\Map\bigl(S_k,\Map(c_{k-1},C_k)\bigr)\arrow[d,"\walkingid^*"]\\
+    \Map\bigl(A_{\leq\bullet},C_\bullet\bigr)\arrow[r] & \prod_{k=1}^n\Map\bigl(S_k,\Map(c_k,C_k)\bigr).
+  \end{tikzcd}
+\]
+The lower map sends $x$ to the maps $e\mapsto(x|_e)_k$.
+The right vertical map is a monomorphism onto the families of invertible cells (\use{item:cells-basic-identities}, \use{def:unival-invertible-cell}).
+Hence the left vertical map is a monomorphism whose image corresponds to $F(A)_{S\textup{-inv}}$ under \use{lem:unival-flag-evaluation} (\use{def:unival-inverting-elements}).
+\end{proof}
+
+\section{Localization presentations}\label{sec:unival-presentations}
+
+\begin{definition}[Localization presentations]
+\label[{A localization presentation of an $n$-molecule $X$ is a morphism $r\colon A\actto X$ of $\Mol_n$ and a set $S$ of positive-dimensional generators of $A$ such that $r$ induces $A[S^{-1}]\simeq X$; the index $\Res_{\mathrm{loc}}(X)\hookrightarrow\Res_{\Luniv}(X)$ is spanned by the flags $P_{A,S}$.}]{def:unival-localization-presentation}
+Let $n\geq0$ and $X\in\Mol_n$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item\label[{Localization presentations.}]{item:unival-localization-presentation-datum} A \emph{localization presentation} of $X$ is a pair $(r,S)$ of a morphism $r\colon A\actto X$ in $\Mol_n$ (\use{def:mola-molecules}) and a set $S\subseteq\pi_0\Gen_{>0}(A)$ of inverted generators such that $r$ sends every generator in $S$ to an invertible cell and induces an equivalence
+  \[
+    A[S^{-1}]\xrightarrow{\;\simeq\;}X
+    \qquad\text{in }\Catn{n}
+  \]
+  (\use{def:unival-localization}, \use{item:unival-localization-universal-mapping}).
+  Its \emph{augmentation} is the map of flags $u_{r,S}\colon P_{A,S}\to X_{\leq\bullet}$ adjoint to this equivalence (\use{lem:unival-presentation-flag-levels}, \use{item:unival-canonical-flag-functor-adjoint}).
+  \item\label[{The index of localization presentations.}]{item:unival-localization-presentation-index} The \emph{index of localization presentations} $\Res_{\mathrm{loc}}(X)\hookrightarrow\Res_{\Luniv}(X)$ is the full subcategory spanned by the roofs $(P_{A,S},u_{r,S})$ of localization presentations of $X$ (\use{item:unival-roof-index-univalent-completion}).
+\end{enumerate}
+\end{definition}
+
+We write $(r,S)$ for the object $(P_{A,S},u_{r,S})$ of $\Res_{\mathrm{loc}}(X)$.
+By the universal property of $P_{A,S}$, a morphism $(r,S)\to(r',S')$ is a map of flags $A_{\leq\bullet}\to P_{A',S'}$ over $X_{\leq\bullet}$ that sends every generator in $S$ to an invertible cell.
+The pair $(\id_X,\varnothing)$ is a localization presentation with flag $X_{\leq\bullet}$, and it is the terminal object of $\Res_{\mathrm{loc}}(X)$.
+
+\begin{lemma}[Smallness of the index]
+\label[{Shows that the index of localization presentations of every $n$-molecule is essentially small.}]{lem:unival-presentation-index-small}
+For every $X\in\Mol_n$, the $\infty$-category $\Res_{\mathrm{loc}}(X)$ is essentially small.
+\end{lemma}
+\begin{proof}[label={prf:unival-presentation-index-small}, proves={lem:unival-presentation-index-small}, description={Bounds the choices of sources, morphisms, and sets of inverted generators.}]
+Since $\Mol_n$ is essentially small (\use{cor:mola-molecules-small}) and every molecule has a small set of components of generators, the localization presentations of $X$ have a small set of representatives.
+The corresponding roofs span a full subcategory of the locally small $\infty$-category $\Res_{\Luniv}(X)$ (\use{item:unival-roof-index-univalent-completion}), which is therefore essentially small.
+\end{proof}
+
+\begin{example}[A non-inverted edge carrying a noninvertible arrow]
+\label[{Exhibits a $2$-molecule with five generating arrows and two generating $2$-cells whose localization at four generators is the point, and which maps onto the free opposed-arrow $2$-flag $(x,y;f,g)$.}]{ex:unival-unmarked-edge}
+Regard the point $X=c_0$ as a $2$-molecule by its unique mark $c_2\to c_0$.
+Consider the roof $R\in\Res_{\Luniv}(X)$ with $R_0=\{x,y\}$, with $R_1$ the free $1$-category on $f\colon x\to y$ and $g\colon y\to x$, and with $R_2=c_0$.
+
+If a localization presentation $(r\colon A\actto X,S)$ inverts every generating arrow of $A$, then all objects of $A$ are equivalent in $(P_{A,S})_1$.
+Since only identities are invertible in $R_1$, every map $P_{A,S}\to R$ over $X$ is then constant on objects.
+
+Now let $A$ be the $2$-molecule of \mention{fig:unival-unmarked-edge}.
+It has four objects, generating arrows $a,b,c,e^-,e^+$, and two generating $2$-cells $\eta\colon e^-\Rightarrow b\circ_0a$ and $\varepsilon\colon c\circ_0b\Rightarrow e^+$.
+Put $S=\{e^-,e^+,\eta,\varepsilon\}$.
+In $A[S^{-1}]$, the arrow $b$ has the left inverse $(e^+)^{-1}c$ and the right inverse $a(e^-)^{-1}$.
+Thus $b$ is invertible, and so are $a$ and $c$.
+Hence $A[S^{-1}]\simeq c_0$ (\mention{lem:unival-localization-groupoid}), and $S$ defines a localization presentation of~$X$.
+The assignment $a,c\mapsto f$, $b\mapsto g$, $e^-\mapsto\id_x$, $e^+\mapsto\id_y$ defines a map $P_{A,S}\to R$ over $X$ that is surjective on objects.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.82, baseline=(current bounding box.center)]
+  \draw[box frame] (-1.65,-1.65) rectangle (3.35,1.65);
+  \draw[draw=MidnightBlue, line width=1.05pt] (0,-1.65) -- (0,-0.55) node[pos=0.45, right=2pt, font=\scriptsize, text=MidnightBlue] {$e^-$};
+  \draw[stratum 1] (0,-0.55) -- (0,1.65) node[pos=0.62, left=2pt, font=\scriptsize] {$a$};
+  \draw[stratum 1] (0,-0.55) -- (2,0.55) node[midway, above=2pt, font=\scriptsize] {$b$};
+  \draw[stratum 1] (2,-1.65) -- (2,0.55) node[pos=0.35, right=2pt, font=\scriptsize] {$c$};
+  \draw[draw=MidnightBlue, line width=1.05pt] (2,0.55) -- (2,1.65) node[pos=0.55, right=2pt, font=\scriptsize, text=MidnightBlue] {$e^+$};
+  \node[stratum 0] at (0,-0.55) {};
+  \node[font=\scriptsize, left=4pt] at (0,-0.55) {$\eta$};
+  \node[stratum 0] at (2,0.55) {};
+  \node[font=\scriptsize, right=4pt] at (2,0.55) {$\varepsilon$};
+  \node[font=\scriptsize, text=black!65] at (-0.85,0.15) {$x$};
+  \node[font=\scriptsize, text=black!65] at (0.65,0.95) {$y$};
+  \node[font=\scriptsize, text=black!65] at (1.35,-0.95) {$x$};
+  \node[font=\scriptsize, text=black!65] at (2.75,0) {$y$};
+\end{tikzpicture}
+\qquad
+\parbox{4.4cm}{%
+\begin{equations*}[rL]
+  \eta&\colon e^-\Longrightarrow b\circ_0 a,\\
+  \varepsilon&\colon c\circ_0 b\Longrightarrow e^+.
+\end{equations*}}
+\caption{String diagram of the $2$-molecule $A$, whose four objects are labelled by their images in $R_0=\{x,y\}$. The inverted arrows $e^\pm$ are blue, and the two $2$-cells $\eta,\varepsilon$ are inverted.}
+\label[{String diagram of a $2$-molecule with five generating arrows and two generating $2$-cells, localizing to the point and mapping onto the free opposed-arrow $2$-flag.}]{fig:unival-unmarked-edge}
+\end{figure}
+\end{example}
+
+The example shows why a localization presentation may leave some generators uninverted.
+The blisters of \mention{con:unival-blister} extend it to all dimensions and to arbitrarily many parallel copies of $a$ and $b$.
+They are one of the two local models from which the proof of \mention{thm:unival-localization-formula} builds new localization presentations.
+
+\section{Local models}\label{sec:unival-local-models}
+
+The proof of the Localization Formula modifies a localization presentation near one generator at a time.
+This section constructs the molecules that it inserts.
+They are iterated double-cones over a subdivided arrow and over a planar diagram, the planar blister (\mention{con:unival-blister}, \mention{con:unival-local-models}).
+Inverting the chosen generators collapses each of them to a point (\mention{lem:unival-local-models}).
+We also show that relative suspension carries these models, with their boundaries, to the dimension in which they are inserted (\mention{lem:unival-relative-suspension}).
+
+\begin{notation}[Categorical boundary]
+\label[{For an $n$-molecule $P=(c_n\actto P)$, $\partial_{\mathrm{cat}}(P):=\Supp(\partial c_n\to P)\in\Free_n$ is the categorical support of its boundary.}]{not:unival-categorical-boundary}
+For $n\geq1$ and an $n$-molecule $P=(c_n\actto P)\in\Mol_n$, we write $\partial_{\mathrm{cat}}(P):=\Supp(\partial c_n\to P)\in\Free_n$ for the categorical support of its boundary (\use{def:mola-molecules}, \use{lem:mola-support-gluing}).
+\end{notation}
+
+\begin{lemma}[Boundary profile of a double-cone]
+\label[{For $m$-molecules $Q,C$ with a boundary equivalence $\beta\colon\partial Q\xrightarrow{\simeq}\partial C$, the double-cone $\At(Q,C)\circ_m\At(C,Q)$ has source and target $m$-faces equal to $C$, and its boundary profile is that of $\walkingid^*C$.}]{lem:unival-double-cone-profile}
+Let $m\geq1$, let $C,Q\in\Mol_m$, and let $\beta\colon\partial Q\xrightarrow{\simeq}\partial C$ be an equivalence in $\partial\Mol_m$ (\use{def:mola-molecules}, \use{def:mola-faces}).
+Then the $(m+1)$-molecule $\At(Q,C)\circ_m\At(C,Q)$ formed using $\beta$ (\use{def:mola-atoms}, \use{item:mola-descent-profiles}, \use{item:mola-descent-composition}) and the identity extension $\walkingid^*C$ (\use{item:mola-descent-identity-extension}) both have the boundary profile given by two copies of $C$ glued along $\partial C$.
+\end{lemma}
+\begin{proof}[label={prf:unival-double-cone-profile}, proves={lem:unival-double-cone-profile}, description={Evaluates source and target $m$-faces of $\At(Q,C)\circ_m\At(C,Q)$ and $\walkingid^*C$ from \mention{item:mola-faces-constructors-binary-composite} and \mention{item:mola-descent-profiles}.}]
+By \use{item:mola-faces-constructors-boundary-atom} and \use{item:mola-faces-constructors-binary-composite}, the composite $\At(Q,C)\circ_m\At(C,Q)$ has source $m$-face $\partial_m^-\At(C,Q)\simeq C$ and target $m$-face $\partial_m^+\At(Q,C)\simeq C$, glued along $\partial C$.
+By \use{item:mola-descent-profiles} and \use{item:mola-descent-identity-extension}, $\partial(\walkingid^*C)$ is likewise two copies of $C$ glued along $\partial C$.
+\end{proof}
+
+\needspace{8\baselineskip}
+\begin{construction}[Iterated double-cones]
+\label[{Defines the double-cone $\mathrm{DC}_m(Q,C)=\At(Q,C)\circ_m\At(C,Q)$ and its $s$-fold iterate $D^{(s)}=\mathrm{DC}_m^{(s)}(Q,C)\in\Mol_{m+s}$ with $C^{(s)}=(\walkingid^s)^*C$, boundary equivalence $\beta^{(s)}\colon\partial D^{(s)}\xrightarrow{\simeq}\partial C^{(s)}$, exterior $k$-generator space $\Gen_k^{\mathrm{ext}}(D^{(s)})$, and iterated set of inverted generators $S^{(s)}$.}]{con:unival-iterated-double-cone}
+Let $m$, $C$, $Q$, and $\beta$ be as in \use{lem:unival-double-cone-profile}.
+Set $\mathrm{DC}_m(Q,C):=\At(Q,C)\circ_m\At(C,Q)\in\Mol_{m+1}$.
+Inductively for $s\geq0$, define
+\[
+  D^{(s)}:=\mathrm{DC}_m^{(s)}(Q,C)\in\Mol_{m+s},
+  \qquad
+  C^{(s)}:=(\walkingid^s)^*C\in\Mol_{m+s},
+\]
+together with a boundary equivalence $\beta^{(s)}\colon\partial D^{(s)}\xrightarrow{\simeq}\partial C^{(s)}$ by setting $D^{(0)}:=Q$, $\beta^{(0)}:=\beta$, and
+\[
+  D^{(s+1)}:=\mathrm{DC}_{m+s}\bigl(D^{(s)},C^{(s)}\bigr),
+\]
+formed using $\beta^{(s)}$.
+By \use{lem:unival-double-cone-profile}, $\partial D^{(s+1)}$ and $\partial C^{(s+1)}$ both consist of two copies of $C^{(s)}$ glued along $\partial C^{(s)}$, and $\beta^{(s+1)}$ is the boundary equivalence that is the identity on the source copy and on the target copy of~$C^{(s)}$.
+
+For $s\geq0$, let $i^{(s)}\colon Q\to D^{(s)}$ be the composite of the shared-boundary inclusions $D^{(0)}\to D^{(1)}\to\cdots\to D^{(s)}$.
+For $0\leq k<m$, the \emph{exterior $k$-generator space}
+\[
+  \Gen_k^{\mathrm{ext}}\bigl(D^{(s)}\bigr)\subseteq\Gen_k\bigl(D^{(s)}\bigr)
+\]
+is the union of the path components that meet the image of the map $\Gen_k(\partial_{\mathrm{cat}}(C^{(s)}))\to\Gen_k(D^{(s)})$ induced by $(\beta^{(s)})^{-1}$.
+For a set $S_0\subseteq\pi_0\Gen_{>0}(Q)$ of inverted generators, the \emph{iterated set of inverted generators} is
+\[
+  S^{(s)}:=i^{(s)}_*(S_0)\cup\bigcup_{j=m+1}^{m+s}\pi_0\Gen_j\bigl(D^{(s)}\bigr)\subseteq\pi_0\Gen_{>0}\bigl(D^{(s)}\bigr).
+\]
+\end{construction}
+
+\begin{construction}[Blisters]
+\label[{Defines the planar blister $\mathrm{Bl}_L^{(2)}\in\Mol_2$ as the free $2$-category on objects $0,1,2,3$, the arrows $\ell,h,e^\pm,z,a_i,b_i$ and $2L+4$ $2$-cells with listed boundaries, marked by their $\circ_1$-composite, its iterates $\mathrm{Bl}_L^{(d)}=\mathrm{DC}_2^{(d-2)}(\mathrm{Bl}_L^{(2)},\walkingid^*c_1)\in\Mol_d$, and the set $S_{\mathrm{Bl}}^{(d)}$ of inverted generators.}]{con:unival-blister}
+Let $L\geq0$.
+The \emph{planar blister} $\mathrm{Bl}_L^{(2)}\in\Mol_2$ (\mention{fig:unival-blister}) is the free $2$-category on the objects $0,1,2,3$, the arrows
+\[
+  \ell,h\colon0\to3,\quad e^-\colon0\to2,\quad z\colon2\to3,\quad e^+\colon1\to3,\quad a_i\colon0\to1,\quad b_i\colon1\to2\quad(0\leq i\leq L),
+\]
+and the $2L+4$ $2$-cells
+\begin{equations*}[rL1rL1rL]
+  \theta^-&\colon\ell\Rightarrow ze^-, & \eta&\colon e^-\Rightarrow b_0a_0, & \varepsilon&\colon zb_L\Rightarrow e^+,\\
+  \theta^+&\colon e^+a_L\Rightarrow h, & \mu_i&\colon a_{i-1}\Rightarrow a_i, & \nu_i&\colon b_{i-1}\Rightarrow b_i\quad(1\leq i\leq L).
+\end{equations*}
+Its mark is the $\circ_1$-composite (\use{item:mola-descent-composition}) of the whiskered $2$-atoms (\use{def:mola-atoms}) of the chain
+\[
+  \ell\xRightarrow{\;\theta^-\;}ze^-\xRightarrow{\;z\eta\;}zb_0a_0\Longrightarrow\cdots\Longrightarrow zb_La_L\xRightarrow{\;\varepsilon a_L\;}e^+a_L\xRightarrow{\;\theta^+\;}h,
+\]
+whose middle part consists, for $1\leq i\leq L$ in increasing order, of the pairs
+\[
+  zb_{i-1}a_{i-1}\xRightarrow{\;zb_{i-1}\mu_i\;}zb_{i-1}a_i\xRightarrow{\;z\nu_ia_i\;}zb_ia_i .
+\]
+Its source and target $1$-faces are $\ell$ and $h$ (\use{item:mola-faces-constructors-binary-composite}), and its boundary profile is identified with $\partial(\walkingid^*c_1)$ by sending the two copies of $c_1$ to $\ell$ and $h$ (\use{item:mola-descent-profiles}).
+For every $d\geq2$, define using \use{con:unival-iterated-double-cone}
+\[
+  \mathrm{Bl}_L^{(d)}:=\mathrm{DC}_2^{(d-2)}\bigl(\mathrm{Bl}_L^{(2)},\,\walkingid^*c_1\bigr)\in\Mol_d,
+  \qquad
+  S_{\mathrm{Bl}}^{(d)}:=\{e^-,e^+\}\cup\bigcup_{j=2}^d\pi_0\Gen_j\bigl(\mathrm{Bl}_L^{(d)}\bigr).
+\]
+\end{construction}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.82, baseline=0]
+  \draw[box frame] (-2.35,-1.95) rectangle (2.35,1.95);
+  \draw[stratum 1] (0,-1.95) -- (0,-1.45) node[pos=0.45, left=2pt, font=\scriptsize] {$\ell$};
+  \draw[draw=MidnightBlue, line width=1.05pt] (0,-1.45) -- (-0.85,-0.92) node[midway, below left=-1pt, font=\scriptsize, text=MidnightBlue] {$e^-$};
+  \draw[stratum 1] (0,-1.45) -- (1.15,-0.75) -- (1.15,0.92) node[pos=0.48, right=2pt, font=\scriptsize] {$z$};
+  \draw[stratum 1] (-0.85,-0.92) -- (-1.25,-0.30) node[pos=0.45, left=3pt, font=\scriptsize] {$a_0$};
+  \draw[stratum 1] (-1.25,-0.30) -- (-1.25,0.65) -- (-0.85,1.10) -- (0,1.45) node[pos=0.18, left=2pt, font=\scriptsize] {$a_1$};
+  \draw[stratum 1] (-0.85,-0.92) -- (0.05,-0.10) node[midway, right=1pt, font=\scriptsize] {$b_0$};
+  \draw[stratum 1] (0.05,-0.10) -- (0.05,0.28) -- (1.15,0.92) node[pos=0.62, above left=-1pt, font=\scriptsize] {$b_1$};
+  \draw[draw=MidnightBlue, line width=1.05pt] (1.15,0.92) -- (0,1.45) node[midway, above right=0pt, font=\scriptsize, text=MidnightBlue] {$e^+$};
+  \draw[stratum 1] (0,1.45) -- (0,1.95) node[pos=0.55, right=2pt, font=\scriptsize] {$h$};
+  \node[stratum 0] at (0,-1.45) {};
+  \node[font=\scriptsize, right=3pt] at (0,-1.48) {$\theta^-$};
+  \node[stratum 0] at (-0.85,-0.92) {};
+  \node[font=\scriptsize, left=3pt] at (-0.85,-0.92) {$\eta$};
+  \node[stratum 0] at (-1.25,-0.30) {};
+  \node[font=\scriptsize, above left=1pt] at (-1.25,-0.30) {$\mu_1$};
+  \node[stratum 0] at (0.05,0.28) {};
+  \node[font=\scriptsize, right=3pt] at (0.05,0.22) {$\nu_1$};
+  \node[stratum 0] at (1.15,0.92) {};
+  \node[font=\scriptsize, right=3pt] at (1.15,0.92) {$\varepsilon$};
+  \node[stratum 0] at (0,1.45) {};
+  \node[font=\scriptsize, left=4pt] at (0,1.45) {$\theta^+$};
+  \node[font=\scriptsize, text=black!65] at (-1.85,0.95) {$0$};
+  \node[font=\scriptsize, text=black!65] at (-0.68,0.48) {$1$};
+  \node[font=\scriptsize, text=black!65] at (0.62,-0.55) {$2$};
+  \node[font=\scriptsize, text=black!65] at (1.98,0.45) {$3$};
+\end{tikzpicture}
+\caption{String diagram of the planar blister $\mathrm{Bl}_1^{(2)}\in\Mol_2$. The inverted arrows $e^\pm$ are blue, and the six $2$-cells $\theta^-,\eta,\mu_1,\nu_1,\varepsilon,\theta^+$ are inverted.}
+\label[{String diagram of the planar blister $\mathrm{Bl}_1^{(2)}$ with its inverted arrows $e^\pm$ and six inverted $2$-cells.}]{fig:unival-blister}
+\end{figure}
+
+The blister contains the diagram of \mention{fig:unival-unmarked-edge}, with $z$ in the place of~$c$.
+It has $L+1$ parallel copies of $a$ and of $b$, and its iterates $\mathrm{Bl}_L^{(d)}$ extend it to every dimension $d\geq2$.
+
+We next describe the generators and the localizations of iterated double-cones.
+
+\begin{lemma}[Iterated suspension of a product with a space]
+\label[{For $m\geq0$, $K\in\Spa$, and $A\in\Catn{r}$, proves the natural equivalence $\Sigma^m(K\times A)\simeq(K\times\Sigma^m A)\amalg_{K\times\partial c_m}\partial c_m$.}]{lem:unival-iterated-suspension-product}
+For every $m\geq0$, every $r\geq0$, every space $K\in\Spa$, and every $A\in\Catn{r}$, there is an equivalence in $\Catn{m+r}$, natural in $K$ and $A$,
+\[
+  \Sigma^m(K\times A)\;\simeq\;(K\times\Sigma^m A)\mathop{\amalg}_{K\times\partial c_m}\partial c_m,
+\]
+where $K\times\partial c_m\to K\times\Sigma^m A$ is $K\times\Sigma^m(\varnothing\to A)$.
+\end{lemma}
+\begin{proof}[label={prf:unival-iterated-suspension-product}, proves={lem:unival-iterated-suspension-product}, description={Inducts on $m\geq0$ from the $m=1$ formula of \mention{lem:opmol-suspension-attachments} by cancelling the common $\partial c_1$-summand through pushout pasting.}]
+We induct on $m\geq0$.
+For $m=0$, both sides equal $K\times A$.
+For $m=1$, this is the product formula of \use{lem:opmol-suspension-attachments}.
+For $m\geq2$, assume the formula holds for $m-1$, and apply $\Sigma$ to it.
+The functor $\Sigma$ followed by the forgetful functor preserves pushouts (\use{lem:opmol-suspension-attachments}), and $\Sigma\partial c_{m-1}\simeq\partial c_m$ (\use{lem:opmol-suspension-globes}).
+The $m=1$ formula rewrites $\Sigma(K\times\Sigma^{m-1}A)$ and $\Sigma(K\times\partial c_{m-1})$, and both acquire the same summand $\partial c_1$ along $K\times\partial c_1$.
+Pushout pasting cancels this summand and gives the formula for~$m$.
+\end{proof}
+
+\needspace{8\baselineskip}
+\begin{lemma}[Pushout-suspension transport of attachments and collapses]
+\label[{The functor $F=B\amalg_{\partial c_{t+p}}\Sigma^t(-)$ carries attachments of $j$-cells to attachments of $(t+j)$-cells and collapses of $j$-cells along $\walkingid$ to collapses of $(t+j)$-cells, and carries a free category built from $\partial c_p$ to a free category whose generators are those of $B$ together with the shifted new generators.}]{lem:unival-suspension-transport}
+Let $t\geq0$, let $p\in\{0,1\}$, and let $r\geq p$.
+Let $b\colon\partial c_{t+p}\to B$ be a functor in $\Catn{t+r}$ (with $\partial c_0:=\varnothing$).
+Define $F\colon(\Catn{r})_{\partial c_p/}\to(\Catn{t+r})_{B/}$ by
+\[
+  F(Y):=B\mathop{\amalg}_{\partial c_{t+p}}\Sigma^t Y,
+\]
+formed along $b$ and along $\Sigma^t(\partial c_p\to Y)$, where $\Sigma^t\partial c_p\simeq\partial c_{t+p}$ (\use{lem:opmol-suspension-globes}).
+The second legs $\iota_Y\colon\Sigma^t Y\to F(Y)$ of these pushouts are natural in~$Y$.
+Let $X\in(\Catn{r})_{\partial c_p/}$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Transport of cell attachments.}]{item:unival-suspension-transport-attachments} For every $0\leq j\leq r$, every $K\in\Spa$, and every $\pi\colon K\to\Map(\partial c_j,X)$, let $F_*\pi\colon K\to\Map(\partial c_{t+j},F(X))$ be the composite of $\pi$ with $\iota_X\circ\Sigma^t\colon\Map(\partial c_j,X)\to\Map(\partial c_{t+j},F(X))$.
+  For each $e\in K$, write $\chi_e\colon c_j\to X[\pi]$ and $\chi^F_e\colon c_{t+j}\to F(X)[F_*\pi]$ for the attached-cell inclusions.
+  Then the canonical functor under $F(X)$ induced by $F(X\to X[\pi])$ and by $\iota_{X[\pi]}\circ\Sigma^t$ on the attached $j$-cells,
+  \[
+    \theta_\pi\colon F(X)[F_*\pi]\xrightarrow{\;\simeq\;}F\bigl(X[\pi]\bigr),
+  \]
+  is an equivalence, natural in $\pi$, and $\theta_\pi\circ\chi^F_e\simeq\iota_{X[\pi]}\circ\Sigma^t\chi_e$ for every $e\in K$.
+  \item\label[{Transport of collapses.}]{item:unival-suspension-transport-collapses} Let $1\leq j\leq r$, let $K\in\Spa$, let $s\colon K\times c_j\to X$, and let $u\colon X\to Z$ and $v\colon K\times c_{j-1}\to Z$ be the legs of the pushout $Z:=X\amalg_{K\times c_j}(K\times c_{j-1})$ formed along $K\times\walkingid$.
+  Let $F_*s\colon K\times c_{t+j}\to F(X)$ and $F_*v\colon K\times c_{t+j-1}\to F(Z)$ be the functors that restrict to $\iota_X\circ\Sigma^t(s_e)$ and $\iota_Z\circ\Sigma^t(v_e)$ over each $e\in K$.
+  Then $F(u)$ and $F_*v$ induce an equivalence
+  \[
+    F(X)\mathop{\amalg}_{K\times c_{t+j}}(K\times c_{t+j-1})
+    \xrightarrow{\;\simeq\;}
+    F(Z),
+  \]
+  where the pushout is formed along $F_*s$ and $K\times\walkingid$.
+  \item\label[{Transport of free categories.}]{item:unival-suspension-transport-free} Suppose that $B$ and $X$ are free, and for $p=1$ suppose that $\partial c_1\to X$ sends the two objects of $\partial c_1$ to distinct contractible path components of $\Gen_0(X)$.
+  Then $F(X)$ is free, and for every $i\geq0$, the functors $B\to F(X)$ and $\iota_X\circ\Sigma^t$ induce an equivalence
+  \[
+    \Gen_i(B)\amalg\bigl(\Gen_{i-t}(X)\setminus\Gen_{i-t}(\partial c_p)\bigr)
+    \xrightarrow{\;\simeq\;}
+    \Gen_i\bigl(F(X)\bigr),
+  \]
+  with $\Gen_{i-t}(-):=\varnothing$ for $i<t$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[
+  label={prf:unival-suspension-transport},
+  proves={lem:unival-suspension-transport},
+  description={Applies \mention{lem:unival-iterated-suspension-product} at $m=t$, cancels the common $\partial c_t$-summand by pushout pasting and cobase change along $b$, and builds $F(X)$ inductively by attaching the generators of $X$ in order of dimension.}
+]
+We use \use{lem:unival-iterated-suspension-product} at $m=t$.
+
+\emph{Assertion~\mention[short]{item:unival-suspension-transport-attachments}.}
+Because $\Sigma^t$ followed by the forgetful functor preserves pushouts (\use{lem:opmol-suspension-attachments}), we have
+\[
+  \Sigma^t\bigl(X[\pi]\bigr)
+  \;\simeq\;
+  \Sigma^t X\mathop{\amalg}_{\Sigma^t(K\times\partial c_j)}\Sigma^t(K\times c_j)
+\]
+(\use{def:cpd-cell-attachment}).
+By \use{lem:unival-iterated-suspension-product}, $\Sigma^t\partial c_j\simeq\partial c_{t+j}$, and $\Sigma^t c_j\simeq c_{t+j}$ (\use{lem:opmol-suspension-globes}), the map $\Sigma^t(K\times\partial c_j)\to\Sigma^t(K\times c_j)$ is the cobase change of $K\times\partial c_{t+j}\to K\times c_{t+j}$ along
+\[
+  K\times\partial c_{t+j}\longrightarrow(K\times\partial c_{t+j})\mathop{\amalg}_{K\times\partial c_t}\partial c_t.
+\]
+Pushout pasting gives $\Sigma^t X\amalg_{K\times\partial c_{t+j}}(K\times c_{t+j})\xrightarrow{\simeq}\Sigma^t(X[\pi])$ along the adjoint of $\Sigma^t\circ\pi$.
+Cobase change along $b$ commutes with this pushout and shows that $\theta_\pi$ is an equivalence satisfying $\theta_\pi\circ\chi^F_e\simeq\iota_{X[\pi]}\circ\Sigma^t\chi_e$ for every $e\in K$.
+
+\emph{Assertion~\mention[short]{item:unival-suspension-transport-collapses}.}
+By naturality of \use{lem:unival-iterated-suspension-product} and $\Sigma^t\walkingid\simeq\walkingid$ (\use{lem:opmol-suspension-globes}), the map $\Sigma^t(K\times\walkingid)$ is the cobase change of $K\times\walkingid\colon K\times c_{t+j}\to K\times c_{t+j-1}$ along $K\times c_{t+j}\to(K\times c_{t+j})\amalg_{K\times\partial c_t}\partial c_t$.
+Pushout pasting on the span $X\leftarrow K\times c_j\to K\times c_{j-1}$ and cobase change along $b$ give the asserted equivalence.
+
+\emph{Assertion~\mention[short]{item:unival-suspension-transport-free}.}
+By the hypothesis on $\partial c_p\to X$, the category $X$ is obtained from $\partial c_p$ by attaching the generators of $\Gen_j(X)\setminus\Gen_j(\partial c_p)$ in increasing order of $j\in\{0,\dots,r\}$ (\use{def:pasting-free-context}, \use{lem:cpd-colimits}).
+We have $F(\partial c_p)=B\amalg_{\partial c_{t+p}}\partial c_{t+p}\simeq B$.
+By \mention[short]{item:unival-suspension-transport-attachments}, $F(X)$ is obtained from $B$ by attaching these generators as $(t+j)$-cells in increasing order of dimension.
+Each attachment to a free category produces a free category whose generators are the previous generators together with the attached family (\use{lem:cpd-attach-to-free}), and the assertion follows by induction on~$j$.
+\end{proof}
+
+\begin{lemma}[Boundaries of identity-extended atoms are suspended spheres]
+\label[{For a $k$-atom $C_\Gamma=\At(B_\Gamma)$ ($k\geq0$) and $r\geq0$, identifies $\partial_{\mathrm{cat}}((\walkingid^r)^*C_\Gamma)$ with $B_\Gamma\amalg_{\partial c_k}\Sigma^k(\mathbb S^{r-1})$ compatibly with the boundary functor to $C_\Gamma$, and computes its generator spaces.}]{lem:unival-identity-atom-boundary}
+Let $k\geq0$, let $C_\Gamma=\At(B_\Gamma)\in\Mol_k$ be a $k$-atom with profile $b_\Gamma\colon\partial c_k\to B_\Gamma$ (with $B_\Gamma:=\varnothing$ and $\partial_{\mathrm{cat}}(c_0):=\varnothing$ if $k=0$), and put $F_0:=B_\Gamma\amalg_{\partial c_k}\Sigma^k(-)$ (\use{lem:unival-suspension-transport}).
+Then for every $r\geq0$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Suspension transport of the boundary sphere.}]{item:unival-identity-atom-boundary-transport} regarding $\mathbb S^{r-1}\in\Spa=\Catn{0}$, there is an equivalence under $B_\Gamma$,
+  \[
+    \partial_{\mathrm{cat}}\bigl((\walkingid^r)^*C_\Gamma\bigr)
+    \;\simeq\;
+    F_0\bigl(\mathbb S^{r-1}\bigr)
+    \;=\;
+    B_\Gamma\mathop{\amalg}_{\partial c_k}\Sigma^k\bigl(\mathbb S^{r-1}\bigr),
+  \]
+  that identifies the boundary functor $\partial_{\mathrm{cat}}((\walkingid^r)^*C_\Gamma)\to C_\Gamma\simeq F_0(c_0)$ with $F_0(\mathbb S^{r-1}\to c_0)$;
+  \item\label[{Generators of the boundary.}]{item:unival-identity-atom-boundary-generators} $\partial_{\mathrm{cat}}((\walkingid^r)^*C_\Gamma)\in\Catn{k}$ is free, with $\Gen_j(\partial_{\mathrm{cat}}((\walkingid^r)^*C_\Gamma))\simeq\Gen_j(B_\Gamma)$ for $0\leq j<k$, $\Gen_k(\partial_{\mathrm{cat}}((\walkingid^r)^*C_\Gamma))\simeq\mathbb S^{r-1}$, and $\Gen_j(\partial_{\mathrm{cat}}((\walkingid^r)^*C_\Gamma))=\varnothing$ for $j>k$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[label={prf:unival-identity-atom-boundary}, proves={lem:unival-identity-atom-boundary}, description={Inducts on $r\geq0$ via sphere boundary gluing (\mention{item:mola-support-gluing-spheres}) and pushout preservation of $F_0$, then reads off generators via \mention{item:unival-suspension-transport-free}.}]
+\emph{Assertion~\mention[short]{item:unival-identity-atom-boundary-transport}.}
+We induct on $r\geq0$.
+For $r=0$ and $k\geq1$, the category $\partial_{\mathrm{cat}}(C_\Gamma)$ is $B_\Gamma$, with the attachment leg as boundary functor (\use{item:mola-faces-constructors-boundary-atom}), and for $k=0$ both are empty by convention.
+On the other side, $F_0(\varnothing)=B_\Gamma\amalg_{\partial c_k}\partial c_k\simeq B_\Gamma$, because $\Sigma^k\varnothing\simeq\partial c_k$ (\use{lem:opmol-suspension-globes}).
+Every identity extension of $C_\Gamma$ has underlying category $B_\Gamma\amalg_{\partial c_k}c_k\simeq F_0(c_0)$.
+For the step from $r$ to $r+1$, \use{item:mola-support-gluing-spheres} and \use{item:mola-descent-identity-extension} give
+\[
+  \partial_{\mathrm{cat}}\bigl((\walkingid^{r+1})^*C_\Gamma\bigr)
+  \;\simeq\;
+  C_\Gamma\mathop{\amalg}_{\partial_{\mathrm{cat}}((\walkingid^r)^*C_\Gamma)}C_\Gamma,
+\]
+whose boundary functor to $C_\Gamma$ is the fold map $(\id,\id)$.
+By the induction hypothesis and pushout preservation of $F_0$ (\use{lem:opmol-suspension-attachments}), this yields $F_0(c_0\amalg_{\mathbb S^{r-1}}c_0)\simeq F_0(\mathbb S^r)$ with fold map $F_0(\mathbb S^r\to c_0)$.
+
+\emph{Assertion~\mention[short]{item:unival-identity-atom-boundary-generators}.}
+Since $\mathbb S^{r-1}$ is a free $0$-category with $\Gen_0(\mathbb S^{r-1})=\mathbb S^{r-1}$, \use{item:unival-suspension-transport-free} with $p=0$ gives the asserted generator spaces.
+\end{proof}
+
+\needspace{8\baselineskip}
+\begin{lemma}[Relative suspension of molecules]
+\label[{For a $k$-profile $b\colon\partial c_k\actto B$ and $p\in\{0,1\}$ with $p\leq k$, the relative suspension $F_b=B\amalg_{\partial c_k}\Sigma^{k-p}(-)$ carries molecules and profiles with separated poles to molecules and profiles with shifted generators, commutes with boundaries when the support inclusion is a monomorphism on generators, commutes with identity extensions, and sends the walking $p$-cell to the atom $\At(B)$.}]{lem:unival-relative-suspension}
+Let $k\geq0$, let $b\colon\partial c_k\actto B$ be a $k$-profile (\use{def:mola-molecules}), let $p\in\{0,1\}$ with $p\leq k$, and put $t:=k-p$.
+Let $r\geq p$ and $D\in\{c_r,\partial c_r\}$, with $r\geq2$ if $p=1$ and $D=\partial c_r$.
+For $(M,m)\in\Mol(D)$, write $x_M\colon\partial c_p\to D\xrightarrow{m}M$ for the functor given by the $0$-dimensional faces of $D$ if $p=1$, and for the unique functor out of $\partial c_0=\varnothing$ if $p=0$.
+We say that $(M,m)$ has \emph{separated poles} if $p=0$, or if $p=1$ and the two objects given by $x_M$ lie in distinct contractible path components of $\Gen_0(M)$.
+Write $\Mol^{\natural}(D)\subseteq\Mol(D)$ for the full subcategory of molecules with separated poles, and $\Mol_r^{\natural}:=\Mol^{\natural}(c_r)$.
+For $(M,m)\in\Mol^{\natural}(D)$, define
+\[
+  F_b(M):=B\mathop{\amalg}_{\partial c_k}\Sigma^tM\in\Catn{t+r},
+  \qquad
+  F_b(m):=\iota_M\circ\Sigma^tm\colon\Sigma^tD\longrightarrow F_b(M),
+\]
+where the pushout is formed along $b$ and $\Sigma^tx_M$, using $\Sigma^t\partial c_p\simeq\partial c_k$, $\Sigma^tc_r\simeq c_{t+r}$, and $\Sigma^t\partial c_r\simeq\partial c_{t+r}$ (\use{lem:opmol-suspension-globes}), and $\iota_M\colon\Sigma^tM\to F_b(M)$ is the pushout leg.
+Thus $F_b$ is the functor $F$ of \use{lem:unival-suspension-transport} for~$b$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Relative suspensions of molecules are molecules with shifted generators.}]{item:unival-relative-suspension-molecule} For every $(M,m)\in\Mol^{\natural}(D)$, $(F_b(M),F_b(m))$ lies in $\Mol(\Sigma^tD)$, and this defines a functor $F_b\colon\Mol^{\natural}(D)\to\Mol(\Sigma^tD)$.
+  For every $i\geq0$, the functors $B\to F_b(M)$ and $\iota_M\circ\Sigma^t$ induce an equivalence
+  \[
+    \Gen_i(B)\amalg\bigl(\Gen_{i-t}(M)\setminus\Gen_{i-t}(\partial c_p)\bigr)\xrightarrow{\;\simeq\;}\Gen_i\bigl(F_b(M)\bigr),
+  \]
+  with $\Gen_{i-t}(-):=\varnothing$ for $i<t$.
+  \item\label[{Relative suspension commutes with boundaries.}]{item:unival-relative-suspension-boundary} Let $(M,m)\in\Mol_r^{\natural}$ with $r\geq p+1$, and suppose that the support inclusion $j_M\colon\partial M\inertto M$ (\use{def:mola-faces}) is a monomorphism on every generator space.
+  Then $\partial M\in\Mol^{\natural}(\partial c_r)$, the functor $F_b(j_M)\colon F_b(\partial M)\to F_b(M)$ is inert, and it exhibits an equivalence $F_b(\partial M)\xrightarrow{\simeq}\partial F_b(M)$ in $\partial\Mol_{t+r}$.
+  \item\label[{Relative suspension commutes with identity extensions and sends the walking cell to the atom.}]{item:unival-relative-suspension-identity} For every $(M,m)\in\Mol_r^{\natural}$ and every $s\geq0$, $(\walkingid^s)^*M\in\Mol_{r+s}^{\natural}$ and $F_b((\walkingid^s)^*M)\simeq(\walkingid^s)^*F_b(M)$ in $\Mol_{t+r+s}$.
+  Moreover, $(c_p,\id)\in\Mol_p^{\natural}$ and $F_b(c_p,\id)\simeq\At(B)$ in $\Mol_k$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[label={prf:unival-relative-suspension}, proves={lem:unival-relative-suspension}, description={Transports activity of $b$ along the truncation adjunction, reads freeness and generators from the pushout-suspension transport, obtains activity of the new mark by cobase change, inertness of $F_b(j_M)$ by relative cell attachment along the generator-monic map $\Sigma^tj_M$, and the boundary from uniqueness of active--inert factorizations.}]
+\emph{Step~0: $b$ is active in $\Catn{t+r}$.}
+The inclusion $\Catn{k}\hookrightarrow\Catn{t+r}$ is left adjoint to truncation $(-)_{\leq k}$ (\use{item:cells-basic-truncations}), which preserves inert functors (\use{item:cells-dimension-truncation-preserves-inert-maps}).
+In both categories the active functors are the left orthogonal of the inert functors (\use{prop:cells-ofs}, \use{src:cells-htt-factorization-orthogonals}).
+For every inert functor $g$ of $\Catn{t+r}$, the functor $g_{\leq k}$ is inert, so $b\perp g_{\leq k}$ and hence $b\perp g$ in $\Catn{t+r}$ (\use{src:cells-htt-adjoint-orthogonality}).
+
+\emph{Assertion~\mention[short]{item:unival-relative-suspension-molecule}.}
+Because $M$ has separated poles, \use{item:unival-suspension-transport-free} applies to $F_b$ and $X=M$, and shows that $F_b(M)$ is free with the stated generators.
+The functor $\Sigma^tm$ is active (\use{prop:opmol-suspension-act-inert}), and $\iota_M$ is active as a cobase change of the active functor $b$ (\use{item:cells-ofs-generation-active-class}).
+Hence $F_b(m)=\iota_M\circ\Sigma^tm$ is active (\use{item:cells-ofs-composition-retracts-equivalence-closure}).
+A morphism $f\colon M\to M'$ of $\Mol^{\natural}(D)$ is a functor under $D$, hence under $\partial c_p$, and $F_b(f)\circ F_b(m)=\iota_{M'}\circ\Sigma^t(f\circ m)=F_b(m')$ by naturality of $\iota$.
+
+\emph{Assertion~\mention[short]{item:unival-relative-suspension-boundary}.}
+Since $r\geq p+1$, the functor $x_M$ factors through $\partial c_r\to c_r$, hence through $j_M$, and the factorization is $x_{\partial M}$.
+For $p=0$, the profile $\partial M$ has separated poles by definition.
+For $p=1$, the map $\Gen_0(j_M)$ is a monomorphism, so it maps each component of $\Gen_0(\partial M)$ that contains a pole equivalently onto the corresponding component of $\Gen_0(M)$ (\use{lem:cells-space-monomorphisms}).
+Hence these two components are contractible and distinct, and $\partial M\in\Mol^{\natural}(\partial c_r)$.
+
+The functor $j_M$ is inert between free categories, so it is $\Free$ of a computad map and acts on generators by $e\mapsto j_M\circ e$ (\use{thm:past-synthesis-context-conduche}).
+Its suspension $\Sigma^tj_M$ is again inert between free categories (\use{prop:opmol-suspension-act-inert}) and acts on generators by $e\mapsto\Sigma^tj_M\circ e$.
+Since $\Sigma^tj_M\circ\Sigma^te=\Sigma^t(j_M\circ e)$, \use{item:unival-suspension-transport-free} for $b=\id_{\partial c_k}$ identifies $\Gen_i(\Sigma^tj_M)$ with the identity of $\Gen_i(\partial c_k)$ together with the restriction of $\Gen_{i-t}(j_M)$ to the complements of $\Gen_{i-t}(\partial c_p)$.
+Hence $\Sigma^tj_M$ is $\Free$ of a computad map that is a monomorphism on every generator space.
+Pushout pasting identifies the square
+\[
+  \begin{tikzcd}
+    \Sigma^t\partial M\arrow[r,"\Sigma^tj_M"]\arrow[d,"\iota_{\partial M}"'] & \Sigma^tM\arrow[d,"\iota_M"]\\
+    F_b(\partial M)\arrow[r,"F_b(j_M)"'] & F_b(M)
+  \end{tikzcd}
+\]
+as a pushout, so $F_b(j_M)$ is inert by \use{prop:cpd-relative-attachment}.
+Restricting the mark $F_b(m)$ along $\partial c_{t+r}\simeq\Sigma^t\partial c_r\to\Sigma^tc_r$ and using naturality of $\iota$ gives
+\[
+  F_b(m)|_{\partial c_{t+r}}\;\simeq\;F_b(j_M)\circ\iota_{\partial M}\circ\Sigma^t(\partial m)=F_b(j_M)\circ F_b(\partial m),
+\]
+a functor that is active by~\mention[short]{item:unival-relative-suspension-molecule}, followed by an inert one.
+By \use{item:cells-ofs-contractible-active-inert-factorizations}, this is the support factorization of $F_b(m)|_{\partial c_{t+r}}$, which defines $\partial F_b(M)$ (\use{def:mola-faces}).
+
+\emph{Assertion~\mention[short]{item:unival-relative-suspension-identity}.}
+The identity extension precomposes the mark with $\walkingid^s\colon c_{r+s}\actto c_r$ (\use{item:mola-descent-identity-extension}).
+For $p=1$ we have $r\geq1$ and $\walkingid^s\circ\sigma_0^\epsilon=\sigma_0^\epsilon$ for both signs $\epsilon$ (\use{item:cells-basic-identity-collapse-globular-faces}), so $x_M$ is unchanged and $(\walkingid^s)^*M$ has separated poles.
+For $p=0$ there is no condition.
+Since $\Sigma^t\walkingid\simeq\walkingid$ (\use{lem:opmol-suspension-globes}), $F_b(m\circ\walkingid^s)=\iota_M\circ\Sigma^tm\circ\walkingid^s=F_b(m)\circ\walkingid^s$.
+For $p=1$, the poles of $(c_1,\id)$ are the two objects of $c_1$.
+Finally, $F_b(c_p)=B\amalg_{\partial c_k}c_k$ is formed along $b$ and the boundary inclusion $\Sigma^t(\partial c_p\to c_p)$, and $F_b(\id_{c_p})$ is the cobase change $c_k\to B\amalg_{\partial c_k}c_k$ of $b$.
+This is $\At(B)$ (\use{def:mola-atoms}).
+\end{proof}
+
+\begin{lemma}[Generators of iterated double-cones]
+\label[{Computes $\Gen_j(D^{(s)})$ as $\Gen_j(Q)\amalg_{\Gen_j(\partial_{\mathrm{cat}}C)}\Gen_j(\partial_{\mathrm{cat}}(C^{(s)}))$ for $0\leq j\leq m$, with the maps of this pushout, and as discrete of cardinality $2$ for $m+1\leq j\leq m+s$.}]{lem:unival-idc-generators}
+Let $(D^{(s)},C^{(s)},\beta^{(s)})$ be the iterated double-cones of \use{con:unival-iterated-double-cone}.
+For $r\geq0$, let
+\[
+  h_r\colon\partial_{\mathrm{cat}}(C^{(r)})\longrightarrow C\longrightarrow C\mathop{\amalg}_{\partial_{\mathrm{cat}}(C^{(r)})}C\;\simeq\;\partial_{\mathrm{cat}}(C^{(r+1)})
+\]
+be the boundary functor of $C^{(r)}$ followed by the inclusion of either copy of~$C$ (\use{item:mola-support-gluing-spheres}, \use{item:mola-descent-identity-extension}).
+For every $s\geq0$ and every $0\leq j\leq m$, there is a pushout in $\Spa$,
+\[
+  \Gen_j\bigl(D^{(s)}\bigr)
+  \;\simeq\;
+  \Gen_j(Q)\mathop{\amalg}_{\Gen_j(\partial_{\mathrm{cat}}C)}\Gen_j\bigl(\partial_{\mathrm{cat}}(C^{(s)})\bigr),
+\]
+formed along the maps induced by $\beta^{-1}$ and by $h_{s-1}\circ\cdots\circ h_0$, with legs induced by $i^{(s)}$ and by $(\beta^{(s)})^{-1}$.
+For every $m+1\leq j\leq m+s$, $\Gen_j(D^{(s)})$ is discrete of cardinality~$2$.
+\end{lemma}
+\begin{proof}[label={prf:unival-idc-generators}, proves={lem:unival-idc-generators}, description={Inducts on $s\geq0$ using boundary sphere gluing (\mention{item:mola-support-gluing-spheres}) and pushout pasting of generator spaces.}]
+We induct on $s\geq0$.
+For $s=0$, the pushout reduces to $\Gen_j(Q)$, and there is nothing to prove in degrees above~$m$.
+For the step from $s$ to $s+1$, the double-cone $D^{(s+1)}$ is $D^{(s)}$ with two copies of $C^{(s)}$ glued along $\partial_{\mathrm{cat}}(C^{(s)})$ and two cells of dimension $m+s+1$ attached (\use{item:mola-descent-composition}, \use{def:mola-atoms}).
+Since $\partial_{\mathrm{cat}}(C^{(s+1)})\simeq C^{(s)}\amalg_{\partial_{\mathrm{cat}}(C^{(s)})}C^{(s)}$ (\use{item:mola-support-gluing-spheres}), the space $\Gen_{m+s+1}(D^{(s+1)})$ is discrete of cardinality~$2$, and \use{lem:cpd-colimits} gives a pushout
+\[
+  \Gen_j\bigl(D^{(s+1)}\bigr)
+  \;\simeq\;
+  \Gen_j\bigl(D^{(s)}\bigr)
+  \mathop{\amalg}_{\Gen_j(\partial_{\mathrm{cat}}(C^{(s)}))}
+  \Gen_j\bigl(\partial_{\mathrm{cat}}(C^{(s+1)})\bigr)
+  \qquad(0\leq j\leq m+s)
+\]
+formed along the maps induced by $(\beta^{(s)})^{-1}$ and $h_s$, with second leg induced by $(\beta^{(s+1)})^{-1}$ (\use{con:unival-iterated-double-cone}).
+For $0\leq j\leq m$, pasting it with the pushout of the induction hypothesis yields the pushout for $s+1$.
+For $m+1\leq j\leq m+s$, we have $\Gen_j(C^{(s)})=\varnothing=\Gen_j(\partial_{\mathrm{cat}}(C^{(s)}))$, so $\Gen_j(D^{(s+1)})\simeq\Gen_j(D^{(s)})$ is discrete of cardinality~$2$.
+\end{proof}
+
+\begin{lemma}[Iterated double-cones localize to a point]
+\label[{If inverting $S_0$ makes every positive-dimensional generator of $Q$ invertible and $\pi_0\Gen_{>0}(\partial_{\mathrm{cat}}C)\to\pi_0\Gen_{>0}(C)$ is surjective, then $D^{(s)}[(S^{(s)})^{-1}]\simeq c_0$ for every $s\geq0$.}]{lem:unival-idc-localization}
+Let $(D^{(s)},S^{(s)})$ be as in \use{con:unival-iterated-double-cone}, where every generator in $\Gen_{>0}(Q)$ becomes invertible in $Q[S_0^{-1}]$ and the map $\pi_0\Gen_{>0}(\partial_{\mathrm{cat}}C)\to\pi_0\Gen_{>0}(C)$ is surjective.
+Then $D^{(s)}[(S^{(s)})^{-1}]\simeq c_0$ for every $s\geq0$.
+\end{lemma}
+\begin{proof}[label={prf:unival-idc-localization}, proves={lem:unival-idc-localization}, description={Shows that $\pi_0\Gen_{>0}(Q)$ surjects onto the generators of $D^{(s)}$ of dimension at most $m$, because each $h_r$ is surjective on components of generators, and applies \mention{lem:unival-localization-groupoid}.}]
+By \use{lem:unival-localization-groupoid}, it suffices to show that every positive-dimensional generator of $D^{(s)}$ becomes invertible in $D^{(s)}[(S^{(s)})^{-1}]$.
+The generators of dimension greater than $m$ lie in $S^{(s)}$ by definition.
+The functor $Q\to D^{(s)}[(S^{(s)})^{-1}]$ induced by $i^{(s)}$ inverts $S_0$, so it factors through $Q[S_0^{-1}]$ (\use{item:unival-localization-universal-mapping}) and inverts every positive-dimensional generator of~$Q$.
+It remains to show that $\pi_0\Gen_j(Q)\to\pi_0\Gen_j(D^{(s)})$ is surjective for $1\leq j\leq m$.
+
+Fix $1\leq j\leq m$.
+By the pushout of \use{lem:unival-idc-generators}, it suffices to show that $\pi_0\Gen_j(h_r)$ is surjective for every $r\geq0$.
+Let $b_r\colon\partial_{\mathrm{cat}}(C^{(r)})\to C$ be the boundary functor of $C^{(r)}$.
+The map $\pi_0\Gen_j(b_0)$ is surjective by hypothesis.
+For $r\geq1$, the functor $b_r$ is the fold map of $C\amalg_{\partial_{\mathrm{cat}}(C^{(r-1)})}C$, and either inclusion of $C$ is a section of it, so $\pi_0\Gen_j(b_r)$ is surjective.
+The two inclusions $C\to\partial_{\mathrm{cat}}(C^{(r+1)})$ are jointly surjective on $\pi_0\Gen_j$, since $\Gen_j$ preserves pushouts (\use{lem:cpd-colimits}).
+Both composites with $b_r$ are $h_r$.
+Hence $\pi_0\Gen_j(h_r)$ is surjective.
+\end{proof}
+
+\begin{lemma}[Boundary generators surject onto walking cells]
+\label[{For $C\in\{\walkingid^*c_1,\walkingid^*c_0\}$, the boundary map $\pi_0\Gen_{>0}(\partial_{\mathrm{cat}}C)\to\pi_0\Gen_{>0}(C)$ is surjective.}]{lem:unival-walking-cell-boundary-surjective}
+For $C\in\{\walkingid^*c_1,\walkingid^*c_0\}$, the map $\pi_0\Gen_{>0}(\partial_{\mathrm{cat}}C)\to\pi_0\Gen_{>0}(C)$ is surjective.
+\end{lemma}
+\begin{proof}[label={prf:unival-walking-cell-boundary-surjective}, proves={lem:unival-walking-cell-boundary-surjective}, description={Checks both walking cells: $\partial c_2\to c_1$ hits the unique generating arrow, and $c_0$ has no positive-dimensional generators.}]
+The underlying category of $\walkingid^*c_1$ is $c_1$, with one generating arrow, and $\partial_{\mathrm{cat}}(\walkingid^*c_1)\simeq\partial c_2$ has two generating arrows, both mapped to it.
+The underlying category of $\walkingid^*c_0$ is $c_0$, which has no positive-dimensional generators.
+\end{proof}
+
+\needspace{7\baselineskip}
+\begin{lemma}[The blister localizes to a point]
+\label[{In the blister $\mathrm{Bl}_L^{(2)}$, inverting $e^\pm$ and all $2$-cells inverts $b_0$, which has left inverse $(e^+)^{-1}z$ and right inverse $a_0(e^-)^{-1}$, and hence inverts every positive-dimensional generator; this yields $\mathrm{Bl}_L^{(d)}[(S_{\mathrm{Bl}}^{(d)})^{-1}]\simeq c_0$ for every $d\geq2$.}]{lem:unival-blister-inverts}
+Let $L\geq0$ and put $S_0:=\{e^-,e^+\}\cup\pi_0\Gen_2(\mathrm{Bl}_L^{(2)})$ (\use{con:unival-blister}).
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Every generator of the blister is inverted.}]{item:unival-blister-inverts-generators} Every generator in $\Gen_{>0}(\mathrm{Bl}_L^{(2)})$ becomes invertible in $\mathrm{Bl}_L^{(2)}[S_0^{-1}]$.
+  \item\label[{Localization of the iterated blister.}]{item:unival-blister-inverts-marking} For every $d\geq2$, $\mathrm{Bl}_L^{(d)}[(S_{\mathrm{Bl}}^{(d)})^{-1}]\simeq c_0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[
+  label={prf:unival-blister-inverts},
+  proves={lem:unival-blister-inverts},
+  description={Reads the inverted $2$-cells as equivalences $e^-\simeq b_0a_0$, $a_{i-1}\simeq a_i$, $b_{i-1}\simeq b_i$, $zb_L\simeq e^+$, $\ell\simeq ze^-$, and $e^+a_L\simeq h$, so that $b_0$ has a left and a right inverse, inverts all remaining arrows, identifies $S^{(d-2)}=S_{\mathrm{Bl}}^{(d)}$, and applies \mention{lem:unival-idc-localization}.}
+]
+\emph{Assertion~\mention[short]{item:unival-blister-inverts-generators}.}
+In $\mathrm{Bl}_L^{(2)}[S_0^{-1}]$, the arrows $e^-\colon0\to2$ and $e^+\colon1\to3$ are invertible, and the invertible $2$-cells give equivalences
+\[
+  e^-\simeq b_0a_0,\qquad zb_L\simeq e^+,\qquad \ell\simeq ze^-,\qquad e^+a_L\simeq h,
+\]
+and $a_{i-1}\simeq a_i$ and $b_{i-1}\simeq b_i$ for every $1\leq i\leq L$.
+Hence $(e^+)^{-1}zb_0\simeq(e^+)^{-1}zb_L\simeq\id_1$ and $b_0a_0(e^-)^{-1}\simeq\id_2$, so $b_0$ has a left and a right inverse and is invertible.
+Consequently, for every $0\leq i\leq L$, the arrows $b_i\simeq b_0$ and $a_i\simeq a_0\simeq b_0^{-1}e^-$ are invertible, and so are $z\simeq e^+b_L^{-1}$, $\ell\simeq ze^-$, and $h\simeq e^+a_L$.
+
+\emph{Assertion~\mention[short]{item:unival-blister-inverts-marking}.}
+Fix $d\geq2$, and let $S^{(d-2)}$ be the iterated set of inverted generators of \use{con:unival-iterated-double-cone} for $Q=\mathrm{Bl}_L^{(2)}$, $C=\walkingid^*c_1$, and $S_0$.
+The category $\partial_{\mathrm{cat}}((\walkingid^{d-1})^*c_1)$ has no generators of dimension~$2$ (\use{item:unival-identity-atom-boundary-generators}), so $\Gen_2(\mathrm{Bl}_L^{(2)})\xrightarrow{\simeq}\Gen_2(\mathrm{Bl}_L^{(d)})$ by \use{lem:unival-idc-generators}.
+Therefore $S^{(d-2)}=S_0\cup\bigcup_{j=3}^d\pi_0\Gen_j(\mathrm{Bl}_L^{(d)})=S_{\mathrm{Bl}}^{(d)}$, where $e^\pm$ also denote the images of these arrows in $\mathrm{Bl}_L^{(d)}$.
+By \mention[short]{item:unival-blister-inverts-generators} and \use{lem:unival-walking-cell-boundary-surjective}, \use{lem:unival-idc-localization} applies.
+\end{proof}
+
+\begin{construction}[Local models]
+\label[{For $d'\geq1$ and $p\in\{0,1\}$, defines the local model $D_0\in\Mol_{p+d'}$ as the iterated string double-cone $Y_L^{(d')}=\mathrm{DC}_1^{(d'-1)}([L+1],\walkingid^*c_0)$ if $p=0$ and the iterated blister $\mathrm{Bl}_L^{(d'+1)}$ if $p=1$, together with its comparison molecule $E=(\walkingid^{d'})^*c_p$, boundary equivalence $\beta_0$, and inverted generators $S_0$.}]{con:unival-local-models}
+Let $d'\geq1$, $p\in\{0,1\}$, and $L\geq0$, with $L\geq1$ if $p=0$.
+Write $[L+1]\in\Mol_1$ for the free $1$-molecule on the objects $\ell,O_1,\dots,O_L,h$ and the $L+1$ consecutive arrows, with boundary equivalence $\partial[L+1]\simeq\partial(\walkingid^*c_0)$ given by its endpoints $\ell,h$.
+Define, using \use{con:unival-iterated-double-cone} and \use{con:unival-blister}:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item if $p=0$: $D_0:=Y_L^{(d')}:=\mathrm{DC}_1^{(d'-1)}\bigl([L+1],\walkingid^*c_0\bigr)\in\Mol_{d'}$ and $S_0:=\pi_0\Gen_{>0}(D_0)$;
+  \item if $p=1$: $D_0:=\mathrm{Bl}_L^{(d'+1)}\in\Mol_{d'+1}$ and $S_0:=S_{\mathrm{Bl}}^{(d'+1)}$.
+\end{enumerate}
+In both cases, put $E:=(\walkingid^{d'})^*c_p\in\Mol_{p+d'}$, and let $\beta_0:=\beta^{(d'-1)}\colon\partial D_0\xrightarrow{\simeq}\partial E$ be the boundary equivalence of \use{con:unival-iterated-double-cone}.
+\end{construction}
+
+\begin{lemma}[Local models]
+\label[{The local models $D_0$ have separated poles and generator-monic support inclusions, their degree-$p$ generators split as the exterior sphere $\Gen_p^{\mathrm{ext}}(D_0)\simeq\mathbb S^{d'-1}$ and a finite set $G_{\mathrm{int}}$, their higher generators are finite discrete, and they localize at $S_0$ to the point.}]{lem:unival-local-models}
+Let $d'$, $p$, $L$, $D_0$, $E$, $S_0$, and $\beta_0$ be as in \use{con:unival-local-models}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Poles and support inclusions.}]{item:unival-local-models-poles} $D_0$ and $E$ lie in $\Mol_{p+d'}^{\natural}$, $\partial D_0$ and $\partial E$ lie in $\Mol^{\natural}(\partial c_{p+d'})$ (\use{lem:unival-relative-suspension}), and the support inclusion $\partial D_0\inertto D_0$ is a monomorphism on every generator space.
+  \item\label[{Generators.}]{item:unival-local-models-generators} $\Gen_j(\partial_{\mathrm{cat}}E)=\Gen_j(\partial c_p)$ for $j<p$, $\Gen_p(\partial_{\mathrm{cat}}E)\simeq\mathbb S^{d'-1}$, and $\Gen_j(\partial_{\mathrm{cat}}E)=\varnothing$ for $j>p$.
+  The map $\Gen_p(\partial_{\mathrm{cat}}E)\to\Gen_p(D_0)$ induced by $\beta_0^{-1}$ and the support inclusion is a summand inclusion with image $\Gen_p^{\mathrm{ext}}(D_0)$ (\use{con:unival-iterated-double-cone}) and complement $G_{\mathrm{int}}$, where $G_{\mathrm{int}}=\{O_1,\dots,O_L\}$ if $p=0$ and $G_{\mathrm{int}}=\{e^-,e^+,z,a_0,\dots,a_L,b_0,\dots,b_L\}$ if $p=1$.
+  For $p=1$, $\Gen_0(D_0)=\{0,1,2,3\}$ with poles $0,3$, and $\Gen_1^{\mathrm{ext}}(D_0)$ consists of arrows $0\to3$.
+  For every $j>p$, $\Gen_j(D_0)$ is finite discrete.
+  \item\label[{Localization to a point.}]{item:unival-local-models-localization} The unique functor $\lambda\colon D_0[S_0^{-1}]\to c_0$ is an equivalence.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[label={prf:unival-local-models}, proves={lem:unival-local-models}, description={Reads generators and the boundary cocone from the generator pushout of iterated double-cones and the sphere boundaries of identity-extended walking cells, and obtains the localization from the localization lemmas for iterated double-cones and blisters.}]
+Write $Q_0:=[L+1]$ and $C:=\walkingid^*c_0$ if $p=0$, and $Q_0:=\mathrm{Bl}_L^{(2)}$ and $C:=\walkingid^*c_1$ if $p=1$.
+Then $D_0=\mathrm{DC}^{(d'-1)}_{p+1}(Q_0,C)$ and $C^{(d'-1)}=E$ (\use{con:unival-iterated-double-cone}).
+
+\emph{Step~1: generators of $\partial_{\mathrm{cat}}E$.}
+The first assertion of~\mention[short]{item:unival-local-models-generators} is \use{item:unival-identity-atom-boundary-generators} for the $p$-atom $c_p=\At(\partial c_p)$ and $r=d'$.
+For $p=1$, the category $\partial_{\mathrm{cat}}E$ is $\Sigma\mathbb S^{d'-1}$ (\use{item:unival-identity-atom-boundary-transport}), whose generating arrows all run from the source pole to the target pole.
+
+\emph{Step~2: generators of $D_0$ and the support inclusion.}
+By \use{lem:unival-idc-generators}, for every $j\leq p+1$ there is a pushout
+\[
+  \Gen_j(D_0)\;\simeq\;\Gen_j(Q_0)\mathop{\amalg}_{\Gen_j(\partial_{\mathrm{cat}}C)}\Gen_j(\partial_{\mathrm{cat}}E),
+\]
+whose second leg is induced by $\beta_0^{-1}$ and the support inclusion.
+For $p+1<j\leq p+d'$, the space $\Gen_j(D_0)$ is discrete with two elements, and it is empty for $j>p+d'$.
+The maps $\Gen_j(\partial_{\mathrm{cat}}C)\to\Gen_j(Q_0)$ are summand inclusions:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item for $p=0$, they send $\mathbb S^0$ to the endpoints $\ell,h$ of $[L+1]$, with complement $\{O_1,\dots,O_L\}$ in degree~$0$;
+  \item for $p=1$, they send the objects and the two generating arrows of $\partial_{\mathrm{cat}}(\walkingid^*c_1)\simeq\partial c_2$ to the objects $0,3$ and the arrows $\ell,h$ of $\mathrm{Bl}_L^{(2)}$ (\use{con:unival-blister}), with complement $\{1,2\}$ in degree~$0$ and $G_{\mathrm{int}}$ in degree~$1$.
+\end{enumerate}
+Cobase changes of summand inclusions of spaces are summand inclusions with the same complement, and $\Gen_j(\partial_{\mathrm{cat}}E)$ is empty for $j>p$.
+Hence the support inclusion $\partial D_0\inertto D_0$ is a monomorphism on every generator space, and $\Gen_p(D_0)\simeq\Gen_p(\partial_{\mathrm{cat}}E)\amalg G_{\mathrm{int}}$.
+The image of $\Gen_p(\partial_{\mathrm{cat}}E)$ is a union of path components, so it is $\Gen_p^{\mathrm{ext}}(D_0)$.
+For $p=1$, its elements are arrows $0\to3$ by Step~1.
+The space $\Gen_{p+1}(D_0)\simeq\Gen_{p+1}(Q_0)$ is finite discrete by construction.
+For $p=1$, the pushout in degree~$0$ is $\{0,1,2,3\}\amalg_{\{0,3\}}\{0,3\}$, and the poles of the mark are $0$ and~$3$.
+This proves~\mention[short]{item:unival-local-models-generators}.
+
+\emph{Step~3: poles.}
+For $p=0$ there is nothing to prove.
+For $p=1$, the poles of $D_0$ are the distinct points $0,3$ of the discrete space $\Gen_0(D_0)$, and the object spaces of $E$ and of $\partial_{\mathrm{cat}}E\simeq\partial_{\mathrm{cat}}D_0$ consist of the two poles.
+With Step~2, this proves~\mention[short]{item:unival-local-models-poles}.
+
+\emph{Step~4: localization.}
+For $p=1$, Assertion~\mention[short]{item:unival-local-models-localization} is \use{item:unival-blister-inverts-marking}.
+For $p=0$, put $T:=\pi_0\Gen_1([L+1])$.
+Since $\Gen_1(\partial_{\mathrm{cat}}E)=\varnothing$, \use{lem:unival-idc-generators} gives $\Gen_1([L+1])\xrightarrow{\simeq}\Gen_1(D_0)$, so $S_0$ is the iterated set of inverted generators of \use{con:unival-iterated-double-cone} for~$T$.
+Every positive-dimensional generator of $[L+1]$ lies in $T$, and \use{lem:unival-walking-cell-boundary-surjective} supplies the surjectivity hypothesis, so \use{lem:unival-idc-localization} gives $D_0[S_0^{-1}]\simeq c_0$.
+\end{proof}
+
+\section{Substitution at a generator}\label{sec:unival-substitution}
+
+Let $\Gamma$ be a contractible component of $\Gen_k(A)$, where $A$ is an $n$-molecule and $0\leq k\leq n-1$.
+By \mention{thm:mocc-occurrences}, a point of $\Gamma$ determines an occurrence of the identity-extended atom $Q=(\walkingid^{n-k})^*C_\Gamma$ in $A$.
+We replace $Q$ by a relative suspension $Q'$ of a local model (\mention{con:unival-replacement-molecule}).
+The molecule $Q'$ has the same boundary as $Q$, and the same localization after its new generators are inverted (\mention{lem:unival-replacement-molecule}).
+Consequently, substituting $Q'$ for $Q$ changes the generators of $A$ but not the localization (\mention{lem:unival-marked-occurrence-gluing}, \mention{cor:unival-exterior-inversion}).
+
+\begin{construction}[Replacement molecules]
+\label[{For a $k$-atom $C_\Gamma=\At(B_\Gamma)$ with profile $b$, defines the replacement molecule $Q':=F_b(D_0)\in\Mol_n$ as the relative suspension of the local model, the identity-extended atom $Q=(\walkingid^{d'})^*C_\Gamma$, the new inverted generators $S_{\mathrm{new}}$, and the exterior generators $\Gen_k^{\mathrm{ext}}(Q')$.}]{con:unival-replacement-molecule}
+Let $n\geq1$, $0\leq k\leq n-1$, and $d':=n-k$, and let $C_\Gamma=\At(B_\Gamma)\in\Mol_k$ be a $k$-atom with profile $b\colon\partial c_k\actto B_\Gamma$ (\use{def:mola-atoms}).
+Let $p\in\{0,1\}$ with $p\leq k$, put $t:=k-p$, let $L\geq0$ with $L\geq1$ if $p=0$, and let $D_0$, $E$, $S_0$, and $\beta_0$ be as in \use{con:unival-local-models}.
+Using the relative suspension $F_b$ of \use{lem:unival-relative-suspension}, which applies to $D_0$ by \use{item:unival-local-models-poles}, set
+\[
+  Q:=(\walkingid^{d'})^*C_\Gamma\in\Mol_n,
+  \qquad
+  Q':=F_b(D_0)\in\Mol_n.
+\]
+Let $S_{\mathrm{new}}\subseteq\pi_0\Gen_{>0}(Q')$ and $\Gen_k^{\mathrm{ext}}(Q')\subseteq\Gen_k(Q')$ be the images of $S_0$ and of $\Gen_p^{\mathrm{ext}}(D_0)$ (\use{con:unival-iterated-double-cone}) under the generator equivalence of \use{item:unival-relative-suspension-molecule}.
+For $p=1$, write $e^\pm\in\Gen_k(Q')$ for the images $\iota_{D_0}\circ\Sigma^{k-1}(e^\pm)$ of $e^\pm\in\Gen_1(D_0)$.
+\end{construction}
+
+\needspace{9\baselineskip}
+\begin{lemma}[The replacement molecule]
+\label[{The replacement molecule $Q'=F_b(D_0)$ has the boundary of $Q=(\walkingid^{d'})^*C_\Gamma$ via $\beta'=F_b(\beta_0)$, its degree-$k$ generators split as the spherical exterior and $G_{\mathrm{int}}$, and $F_b(\lambda)$ identifies its localization with that of $Q$ under $B_\Gamma[S_B^{-1}]$, together with the localized marks and boundary functors.}]{lem:unival-replacement-molecule}
+In the setting of \use{con:unival-replacement-molecule}:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Boundary.}]{item:unival-replacement-molecule-boundary} $Q\simeq F_b(E)$, and there is a boundary equivalence $\beta'\colon\partial Q'\xrightarrow{\simeq}\partial Q$ in $\partial\Mol_n$ that is $F_b(\beta_0)$ under the identifications $\partial Q'\simeq F_b(\partial D_0)$ and $\partial Q\simeq F_b(\partial E)$.
+  \item\label[{Generators.}]{item:unival-replacement-molecule-generators} For $0\leq j<t$, the map $\Gen_j(B_\Gamma)\to\Gen_j(Q')$ is an equivalence, and for $p=1$,
+  \[
+    \Gen_{k-1}(Q')\;\simeq\;\Gen_{k-1}(B_\Gamma)\amalg\bigl\{\iota_{D_0}\Sigma^{k-1}(1),\iota_{D_0}\Sigma^{k-1}(2)\bigr\}.
+  \]
+  In degree $k$, $\Gen_k(Q')\simeq\Gen_k^{\mathrm{ext}}(Q')\amalg G_{\mathrm{int}}$ with $G_{\mathrm{int}}$ as in \use{item:unival-local-models-generators}, and the map induced by $(\beta')^{-1}$ and the support inclusion factors as
+  \[
+    \Gen_k(\partial_{\mathrm{cat}}Q)\;\simeq\;\mathbb S^{d'-1}\xrightarrow{\;\simeq\;}\Gen_k^{\mathrm{ext}}(Q')\hookrightarrow\Gen_k(Q').
+  \]
+  For $j>k$, $\Gen_j(Q')$ is finite discrete.
+  \item\label[{Localized comparison.}]{item:unival-replacement-molecule-comparison} Let $S_B\subseteq\pi_0\Gen_{>0}(B_\Gamma)$, regarded as a family of cells of $Q$ and $Q'$ via $B_\Gamma\to F_b(-)$.
+  Put $S_Q:=S_B$ if $p=0$ and $S_Q:=S_B\cup\{\Gamma\}$ if $p=1$, where $\Gamma$ denotes the top cell of $C_\Gamma$.
+  Then $F_b(\lambda)$ (\use{item:unival-local-models-localization}) induces an equivalence under $B_\Gamma[S_B^{-1}]$,
+  \[
+    \phi_0\colon Q'\bigl[(S_B\cup S_{\mathrm{new}})^{-1}\bigr]\xrightarrow{\;\simeq\;}Q\bigl[S_Q^{-1}\bigr]\;\simeq\;B_\Gamma\bigl[S_B^{-1}\bigr]\mathop{\amalg}_{\partial c_k}c_t,
+  \]
+  where $\partial c_k\to c_t$ is $\Sigma^t(\partial c_p\to c_0)$.
+  Under $B_\Gamma$, it identifies the localized mark and boundary functor of $Q'$ with those of $Q$: there is a homotopy under $B_\Gamma$ between the two functors $c_n\amalg_{\partial c_n}\partial_{\mathrm{cat}}Q'\to Q[S_Q^{-1}]$ that they define through $\phi_0$ and through $c_n\amalg_{\partial c_n}\beta'$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[label={prf:unival-replacement-molecule}, proves={lem:unival-replacement-molecule}, description={Transports the boundary of $D_0$ by the boundary clause of the relative suspension, matches it with the sphere boundary of $Q$, reads generators from the relative-suspension generator formula, and obtains the comparison as $F_b$ of the unique maps into the point $c_0$ after commuting localization with $F_b$.}]
+For a molecule $M$, write $m_M$ for its mark and $j_M\colon\partial_{\mathrm{cat}}M\to M$ for its support inclusion.
+
+\emph{Assertion~\mention[short]{item:unival-replacement-molecule-boundary}.}
+By \use{item:unival-relative-suspension-identity}, $F_b(E)=F_b((\walkingid^{d'})^*c_p)\simeq(\walkingid^{d'})^*\At(B_\Gamma)=Q$.
+By \use{item:unival-local-models-poles} and \use{item:unival-relative-suspension-boundary}, $\partial Q'\simeq F_b(\partial D_0)$, and $F_b(\beta_0)\colon F_b(\partial D_0)\xrightarrow{\simeq}F_b(\partial E)$ is an equivalence in $\partial\Mol_n$ by \use{item:unival-relative-suspension-molecule}.
+The boundary functor $j_E$ is not a monomorphism on generators, so we identify $\partial Q$ as follows.
+By \use{item:unival-identity-atom-boundary-transport} at $C_\Gamma$ (and, for $p=1$, also at $c_1$, using $\Sigma^{k-1}\Sigma=\Sigma^k$ and pushout pasting), $F_b(j_E)$ is identified with $j_Q$, which is inert.
+Restricting $F_b(m_E)$ along $\partial c_n\simeq\Sigma^t\partial c_{p+d'}$ and using naturality of $\iota$ gives $F_b(m_E)|_{\partial c_n}\simeq F_b(j_E)\circ F_b(m_{\partial E})$, with $F_b(m_{\partial E})$ active (\use{item:unival-relative-suspension-molecule}).
+Hence \use{item:cells-ofs-contractible-active-inert-factorizations} gives $\partial Q\simeq F_b(\partial E)$ in $\partial\Mol_n$.
+Put $\beta':=F_b(\beta_0)$ under these identifications.
+
+\emph{Assertion~\mention[short]{item:unival-replacement-molecule-generators}.}
+We have $\Gen_j(B_\Gamma)=\varnothing$ for $j\geq k$ and $\Gen_p(\partial c_p)=\varnothing$.
+The generator formula of \use{item:unival-relative-suspension-molecule} for $D_0$ and \use{item:unival-local-models-generators} therefore give the generators of $Q'$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item for $p=1$, $\Gen_0(D_0)\setminus\Gen_0(\partial c_1)=\{1,2\}$ shifts to degree $k-1$;
+  \item $\Gen_p(D_0)\simeq\Gen_p^{\mathrm{ext}}(D_0)\amalg G_{\mathrm{int}}$ shifts to $\Gen_k^{\mathrm{ext}}(Q')\amalg G_{\mathrm{int}}$ in degree~$k$;
+  \item for $j>k$, $\Gen_{j-t}(D_0)$ is finite discrete.
+\end{enumerate}
+By~\mention[short]{item:unival-replacement-molecule-boundary}, the functor $F_b(j_{D_0}\circ\beta_0^{-1})$ induces the map $\Gen_k(\partial_{\mathrm{cat}}Q)\to\Gen_k(Q')$.
+Here $F_b(j_{D_0})$ is inert (\use{item:unival-relative-suspension-boundary}).
+An inert functor $f$ between free categories acts on generators by $e\mapsto f\circ e$ (\use{thm:past-synthesis-context-conduche}), and $F_b(f)\circ\iota_X\circ\Sigma^te=\iota_Y\circ\Sigma^t(f\circ e)$ by naturality of $\iota$.
+Hence this map is the shift of $\Gen_p(\partial_{\mathrm{cat}}E)\simeq\mathbb S^{d'-1}\to\Gen_p(D_0)$, which is an equivalence onto $\Gen_p^{\mathrm{ext}}(D_0)$ (\use{item:unival-local-models-generators}).
+
+\emph{Assertion~\mention[short]{item:unival-replacement-molecule-comparison}, Step~1: the localizations.}
+For $Y\in(\Catn{p+d'})_{\partial c_p/}$ and a family $S$ of positive-dimensional cells of $Y$, \use{item:unival-suspension-transport-collapses} gives $F_b(Y[S^{-1}])\simeq F_b(Y)[(\iota_Y\Sigma^tS)^{-1}]$ under $F_b(Y)$, and inverting $S_B$ commutes with this by \use{item:unival-localization-universal-composition}.
+Hence
+\[
+  Q'\bigl[(S_B\cup S_{\mathrm{new}})^{-1}\bigr]\simeq F_b\bigl(D_0[S_0^{-1}]\bigr)\bigl[S_B^{-1}\bigr].
+\]
+For $p=0$, we have $Q=F_b(c_0)$.
+For $p=1$, the top cell of $C_\Gamma$ is $\iota_{c_1}\circ\Sigma^{k-1}$ of the generating arrow of $c_1$ (\use{item:unival-relative-suspension-identity}), and inverting this arrow turns $c_1$ into $c_0$ (\use{def:unival-localization}).
+In both cases, $Q[S_Q^{-1}]\simeq F_b(c_0)[S_B^{-1}]$, which is $B_\Gamma[S_B^{-1}]\amalg_{\partial c_k}c_t$ by \use{lem:unival-localization-pushout}.
+Let $\phi_0$ be $F_b(\lambda)[S_B^{-1}]$ under these equivalences.
+It is an equivalence under $B_\Gamma[S_B^{-1}]$ by \use{item:unival-local-models-localization}.
+
+\emph{Step~2: the marks and boundaries.}
+Put $Z:=c_{p+d'}\amalg_{\partial c_{p+d'}}\partial_{\mathrm{cat}}D_0$.
+The mark and boundary functor of $D_0$, followed by $D_0\to D_0[S_0^{-1}]\xrightarrow{\lambda}c_0$, define a functor $Z\to c_0$ under $\partial c_p$.
+The mark and boundary functor of $E$, precomposed with $c_{p+d'}\amalg_{\partial c_{p+d'}}\beta_0$ and followed by $E\to c_0$, define another.
+Since $c_0$ is terminal in $\Catn{p+d'}$ (\use{item:cells-lower-objects-terminal}), the space of functors $Z\to c_0$ under $\partial c_p$ is contractible, and the two functors are homotopic under $\partial c_p$.
+Applying $F_b$ gives a homotopy under $F_b(\partial c_p)=B_\Gamma$.
+Because $\Sigma^t$ and cobase change along $b$ preserve pushouts (\use{lem:opmol-suspension-attachments}), pushout pasting and~\mention[short]{item:unival-replacement-molecule-boundary} give $F_b(Z)\simeq c_n\amalg_{\partial c_n}\partial_{\mathrm{cat}}Q'$ under $B_\Gamma$, and identify $F_b(m_{D_0})$, $F_b(j_{D_0})$, $F_b(m_E)$, $F_b(j_E)$, and $F_b(\beta_0)$ with $m_{Q'}$, $j_{Q'}$, $m_Q$, $j_Q$, and $\beta'$.
+Inverting $S_B$ yields the asserted homotopy.
+\end{proof}
+
+\begin{notation}[Substitution pushout data]
+\label[{For a substitution span $\xi=(S_{\mathrm{ctx}}\xleftarrow{u_{\mathrm{ctx}}}A_B\xrightarrow{t}Q)\in\SubSpan_n$, writes $B_\xi:=A_{B,<n}$, $D_\xi:=S_{\mathrm{ctx}}^-$, and $\subst(\xi)\simeq D_\xi\amalg_{B_\xi}Q$.}]{not:unival-substitution-data}
+For a substitution span $\xi=(S_{\mathrm{ctx}}\xleftarrow{u_{\mathrm{ctx}}}A_B\xrightarrow{t}Q)\in\SubSpan_n$ (\use{def:mocc-substitution-spans}, \use{def:mocc-substitution-span-category}), we write
+\[
+  B_\xi:=A_{B,<n},
+  \qquad
+  D_\xi:=S_{\mathrm{ctx}}^-,
+  \qquad
+  \subst(\xi)\;\simeq\;D_\xi\mathop{\amalg}_{B_\xi}Q
+\]
+(\use{con:mocc-hole-complement}, \use{prop:mocc-substitution-context}).
+\end{notation}
+
+\begin{lemma}[Contractible cofibres of spheres in low-dimensional CW complexes]
+\label[{If $X$ has the homotopy type of a finite CW complex of dimension at most $m$ and $f\colon\mathbb S^m\to X$ satisfies $X\amalg_{\mathbb S^m}\ast\simeq\ast$, then $f$ is an equivalence.}]{lem:unival-sphere-cone-contractible}
+Let $m\geq0$, let $X\in\Spa$ have the homotopy type of a finite CW complex of dimension at most~$m$, and let $f\colon\mathbb S^m\to X$ be a map of spaces such that $X\amalg_{\mathbb S^m}\ast\simeq\ast$.
+Then $f$ is an equivalence.
+\end{lemma}
+\begin{proof}[label={prf:unival-sphere-cone-contractible}, proves={lem:unival-sphere-cone-contractible}, description={Treats $m=0$ combinatorially, $m=1$ by graph homology, and $m\geq2$ by Seifert--van Kampen and Whitehead's theorem on the cofibre sequence.}]
+We may assume that $X$ is a finite CW complex of dimension at most~$m$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item For $m=0$, $X$ is a finite discrete set, and $X\amalg_{\mathbb S^0}\ast\simeq\ast$ is the graph obtained by joining $f(-)$ and $f(+)$ by a single edge.
+  Contractibility forces $\abs{X}=2$ and $f(-)\neq f(+)$, so $f$ is a bijection.
+  \item For $m=1$, $X$ is a finite graph, and it is connected because $X\amalg_{\mathbb S^1}\ast$ is.
+  The cofibre homology sequence gives $H_1(f)\colon H_1(\mathbb S^1;\Z)\xrightarrow{\cong}H_1(X;\Z)$.
+  Hence $X\simeq\mathbb S^1$ and $f$ has degree $\pm1$, so $f$ is an equivalence.
+  \item For $m\geq2$, the contractible cofibre forces $X$ to be connected, and Seifert--van Kampen gives $\pi_1(X)=0$ since $\mathbb S^m$ is simply connected.
+  The cofibre sequence shows that $f$ induces an isomorphism on integral homology, so $f$ is an equivalence by \use{src:unival-hatcher-homology-whitehead}. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{lemma}[Exterior of a generating occurrence]
+\label[{For an $n$-molecule $P$, $0\leq k<n$, and $e\in\Gen_k(P)$ in a component $\Gamma$, the substitution span $\xi$ of an occurrence of $(\walkingid^{n-k})^*\gamma(e)$ satisfies $\Gen_j(D_\xi)\xrightarrow{\simeq}\Gen_j(P)$ ($j\neq k$), $\Gen_k(D_\xi)\setminus D_\Gamma\xrightarrow{\simeq}\Gen_k(P)\setminus\Gamma$, and $\Gen_k(B_\xi)\simeq\mathbb S^{n-k-1}\to D_\Gamma$, which is an equivalence whenever $\Gamma$ is contractible.}]{lem:unival-occurrence-exterior}
+Let $n\geq1$, let $P\in\Mol_n$, let $0\leq k<n$, and let $e\in\Gen_k(P)$ lie in a path component $\Gamma\subseteq\Gen_k(P)$.
+Let $(\xi,\theta)\in\Occ(P)$ be an occurrence of $(\walkingid^{n-k})^*\gamma(e)$ (\use{def:mocc-occurrences}, \use{thm:mocc-occurrences}), with substitution span $\xi=(S_{\mathrm{ctx}}\xleftarrow{u_{\mathrm{ctx}}}A_B\xrightarrow{t}Q)$ and pushout data $B_\xi,D_\xi$ (\use{not:unival-substitution-data}), so that $P\simeq D_\xi\amalg_{B_\xi}Q$.
+Here $Q=(\walkingid^{n-k})^*C_\Gamma$ for the $k$-atomic support $C_\Gamma=\At(B_\Gamma)$ of $\gamma(e)$ (\use{item:mocc-contraction-recovers-intrinsic-support}, \use{prop:mola-generator-supports}).
+Set $D_\Gamma:=\Gen_k(D_\xi)\times_{\Gen_k(P)}\Gamma$.
+Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Exterior generators away from the chosen component.}]{item:unival-occurrence-exterior-away-from-component} for every $j\neq k$, $\Gen_j(D_\xi)\xrightarrow{\simeq}\Gen_j(P)$ is an equivalence, and in degree $k$ the restriction $\Gen_k(D_\xi)\setminus D_\Gamma\xrightarrow{\simeq}\Gen_k(P)\setminus\Gamma$ is an equivalence;
+  \item\label[{Boundary sphere equivalence for a contractible component.}]{item:unival-occurrence-exterior-boundary-sphere} $\Gen_k(B_\xi)\simeq\mathbb S^{n-k-1}$, and if $\Gamma$ is contractible, then the map $\Gen_k(B_\xi)\to D_\Gamma$ is an equivalence.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[label={prf:unival-occurrence-exterior}, proves={lem:unival-occurrence-exterior}, description={Applies \mention{lem:unival-identity-atom-boundary} to compute $\Gen(B_\xi)$, splits the computad pushout $\Gen_k(P)\simeq\Gen_k(D_\xi)\amalg_{\mathbb S^{n-k-1}}\ast$ over $\Gamma$ and its complement, and concludes when $\Gamma\simeq\ast$ via \mention{item:mola-topology-incidence-generator} and \mention{lem:unival-sphere-cone-contractible}.}]
+Since $B_\xi\simeq\partial_{\mathrm{cat}}((\walkingid^{n-k})^*C_\Gamma)$, \use{item:unival-identity-atom-boundary-generators} at $r=n-k$ gives
+\begin{equations*}[rL1l]
+  \Gen_j(B_\xi)&\xrightarrow{\;\simeq\;}\Gen_j(Q) & (0\leq j<k),\\
+  \Gen_k(B_\xi)&\;\simeq\;\mathbb S^{n-k-1}, & \\
+  \Gen_j(B_\xi)&\;=\;\varnothing\;=\;\Gen_j(Q) & (j>k).
+\end{equations*}
+Hence \use{prop:mocc-substitution-context} and \use{lem:cpd-colimits} give $\Gen_j(D_\xi)\xrightarrow{\simeq}\Gen_j(P)$ for every $j\neq k$, together with a pushout in $\Spa$,
+\[
+  \Gen_k(P)\;\simeq\;\Gen_k(D_\xi)\mathop{\amalg}_{\mathbb S^{n-k-1}}\ast,
+\]
+that sends $\ast=\Gen_k(Q)$ to $e\in\Gamma$.
+Split this pushout over the two values of the characteristic map $\Gen_k(P)\to\{0,1\}$ of~$\Gamma$.
+The sphere maps to the value~$1$, so the part over $0$ is the equivalence $\Gen_k(D_\xi)\setminus D_\Gamma\xrightarrow{\simeq}\Gen_k(P)\setminus\Gamma$, and the part over $1$ is $\Gamma\simeq D_\Gamma\amalg_{\mathbb S^{n-k-1}}\ast$.
+This proves \mention[short]{item:unival-occurrence-exterior-away-from-component}.
+
+Now assume that $\Gamma$ is contractible, and put $m:=n-k-1\geq0$.
+Because $k<n$, deleting one top generator from $S_{\mathrm{ctx}}$ (\use{con:mocc-hole-complement}) leaves $\Gen_k(D_\xi)=\Gen_k(S_{\mathrm{ctx}})$.
+By \use{item:mola-topology-incidence-generator}, the union of components $D_\Gamma$ has the homotopy type of a finite CW complex of dimension at most~$m$.
+By \use{lem:unival-sphere-cone-contractible}, the map $\mathbb S^m\simeq\Gen_k(B_\xi)\to D_\Gamma$ is an equivalence.
+This proves \mention[short]{item:unival-occurrence-exterior-boundary-sphere}.
+\end{proof}
+
+\begin{lemma}[Gluing localized occurrences]
+\label[{For two substitution spans sharing a left leg with compatible families of positive-dimensional cells, a local equivalence under $B_\xi[S_B^{-1}]$ preserving the top mark glues via \mention{lem:unival-localization-pushout} to a global equivalence preserving active augmentations.}]{lem:unival-marked-occurrence-gluing}
+Let $n\geq1$, and let $\xi=(S_{\mathrm{ctx}}\xleftarrow{u_{\mathrm{ctx}}}A_B\xrightarrow{t}Q)$ and $\xi'=(S_{\mathrm{ctx}}\xleftarrow{u_{\mathrm{ctx}}}A_B\xrightarrow{t'}Q')$ be substitution spans in $\SubSpan_n$ sharing the left leg $u_{\mathrm{ctx}}$.
+Put $B:=B_\xi$, $D:=D_\xi$, $P:=\subst(\xi)\simeq D\amalg_B Q$, and $P':=\subst(\xi')\simeq D\amalg_B Q'$ (\use{not:unival-substitution-data}).
+Let $S_D$, $S_B$, $S_Q$, and $S_{Q'}$ be families of positive-dimensional cells of $D$, $B$, $Q$, and $Q'$ such that every cell of $S_B$ maps into the path component of a cell of $S_D$, of $S_Q$, and of $S_{Q'}$, respectively.
+Let $S_P$ be the family of cells of $P$ given by $S_D$ and $S_Q$, and let $S_{P'}$ be the family of cells of $P'$ given by $S_D$ and $S_{Q'}$.
+By \use{lem:unival-localization-pushout}, every equivalence $\phi\colon Q'[S_{Q'}^{-1}]\xrightarrow{\simeq}Q[S_Q^{-1}]$ under $B[S_B^{-1}]$ glues with $\id_{D[S_D^{-1}]}$ to an equivalence
+\[
+  \Phi:=\id_{D[S_D^{-1}]}\mathop{\amalg}_{B[S_B^{-1}]}\phi
+  \colon P'\bigl[S_{P'}^{-1}\bigr]\xrightarrow{\;\simeq\;}P\bigl[S_P^{-1}\bigr].
+\]
+If $\phi$ identifies the localized marks $c_n\to Q'[S_{Q'}^{-1}]$ and $c_n\to Q[S_Q^{-1}]$ under $\partial c_n\to B[S_B^{-1}]$, then $\Phi$ identifies the localized marks $c_n\to P'[S_{P'}^{-1}]$ and $c_n\to P[S_P^{-1}]$.
+Consequently, for every $T\in\Catn{n}$ and every functor $u\colon P[S_P^{-1}]\to T$ whose composite with $P\to P[S_P^{-1}]$ is active, the composite
+\[
+  P'\longrightarrow P'\bigl[S_{P'}^{-1}\bigr]\xrightarrow{\;\Phi\;}P\bigl[S_P^{-1}\bigr]\xrightarrow{\;u\;}T
+\]
+is active.
+\end{lemma}
+\begin{proof}[label={prf:unival-marked-occurrence-gluing}, proves={lem:unival-marked-occurrence-gluing}, description={Compares the marks on the common context $S_{\mathrm{ctx}}\simeq D\amalg_B(B\amalg_{\partial c_n}c_n)$ via \mention{item:mocc-substitution-context-agreement-substituted-mark}, and deduces activity by left cancellation.}]
+We have $A_B=\At(\partial Q)\simeq B\amalg_{\partial c_n}c_n$ (\use{def:mola-atoms}) and $S_{\mathrm{ctx}}\simeq D\amalg_B A_B$ (\use{prop:mocc-substitution-context}).
+By \use{item:mocc-substitution-context-agreement-substituted-mark} and the hypothesis on $\phi$, the two composites from $A_B$ into $P[S_P^{-1}]$,
+\[
+  A_B\xrightarrow{\;t\;}Q\longrightarrow P\longrightarrow P\bigl[S_P^{-1}\bigr]
+  \qquad\text{and}\qquad
+  A_B\xrightarrow{\;t'\;}Q'\longrightarrow P'\longrightarrow P'\bigl[S_{P'}^{-1}\bigr]\xrightarrow{\;\Phi\;}P\bigl[S_P^{-1}\bigr],
+\]
+are homotopic under $B$.
+Gluing with $\id_D$ therefore identifies the two composites from $S_{\mathrm{ctx}}$ into $P[S_P^{-1}]$,
+\[
+  S_{\mathrm{ctx}}\xrightarrow{\;j_\xi\;}P\longrightarrow P\bigl[S_P^{-1}\bigr]
+  \qquad\text{and}\qquad
+  S_{\mathrm{ctx}}\xrightarrow{\;j_{\xi'}\;}P'\longrightarrow P'\bigl[S_{P'}^{-1}\bigr]\xrightarrow{\;\Phi\;}P\bigl[S_P^{-1}\bigr].
+\]
+Evaluating at the active mark $s\colon c_n\actto S_{\mathrm{ctx}}$ identifies the localized marks of $P$ and $P'$ (\use{item:mocc-substitution-context-produces-molecular-active-map}).
+Hence if $r\colon P\to P[S_P^{-1}]\xrightarrow{u}T$ is active, then the composite $r'\colon P'\to P'[S_{P'}^{-1}]\xrightarrow{\Phi}P[S_P^{-1}]\xrightarrow{u}T$ satisfies $r'\circ j_{\xi'}(s)\simeq r\circ j_\xi(s)\in\Act$, so $r'\in\Act$ by left cancellation (\use{item:cells-ofs-cancellation-factorization-classes}).
+\end{proof}
+
+\begin{corollary}[Inversion of the exterior]
+\label[{If a replacement $Q'$ in the substitution context of a contractible degree-$k$ generator component $\Gamma$ inverts the image of $\Gen_k(B_\xi)$ under a set $S'$ of inverted generators, then localizing $D_\xi\amalg_{B_\xi}Q'$ at $S'$ already inverts all generators in $D_\Gamma$.}]{cor:unival-exterior-inversion}
+Let $1\leq k<n$, let $P\in\Mol_n$, let $\Gamma\subseteq\Gen_k(P)$ be a contractible path component with substitution span $\xi=(S_{\mathrm{ctx}}\xleftarrow{u_{\mathrm{ctx}}}A_B\xrightarrow{t}Q)$, $B_\xi$, $D_\xi$, and $D_\Gamma$ as in \use{lem:unival-occurrence-exterior}, and let $\xi'=(S_{\mathrm{ctx}}\xleftarrow{u_{\mathrm{ctx}}}A_B\xrightarrow{t'}Q')\in\SubSpan_n$ share the left leg $u_{\mathrm{ctx}}$, with $P':=\subst(\xi')\simeq D_\xi\amalg_{B_\xi}Q'$ (\use{not:unival-substitution-data}).
+Let $S'\subseteq\pi_0\Gen_{>0}(P')$, and let $S'|_{Q'}\subseteq\pi_0\Gen_{>0}(Q')$ be its preimage.
+Assume that every cell in the image of $\Gen_k(B_\xi)\to\Map(c_k,Q')$ becomes invertible in $Q'[(S'|_{Q'})^{-1}]$.
+Then every generator in $D_\Gamma\subseteq\Gen_k(D_\xi)$ becomes invertible in $P'[(S')^{-1}]$, and
+\[
+  P'\bigl[(S')^{-1}\bigr]\xrightarrow{\;\simeq\;}P'\bigl[(S'\cup\pi_0 D_\Gamma)^{-1}\bigr],
+\]
+where $\pi_0D_\Gamma$ also denotes its image in $\pi_0\Gen_k(P')$.
+\end{corollary}
+\begin{proof}[label={prf:unival-exterior-inversion}, proves={cor:unival-exterior-inversion}, description={Uses the equivalence $\Gen_k(B_\xi)\xrightarrow{\simeq}D_\Gamma$ of \mention{item:unival-occurrence-exterior-boundary-sphere} and invariance of invertibility across path components.}]
+By \use{item:unival-occurrence-exterior-boundary-sphere}, $\Gen_k(B_\xi)\xrightarrow{\simeq}D_\Gamma$ is an equivalence.
+In $P'=D_\xi\amalg_{B_\xi}Q'$, the composite $\Gen_k(B_\xi)\xrightarrow{\simeq}D_\Gamma\to\Map(c_k,P')$ agrees with $\Gen_k(B_\xi)\to\Map(c_k,Q')\to\Map(c_k,P')$, and the cells in its image become invertible in $P'[(S')^{-1}]$ by hypothesis.
+Hence every generator in $D_\Gamma$ becomes invertible in $P'[(S')^{-1}]$, and \use{lem:unival-localization-universal} yields the asserted equivalence.
+\end{proof}
+
+\section{Descent through the levels of a flag}\label{sec:unival-descent}
+
+To show that localization presentations suffice to compute the completion, we show that the constant functor $\const_\ast$ on $\Res_{\Luniv}(X)$ is built from the functors corepresented by localization presentations under countable colimits and retracts.
+We describe maps from a localization presentation into a roof one level at a time, and at each level one generator at a time.
+A \v{C}ech resolution removes a generator at the cost of adding parallel copies of it (\mention{lem:unival-partial-flag-well-defined}).
+Substituting the replacement molecule realizes these copies inside a new localization presentation (\mention{lem:unival-cech-retraction}).
+
+\begin{definition}[Weight of a flag]
+\label[{For $n\geq1$, $X\in\Mol_n$, and $0\leq m\leq n-1$, defines the weight $w_Q\in\Fun(\Res_{\Luniv}(X),\Spa)$ of an augmented $m$-flag $Q\to(X_{\leq m})_{\leq\bullet}$ by $w_Q(R,\nu):=\Map(Q,R_{\leq m})$ over $(X_{\leq m})_{\leq\bullet}$, and sets $w_{Q_{\leq-1}}:=\const_\ast$.}]{def:unival-flag-weight}
+Let $n\geq1$ and $X\in\Mol_n$.
+For $0\leq m\leq n-1$ and a flag $R\in\fCatn{n}$, write $R_{\leq m}:=(R_0\to\cdots\to R_m)\in\fCatn{m}$ for its truncation.
+In particular, $(X_{\leq\bullet})_{\leq m}=(X_{\leq m})_{\leq\bullet}$, and for a roof $(R,\nu)\in\Res_{\Luniv}(X)$, $R_{\leq m}$ lies over $(X_{\leq m})_{\leq\bullet}$ by $\nu_{\leq m}$.
+The \emph{weight} of an object $Q$ of $(\fCatn{m})_{/(X_{\leq m})_{\leq\bullet}}$ is the functor
+\[
+  w_Q\colon\Res_{\Luniv}(X)\longrightarrow\Spa,
+  \qquad
+  w_Q(R,\nu):=\Map_{(\fCatn{m})_{/(X_{\leq m})_{\leq\bullet}}}(Q,R_{\leq m}).
+\]
+For $m=-1$, we write $w_{Q_{\leq-1}}:=\const_\ast$ for every flag $Q$ over $X_{\leq\bullet}$.
+\end{definition}
+
+\begin{definition}[Resolved weights]
+\label[{For $n\geq1$ and $X\in\Mol_n$, defines $\mathcal W^{\mathrm{res}}_X\hookrightarrow\Fun(\Res_{\Luniv}(X),\Spa)$ as the smallest full subcategory containing all functors corepresented by localization presentations and closed under countable colimits and retracts.}]{def:unival-resolved-weights}
+Let $n\geq1$ and $X\in\Mol_n$.
+The category of \emph{resolved weights} $\mathcal W^{\mathrm{res}}_X\hookrightarrow\Fun(\Res_{\Luniv}(X),\Spa)$ is the smallest full subcategory that contains the functors $\Map_{\Res_{\Luniv}(X)}(P_{A,S},-)$ for all localization presentations $(r,S)\in\Res_{\mathrm{loc}}(X)$ (\use{def:unival-localization-presentation}) and is closed under countable colimits and retracts.
+\end{definition}
+
+\begin{definition}[$m$-finite localization presentations]
+\label[{For $-1\leq m\leq n-1$, defines a localization presentation $(r\colon A\actto X,S)$ to be $m$-finite if $\Gen_j(A)$ is finite discrete for every $j>m$ and every component in $S$ is contractible.}]{def:unival-m-finite-presentation}
+Let $n\geq1$, let $X\in\Mol_n$, and let $-1\leq m\leq n-1$.
+A localization presentation $(r\colon A\actto X,S)$ of $X$ (\use{def:unival-localization-presentation}) is \emph{$m$-finite} if $\Gen_j(A)$ is finite discrete for every $j>m$ and every component in $S$ is contractible.
+\end{definition}
+
+\begin{lemma}[Slice retraction]
+\label[{Upgrades any underlying section of a morphism in a slice $\infty$-category $\mathcal A_{/Z}$ to a section in the slice by computing the mapping space as a fibre.}]{lem:unival-slice-retraction}
+Let $\mathcal A$ be an $\infty$-category, let $Z\in\mathcal A$, and let $(q,\alpha)\colon(U,f)\to(V,g)$ be a morphism in $\mathcal A_{/Z}$, given by a map $q\colon U\to V$ and a homotopy $\alpha\colon g\circ q\simeq f$.
+If $q$ admits a section $(s,\beta\colon q\circ s\simeq\id_V)$ in $\mathcal A$, then $(q,\alpha)$ admits a section in $\mathcal A_{/Z}$.
+In particular, $(V,g)$ is a retract of $(U,f)$ in $\mathcal A_{/Z}$.
+\end{lemma}
+\begin{proof}[label={prf:unival-slice-retraction}, proves={lem:unival-slice-retraction}, description={Lifts the section and retraction path into the fibre that computes maps over $Z$.}]
+The mapping space from $(V,g)$ to $(U,f)$ is the fibre of $f_*\colon\Map_{\mathcal A}(V,U)\to\Map_{\mathcal A}(V,Z)$ over $g$ \cite[text={dual of Corollary~4.6.8.18}, tag={02R3}]{Lur18}.
+Use the point of this fibre given by $s$ and the path
+\[
+  f\circ s\xrightarrow{(\alpha s)^{-1}}g\circ q\circ s\xrightarrow{g\beta}g .
+\]
+Composing with $(q,\alpha)$ gives $q\circ s$ and the path $g\beta$ to $g$ after cancelling $\alpha s$ with its inverse.
+The path $\beta$ then identifies this point with the identity in the fibre defining $\Map_{\mathcal A_{/Z}}((V,g),(V,g))$.
+\end{proof}
+
+\begin{lemma}[Realization of \v{C}ech-power weights]
+\label[{If a simplicial object $Y_\bullet\to\const(W)$ in $\Fun(\mathcal R,\Spa)$ has fibre over every $R\in\mathcal R$ and $b\in W(R)$ equivalent naturally in $[L]\in\Delta^{\op}$ to $F_b^{L+1}$ for a nonempty space $F_b$, then $\abs{[L]\mapsto Y_L}\xrightarrow{\simeq}W$.}]{lem:unival-cech-weight-realization}
+Let $\mathcal R$ be an $\infty$-category small in $\mathcal U_1$ (\use{conv:cells-universes}), let $W\in\Fun(\mathcal R,\Spa)$, and let $Y_\bullet\colon\Delta^{\op}\to\Fun(\mathcal R,\Spa)_{/W}$ be a simplicial object augmented over~$W$.
+Assume that for every $R\in\mathcal R$ and every $b\in W(R)$, there is a nonempty space $F_b$ such that the fibre of $Y_L(R)\to W(R)$ over $b$ is equivalent, naturally in $[L]\in\Delta^{\op}$, to $F_b^{L+1}$, with simplicial operators acting by selection and repetition of coordinates.
+Then $\abs{[L]\mapsto Y_L}\xrightarrow{\simeq}W$ in $\Fun(\mathcal R,\Spa)$.
+\end{lemma}
+\begin{proof}[label={prf:unival-cech-weight-realization}, proves={lem:unival-cech-weight-realization}, description={Evaluates pointwise, identifies the augmented simplicial space with a \v{C}ech nerve on every fibre, and applies effectivity of surjections on components in spaces.}]
+Colimits in $\Fun(\mathcal R,\Spa)$ are computed pointwise.
+For every $R\in\mathcal R$, the canonical map from $Y_\bullet(R)$ to the \v{C}ech nerve of $Y_0(R)\to W(R)$ is an equivalence, because in degree $L$ its fibre over each $b\in W(R)$ is the equivalence $F_b^{L+1}\to F_b^{L+1}$ induced by the $L+1$ vertex maps.
+Since every $F_b$ is nonempty, $Y_0(R)\to W(R)$ is surjective on components and hence a quotient morphism in $\Spa$ (\cite[text={Proposition~10.2.4.17}, tag={04YD}]{Lur18}).
+Thus $\abs{Y_\bullet(R)}\xrightarrow{\simeq}W(R)$ (\cite[text={Proposition~10.2.2.4}, tag={04WL}]{Lur18}).
+\end{proof}
+
+\needspace{6\baselineskip}
+\begin{construction}[Partial-descent flags]
+\label[{For a $k$-finite localization presentation $(r\colon A\actto X,S)$ and a finite set $\mathcal U\subseteq\pi_0\Gen_k(A)$ of contractible components, constructs the partial level-$k$ category $P_k^{(\mathcal U)}$ and the augmented $k$-flag $P^{(\mathcal U)}$.}]{con:unival-partial-flag}
+Let $n\geq1$, let $X\in\Mol_n$, and let $0\leq k\leq n-1$.
+Let $(r\colon A\actto X,S)$ be a $k$-finite localization presentation of $X$ (\use{def:unival-m-finite-presentation}), and write $P:=P_{A,S}$ and $u:=u_{r,S}$.
+For $k=0$, put $P_{-1}:=\varnothing$ and $S_0:=\varnothing$.
+Let $\mathcal U\subseteq\pi_0\Gen_k(A)$ be a finite set of contractible components, put
+\[
+  \Gen_k^{\setminus\mathcal U}(A):=\Gen_k(A)\setminus\bigcup_{\Gamma\in\mathcal U}\Gamma,
+  \qquad
+  S_k^{\setminus\mathcal U}:=S_k\setminus\mathcal U,
+\]
+and let $\tilde\partial_k\colon\Gen_k(A)\to\Map(\partial c_k,P_{k-1})$ be the composite of $\partial_k$ (\use{def:pasting-free-context}) with $A_{\leq k-1}\to P_{k-1}$.
+Define
+\[
+  P_k^{(\mathcal U)}:=\Bigl(P_{k-1}\bigl[\tilde\partial_k|_{\Gen_k^{\setminus\mathcal U}(A)}\bigr]\Bigr)\bigl[(S_k^{\setminus\mathcal U})^{-1}\bigr]\in\Catn{k},
+\]
+with canonical functor $i_{\mathcal U}\colon P_k^{(\mathcal U)}\to P_k$ under $P_{k-1}$ and augmentation $u_k\circ i_{\mathcal U}\colon P_k^{(\mathcal U)}\to X_{\leq k}$, and let $P^{(\mathcal U)}$ be the $k$-flag
+\[
+  P^{(\mathcal U)}:=\bigl(P_0\longrightarrow\cdots\longrightarrow P_{k-1}\longrightarrow P_k^{(\mathcal U)}\bigr)
+\]
+over $(X_{\leq k})_{\leq\bullet}$.
+\end{construction}
+
+\begin{construction}[Single-generator \v{C}ech resolutions]
+\label[{In the setting of \mention{con:unival-partial-flag}, for $\Gamma\in\mathcal U$ and $L\geq0$, defines the generating $k$-cell $\gamma_\Gamma\colon c_k\to P_k$, its inverse $\gamma_\Gamma^{-1}$ when $\Gamma\in S_k$, the \v{C}ech $k$-category $\check{C}_L^{(k,\Gamma)}$, and the augmented $k$-flag $K_L^{(k,\Gamma)}$.}]{con:unival-single-generator-cech}
+In the setting of \use{con:unival-partial-flag}, fix $\Gamma\in\mathcal U$ and $L\geq0$, and choose a point $e\in\Gamma$.
+Let $\gamma_\Gamma\colon c_k\to P_k$ be the image of the generator $\gamma(e)\colon c_k\to A_{\leq k}$, and write $\tilde\partial_k(\Gamma)\colon\partial c_k\to P_{k-1}$ for the value of $\tilde\partial_k$ at~$e$.
+If $\Gamma\in S_k$, then $\gamma_\Gamma$ is invertible in $P_k$ (\use{lem:unival-presentation-flag-levels}), and $\gamma_\Gamma^{-1}$ denotes its inverse, whose boundary $\tilde\partial_k(\Gamma)^{\mathrm{rev}}$ is $\tilde\partial_k(\Gamma)$ with the two $(k-1)$-dimensional hemispheres exchanged.
+Define $\check{C}_L^{(k,\Gamma)}$ in $(\Catn{k})_{P_k^{(\mathcal U)}//X_{\leq k}}$ by freely attaching the following $k$-cells to $P_k^{(\mathcal U)}$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item forward cells $f_0,\dots,f_L$ along $\tilde\partial_k(\Gamma)$, sent to $u_k(\gamma_\Gamma)$;
+  \item if $\Gamma\in S_k$, also backward cells $g_0,\dots,g_L$ along $\tilde\partial_k(\Gamma)^{\mathrm{rev}}$, sent to $u_k(\gamma_\Gamma^{-1})$.
+\end{enumerate}
+Let $K_L^{(k,\Gamma)}$ be the $k$-flag
+\[
+  K_L^{(k,\Gamma)}:=\bigl(P_0\longrightarrow\cdots\longrightarrow P_{k-1}\longrightarrow\check{C}_L^{(k,\Gamma)}\bigr)
+\]
+with the resulting augmentation $u_K\colon K_L^{(k,\Gamma)}\to(X_{\leq k})_{\leq\bullet}$.
+\end{construction}
+
+\needspace{7\baselineskip}
+\begin{lemma}[Connectivity and \v{C}ech resolution of partial-descent flags]
+\label[{Verifies that $P^{(\mathcal U)}$ and $K_L^{(k,\Gamma)}$ are flags over $(X_{\leq k})_{\leq\bullet}$, identifies the cases $\mathcal U=\varnothing$, $\mathcal U=\pi_0\Gen_k(A)$, and $L=0$ ($\Gamma\notin S_k$), and proves $\abs{[L]\mapsto w_{K_L^{(k,\Gamma)}}}\xrightarrow{\simeq}w_{P^{(\mathcal U)}}$.}]{lem:unival-partial-flag-well-defined}
+In the setting of \use{con:unival-partial-flag} and \use{con:unival-single-generator-cech}, with weights as in \use{def:unival-flag-weight}:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Connectivity.}]{item:unival-partial-flag-connectivity} $P^{(\mathcal U)}$ and $K_L^{(k,\Gamma)}$ are flagged $(\infty,k)$-categories for every $\Gamma\in\mathcal U$ and $L\geq0$.
+  \item\label[{Endpoints and non-inverted base.}]{item:unival-partial-flag-endpoints} $P^{(\varnothing)}\simeq P_{\leq k}$.
+  If $\Gen_k(A)$ is finite discrete and $\mathcal U=\pi_0\Gen_k(A)$, then $w_{P^{(\mathcal U)}}\simeq w_{P_{\leq k-1}}$.
+  For every $\Gamma\in\mathcal U\setminus S_k$, $K_0^{(k,\Gamma)}\simeq P^{(\mathcal U\setminus\{\Gamma\})}$ over $(X_{\leq k})_{\leq\bullet}$.
+  \item\label[{Single-generator \v{C}ech descent.}]{item:unival-partial-flag-cech-descent} For every $\Gamma\in\mathcal U$, the assignment $[L]\mapsto K_L^{(k,\Gamma)}$ is a cosimplicial object of $(\fCatn{k})_{/(X_{\leq k})_{\leq\bullet}}$, and
+  \[
+    \abs[\big]{[L]\longmapsto w_{K_L^{(k,\Gamma)}}}\xrightarrow{\;\simeq\;}w_{P^{(\mathcal U)}}
+    \qquad\text{in }\Fun\bigl(\Res_{\Luniv}(X),\Spa\bigr).
+  \]
+\end{enumerate}
+\end{lemma}
+\begin{proof}[
+  label={prf:unival-partial-flag-well-defined},
+  proves={lem:unival-partial-flag-well-defined},
+  description={Deduces connectivity from \mention{lem:unival-globe-connectivity} and closure of connective functors, verifies the three identifications using \mention{lem:unival-localization-pushout}, and invokes \mention{lem:unival-cech-weight-realization} using $k$-connectivity of $\nu_k$.}
+]
+\emph{Assertion~\mention[short]{item:unival-partial-flag-connectivity}.}
+For $k=0$, a flag is a space and there is nothing to prove.
+Let $k\geq1$ and $0\leq i\leq k-1$.
+The functors $P_{k-1}\to P_k^{(\mathcal U)}\to\check{C}_L^{(k,\Gamma)}$ are composites of cobase changes of small colimits (space copowers) of $\partial c_k\to c_k$ and $\walkingid\colon c_k\to c_{k-1}$, so they are $(k-1)$-connective (\use{not:cells-space-tensors}, \use{lem:unival-globe-connectivity}, \use{item:unival-connective-factorization-closure}).
+Since $P_i\to P_{k-1}$ is $i$-connective, so are $P_i\to P_k^{(\mathcal U)}$ and $P_i\to\check{C}_L^{(k,\Gamma)}$ (\use{def:unival-flagged-categories}).
+
+\emph{Assertion~\mention[short]{item:unival-partial-flag-endpoints}.}
+For $\mathcal U=\varnothing$, \use{lem:unival-localization-pushout} and \use{lem:unival-presentation-flag-levels} give
+\[
+  P_k^{(\varnothing)}\;=\;\bigl(P_{k-1}[\tilde\partial_k]\bigr)\bigl[S_k^{-1}\bigr]
+  \;\simeq\;A_{\leq k}\bigl[S_{\leq k}^{-1}\bigr]\;\simeq\;P_k.
+\]
+If $\Gen_k(A)$ is finite discrete and $\mathcal U=\pi_0\Gen_k(A)$, then $P_k^{(\mathcal U)}=P_{k-1}$.
+For $k=0$, this category is empty and $w_{P^{(\mathcal U)}}=\const_\ast$.
+For $k\geq1$, a map of flags out of $P^{(\mathcal U)}$ is determined by its restriction to $P_{\leq k-1}$, so $w_{P^{(\mathcal U)}}\simeq w_{P_{\leq k-1}}$.
+Finally, let $\Gamma\in\mathcal U\setminus S_k$.
+Then $\check{C}_0^{(k,\Gamma)}$ attaches a single forward cell along $\tilde\partial_k(\Gamma)$ after localizing at $S_k^{\setminus\mathcal U}=S_k^{\setminus(\mathcal U\setminus\{\Gamma\})}$.
+Cell attachment commutes with localization at cells of the base (\use{lem:unival-localization-pushout}), so this is $P_k^{(\mathcal U\setminus\{\Gamma\})}$ over $X_{\leq k}$.
+
+\emph{Assertion~\mention[short]{item:unival-partial-flag-cech-descent}.}
+The category $\check{C}_L^{(k,\Gamma)}$ is the $(L+1)$-fold copower of $\check{C}_0^{(k,\Gamma)}$ in $(\Catn{k})_{P_k^{(\mathcal U)}//X_{\leq k}}$, which defines the cosimplicial structure.
+Let $(R,\nu)\in\Res_{\Luniv}(X)$ and $\alpha\in w_{P^{(\mathcal U)}}(R,\nu)$.
+Let $F_\Gamma^+(\alpha)$ be the space of $k$-cells of $R_k$ over $u_k(\gamma_\Gamma)$ with boundary $\alpha\circ\tilde\partial_k(\Gamma)$, and, if $\Gamma\in S_k$, let $F_\Gamma^-(\alpha)$ be the space of $k$-cells of $R_k$ over $u_k(\gamma_\Gamma^{-1})$ with boundary $\alpha\circ\tilde\partial_k(\Gamma)^{\mathrm{rev}}$.
+Then the fibre of $w_{K_L^{(k,\Gamma)}}(R,\nu)\to w_{P^{(\mathcal U)}}(R,\nu)$ over $\alpha$ is, naturally in $[L]\in\Delta^{\op}$, the space $F_\Gamma^+(\alpha)^{L+1}$ if $\Gamma\notin S_k$ and $(F_\Gamma^+(\alpha)\times F_\Gamma^-(\alpha))^{L+1}$ if $\Gamma\in S_k$.
+The functor $R_k\to R_n\simeq X$ is $k$-connective, and hence so is $\nu_k\colon R_k\to X_{\leq k}$ (\use{item:unival-flag-core-connectivity-appropriate-truncation}).
+Therefore $F_\Gamma^+(\alpha)$ and, if $\Gamma\in S_k$, $F_\Gamma^-(\alpha)$ are nonempty (\use{def:unival-connective}), and \use{lem:unival-cech-weight-realization} applies.
+\end{proof}
+
+We now realize the flags $K_L^{(k,\Gamma)}$, up to retracts, by localization presentations.
+
+\begin{construction}[Substituted localization presentations]
+\label[{For a $k$-finite localization presentation $(r\colon A\actto X,S)$ and a contractible component $\Gamma\in\mathcal U$, constructs the molecule $A'=D\amalg_BQ'$ obtained by substituting the replacement molecule $Q'=F_b(D_0)$ at an occurrence of $\Gamma$, with inverted generators $S'=S_D\cup S_{\mathrm{new}}$.}]{con:unival-generator-substitution}
+In the setting of \use{con:unival-partial-flag}, fix $\Gamma\in\mathcal U$, and put $\mathcal U':=\mathcal U\setminus\{\Gamma\}$ and $d':=n-k\geq1$.
+Let $p:=1$ if $\Gamma\in S_k$ and $p:=0$ otherwise, put $t:=k-p$, and fix $L\geq0$, with $L\geq1$ if $p=0$.
+
+Let $\xi=(S_{\mathrm{ctx}}\xleftarrow{u_{\mathrm{ctx}}}A_B\xrightarrow{}Q)\in\SubSpan_n$ be the substitution span of the occurrence of $(\walkingid^{d'})^*\gamma(e)$ at the point $e\in\Gamma$ of \use{con:unival-single-generator-cech}, as in \use{lem:unival-occurrence-exterior}.
+Thus $Q=(\walkingid^{d'})^*C_\Gamma$, where $C_\Gamma=\At(B_\Gamma)$ has profile $b\colon\partial c_k\actto B_\Gamma$.
+Write $B:=B_\xi$ and $D:=D_\xi$ (\use{not:unival-substitution-data}), so that $A\simeq D\amalg_B Q$, and put $D_\Gamma:=\Gen_k(D)\times_{\Gen_k(A)}\Gamma$.
+Let $Q'=F_b(D_0)$, $S_{\mathrm{new}}$, and $\Gen_k^{\mathrm{ext}}(Q')$ be as in \use{con:unival-replacement-molecule} for $C_\Gamma$, $p$, and $L$, with the boundary equivalence $\beta'\colon\partial Q'\xrightarrow{\simeq}\partial Q$ of \use{item:unival-replacement-molecule-boundary}.
+By $\beta'$ and $\At\dashv\partial$ (\use{thm:mola-atom-adjunction}), the molecule $Q'$ defines a substitution span $\xi'=(S_{\mathrm{ctx}}\xleftarrow{u_{\mathrm{ctx}}}A_B\xrightarrow{}Q')$, and we put
+\[
+  A':=\subst(\xi')\;\simeq\;D\mathop{\amalg}_BQ'\;\in\Mol_n.
+\]
+Let $S_D:=S\setminus\{\Gamma\}$, regarded as a subset of $\pi_0\Gen_{>0}(D)\setminus\pi_0D_\Gamma$ (\use{item:unival-occurrence-exterior-away-from-component}), and let $S':=S_D\cup S_{\mathrm{new}}\subseteq\pi_0\Gen_{>0}(A')$.
+Finally, let $S_B\subseteq\pi_0\Gen_{>0}(B_\Gamma)$ be the preimage of $S$, where $\Gen_j(B_\Gamma)=\Gen_j(B)$ for $j<k$ (\use{lem:unival-identity-atom-boundary}).
+\end{construction}
+
+\needspace{8\baselineskip}
+\begin{lemma}[Substituting the replacement molecule at a generator]
+\label[{The substituted molecule $A'$ with inverted generators $S'$ is a $k$-finite localization presentation of $X$, with an equivalence $\Phi\colon A'[(S')^{-1}]\xrightarrow{\simeq}A[S^{-1}]$ that restricts to the canonical functor on $D$ and to the localized comparison on $Q'$, and $\Gen_k(A')\simeq(\Gen_k(A)\setminus\Gamma)\amalg\Gamma^{\mathrm{out}}\amalg G_{\mathrm{int}}$.}]{lem:unival-double-cone-substitution}
+In the setting of \use{con:unival-generator-substitution}:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Generator decomposition.}]{item:unival-double-cone-substitution-generators} For every $j>k$, $\Gen_j(A')$ is finite discrete.
+  In degree $k$,
+  \[
+    \Gen_k(A')\;\simeq\;\bigl(\Gen_k(A)\setminus\Gamma\bigr)\amalg\Gamma^{\mathrm{out}}\amalg G_{\mathrm{int}},
+  \]
+  where $\Gamma^{\mathrm{out}}:=D_\Gamma\amalg_{\Gen_k(B)}\Gen_k^{\mathrm{ext}}(Q')\simeq\mathbb S^{d'-1}$ is disjoint from $S'$, and $G_{\mathrm{int}}$ is as in \use{item:unival-local-models-generators}.
+  In particular, every element of $\mathcal U'$ is a contractible component of $\Gen_k(A')$, and it lies in $S'$ if and only if it lies in~$S$.
+  \item\label[{Substituted localization presentation and equivalence $\Phi$.}]{item:unival-double-cone-substitution-presentation} There is an equivalence
+  \[
+    \Phi\colon A'\bigl[(S')^{-1}\bigr]\xrightarrow{\;\simeq\;}A\bigl[S^{-1}\bigr]
+  \]
+  whose restriction to $D$ is the canonical functor $D\to A\to A[S^{-1}]$, and whose restriction to $Q'$ is
+  \[
+    Q'\longrightarrow Q'\bigl[(S_B\cup S_{\mathrm{new}})^{-1}\bigr]\xrightarrow[\;\simeq\;]{\;\phi_0\;}Q\bigl[S_Q^{-1}\bigr]\longrightarrow A\bigl[S^{-1}\bigr]
+  \]
+  with $\phi_0$ as in \use{item:unival-replacement-molecule-comparison}.
+  The composite $r'\colon A'\to A'[(S')^{-1}]\xrightarrow{\Phi}A[S^{-1}]\simeq X$ is active, and $(r',S')$ is a $k$-finite localization presentation of $X$ with $(u_{r',S'})_n\simeq u_n\circ\Phi$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[
+  label={prf:unival-double-cone-substitution},
+  proves={lem:unival-double-cone-substitution},
+  description={Computes the generators of $A'$ from the relative-suspension generator formula and \mention{lem:unival-occurrence-exterior}, and glues the localized comparison of the replacement molecule into $\Phi$ by \mention{cor:unival-exterior-inversion} and \mention{lem:unival-marked-occurrence-gluing}.}
+]
+By \use{lem:unival-occurrence-exterior}, $\Gen_j(D)\xrightarrow{\simeq}\Gen_j(A)$ for every $j\neq k$, $\Gen_k(D)\setminus D_\Gamma\xrightarrow{\simeq}\Gen_k(A)\setminus\Gamma$, and $\Gen_k(B)\simeq\mathbb S^{d'-1}\xrightarrow{\simeq}D_\Gamma$.
+By \use{lem:unival-identity-atom-boundary} at $r=d'$, $B\simeq\partial_{\mathrm{cat}}Q$ is $B_\Gamma$ with the generators $\Gen_k(B)$ attached, and $B\to Q\simeq C_\Gamma$ sends each of these generators to the top cell of $C_\Gamma$.
+
+\emph{Assertion~\mention[short]{item:unival-double-cone-substitution-generators}.}
+The generator spaces of $A'\simeq D\amalg_B Q'$ form a pushout (\use{prop:mocc-substitution-context}, \use{lem:cpd-colimits}).
+By \use{item:unival-replacement-molecule-generators}, both maps from $\Gen_k(B)\simeq\mathbb S^{d'-1}$ to $D_\Gamma$ and to $\Gen_k^{\mathrm{ext}}(Q')$ are equivalences.
+This gives the decomposition of $\Gen_k(A')$, and $\Gen_j(A')$ is finite discrete for $j>k$ because $\Gen_j(A)$ and $\Gen_j(Q')$ are.
+The set $S_D$ is disjoint from $\pi_0D_\Gamma$, and $S_{\mathrm{new}}$ is disjoint from $\pi_0\Gen_k^{\mathrm{ext}}(Q')$, so $\Gamma^{\mathrm{out}}$ is disjoint from $S'$.
+The components in $\mathcal U'$ lie in $\Gen_k(D)\setminus D_\Gamma$, which is a summand of $\Gen_k(A')$ and meets $S'$ in $S_D$.
+
+\emph{Assertion~\mention[short]{item:unival-double-cone-substitution-presentation}.}
+Define families of cells as follows.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item If $p=0$, put $S_D^+:=S_D$, $S_B^+:=S_B$, $S_Q:=S_B$, and $S_{Q'}:=S_B\cup S_{\mathrm{new}}$.
+  \item If $p=1$, put $S_D^+:=S_D\cup\pi_0D_\Gamma$, $S_B^+:=S_B\cup\pi_0\Gen_k(B)$, $S_Q:=S_B\cup\{\Gamma\}$, and $S_{Q'}:=S_B\cup S_{\mathrm{new}}\cup\pi_0\Gen_k^{\mathrm{ext}}(Q')$.
+\end{enumerate}
+Every cell of $S_B^+$ maps into the path component of a cell of $S_D^+$, of $S_Q$, and of $S_{Q'}$.
+By \use{item:unival-replacement-molecule-comparison}, $\phi_0$ is an equivalence under $B_\Gamma$ that identifies the localized marks and is compatible with the two boundary functors from $B\simeq\partial_{\mathrm{cat}}Q\simeq\partial_{\mathrm{cat}}Q'$.
+
+For $p=0$, put $\phi:=\phi_0$, which is an equivalence under $B[(S_B^+)^{-1}]$ (\use{item:unival-localization-universal-mapping}).
+For $p=1$, every generator in $\Gen_k(B)$ maps to the top cell of $C_\Gamma$, which is invertible in $Q[S_Q^{-1}]$.
+Since $\phi_0$ is an equivalence under $B$, the image $\Gen_k^{\mathrm{ext}}(Q')$ of $\Gen_k(B)$ is invertible in $Q'[(S_B\cup S_{\mathrm{new}})^{-1}]$.
+Hence $Q'[(S_B\cup S_{\mathrm{new}})^{-1}]\xrightarrow{\simeq}Q'[S_{Q'}^{-1}]$ by \use{lem:unival-localization-universal}, and $\phi_0$ induces an equivalence $\phi\colon Q'[S_{Q'}^{-1}]\xrightarrow{\simeq}Q[S_Q^{-1}]$ under $B[(S_B^+)^{-1}]$.
+For the same reason, \use{cor:unival-exterior-inversion} applies to $S'$ and gives $A'[(S')^{-1}]\xrightarrow{\simeq}A'[(S'\cup\pi_0D_\Gamma)^{-1}]$.
+
+In both cases, $S_D^+$ and $S_Q$ together give the family $S$ on $A$, and $S_D^+$ and $S_{Q'}$ together give $S'$ on $A'$ if $p=0$ and $S'\cup\pi_0D_\Gamma$ if $p=1$.
+Applying \use{lem:unival-marked-occurrence-gluing} to $\phi$ gives $\Phi$ with the stated restrictions, and shows that $r'$ is active.
+Every component in $S'$ is contractible.
+Thus $(r',S')$ is a $k$-finite localization presentation of $X$, and $(u_{r',S'})_n\simeq u_n\circ\Phi$ by construction (\use{item:unival-localization-presentation-datum}).
+\end{proof}
+
+\needspace{8\baselineskip}
+\begin{lemma}[Partial flags after substituting the replacement molecule]
+\label[{In the setting of \mention{con:unival-generator-substitution}, identifies $(P')_k^{(\mathcal U')}\simeq P_k^{(\mathcal U)}\amalg_{\partial c_k}\Sigma^t(\Lambda_{\mathrm{sub}})$ and $\check{C}_L^{(k,\Gamma)}\simeq P_k^{(\mathcal U)}\amalg_{\partial c_k}\Sigma^t(\Lambda_{\mathrm{Cech}})$ by cancelling $B[S_B^{-1}]$ and $B_\Gamma[S_B^{-1}]$ in one pushout.}]{lem:unival-substitution-partial-flag}
+In the setting of \use{con:unival-generator-substitution}, let $P':=P_{A',S'}$ be the flag of the localization presentation of \use{lem:unival-double-cone-substitution}, and put $G:=B_\Gamma[S_B^{-1}]\amalg_{\partial c_k}\Sigma^t(-)$ (\use{lem:unival-suspension-transport}).
+Define $\Lambda_{\mathrm{sub}}$ and $\Lambda_{\mathrm{Cech}}$ in $(\Catn{p})_{\partial c_p/}$ as follows.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item If $p=0$, put $\Lambda_{\mathrm{sub}}:=(D_0)_{\leq0}$ and $\Lambda_{\mathrm{Cech}}:=\{0,\dots,L\}$.
+  \item If $p=1$, put $\Lambda_{\mathrm{sub}}:=(D_0)_{\leq1}[\{e^-,e^+\}^{-1}]$, and let $\Lambda_{\mathrm{Cech}}$ be the free $1$-category on the objects $0,3$ and the arrows $f_0,\dots,f_L\colon0\to3$ and $g_0,\dots,g_L\colon3\to0$, both under $\partial c_1=\{0,3\}$.
+\end{enumerate}
+Then there are equivalences in $\Catn{k}$,
+\[
+  (P')_k^{(\mathcal U')}\;\simeq\;P_k^{(\mathcal U)}\mathop{\amalg}_{B_\Gamma[S_B^{-1}]}G(\Lambda_{\mathrm{sub}})\;\simeq\;P_k^{(\mathcal U)}\mathop{\amalg}_{\partial c_k}\Sigma^t(\Lambda_{\mathrm{sub}}),
+  \qquad
+  \check{C}_L^{(k,\Gamma)}\;\simeq\;P_k^{(\mathcal U)}\mathop{\amalg}_{\partial c_k}\Sigma^t(\Lambda_{\mathrm{Cech}}),
+\]
+where the pushouts over $\partial c_k$ are formed along $\tilde\partial_k(\Gamma)\colon\partial c_k\to P_k^{(\mathcal U)}$.
+Under the first equivalence, $P_k^{(\mathcal U)}$ is the localization at $S_D$ of $D_{\leq k}$ with the generators in $\mathcal U'\cup\pi_0D_\Gamma$ removed, and $G(\Lambda_{\mathrm{sub}})$ is the localization of $Q'_{\leq k}$ at $S_B$ if $p=0$ and at $S_B\cup\{e^-,e^+\}$ if $p=1$.
+\end{lemma}
+\begin{proof}[
+  label={prf:unival-substitution-partial-flag},
+  proves={lem:unival-substitution-partial-flag},
+  description={Decomposes $(P')_k^{(\mathcal U')}$ along $A'\simeq D\amalg_B Q'$ via \mention{lem:unival-localization-pushout}, cancels $B[S_B^{-1}]$, transports the localization of $Q'_{\leq k}$ along $Q'=F_b(D_0)$ via \mention{lem:unival-suspension-transport}, and rewrites $\check{C}_L^{(k,\Gamma)}$ by \mention{item:unival-suspension-transport-attachments}.}
+]
+For a free category $Z$ and a set $\mathcal V$ of path components of $\Gen_k(Z)$, write $Z^{\setminus\mathcal V}_{\leq k}$ for the free $k$-category on the generators of $Z$ of dimension at most $k$ that do not lie in $\mathcal V$.
+By \use{lem:unival-presentation-flag-levels}, \use{lem:unival-localization-pushout}, and \use{item:unival-localization-universal-composition}, \use{con:unival-partial-flag} gives
+\[
+  P_k^{(\mathcal U)}\;\simeq\;A^{\setminus\mathcal U}_{\leq k}\bigl[(S_{\leq k}\setminus\mathcal U)^{-1}\bigr],
+  \qquad
+  (P')_k^{(\mathcal U')}\;\simeq\;(A')^{\setminus\mathcal U'}_{\leq k}\bigl[(S'_{\leq k}\setminus\mathcal U')^{-1}\bigr].
+\]
+
+\emph{Step~1: decomposition along $A'\simeq D\amalg_BQ'$.}
+Write $S_{D,\leq k}^{\setminus\mathcal U'}$ for the elements of $S_D$ of degree at most $k$ outside $\mathcal U'$, and put $S_{Q',\leq k}:=S_B$ if $p=0$ and $S_{Q',\leq k}:=S_B\cup\{e^-,e^+\}$ if $p=1$.
+Truncation of computads and $\Free$ preserve colimits (\use{lem:cpd-colimits}), and the components in $\mathcal U'$ are disjoint from $\Gen_k(B)$, so $(A')^{\setminus\mathcal U'}_{\leq k}\simeq D^{\setminus\mathcal U'}_{\leq k}\amalg_B Q'_{\leq k}$.
+The elements of $S_{\mathrm{new}}$ of degree at most $k$ are $e^\pm$ if $p=1$, and there are none if $p=0$.
+Hence \use{lem:unival-localization-pushout} gives
+\[
+  (P')_k^{(\mathcal U')}
+  \;\simeq\;
+  D^{\setminus\mathcal U'}_{\leq k}\bigl[(S_{D,\leq k}^{\setminus\mathcal U'})^{-1}\bigr]
+  \mathop{\amalg}_{B[S_B^{-1}]}
+  Q'_{\leq k}\bigl[S_{Q',\leq k}^{-1}\bigr].
+\]
+
+\emph{Step~2: cancelling $B[S_B^{-1}]$.}
+Put $D^\circ:=D^{\setminus(\mathcal U'\cup\pi_0D_\Gamma)}_{\leq k}$.
+By \use{lem:unival-occurrence-exterior}, $D\to A$ induces an equivalence $D^\circ\xrightarrow{\simeq}A^{\setminus\mathcal U}_{\leq k}$ that matches $S_{D,\leq k}^{\setminus\mathcal U'}$ with $S_{\leq k}\setminus\mathcal U$.
+The generators in $D_\Gamma\simeq\Gen_k(B)$ are attached along $B$, and $B$ is $B_\Gamma$ with $\Gen_k(B)$ attached, so $D^{\setminus\mathcal U'}_{\leq k}\simeq D^\circ\amalg_{B_\Gamma}B$.
+By \use{lem:unival-localization-pushout},
+\[
+  D^{\setminus\mathcal U'}_{\leq k}\bigl[(S_{D,\leq k}^{\setminus\mathcal U'})^{-1}\bigr]
+  \;\simeq\;
+  P_k^{(\mathcal U)}\mathop{\amalg}_{B_\Gamma[S_B^{-1}]}B\bigl[S_B^{-1}\bigr],
+\]
+and pasting pushouts gives $(P')_k^{(\mathcal U')}\simeq P_k^{(\mathcal U)}\amalg_{B_\Gamma[S_B^{-1}]}Q'_{\leq k}[S_{Q',\leq k}^{-1}]$.
+
+\emph{Step~3: the localization of $Q'_{\leq k}$ is $G(\Lambda_{\mathrm{sub}})$.}
+The pole hypothesis of \use{item:unival-suspension-transport-free} is vacuous for $p=0$.
+For $p=1$ it holds for $D_0$ by \use{item:unival-local-models-poles}, and for $(D_0)_{\leq1}$ because truncation to dimension $1$ does not change $\Gen_0$.
+Hence $F_b((D_0)_{\leq p})$ and $F_b(D_0)_{\leq k}=Q'_{\leq k}$ are free on the same computad (\use{cor:pasting-context-truncation}).
+By \use{item:unival-suspension-transport-collapses} and \use{lem:unival-localization-pushout}, $Q'_{\leq k}[S_{Q',\leq k}^{-1}]\simeq G(\Lambda_{\mathrm{sub}})$.
+Cancelling $B_\Gamma[S_B^{-1}]$ gives the second description of $(P')_k^{(\mathcal U')}$, because $\partial c_k\to B_\Gamma\to P_k^{(\mathcal U)}$ is $\tilde\partial_k(\Gamma)$: the atom $C_\Gamma=\At(B_\Gamma)$ is the support of $\gamma(e)$ (\use{prop:mola-generator-supports}).
+
+\emph{Step~4: the \v{C}ech category.}
+The category $\Lambda_{\mathrm{Cech}}$ is obtained from $\partial c_p$ by attaching the $p$-cells $f_i$ and, for $p=1$, $g_i$, where the cells $0,\dots,L$ of $\Lambda_{\mathrm{Cech}}$ play the role of the $f_i$ for $p=0$.
+By \use{item:unival-suspension-transport-attachments} over $P_k^{(\mathcal U)}$ with $X=\partial c_p$, $P_k^{(\mathcal U)}\amalg_{\partial c_k}\Sigma^t(\Lambda_{\mathrm{Cech}})$ is the category $\check{C}_L^{(k,\Gamma)}$ of \use{con:unival-single-generator-cech}.
+\end{proof}
+
+\needspace{7\baselineskip}
+\begin{lemma}[The \v{C}ech flag is a retract of the substituted partial flag]
+\label[{In the setting of \mention{con:unival-generator-substitution}, proves that $K_L^{(k,\Gamma)}$ is a retract of $(P')^{(\mathcal U')}$ over $(X_{\leq k})_{\leq\bullet}$.}]{lem:unival-cech-retraction}
+In the setting of \use{con:unival-generator-substitution} and \use{lem:unival-substitution-partial-flag}, the augmented $k$-flag $K_L^{(k,\Gamma)}$ of \use{con:unival-single-generator-cech} is a retract of $(P')^{(\mathcal U')}$ in $(\fCatn{k})_{/(X_{\leq k})_{\leq\bullet}}$.
+\end{lemma}
+\begin{proof}[
+  label={prf:unival-cech-retraction},
+  proves={lem:unival-cech-retraction},
+  description={Constructs an explicit retraction $\bar\pi\colon\Lambda_{\mathrm{sub}}\rightleftarrows\Lambda_{\mathrm{Cech}}\colon\bar\sigma$ in $(\Catn{p})_{\partial c_p/}$, transports it to $\fCatn{k}$ via \mention{lem:unival-substitution-partial-flag}, verifies compatibility over $(X_{\leq k})_{\leq\bullet}$ piecewise using terminality of $c_0$, and upgrades to a slice retraction via \mention{lem:unival-slice-retraction}.}
+]
+\emph{Step~1: a retraction $\bar\pi\colon\Lambda_{\mathrm{sub}}\rightleftarrows\Lambda_{\mathrm{Cech}}\colon\bar\sigma$ in $(\Catn{p})_{\partial c_p/}$.}
+We use the generators of $D_0$ computed in \use{item:unival-local-models-generators}.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item If $p=0$, then $\Lambda_{\mathrm{sub}}\simeq\Gen_0^{\mathrm{ext}}(D_0)\amalg\{O_1,\dots,O_L\}$ with $\Gen_0^{\mathrm{ext}}(D_0)\simeq\mathbb S^{d'-1}$.
+  Let $\bar\pi$ send $\Gen_0^{\mathrm{ext}}(D_0)$ to $0$ and $O_i$ to $i$, and let $\bar\sigma$ send $0$ to a point of the nonempty space $\Gen_0^{\mathrm{ext}}(D_0)$ and $i$ to $O_i$ for $1\leq i\leq L$.
+  \item If $p=1$, then $(D_0)_{\leq1}$ is free on the objects $0,1,2,3$, the arrows $a_i\colon0\to1$, $b_i\colon1\to2$, $z\colon2\to3$, $e^-\colon0\to2$, and $e^+\colon1\to3$, and the arrows $0\to3$ in $\Gen_1^{\mathrm{ext}}(D_0)$.
+  Define $\bar\pi$ and $\bar\sigma$ on generators, for $0\leq i\leq L$, by
+  \begin{equations*}[rL]
+    \bar\pi &\colon 0,2\mapsto0,\;\;1,3\mapsto3,\;\;e^-\mapsto\id_0,\;\;e^+\mapsto\id_3,\;\;z,\Gen_1^{\mathrm{ext}}(D_0)\mapsto f_0,\;\;a_i\mapsto f_i,\;\;b_i\mapsto g_i,\\
+    \bar\sigma &\colon 0\mapsto0,\;\;3\mapsto3,\;\;f_i\mapsto e^+\circ a_i,\;\;g_i\mapsto(e^-)^{-1}\circ b_i\circ(e^+)^{-1}.
+  \end{equations*}
+  The functor $\bar\pi$ is defined on $\Lambda_{\mathrm{sub}}$ because it sends $e^\pm$ to identities (\use{item:unival-localization-universal-mapping}).
+\end{enumerate}
+In both cases, $\bar\pi\circ\bar\sigma\simeq\id_{\Lambda_{\mathrm{Cech}}}$ on generators, and hence under $\partial c_p$ because $\Lambda_{\mathrm{Cech}}$ is free.
+
+\emph{Step~2: a retraction $\pi\colon(P')^{(\mathcal U')}\rightleftarrows K_L^{(k,\Gamma)}\colon\sigma$ in $\fCatn{k}$.}
+At level $k$, let $\pi_k$ and $\sigma_k$ be the functors obtained by applying $P_k^{(\mathcal U)}\amalg_{\partial c_k}\Sigma^t(-)$ to $\bar\pi$ and $\bar\sigma$ (\use{lem:unival-substitution-partial-flag}).
+The levels below $k$ are $P_j=A_{\leq j}[S_{\leq j}^{-1}]$ and $P'_j=A'_{\leq j}[(S'_{\leq j})^{-1}]$ (\use{lem:unival-presentation-flag-levels}), and $S'$ and $S$ agree in degrees below~$k$.
+By \use{item:unival-replacement-molecule-generators}, $B_\Gamma\to Q'$ is an equivalence on generators of degree less than $t$.
+Hence $P'_j\simeq P_j$ for $j<t$, and we let $\pi_j$ be this equivalence and $\sigma_j$ its inverse.
+For $p=0$, this covers all $j<k$.
+For $p=1$, the category $P'_{k-1}$ is $P_{k-1}$ with the two cells $U_\Gamma=\iota_{D_0}\Sigma^{k-1}(2)$ and $V_\Gamma=\iota_{D_0}\Sigma^{k-1}(1)$ attached along the common boundary of the two hemispheres $p_\Gamma^\pm\colon c_{k-1}\to P_{k-1}$ of $\tilde\partial_k(\Gamma)$.
+Let $\pi_{k-1}$ be the identity on $P_{k-1}$ and send $U_\Gamma\mapsto p_\Gamma^-$ and $V_\Gamma\mapsto p_\Gamma^+$, and let $\sigma_{k-1}$ be the inclusion $P_{k-1}\to P'_{k-1}$.
+Because $\Sigma^{k-1}$ carries the objects $0,3$ to $p_\Gamma^-,p_\Gamma^+$, these functors are compatible with $\pi_k$ and $\sigma_k$.
+They form maps of flags $\pi$ and $\sigma$ with $\pi\circ\sigma\simeq\id_{K_L^{(k,\Gamma)}}$.
+
+\emph{Step~3: reduction to a homotopy at level $n$.}
+Let $u'$ be the augmentation of $P'$, and let $i'\colon(P')_k^{(\mathcal U')}\to P'_k$ be the canonical functor of \use{con:unival-partial-flag}.
+Maps of $k$-flags into $(X_{\leq k})_{\leq\bullet}$ are determined at level~$k$ (\use{lem:unival-canonical-flag-functor}), and $\Map(-,X_{\leq k})\simeq\Map(-,X)$ on $\Catn{k}$ (\use{item:cells-lower-objects-mapping-spaces-truncation-counit}).
+Hence $\pi$ lifts to $(\fCatn{k})_{/(X_{\leq k})_{\leq\bullet}}$ once we give a homotopy $(u_K)_k\circ\pi_k\simeq u'_k\circ i'$ of functors $(P')_k^{(\mathcal U')}\to X$.
+Let $j_k\colon P_k\to P_n$ and $j'_k\colon P'_k\to P'_n$ be the structural functors, and let $\tau\colon\check{C}_L^{(k,\Gamma)}\to P_k$ be the functor that restricts to $i_{\mathcal U}$ on $P_k^{(\mathcal U)}$ and sends $f_i\mapsto\gamma_\Gamma$ and $g_i\mapsto\gamma_\Gamma^{-1}$.
+By \use{con:unival-single-generator-cech} and \use{item:unival-double-cone-substitution-presentation},
+\[
+  (u_K)_k\simeq u_n\circ j_k\circ\tau,
+  \qquad
+  u'_k\circ i'\simeq u_n\circ\Phi\circ j'_k\circ i'.
+\]
+It therefore suffices to prove that $j_k\circ\tau\circ\pi_k\simeq\Phi\circ j'_k\circ i'$ as functors from
+\[
+  (P')_k^{(\mathcal U')}\;\simeq\;P_k^{(\mathcal U)}\mathop{\amalg}_{B_\Gamma[S_B^{-1}]}G(\Lambda_{\mathrm{sub}})
+\]
+to $P_n$.
+Both composites restrict to the same functor on $B_\Gamma[S_B^{-1}]$, because $B_\Gamma\to D$ and $B_\Gamma\to Q$ agree in $A$.
+We compare them under $B_\Gamma[S_B^{-1}]$ on each of the two pieces.
+
+\emph{Step~4: comparison on $P_k^{(\mathcal U)}$.}
+By \use{lem:unival-substitution-partial-flag}, $P_k^{(\mathcal U)}$ is a localization of a subcategory $D^\circ$ of~$D$.
+Both composites restrict to the functor $P_k^{(\mathcal U)}\to P_n$ induced by $D^\circ\to D\to A$: the first because $\pi_k$ and $\tau$ restrict to $\id$ and $i_{\mathcal U}$, and the second because $\Phi$ restricts to the canonical functor on~$D$.
+
+\emph{Step~5: comparison on $G(\Lambda_{\mathrm{sub}})$.}
+By \use{item:unival-replacement-molecule-comparison}, $G(c_0)\simeq Q[S_Q^{-1}]$, and we let $\kappa\colon G(c_0)\to P_n$ be the canonical functor under $B_\Gamma[S_B^{-1}]$.
+
+The first composite restricts to $\kappa\circ G(\lambda_1)$, where $\lambda_1\colon\Lambda_{\mathrm{sub}}\xrightarrow{\bar\pi}\Lambda_{\mathrm{Cech}}\to c_0$.
+To see this, recall that the occurrence $Q\to A$ was chosen at the point $e\in\Gamma$ that represents $\gamma_\Gamma$ and $\tilde\partial_k(\Gamma)$, so it carries the top cell of $C_\Gamma$, with its boundary, to $\gamma(e)$ (\use{def:mocc-occurrences}, \use{prop:mola-generator-supports}).
+Hence $\kappa\circ G(\Lambda_{\mathrm{Cech}}\to c_0)$ sends every $f_i$ to the image of $\gamma_\Gamma$ in $P_n$ and, for $p=1$, every $g_i$ to the image of $\gamma_\Gamma^{-1}$, as $j_k\circ\tau$ does.
+
+The second composite restricts to $\kappa\circ G(\lambda_2)$, where $\lambda_2\colon\Lambda_{\mathrm{sub}}\to D_0[S_0^{-1}]\xrightarrow{\lambda}c_0$ is induced by $(D_0)_{\leq p}\to D_0$, which inverts $e^\pm$ for $p=1$ because $e^\pm\in S_0$.
+This holds because $\Phi$ restricts on $Q'$ to $\phi_0$ followed by $Q[S_Q^{-1}]\to P_n$, and $\phi_0$ is induced by $F_b(\lambda)$.
+
+Since $c_0$ is terminal (\use{item:cells-lower-objects-terminal}), the space of functors $\Lambda_{\mathrm{sub}}\to c_0$ under $\partial c_p$ is contractible.
+Thus $\lambda_1\simeq\lambda_2$ under $\partial c_p$, and $G(\lambda_1)\simeq G(\lambda_2)$ under $B_\Gamma[S_B^{-1}]$.
+Gluing over $B_\Gamma[S_B^{-1}]$ yields the required homotopy.
+
+By \use{lem:unival-slice-retraction}, $K_L^{(k,\Gamma)}$ is a retract of $(P')^{(\mathcal U')}$ in $(\fCatn{k})_{/(X_{\leq k})_{\leq\bullet}}$.
+\end{proof}
+
+\needspace{7\baselineskip}
+\begin{proposition}[One-generator-at-a-time descent]
+\label[{For $0\leq k\leq n-1$, if $w_{(P_{A,S})_{\leq k}}\in\mathcal W^{\mathrm{res}}_X$ for every $k$-finite localization presentation, then $w_{P^{(\mathcal U)}}\in\mathcal W^{\mathrm{res}}_X$ for every $k$-finite localization presentation and every finite set $\mathcal U\subseteq\pi_0\Gen_k(A)$ of contractible components.}]{prop:unival-one-gen-descent}
+Let $n\geq1$, let $X\in\Mol_n$, and let $0\leq k\leq n-1$.
+Assume that $w_{(P_{A,S})_{\leq k}}\in\mathcal W^{\mathrm{res}}_X$ for every $k$-finite localization presentation $(r,S)$ of $X$ (\use{def:unival-resolved-weights}, \use{def:unival-m-finite-presentation}).
+Then for every $k$-finite localization presentation $(r\colon A\actto X,S)$ of $X$ with $P:=P_{A,S}$ and every finite set $\mathcal U\subseteq\pi_0\Gen_k(A)$ of contractible components, the weight $w_{P^{(\mathcal U)}}$ belongs to $\mathcal W^{\mathrm{res}}_X$ (\use{con:unival-partial-flag}).
+\end{proposition}
+\begin{proof}[
+  label={prf:unival-one-gen-descent},
+  proves={prop:unival-one-gen-descent},
+  description={Inducts on $\abs{\mathcal U}$: reduces $w_{P^{(\mathcal U)}}$ to the \v{C}ech weights $w_{K_L^{(k,\Gamma)}}$ via \mention{item:unival-partial-flag-cech-descent}, treats $\Gamma\notin S_k$, $L=0$ separately, and otherwise substitutes the replacement molecule (\mention{lem:unival-double-cone-substitution}) and retracts $K_L^{(k,\Gamma)}\triangleleft(P')^{(\mathcal U')}$ (\mention{lem:unival-cech-retraction}).}
+]
+We induct on the cardinality of $\mathcal U$, for all $k$-finite localization presentations at once.
+For $\mathcal U=\varnothing$, \use{item:unival-partial-flag-endpoints} and the hypothesis give $w_{P^{(\varnothing)}}\simeq w_{P_{\leq k}}\in\mathcal W^{\mathrm{res}}_X$.
+Otherwise, choose $\Gamma\in\mathcal U$, and put $\mathcal U':=\mathcal U\setminus\{\Gamma\}$.
+By \use{item:unival-partial-flag-cech-descent} and closure of $\mathcal W^{\mathrm{res}}_X$ under countable colimits, it suffices to show that $w_{K_L^{(k,\Gamma)}}\in\mathcal W^{\mathrm{res}}_X$ for every $L\geq0$.
+If $\Gamma\notin S_k$ and $L=0$, then $K_0^{(k,\Gamma)}\simeq P^{(\mathcal U')}$ (\use{item:unival-partial-flag-endpoints}), and the induction hypothesis applies.
+In all other cases, \use{lem:unival-double-cone-substitution} gives a $k$-finite localization presentation $(r',S')$ in which $\mathcal U'$ is a set of contractible components.
+The induction hypothesis gives $w_{(P')^{(\mathcal U')}}\in\mathcal W^{\mathrm{res}}_X$, and $w_{K_L^{(k,\Gamma)}}$ is a retract of it by \use{lem:unival-cech-retraction}.
+\end{proof}
+
+\begin{proposition}[Resolution at every level]
+\label[{For every $n\geq1$, every $X\in\Mol_n$, every $-1\leq m\leq n-1$, and every $m$-finite localization presentation $(r,S)$ of $X$, the weight $w_{(P_{A,S})_{\leq m}}$ belongs to $\mathcal W^{\mathrm{res}}_X$.}]{prop:unival-level-resolution}
+Let $n\geq1$ and $X\in\Mol_n$.
+For every $-1\leq m\leq n-1$ and every $m$-finite localization presentation $(r\colon A\actto X,S)$ of $X$ (\use{def:unival-m-finite-presentation}), the weight $w_{(P_{A,S})_{\leq m}}$ belongs to $\mathcal W^{\mathrm{res}}_X$ (\use{def:unival-flag-weight}, \use{def:unival-resolved-weights}).
+\end{proposition}
+\begin{proof}[
+  label={prf:unival-level-resolution},
+  proves={prop:unival-level-resolution},
+  description={Proves the base case $m=n-1$ because roofs are equivalences at the top level, then descends via \mention{prop:unival-one-gen-descent} with $\mathcal U=\pi_0\Gen_{m+1}(A)$.}
+]
+Put $P:=P_{A,S}$.
+We argue by downward induction on~$m$.
+
+\emph{Base case $m=n-1$.}
+For every $(R,\nu)\in\Res_{\Luniv}(X)$, the decomposition $[n]=[n-1]\amalg_{\{n-1\}}[1]$ gives the pullback
+\[
+  \Map_{\fCatn{n}}(P,R)
+  \;\simeq\;
+  \Map_{\fCatn{n-1}}(P_{\leq n-1},R_{\leq n-1})
+  \mathop{\times}_{\Map(P_{n-1},R_n)}
+  \Map(P_n,R_n).
+\]
+Take fibres over $u_{r,S}\colon P\to X_{\leq\bullet}$ along $\nu_*$.
+Since $\nu_n\colon R_n\xrightarrow{\simeq}X$ is an equivalence, the fibres of $(\nu_n)_*$ on $\Map(P_n,R_n)$ and on $\Map(P_{n-1},R_n)$ are contractible.
+Hence $\Map_{\Res_{\Luniv}(X)}(P,R)\xrightarrow{\simeq}w_{P_{\leq n-1}}(R,\nu)$ naturally in $(R,\nu)$, and $w_{P_{\leq n-1}}\in\mathcal W^{\mathrm{res}}_X$.
+
+\emph{Induction step.}
+Let $-1\leq m\leq n-2$, put $k:=m+1$, and assume the assertion for~$k$.
+An $m$-finite localization presentation $(r,S)$ is $k$-finite, and $\mathcal U:=\pi_0\Gen_k(A)$ is a finite set of contractible components.
+By \use{prop:unival-one-gen-descent}, $w_{P^{(\mathcal U)}}\in\mathcal W^{\mathrm{res}}_X$, and $w_{P_{\leq m}}\simeq w_{P^{(\mathcal U)}}$ by \use{item:unival-partial-flag-endpoints}.
+\end{proof}
+
+\section{The Localization Formula}\label{sec:unival-localization-formula}
+
+A localization presentation $(r\colon A\actto X,S)$ for which the generator spaces of $A$ are discrete is $(-1)$-finite, and \mention{prop:unival-level-resolution} then resolves the constant weight.
+If the generator spaces of $X$ are discrete, then $(\id_X,\varnothing)$ is such a presentation.
+A saturation argument then shows that countably many localization presentations form an initial subcategory of the roofs over~$X$ (\mention{lem:unival-countable-roof-saturation}), which proves the main theorem of this chapter (\mention{thm:unival-localization-formula}).
+
+\begin{lemma}[The terminal weight is resolved]
+\label[{For every $n\geq1$ and every $n$-molecule $X$ that has a localization presentation $(A\actto X,S)$ with discrete generator spaces of $A$, the terminal functor $\const_\ast$ belongs to $\mathcal W^{\mathrm{res}}_X$.}]{lem:unival-terminal-weight-resolved}
+Let $n\geq1$, and let $X\in\Mol_n$ have a localization presentation $(r\colon A\actto X,S)$ for which the generator spaces of $A$ are discrete (\use{def:unival-localization-presentation}).
+Then $\const_\ast\in\mathcal W^{\mathrm{res}}_X$ (\use{def:unival-resolved-weights}).
+\end{lemma}
+\begin{proof}[
+  label={prf:unival-terminal-weight-resolved},
+  proves={lem:unival-terminal-weight-resolved},
+  description={Observes that the given presentation is $(-1)$-finite and applies \mention{prop:unival-level-resolution} at $m=-1$.}
+]
+The generator spaces of $A$ have the homotopy type of finite CW complexes (\use{item:mola-topology-incidence-generator}), so they are finite.
+Hence $(r,S)$ is $(-1)$-finite (\use{def:unival-m-finite-presentation}), and \use{prop:unival-level-resolution} at $m=-1$ gives $\const_\ast=w_{(P_{A,S})_{\leq-1}}\in\mathcal W^{\mathrm{res}}_X$ (\use{def:unival-flag-weight}).
+\end{proof}
+
+\begin{lemma}[Countable saturation of corepresentable weights]
+\label[{If the terminal functor on $\mathcal R$ lies in the closure of a small collection of corepresentables under countable colimits and retracts, then a countable subset $\mathcal A_0\subseteq\mathcal A$ has the property that every full subcategory of $\mathcal R$ containing $\mathcal A_0$ is initial.}]{lem:unival-countable-roof-saturation}
+Let $\mathcal R$ be a locally small $\infty$-category that is small in $\mathcal U_1$ (\use{conv:cells-universes}), and let $\mathcal A$ be a small set of objects of $\mathcal R$.
+Suppose that $\const_\ast$ belongs to the smallest full subcategory of $\Fun(\mathcal R,\Spa)$ that contains the functors $h_A:=\Map_{\mathcal R}(A,-)$ for $A\in\mathcal A$ and is closed under countable colimits and retracts.
+Then there is a countable subset $\mathcal A_0\subseteq\mathcal A$ such that every full subcategory of $\mathcal R$ containing $\mathcal A_0$ is initial.
+\end{lemma}
+\begin{proof}[
+  label={prf:unival-countable-roof-saturation},
+  proves={lem:unival-countable-roof-saturation},
+  description={Takes the union of the closures over all countable subsets $\mathcal A_0\subseteq\mathcal A$ to find a countable support for $\const_\ast$, and evaluates the left Kan extension counit on $\const_\ast$ via \mention{item:unival-lur09-cofinality-initial}.}
+]
+\emph{Step~1: a countable set of generators.}
+For a subset $\mathcal A'\subseteq\mathcal A$, let $\mathcal W_{\mathcal A'}\hookrightarrow\Fun(\mathcal R,\Spa)$ be the smallest full subcategory that contains $h_A$ for $A\in\mathcal A'$ and is closed under countable colimits and retracts.
+Let $\mathcal W$ be the union of the subcategories $\mathcal W_{\mathcal A'}$ over all countable subsets $\mathcal A'\subseteq\mathcal A$.
+It is closed under retracts, because each $\mathcal W_{\mathcal A'}$ is.
+The values of a countable diagram in $\mathcal W$ lie in a single $\mathcal W_{\mathcal A'}$, where $\mathcal A'$ is a countable union of countable subsets, so $\mathcal W$ is closed under countable colimits.
+Since $h_A\in\mathcal W_{\{A\}}$ for every $A\in\mathcal A$, the hypothesis gives $\const_\ast\in\mathcal W$, and hence $\const_\ast\in\mathcal W_{\mathcal A_0}$ for a countable subset $\mathcal A_0\subseteq\mathcal A$.
+
+\emph{Step~2: initiality.}
+Let $i\colon\mathcal J\hookrightarrow\mathcal R$ be a full subcategory containing $\mathcal A_0$.
+Postcomposition with the inclusion $\Spa\hookrightarrow\widehat{\Spa}$ into $\mathcal U_1$-small spaces preserves small colimits, retracts, and $\const_\ast$.
+We may therefore regard $\mathcal W_{\mathcal A_0}$ as a subcategory of $\Fun(\mathcal R,\widehat{\Spa})$ and use the left Kan extension $i_!\dashv i^*$ between $\Fun(\mathcal J,\widehat{\Spa})$ and $\Fun(\mathcal R,\widehat{\Spa})$.
+The functor $i_!$ carries the functor corepresented by $A\in\mathcal J$ to $h_A$, and $i^*h_A$ is corepresented by $A$ because $i$ is fully faithful.
+Hence the counit $i_!i^*h_A\to h_A$ is an equivalence for $A\in\mathcal A_0$.
+Both $i_!i^*$ and the identity preserve colimits, so the counit is an equivalence on all of $\mathcal W_{\mathcal A_0}$, and in particular on $\const_\ast$.
+Evaluating $i_!i^*\const_\ast\simeq\const_\ast$ at $R\in\mathcal R$ gives $\abs{(i\downarrow R)}\simeq\ast$, so $i$ is initial by \use{item:unival-lur09-cofinality-initial}.
+\end{proof}
+
+\needspace{17\baselineskip}
+\begin{theorem}[The Localization Formula for Univalent Completion]
+\label[{For an $n$-molecule $X$ with a localization presentation by a molecule with discrete generator spaces, such as $(\id_X,\varnothing)$ when $X$ has discrete generator spaces, for example $X\in\Theta_n$, and for $F\in\Seg(\Mol_n^+)$, the localization presentations form an initial subcategory of $\Res_{\Luniv}(X)$, and the colimit of $F(A)_{S\textup{-inv}}$ over $\Res_{\mathrm{loc}}(X)^{\op}$ maps by an equivalence to $(\Luniv F)(X)$, with the completion unit as its component at $(\id_X,\varnothing)$.}]{thm:unival-localization-formula}
+Let $n\geq0$, and let $X\in\Mol_n$ have a localization presentation $(A_0\actto X,S_0)$ for which the generator spaces of $A_0$ are discrete (\use{def:unival-localization-presentation}), such as $(\id_X,\varnothing)$ when the generator spaces of $X$ are discrete, for example when $X\in\Theta_n$.
+Then the inclusion $\Res_{\mathrm{loc}}(X)\hookrightarrow\Res_{\Luniv}(X)$ is initial.
+For every Segal presheaf $F\in\Seg(\Mol_n^+)$, there is an equivalence, natural in $F$,
+\[
+  \colim_{(r\colon A\actto X,\,S)\in\Res_{\mathrm{loc}}(X)^{\op}}
+  F(A)_{S\textup{-inv}}
+  \xrightarrow{\;\simeq\;}
+  (\Luniv F)(X)
+\]
+(\use{def:unival-inverting-elements}).
+Its component at $(r,S)$ sends $x$ to the unique functor $X\to\Luniv F$ whose restriction along $r$ is the image of $x$ under the completion unit $F(A)\to(\Luniv F)(A)$.
+In particular, its component at $(\id_X,\varnothing)$ is the completion unit $F(X)\to(\Luniv F)(X)$.
+\end{theorem}
+\begin{proof}[
+  label={prf:unival-localization-formula},
+  proves={thm:unival-localization-formula},
+  description={Proves initiality from the resolution of the terminal weight by countable saturation, restricts the roof formula \mention{prop:unival-roof-resolution} to localization presentations, and evaluates it by \mention{prop:unival-presentation-flag-universal}.}
+]
+\emph{Step~1: initiality.}
+For $n=0$, we have $X=c_0$ and $\Res_{\mathrm{loc}}(X)\simeq\Res_{\Luniv}(X)\simeq\ast$.
+Let $n\geq1$.
+The $\infty$-category $\Res_{\Luniv}(X)$ is locally small and small in $\mathcal U_1$ (\use{conv:cells-universes}), and the localization presentations of $X$ have a small set $\mathcal A$ of representatives (\use{lem:unival-presentation-index-small}).
+By \use{lem:unival-terminal-weight-resolved}, the hypothesis of \use{lem:unival-countable-roof-saturation} holds, and hence every full subcategory that contains $\mathcal A$ is initial.
+
+\emph{Step~2: the colimit.}
+We regard $(r,S)\mapsto F(A)_{S\textup{-inv}}$ as the functor
+\[
+  \Res_{\mathrm{loc}}(X)^{\op}\longrightarrow\Spa,
+  \qquad
+  (r,S)\longmapsto\Map_{\fCatn{n}}\bigl(P_{A,S},\Flag(F)\bigr)\;\simeq\;F(A)_{S\textup{-inv}}
+\]
+(\use{prop:unival-presentation-flag-universal}).
+By Step~1, restriction to $\Res_{\mathrm{loc}}(X)^{\op}$ does not change the colimit of \use{prop:unival-roof-resolution}, which gives the asserted equivalence.
+
+\emph{Step~3: the components.}
+Let $x\in F(A)_{S\textup{-inv}}$ correspond to $\varphi\colon P_{A,S}\to\Flag(F)$.
+Its image in $(\Luniv F)(X)$ is $\varphi_n\circ(u_{r,S})_n^{-1}\colon X\simeq A[S^{-1}]\to\Luniv F$ (\use{prop:unival-roof-resolution}).
+The restriction of this functor along $r$ is the restriction of $\varphi_n$ to $A$, which is the image of $x$ under the completion unit (\use{lem:unival-flag-evaluation}).
+It is unique because restriction along $A\to A[S^{-1}]$ is a monomorphism (\use{item:unival-localization-universal-mapping}).
+\end{proof}
+
+Since $\Luniv F$ is determined by its restriction to $\Theta_n$, the case $X\in\Theta_n$ determines the univalent completion of~$F$.
+The formula in fact holds at every molecule: \mention{cor:unival-localization-formula-all} uses convex geometry to present an arbitrary molecule as a localization of one with discrete generator spaces.
+
+\begin{example}[Objects of the completion in dimension one]
+\label[{For $n=1$ and $X=c_0$, identifies $\Res_{\mathrm{loc}}(c_0)$ with the category of nonempty finite sets, so that \mention{thm:unival-localization-formula} computes the objects of $\Luniv F$ as the realization of the simplicial space of chains of invertible arrows.}]{ex:unival-dimension-one}
+Let $n=1$ and $X=c_0$.
+The $1$-molecules are the linear orders $[m]$ (\mention{cor:mola-one-molecules}), and $[m]$ has a unique localization presentation over $c_0$, in which all its generating arrows are inverted.
+The flag of this presentation has the levels $\{0,\ldots,m\}$ and $c_0$.
+Thus $\Res_{\mathrm{loc}}(c_0)$ is equivalent to the category of nonempty finite sets.
+
+For every nonempty finite set $E$, the pairs of $[m]\in\Delta$ and a map $\{0,\ldots,m\}\to E$ form the category of simplices of the contractible simplicial set $[m]\mapsto E^{m+1}$.
+Hence the functor $\Delta\to\Res_{\mathrm{loc}}(c_0)$, $[m]\mapsto\{0,\ldots,m\}$, is initial, and \mention{thm:unival-localization-formula} gives
+\[
+  (\Luniv F)(c_0)\;\simeq\;\colim_{[m]\in\Delta^{\op}}F([m])_{\textup{inv}},
+\]
+where $F([m])_{\textup{inv}}\subseteq F([m])$ is the space of chains of $m$ invertible arrows of~$F$.
+This is Rezk's description of the objects of the completion \cite[text={\S14}, label={sec-completion-functor}]{Rez00}.
+\end{example}
+
+\begin{corollary}[Countably many presentations suffice]
+\label[{For $X$ as in \mention{thm:unival-localization-formula}, countably many localization presentations, including $(\id_X,\varnothing)$, span a full subcategory $\mathcal J\subseteq\Res_{\mathrm{loc}}(X)$ that is initial in $\Res_{\Luniv}(X)$ and computes the completion colimit.}]{cor:unival-countable-presentations}
+Let $X$ be as in \use{thm:unival-localization-formula}.
+There is a full subcategory $\mathcal J\hookrightarrow\Res_{\mathrm{loc}}(X)$ spanned by countably many objects, including $(\id_X,\varnothing)$, such that $\mathcal J\hookrightarrow\Res_{\Luniv}(X)$ is initial.
+For every $F\in\Seg(\Mol_n^+)$, the equivalence of \use{thm:unival-localization-formula} restricts to an equivalence
+\[
+  \colim_{(r\colon A\actto X,\,S)\in\mathcal J^{\op}}
+  F(A)_{S\textup{-inv}}
+  \xrightarrow{\;\simeq\;}
+  (\Luniv F)(X).
+\]
+\end{corollary}
+\begin{proof}[
+  label={prf:unival-countable-roofs},
+  proves={cor:unival-countable-presentations},
+  description={Takes $\mathcal J$ to be spanned by a countable set of localization presentations supplied by \mention{lem:unival-countable-roof-saturation} together with $(\id_X,\varnothing)$.}
+]
+For $n=0$, take $\mathcal J=\Res_{\mathrm{loc}}(X)\simeq\ast$.
+For $n\geq1$, \use{lem:unival-countable-roof-saturation} applies as in the proof of \use{thm:unival-localization-formula} and gives a countable set $\mathcal A_0$ of localization presentations.
+Let $\mathcal J$ be the full subcategory spanned by $\mathcal A_0$ and $(\id_X,\varnothing)$.
+It is initial in $\Res_{\Luniv}(X)$, so the colimits over $\mathcal J^{\op}$ and over $\Res_{\mathrm{loc}}(X)^{\op}$ both agree with the colimit of \use{prop:unival-roof-resolution}.
+\end{proof}
+
+\end{document}

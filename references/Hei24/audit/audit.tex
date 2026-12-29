@@ -1,0 +1,832 @@
+\documentclass[../../../draft/main.tex]{subfiles}
+\usepackage{longtable}
+\hypersetup{pdftitle={Audit of Manifold diagrams for higher categories}}
+\begin{document}
+\SemanTeXContext{ctx:522c21be995c4f8c8bc7e2b4a5e661ee}
+\section*{Audit of \emph{Manifold diagrams for higher categories}}
+
+by Lukas Valentin Heidemann
+
+This is an audit of \cite{Hei24}, unit by unit. We read the version deposited at the University of Oxford in 2025 (\href{https://doi.org/10.5287/ora-erxqapyn4}{doi:10.5287/ora-erxqapyn4}); numbers are those of this version. We compared it with \href{https://arxiv.org/abs/2411.04870v1}{arXiv:2411.04870v1} where a row says so.
+The checking was done by AI models. No person has verified it. Units that are likely true were mostly read only once.
+The verdicts are explained in \texttt{references/AUDITS.md}.
+
+\textbf{Summary.} The main problems remain when all definitions are read as they are meant. Orthogonality to the cube is not equivalent to radial invariance near the boundary (Observation~4.2.2.3, \mention{cex:hei-radial}). Active bordisms allow strata to enter through the sides. So diagrammatic computads (Definition~4.4.1.1) cannot represent some basic $2$-dimensional signatures, such as two objects with a morphism between them (Example~4.4.1.3; \mention{cex:hei-globe-collapse}, \mention{cex:hei-side-walls}) and do not form an $\infty$-topos for $n\geq2$ (Proposition~4.4.1.7), and the free $(\infty,n)$-category functor has no right adjoint for $n\geq2$ (Proposition~4.4.3.3, \mention{cex:hei-side-walls}). The active/inert factorisation of mesh bordisms (Proposition~3.5.3.5) fails for $n\geq3$ (\mention{cex:hei-no-factorisation}). The proof that manifold diagrams form a diagrammatic space (Theorem~4.2.5.1) has gaps (\mention{cex:hei-stretch}). It uses that restriction to the boundary of a cell is a Kan fibration (Lemma~4.2.5.8), which fails also when stability is repaired (\mention{cex:hei-boundary-sheets}). The theorem itself is not refuted.
+
+Two definitions in Chapter~4 do not say what is meant. Progressivity of atoms (Definition~4.2.1.1) excludes a point on a vertical wire and admits a horizontal line labelled~$0$ (\mention{cex:hei-progressivity}). Stability (Definition~4.2.1.8) asks every compact subspace to be stable, which leaves no nonempty framed basic for $n\geq2$ (\mention{cex:hei-two-points}). For stability the intended meaning is clear from the surrounding text, and the printed condition is too strong. Many of the units with the verdict \emph{inconsistent} are listed only because they use this definition. They were not judged independently of it, so this says nothing against their intended content. They are listed separately below the table.
+
+The definitions of tame bundles (Definition~3.1.0.14, \mention{cex:hei-tame}) and of the singularity type (Definition~3.5.5.1, \mention{cex:hei-stype}) contain slips with an evident correction. Later units are judged with the correction made.
+
+\textbf{Count.} Of 499 units, 27 have the verdict disproved, 100 inconsistent, 11 argument broken, 102 caveat, 1 open question, 258 likely true.
+Of the 100 inconsistent units, 43 are listed only because they use Definition 4.2.1.8. They were not judged independently of it, and are listed below the table.
+A second AI session examined 283 units, marked in the column \texttt{refereed} of the table \texttt{verdicts.csv} next to this file; among them are all non-trivial verdicts listed below. Some entries were changed afterwards, and a further AI session checked most of these changes.
+The 258 units that are likely true are listed only in that table. So are 19 caveats that concern misprints. A statement with the verdict \emph{argument broken} is not refuted in the form in which it is judged.
+
+\begin{longtable}{>{\raggedright}p{0.30\textwidth}>{\raggedright}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.45\textwidth}}
+\hline
+\textbf{Result} & \textbf{Verdict} & \textbf{Reason}\\
+\hline\noalign{\smallskip}
+\endhead
+\multicolumn{3}{l}{\emph{Introduction}}\\*
+Introduction, p.~3, ``to arbitrary dimensions'' (Manifold diagrams generalise string and surface diagrams to arbitrary dimensions) & inconsistent & Uses stable and progressive basics (Definitions 4.2.1.8 and 4.2.1.1); as printed there are none for $n\geq2$. See \mention{cex:hei-two-points}, \mention{cex:hei-progressivity}.\\
+Introduction, p.~3, ``$k$-codimensional cell'' (The strata labelled $k$ are k-manifolds representing codimension-$k$ cells) & inconsistent & Uses stable and progressive basics (Definitions 4.2.1.8 and 4.2.1.1); with Definition 4.2.1.1 as printed, a horizontal line can have label $0$, so strata labelled $k$ need not be $k$-manifolds. See \mention{cex:hei-progressivity}.\\
+Introduction, pp.~3--4, ``characterise a semi-strict model for $n$-categories'' (Manifold diagrams characterise a semi-strict model of n-categories) & inconsistent & No theorem of the thesis compares the resulting model with the general theory of $n$-categories. Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed. See \mention{cex:hei-two-points}.\\
+Introduction, p.~4, ``composition and isotopy'' (Diagrams compose by juxtaposition and are closed under composition and isotopy) & inconsistent & Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$. In addition, juxtaposition of essentially tame diagrams need not be essentially tame. For $g(z)=\frac14z\sin(1/z)$ near $0$, if wires are admitted as stable, each of the wires $(-1,0,z)$ and $(1,g(z),z)$ is essentially tame, and both together are not, by Remark 4.2.2.1. For tame diagrams this does not occur. See \mention{cex:hei-two-points}.\\
+Introduction, pp.~5--6, ``progressivity condition'' & inconsistent & Uses progressive atoms (Definition 4.2.1.1); as printed a point on a vertical wire is not one. See \mention{cex:hei-progressivity}.\\
+Introduction, pp.~6--7, ``strict enough to not impose additional relations'' (Submersive bundles give enough isotopies and exclude the illegal ones) & inconsistent & Even on stable basics, the isotopy condition in Definition 4.4.1.1 (computads) imposes extra relations for $n=2$: every vertex with one wire below and one above must carry the same label on both wires (\mention{cex:hei-globe-collapse}). Interchange does arise from isotopies. Separately, stability (Definition 4.2.1.8) as printed leaves no nonempty manifold diagrams for $n\geq2$ (\mention{cex:hei-two-points}).\\
+Introduction, p.~7, ``labelled manifold diagrams create free $(\infty,n)$-categories'' (Labelled manifold diagrams create free $(\infty,n)$-categories by an adjunction) & inconsistent & The text states that labelled manifold diagrams yield a free functor with a right adjoint. Even on stable basics and open meshes, no right adjoint exists for $n\geq2$ (Proposition 4.4.3.3, \mention{cex:hei-side-walls}). Separately, Definition 4.2.1.8 (stability) as printed leaves no diagrammatic $n$-meshes for $n\geq2$, which makes the category of computads trivial (\mention{cex:hei-two-points}).\\
+Introduction, p.~7, ``the proof assistant has sound semantics in higher categories'' (Sound semantics for homotopy.io signatures) & inconsistent & The text states that homotopy.io has sound semantics through computads. Even on stable basics, computads (Definition 4.4.1.1) cannot represent basic signatures for $n\geq2$ (Example 4.4.1.3; \mention{cex:hei-globe-collapse}, \mention{cex:hei-side-walls}). Separately, Definition 4.2.1.8 (stability) as printed leaves no diagrammatic $n$-meshes for $n\geq2$, which makes the category of computads trivial (\mention{cex:hei-two-points}).\\
+\multicolumn{3}{l}{\emph{Chapter 2}}\\*
+Paragraph 2.1.1.2 (Lifting properties and the classes llp and rlp) & caveat & The closure properties of the classes $\mathrm{llp}$ and $\mathrm{rlp}$ are exchanged, and the dashed map is described as a map $B\to Y$ instead of $B\to X$. The closure properties are not used later. See \mention{cex:hei-llp-closure}.\\
+Paragraph 2.1.1.13 (Lifting criterion for equivalences) & caveat & The homotopy between $f\circ w$ and the given simplex has to be relative to the boundary. This is not said. It is used in Lemmas 3.2.4.3 and 4.3.2.6, whose targets are a quasicategory and a Kan complex. The space $Y$ also has to be a Kan complex, or a quasicategory in the second version. If $Y$ consists of two copies of the nerve of the contractible groupoid on two objects, glued along both objects, the inclusion of one object has the lifting property, strictly in positive dimensions, but $|Y|\simeq S^1$. See \mention{cex:hei-boundary-relative}.\\
+Paragraph 2.1.1.14 (Subcategories of a quasicategory) & caveat & A subcategory is defined by lifting against the horn $\Lambda_1[2]\to\Delta[2]$. All inner horns are needed: the boundary of a $3$-simplex passes the test and is no quasicategory. Later chapters use only subcategories given by classes of maps. See \mention{cex:hei-subcategory-skeleton}.\\
+Paragraph 2.1.1.16 (Cones, limits and colimits) & caveat & Limits are defined with $C_{/f}$. This was just defined as a comma category, but here it has to be the category of cones over $f$. Later limits are the usual ones. See \mention{cex:hei-limit-empty-shape}.\\
+Paragraph 2.1.2.4 (Model categories) & caveat & The 2-out-of-3 property, defined just before, is missing from the axioms. All model structures used later have it. See \mention{cex:hei-model-two-of-three}.\\
+Paragraph 2.1.2.6 (Joyal model structure) & disproved & The set $I$ (inner horns and $\Delta[0]\to E[1]$) is said to generate the trivial cofibrations. It detects fibrations only between quasicategories, and Paragraph 2.1.3.1 (isofibrations) and all later uses are restricted to these. See \mention{cex:hei-joyal-generators}.\\
+Paragraph 2.1.2.13 (Reedy fibrant diagrams and limits) & disproved & The constant diagrams and limits are said to form a Quillen adjunction for every Reedy category $I$. This needs a hypothesis on $I$ and fails for two parallel arrows. Cospans and face posets, the shapes used later, satisfy it. See \mention{cex:hei-reedy-equalizer}.\\
+Paragraph 2.1.2.18 (Left Bousfield localisation) & caveat & The weak equivalences have to be the $W$-local equivalences. Printed are the maps inverted in the plain localisation $C[(W_S\cup W)^{-1}]$; for $\varnothing\to\ast$ these belong to no model structure with the given cofibrations. The two sides of both adjunctions are also exchanged. Not used later. See \mention{cex:hei-bousfield-empty}.\\
+Paragraph 2.1.3.9 (Change of base for presheaves) & caveat & Left fibrations over $C$ are said to correspond to presheaves on $C$; they correspond to functors on $C$. Paragraph 2.1.3.5 has the variance right. Later chapters are not affected.\\
+Paragraph 2.1.3.12 (Cartesian maps) & caveat & The last sentence, that cartesian maps are closed under composition, is printed for every inner fibration. It needs that the base is a quasicategory. The uses in Chapters 3 and 4 have such a base. See \mention{cex:hei-cartesian-composite}.\\
+Paragraph 2.1.3.20 (Free (co)cartesian fibration) & caveat & The diagrams for the free cartesian and the free cocartesian fibration are exchanged. Paragraph 2.1.3.21 uses the other order. Later chapters are not affected. See \mention{cex:hei-free-cocartesian}.\\
+Paragraph 2.1.3.23 (Left Kan extension by postcomposition) & caveat & Functors and presheaves are exchanged, as in Paragraph 2.1.3.9 (change of base). Later chapters are not affected.\\
+Paragraph 2.1.4.1 (Segal spaces) & caveat & The limit has to be taken over the opposite of the printed index category, since $F$ is defined on $\Delta^{\mathrm{op}}$.\\
+Paragraph 2.1.4.4 (n-fold Segal spaces) & caveat & The recursion has no initial case. For $n=0$ every space has to count as globular.\\
+Paragraph 2.1.4.5 (Complete n-fold Segal spaces) & caveat & The recursion has no initial case. For $n=0$ every space has to count as complete.\\
+Lemma 2.2.0.6 (Maps into a polynomial functor) & caveat & The statement speaks of maps of simplicial sets, and the proof uses slices of $\mathrm{sSet}$. Maps in $\mathcal C$ and slices of $\mathcal C$ are meant.\\
+Construction 2.2.1.3 (Maps along retracts) & disproved & The transformation $R$, from the larger polynomial functor $f_1[-]$ to the smaller $f_0[-]$, need not exist. $I$, in the other direction, does. Construction 3.3.1.13 (realisation with labels) uses $I$; the proof of Lemma 3.6.3.6 (labelled twisted arrows) uses $R$. See \mention{cex:hei-retract}.\\
+Observation 2.2.2.3 (Evaluation map) & caveat & By Lemma 2.2.0.6 the diagram characterises the identity of $f[X]$, not the projection $f_*[X]\to f[X]$. The evaluation map $f_*[X]\to X$ is one of its arrows and is right.\\
+Lemma 2.2.2.4 (Composite of polynomial functors) & caveat & The printed map induces the composite in the other order, $X\mapsto f[g[X]]$. The one later use, in Section 3.2.4, has the correct order. See \mention{cex:hei-polynomial-composite}.\\
+Paragraph 2.2.3.1 (Flat inner fibrations) & caveat & That flat inner fibrations are closed under equivalence in the arrow category needs that both maps are categorical fibrations between quasicategories. The uses in Section 3.3 are of this kind. See \mention{cex:hei-flat-point}.\\
+Lemma 2.2.3.6 (Retracts and equivalences of polynomial functors) & caveat & The lemma refers to the transformation $R$ of Construction 2.2.1.3 (maps along retracts), which does not exist in general. Under the hypotheses of the lemma it can be supplied. The map $E_0\to B_1\times_{B_0}E_0$ is a trivial cofibration, so $i^{\prime}$ extends to a map $s\colon B_1\times_{B_0}E_0\to E_1$ over $B_1$, and restriction along $s$ gives a natural $R$ with $RI=\mathrm{id}$. It depends on the choice of $s$. See \mention{cex:hei-retract}.\\
+Paragraph 2.3.1.3 (Triangulations) & caveat & A space is said to be locally compact if it has a triangulation with every $P_{/p}$ finite. Each element also has to have only finitely many elements above it. Finite triangulations, the main later case, are not affected. See \mention{cex:hei-infinite-star}.\\
+Remark 2.3.1.4 (Simplicial complexes and flag complexes) & caveat & Simplices are not said to be finite sets. Later chapters are not affected. Condition 1 has to be restricted to non-empty subsets.\\
+Paragraph 2.3.2.6 (Refinements, open maps, constructible embeddings) & caveat & In the definition of a constructible embedding, the map of posets has to be an order embedding, not only injective. For $\{0<2\}\sqcup\{1\}\to[2]$ the pullback of the stratified $2$-simplex splits off the middle stratum and is not embedded. The uses in Chapter 3 have full subposets.\\
+Paragraph 2.3.2.9 (Exit path category and the unit) & disproved & The unit $X\to\mathrm{Exit}(\|X\|)$ is said to be a categorical equivalence for every simplicial set $X$. This fails for a circle with one vertex. Later uses concern posets and boundaries of simplices, for which it holds. See \mention{cex:hei-unit-circle}.\\
+Paragraph 2.3.2.11 (Frontier condition) & disproved & Condition 2 (exit paths between all points of comparable strata) is called equivalent to the frontier condition. It implies it; the converse needs a triangulated space, the case used later. The end points of the path are misprinted. See \mention{cex:hei-frontier-exit-path}.\\
+Paragraph 2.3.2.12 (Cones and conical stratified spaces) & disproved & Two problems. With the printed closed cone even a line with a marked point is not conical; the cone has to be open. Then the claim for every poset still fails for an infinite star. It holds for finite posets, the case used later. See \mention{cex:hei-infinite-star}, \mention{cex:hei-cone-closed}.\\
+Remark 2.3.2.13 (Teardrop topology) & caveat & The cone of the cited reference is open, the printed one in Paragraph 2.3.2.12 is closed. They differ in the end of the interval. See \mention{cex:hei-cone-closed}.\\
+Paragraph 2.3.2.14 (Marked posets and stratified spaces) & disproved & The unit is said to be a marked equivalence for every marked poset. It fails for $[2]$ with only $0\to2$ marked, and Lemmas 3.2.1.16 and 3.2.2.10 fail with it. It holds for markings that contain all arrows inside strata, as those used later do. See \mention{cex:hei-marked-triangle}.\\
+Definition 2.3.3.1 (PL stratified pseudomanifolds) & caveat & The image of the chart $\mathbf R^i\times cL\to X$ is not required to be a neighbourhood of $x$. Paragraph 2.3.2.12 (conical spaces) requires this, and Section 3.4.3 uses it. See \mention{cex:hei-link-empty}.\\
+Remark 2.3.3.2 (Recursion and comparison with the literature) & caveat & The link is said to have fewer strata than the space. It has smaller dimension, but the link of a marked point of a circle has as many strata as the circle. Later chapters do not use the number. See \mention{cex:hei-link-strata}.\\
+Observation 2.3.3.3 (Strata, fibrancy and frontier condition) & caveat & Fails without the condition missing in Definition 2.3.3.1, that charts are neighbourhoods. Section 3.4.3 uses it with that condition. See \mention{cex:hei-link-empty}.\\
+Proposition 2.3.3.4 (Coarsest refinement by a PL stratified pseudomanifold) & caveat & The proof prints the codomain of the intrinsic dimension as $\mathbf N^{\mathrm{op}}$ instead of $\mathbf N$, reversing the Alexandroff order (so the map is not continuous already for $[0,1]$). With $\mathbf N$, the cited intrinsic-dimension construction works (reading locally finite triangulations and PL stratified pseudomanifolds with the corrections of Paragraph 2.3.1.3 and Definition 2.3.3.1). The closed subspaces and the triangulation have to be piecewise linear for the same structure. See \mention{cex:hei-intrinsic-dimension}.\\
+Observation 2.3.3.5 (Locality of the coarsest refinement) & caveat & Follows from the intrinsic-dimension proof of Proposition 2.3.3.4 once $\mathbf N^{\mathrm{op}}$ is corrected to $\mathbf N$.\\
+Lemma 2.3.3.7 (Coarsest refinement making a PL map stratified) & caveat & Applies Proposition 2.3.3.4, whose proof prints $\mathbf N^{\mathrm{op}}$ for $\mathbf N$ (and needs locally finite triangulations in both directions, as in Paragraph 2.3.1.3).\\
+Lemma 2.3.4.5 (Cocartesian exit paths in an open mapping cylinder) & caveat & The space $X$ has to be fibrant too, as in Lemma 2.3.4.6. Otherwise $\mathrm{Exit}(\pi)$ need not be an inner fibration, and cocartesian maps are not defined. An example is $X=[0,2]$ with strata $[0,1]$ and $(1,2]$ over $Y=[0,2]$ with one stratum.\\
+\multicolumn{3}{l}{\emph{Chapter 3}}\\*
+Definition 3.1.0.2 (Framed stratified space and framed map) & caveat & Reflections satisfy the printed condition on framed maps. The later statements concern maps that also preserve the order of points that agree in the later coordinates. The order has to be strict in the last coordinate in which two points differ. The map $(0,s)\mapsto(s,0)$ between two intervals keeps the order from the last coordinate on, but it does not preserve heights. See \mention{cex:hei-reflection}.\\
+Definition 3.1.0.5 (Framed stratified bundle and the category FrBun) & caveat & The fibre of a framed bundle can have a finer topology than the subspace topology of $\mathbf R^n$. Then it is no framed stratified space with the induced map. The condition on maps of fibres can be read pointwise. For mesh bundles this does not occur. See \mention{cex:hei-fine-pullback}.\\
+Construction 3.1.0.7 (Pullback of a framed bundle) & disproved & The pullback in stratified spaces can have a finer topology than the subspace of $\mathbf R^n\times A$, and then it has no induced framing. For mesh bundles the construction works, and the uses in Chapter 3 are of this kind. See \mention{cex:hei-fine-pullback}.\\
+Remark 3.1.0.8 (Strict pullbacks via the framing) & caveat & The image in $\mathbf R^n\times B$ is a canonical representative only up to isomorphisms that commute with the framings: a point framed at $0$ and one framed at $1$ are isomorphic. The later constructions need only this.\\
+Lemma 3.1.0.10 (Submersions are stable under pullback) & disproved & Fails for a fibre that is not locally compact, over an infinite wedge of intervals. It holds if the charts of the submersion have locally compact fibres. The submersions of Section 4.2, for manifold diagrams, framed basics and compact subspaces, have such charts and are not affected. See \mention{cex:hei-comb-product}.\\
+Construction 3.1.0.12 (Framed product) & disproved & Fails for a framed space that is not locally compact and an infinite wedge of intervals. It holds if one factor is $\mathbf R^d$. The only later use, Observation 3.5.5.2, has this factor and is not affected. See \mention{cex:hei-comb-product}.\\
+Definition 3.1.0.14 (Tame and essentially tame bundle) & caveat & The relative triangulations have to be linear in the coordinates of $\mathbf R^n$ (with $\mathbf R$ read as an open interval) and compatible with the projection to the base, as the proof of Lemma 3.2.1.7 takes them. As printed they are arbitrary homeomorphisms, and the families that Examples 3.1.0.15 and 3.1.0.16 exclude are tame. Later units are judged with this correction. See \mention{cex:hei-tame}.\\
+Example 3.1.0.15 (A family that is not essentially tame) & caveat & Holds with the linear triangulations that Definition 3.1.0.14 (tame bundles) needs. With arbitrary homeomorphisms, as printed there, the family is tame. See \mention{cex:hei-tame}.\\
+Example 3.1.0.16 (A curve and a union that are not tame) & caveat & Holds with the linear triangulations that Definition 3.1.0.14 (tame bundles) needs. With arbitrary homeomorphisms, as printed there, the curve and the union are tame. See \mention{cex:hei-tame}.\\
+Definition 3.2.1.2 (Closed 1-mesh bundle) & caveat & As printed, a singular point may escape to infinity over a smaller stratum. All bundles constructed later are proper, and the later statements hold for proper bundles. See \mention{cex:hei-escaping-mesh}.\\
+Example 3.2.1.5 (A bundle without closed singular set) & caveat & The base is printed with one stratum, so the family is not a bundle over it. The corner has to be a stratum, as the example needs. The strata of the total space are cells, as the last sentence says, if the open faces of the triangle are taken as strata of the base.\\
+Observation 3.2.1.6 (Closed under isomorphism) & caveat & Holds for proper bundles. With Definition 3.2.1.2 as printed, a bundle whose singular point escapes to infinity is isomorphic to one whose framing is not closed. See \mention{cex:hei-escaping-mesh}.\\
+Lemma 3.2.1.7 (Frontier condition and tameness give a closed 1-mesh bundle) & caveat & The proof picks a linear triangulation and is correct with it. Definition 3.1.0.14 (tame bundles) as printed gives only a homeomorphism, and then a family that blows up at a corner satisfies the hypotheses and is no closed mesh bundle. See \mention{cex:hei-blowup}.\\
+Lemma 3.2.1.9 (Singular points extend over simplices) & caveat & Fails for a singular point that escapes to infinity, which Definition 3.2.1.2 (closed mesh bundles) admits. The proof is correct for proper bundles. See \mention{cex:hei-escaping-mesh}.\\
+Construction 3.2.1.10 (The functor sing) & caveat & The functor $\mathrm{sing}$ has no value on a family whose singular point escapes to infinity, which Definition 3.2.1.2 admits. Correct for proper bundles. See \mention{cex:hei-escaping-mesh}.\\
+Definition 3.2.1.11 (Classifying simplicial set of closed 1-mesh bundles) & caveat & The simplicial set contains bundles whose singular points escape to infinity, on which $\mathrm{sing}$ is not defined; see Definition 3.2.1.2. Correct for proper bundles. See \mention{cex:hei-escaping-mesh}.\\
+Proposition 3.2.1.13 (sing is a trivial fibration to the opposite of Delta) & caveat & As printed the source has an edge on which $\mathrm{sing}$ is not defined, since Definition 3.2.1.2 admits singular points that escape to infinity. The proof is correct for proper bundles. See \mention{cex:hei-escaping-mesh}.\\
+Lemma 3.2.1.16 (Bundle over the realisation of a marked poset) & disproved & Fails for markings that omit arrows inside a stratum of the realisation, as in Paragraph 2.3.2.14 (marked posets). Every marking used later contains them. See \mention{cex:hei-marked}.\\
+Proposition 3.2.1.17 (Classification of closed 1-mesh bundles) & caveat & The closed subspace $A$ has to be a subcomplex of a triangulation of $B$; the proof assumes it. It is one in every later use.\\
+Proposition 3.2.1.18 (Piecewise linear version) & caveat & The closed subspace has to be a subcomplex of a triangulation of the base, as in Proposition 3.2.1.17. It is one in every later use.\\
+Corollary 3.2.1.19 (Total space triangulable) & caveat & Holds for proper bundles. Proposition 3.2.1.18 gives an equivalence of classifying maps, not a homeomorphism of total spaces. The missing step can be supplied: a homeomorphism to the piecewise linear model extends from the boundary over each simplex.\\
+Lemma 3.2.1.20 (Exit of a bundle is a categorical fibration) & caveat & Holds for proper bundles. Rescaling the interval between two singular sections can make a horn discontinuous where they meet; extending the height first and then clamping it between the sections avoids this. Paragraph 2.1.3.1 identifies isofibrations with categorical fibrations only over quasicategories. For a general base the claim follows by pullback from the universal bundle.\\
+Lemma 3.2.1.21 (Inner fibration recognises closed 1-mesh bundles) & caveat & The hypothesis that the framing is a closed embedding is missing. It is condition 5 of Lemma 3.2.1.7, the previous criterion of this kind. See \mention{cex:hei-notclosed}.\\
+Lemma 3.2.1.22 (Exit of a bundle is flat) & caveat & Holds for proper bundles. The subspace $E$ has to contain only points over $1$ that also lie on an exit path from $s(0)$. As printed, only the condition towards $s(2)$ is there, and the map from $F$ to $\mathrm{Exit}(E)$ need not be an equivalence. With both conditions $E$ is a stratified interval. The rescaling has to be avoided as in Lemma 3.2.1.20.\\
+Lemma 3.2.2.10 (Bundle over the realisation of a marked poset, n-fold) & disproved & Fails for markings that omit arrows inside a stratum of the realisation, as in Lemma 3.2.1.16, the case of dimension one. Every marking used later contains them. See \mention{cex:hei-marked}.\\
+Proposition 3.2.2.11 (Classification, n-fold) & caveat & The closed subspace has to be a subcomplex of a triangulation of the base, as in Proposition 3.2.1.17. It is one in every later use.\\
+Lemma 3.2.3.4 (Universal bundle is a categorical fibration) & caveat & Holds for proper bundles. The isofibration property does not follow as for inner horns, since the edge of the stratified interval is no equivalence. Over an equivalence of closed $1$-meshes the strata correspond to each other, so a point extends to a section in the corresponding stratum.\\
+Corollary 3.2.4.4 (Packing is an equivalence) & caveat & That the packing map is injective on simplices is not argued. For proper bundles it holds, because every point of the total space lies on a section over a face.\\
+Lemma 3.2.5.13 (reg and sing agree under duality) & caveat & In the proof, the assignment $s\mapsto\alpha^i_s$ is called order-preserving; it reverses the order. Construction 3.3.2.3 uses the map with this order and needs the same correction. See \mention{cex:hei-reversal}.\\
+Construction 3.2.6.1 (Stacked product) & disproved & The stacked product is formed from a pullback, which need not have a framing for general framed bundles. The later uses, from Lemma 3.2.6.2 on, concern mesh bundles, where it has one. See \mention{cex:hei-fine-pullback}.\\
+Construction 3.2.6.3 (Closed grid meshes) & caveat & The index of the family runs over $1\leq i\leq n$, each factor of the stacked product is $\boxplus^1(\sigma_i)$, and $\mathrm{sing}$ is a functor on $1$-meshes.\\
+Lemma 3.3.1.10 (Pointed realisation is an equivalence) & caveat & Holds for proper bundles. The proof constructs a retraction, but no homotopy for the sections. It can be supplied, since sections with prescribed strata extend from the boundary of a simplex to the simplex.\\
+Observation 3.3.1.15 (Simplices of labelled trusses) & caveat & The upper right corner of the pullback square has to be the total category of the closed truss bundle, not of the open one.\\
+Construction 3.3.2.5 (Realisation of open trusses) & caveat & The diagram commutes only up to equivalence: the interval of $[0]$ is $[0,2]$ in one composite and $[-1,1]$ in the other. Rescaling the closed realisation repairs this.\\
+Construction 3.4.1.2 (Framing of a mapping cylinder) & disproved & For general framed bundles the interpolated map need not be an embedding, also if maps of framed spaces preserve the order of the coordinates. For refinements of proper mesh bundles that preserve this order it is one. The uses in Sections 3.4 and 3.5 concern mesh bundles. See \mention{cex:hei-cylinder-framing}, \mention{cex:hei-reflection}.\\
+Proposition 3.4.1.3 (Mapping cylinders are closed mesh bundles) & caveat & Needs proper bundles and maps that preserve the strict order of the coordinates (Definition 3.1.0.2). As printed, $(0,s)\mapsto(s,0)$ is a framed refinement between two intervals, and its cylinder is no closed $2$-mesh bundle.\\
+Proposition 3.4.1.6 (Characterisation of degeneracy bordisms) & argument broken & The proof takes the realisation of the surjection of posets for a refinement map. This realisation can collapse edges, and then it is no refinement map. See \mention{cex:hei-collapsing-realisation}.\\
+Lemma 3.4.1.7 (Composition of degeneracy bordisms) & caveat & The proof uses the characterisation of degeneracy bordisms in Proposition 3.4.1.6, whose proof fails. The statement follows directly from the definition: by flatness the maps that send a stratum to the least stratum above it compose, and composites of surjective maps are surjective. See \mention{cex:hei-collapsing-realisation}.\\
+Lemma 3.4.1.9 (Cartesian lifts of degeneracy maps) & caveat & The proof treats only degeneracy bordisms that are induced by a refinement. The Kan extension needs less: each stratum of $X$ has a least stratum of $Y$ above it, and the labels are pulled back along this map. See \mention{cex:hei-collapsing-realisation}.\\
+Proposition 3.4.2.2 (Mapping cylinders are open mesh bundles) & argument broken & The proof extends refinement maps to compactifications. This is not always possible: a shear of the plane does not extend to the compactified plane. See \mention{cex:hei-shear}.\\
+Observation 3.4.2.5 (Degeneracy bordisms and compactification) & disproved & Fails, for the coordinatewise compactification, for a bordism of open $2$-meshes in which a wire comes in from infinity. In addition, the compactification of open $n$-meshes is defined only for $n=1$ (Construction 3.2.5.3), and an open $2$-mesh can lack a fibrewise one. For $n=1$ the observation holds. See \mention{cex:hei-late-wire}, \mention{cex:hei-sine}.\\
+Proposition 3.4.2.6 (Characterisation, open case) & disproved & With Definition 3.4.2.4 as printed, a bordism in which a wire comes in from infinity is a degeneracy bordism. It is induced by no refinement. See \mention{cex:hei-late-wire}.\\
+Lemma 3.4.2.7 (Composition, open case) & caveat & The proof uses the compactification of Observation 3.4.2.5, which is false for $n\geq2$. The statement follows directly from Definition 3.4.2.4: by flatness the maps to the least strata compose, and composites of surjective maps are surjective. See \mention{cex:hei-late-wire}, \mention{cex:hei-sine}.\\
+Lemma 3.4.2.9 (Cartesian lifts, open case) & caveat & The proof is said to be analogous to that of Lemma 3.4.1.9, which treats bordisms induced by refinements. By the failure of Proposition 3.4.2.6 these are not all degeneracy bordisms. The Kan extension needs only the map to the least strata, along which the labels are pulled back. See \mention{cex:hei-late-wire}.\\
+Lemma 3.4.3.2 (Coarsest closed 1-mesh refinement) & argument broken & The proof takes the number of strata in the fibres to be constant because the closed images of the strata are constructible. This does not follow (\mention{cex:hei-s-curve}). Tameness is read with the correction of Definition 3.1.0.14; without it the statement fails (\mention{cex:hei-blowup}). The step that excludes closed intervals in the fibres does not follow either (\mention{cex:hei-flat-arc}).\\
+Lemma 3.4.3.3 (Coarsest closed n-mesh refinement) & argument broken & The proof is by induction from Lemma 3.4.3.2 (the case $n=1$), whose proof fails (\mention{cex:hei-s-curve}). Tameness is read with the correction of Definition 3.1.0.14.\\
+Proposition 3.4.3.4 (Coarsest open n-mesh refinement) & argument broken & The proof rests on Lemma 3.4.3.3, whose proof fails (\mention{cex:hei-s-curve}). Tameness is read with the correction of Definition 3.1.0.14; without it the statement fails (\mention{cex:hei-blowup}). Separately, a coarsest closed refinement of the compactification need not restrict to a coarsest open one (\mention{cex:hei-meet-at-infinity}).\\
+Observation 3.4.3.5 (Coarsest refinements are local) & argument broken & The argument goes through the constructions of Lemmas 3.4.3.2 and 3.4.3.3 and Proposition 3.4.3.4, whose proofs fail (\mention{cex:hei-s-curve}).\\
+Proposition 3.4.4.2 (Normal forms exist) & disproved & Fails with degeneracy bordisms as printed in Definitions 3.4.2.4 and 3.4.2.8: a lower and an upper wire with different labels can each be extended, but not both. If only degeneracies induced by refinements are meant, the statement is not refuted. The proof then has a gap: the coarsest framed stratified space through which the labels factor need not exist (\mention{cex:hei-no-coarsest}), and the proof of Proposition 3.4.3.4 (coarsest refinement) fails. See \mention{cex:hei-two-extensions}.\\
+Remark 3.4.4.5 (Relation to zigzag degeneracies) & caveat & Definition 3.4.2.4 as printed also admits bordisms that are induced by no refinement, such as one in which a wire comes in from infinity. The comparison needs a specified class of degeneracies. See \mention{cex:hei-late-wire}.\\
+Lemma 3.5.2.3 (Inert bordisms and duality) & caveat & Duality passes to the opposite poset, so the proof has to read $\mathbf P(\Xi)=\mathbf P(F)^{\mathrm{op}}$.\\
+Lemma 3.5.3.3 (Smallest closed submesh bundle) & disproved & For two opposite corners of the square there is no smallest closed submesh: two submeshes contain both corners, and no closed submesh lies in both. The factorisation systems of Section 3.5.3 rest on this lemma. See \mention{cex:hei-no-smallest-submesh}.\\
+Lemma 3.5.3.4 (Factorisation system, unlabelled) & disproved & Fails for $n\geq3$. For $n=1$ the statement holds. The proof uses Lemma 3.5.3.3 (smallest closed submesh), which is false already for $n=2$. See \mention{cex:hei-no-factorisation}, \mention{cex:hei-no-smallest-submesh}.\\
+Proposition 3.5.3.5 (Factorisation system with labels) & disproved & Contains Lemma 3.5.3.4 (the case without labels), which fails for $n\geq3$. See \mention{cex:hei-no-factorisation}.\\
+Corollary 3.5.3.9 (Factorisation system, open case) & disproved & This is the dual of Proposition 3.5.3.5 (closed meshes with labels) and fails for $n\geq3$. Chapter 4 uses the factorisation for bordisms of diagrammatic meshes. If blank diagrams are admitted, the example with all strata labelled $n$ is such a bordism. See \mention{cex:hei-no-factorisation}.\\
+Definition 3.5.4.1 (Atoms and cells) & caveat & Prints ``minimal'' and ``maximal'' for least and greatest elements, which Remark 3.5.4.6 uses. The line with two points has minimal strata but no least one. See \mention{cex:hei-minimal}.\\
+Definition 3.5.5.1 (Singularity type and singular depth) & caveat & ``Trivial'' has to mean a product with an unstratified fibre, and $k_i$ has to be read off from $f_{n+1-i}$, as in Examples 3.5.5.6 and 3.5.5.8. As printed every projection to a point is trivial (Paragraph 2.3.2.16). The singular depth keeps the printed order. Later units are judged with this correction. See \mention{cex:hei-stype}.\\
+Observation 3.5.5.2 & caveat & Holds with ``trivial'' in Definition 3.5.5.1 (singularity type) corrected to a product with an unstratified fibre. As printed, the line with one point has singular depth $1$, yet it is no product with $\mathbf R$. See \mention{cex:hei-stype}.\\
+Remark 3.5.5.3 (Singularity type and Schubert cells) & disproved & The tangent map of a smooth stratum is said to factor through one Schubert cell. A smooth curve in an open $2$-mesh with one horizontal tangent meets two, however the type is read. See \mention{cex:hei-schubert}.\\
+Construction 3.5.5.5 (Bordism from the singular shape, atoms) & caveat & The family shrinks $A$ towards the origin. It is an open mesh bundle if the singular points in the fibres of $A$ have bounded coordinates, which is not said. It is none if the wires of the atom $A_0$ of Example 3.5.5.6 are continued as straight sloped lines in all of $\mathbf R^2$. A framed isomorphism of $A$ achieves the bound, and later units use only that an active map exists. See \mention{cex:hei-stype}.\\
+Example 3.5.5.6 (Singular shapes of two atoms) & caveat & The pictures are right for the corrected singularity type (Definition 3.5.5.1). With the indices as printed, the shape of the bent line $A_1$ would be a horizontal line. See \mention{cex:hei-stype}.\\
+Construction 3.5.5.7 (Bordism to the singular shape, cells) & caveat & Read with the singularity type as corrected in Definition 3.5.5.1. The grid cell has to be realised with $[-1,1]$ or $\{0\}$ in each coordinate. If the shape of $C=[-\frac12,\frac12]$ is realised as $[0,2]$, its end point $0$ stays at the regular point $0$ of $C$, and the family is not a closed mesh bundle.\\
+Example 3.5.5.8 (Singular shapes of two cells) & caveat & The pictures are right for the corrected singularity type (Definition 3.5.5.1). With the indices as printed, the shape of the bent segment $C_1$ would be a horizontal segment. See \mention{cex:hei-stype}.\\
+Lemma 3.6.1.5 (Projection to closed meshes is cocartesian) & caveat & The dual claim has to say that the projection to open meshes is cocartesian too. For proper bundles it is not cartesian: if a cut at $1/t$ comes in from infinity, a closed point on its right at $t=1$ has no transverse lift ending there. In case 3 of the proof the horn has to be $\Lambda^0[k]$ with $k\geq2$. The proof is a sketch.\\
+Remark 3.6.1.6 (Not a full subobject) & caveat & Holds for $n\geq1$. For $n=0$ all three simplicial sets are a point.\\
+Proposition 3.6.1.8 (Classification of configurations) & caveat & The closed subspace has to be a subcomplex of a triangulation of the base, as in Proposition 3.2.1.17. It is one in every later use.\\
+Lemma 3.6.3.5 (Pointed version is an equivalence) & caveat & Holds for proper bundles. The argument that the functor is full and faithful treats only objects. It can be completed, since sections with prescribed strata extend from the boundary of a simplex of configurations.\\
+Lemma 3.6.3.6 (Labelled twisted arrows, $n=1$) & caveat & The proof takes comparison maps from Construction 2.2.1.3 (maps along retracts). These need not exist, and no choice is strictly compatible with the restriction to the intersection of the two meshes (\mention{cex:hei-cut-interval}). Maps in the other direction repair the proof: pull the truss bundles back to $\mathrm{BConf}^1$. Sending a point to its stratum then turns labels of trusses into labels of meshes, compatibly and by equivalences. See \mention{cex:hei-retract}.\\
+Lemma 3.6.4.1 (Packing of configurations) & argument broken & The proof reconstructs the two $1$-mesh bundles from Proposition 3.6.1.8 (classification of configurations). That proposition concerns two bundles over one base, but here the bases $Y$ and $N$ are different. The statement is not refuted.\\
+Theorem 3.6.4.2 (Configurations and twisted arrows, n-fold) & argument broken & The proof iterates Lemma 3.6.4.1 (packing), whose proof has a gap. The statement is not refuted.\\
+Corollary 3.6.4.3 (Unlabelled case) & argument broken & This is the case without labels of Theorem 3.6.4.2, whose proof has a gap.\\
+Definition 3.6.5.2 (Epsilon-orthogonal configuration) & caveat & Condition 2 is printed for ``each height $h\in\mathbf R$'', but slices of $X$ at heights outside $X$ are empty; heights of $X$ are meant. One letter $M$ stands for $E$. A slice of a stratification of $\mathbf R^{n+1}$ need not be a stratified space with the topology of $\mathbf R^n$. The conditions have to be read pointwise. See \mention{cex:hei-fine-pullback}.\\
+Observation 3.6.5.5 (Coarsest refinement keeps orthogonality) & disproved & Orthogonality of the fibres can be lost in the coarsest refining mesh over a limit point. Lemma 4.3.2.6 (meshed diagrams) cites this only for a single diagram and otherwise takes orthogonality of a family. See \mention{cex:hei-ortho-limit}.\\
+Lemma 3.6.5.8 (Projection of orthogonal configurations) & argument broken & The proof is said to be analogous to that of Lemma 3.6.1.5, which uses that transversality persists near a horn. Orthogonality does not persist, also for proper bundles. The statement is not refuted. See \mention{cex:hei-tilting-wire}.\\
+Lemma 3.6.5.9 (Orthogonal to transverse is an equivalence) & argument broken & The reduction to fibres uses Lemma 3.6.5.8, whose proof fails. The last step, stretching a configuration near the singular strata, is a sketch. The statement is not refuted. See \mention{cex:hei-tilting-wire}.\\
+Remark 3.6.5.10 (No fibration over open meshes) & caveat & Holds for $n\geq2$. For $n\leq1$ and proper closed bundles, transverse configurations over a simplex are orthogonal, by compactness, and the projection is an inner fibration by Lemma 3.6.1.5. See \mention{cex:hei-tilting-wire}.\\
+\multicolumn{3}{l}{\emph{Chapter 4}}\\*
+Lemma 4.1.0.5 ($\mathrm{Grid}(E)$ is freely generated by atoms) & caveat & The proof reads the last entry of the type off from the height. This is the order that Definition 3.5.5.1 needs. The proof calls $G_1\rightrightarrows G_0$ a graph in $(n-1)$-fold Segal spaces. It has to be $(n-1)$-uple, as in the notation $\mathrm{Seg}(\Delta^{n-1})$ that follows: for $E=\mathrm{grid}[0,1,1]$ the object $G_1$ is not globular.\\
+Conjecture 4.1.0.13 (Segal implies regular) & open question & Printed as a conjecture; the thesis says ``We will not address this conjecture here further''. Neither proved nor refuted. This unit is in the Oxford deposit (2025) and not in arXiv:2411.04870v1.\\
+Definition 4.2.1.1 (Progressive atom) & inconsistent & As printed this excludes a point on a vertical wire for $n=2$ and every wire for $n\geq3$, and it admits a horizontal line labelled $0$. Example 4.2.1.3 and Observation 4.2.1.6 describe the opposite. See \mention{cex:hei-progressivity}.\\
+Definition 4.2.1.2 (Framed basic) & inconsistent & Uses progressive atoms (Definition 4.2.1.1); as printed these behave as described for $n\leq1$ only. See \mention{cex:hei-progressivity}.\\
+Example 4.2.1.3 (String diagram vertices are framed basics) & inconsistent & Uses progressive atoms (Definition 4.2.1.1); as printed a point on a vertical wire is not one. See \mention{cex:hei-progressivity}.\\
+Example 4.2.1.4 (A multiplication in a braided category) & inconsistent & Uses progressive atoms (Definition 4.2.1.1); as printed a point on a vertical wire is not one. See \mention{cex:hei-progressivity}.\\
+Example 4.2.1.5 (A directed associator) & inconsistent & Uses progressive atoms (Definition 4.2.1.1); as printed a point on a vertical wire is not one. See \mention{cex:hei-progressivity}.\\
+Observation 4.2.1.6 & inconsistent & With Definition 4.2.1.1 (progressive atoms) as printed, a horizontal line labelled $0$ is admitted, and it does not immerse in a point. See \mention{cex:hei-progressivity}.\\
+Example 4.2.1.7 (A framed basic with overlapping wires) & inconsistent & Uses progressive atoms (Definition 4.2.1.1); as printed a point on a vertical wire is not one. See \mention{cex:hei-progressivity}.\\
+Definition 4.2.1.8 (Perturbations and stability) & inconsistent & The intended meaning is clear from the surrounding text: the framed isomorphism type of a framed basic has to survive small perturbations. The printed condition is too strong. It asks every compact subspace to be stable, and two points at one height are not, so for $n\geq2$ no nonempty framed basic is stable as printed. For $n\leq1$ nothing is excluded. A repair has to be a condition near the distinguished point. It is not enough that the whole framed basic is stable: the open set $\{(x,y,t)\mid ty<1+x^2\}\subset\mathbf R^2\times[0,1]$ is a perturbation of the plane, and for $t>0$ its slice at the height $y=2/t$ is $\{|x|>1\}$, which is not connected. See \mention{cex:hei-two-points}. A further 43 units depend on it alone; they are listed below the table.\\
+Remark 4.2.2.1 (Locally but not globally tame) & inconsistent & With progressive atoms (Definition 4.2.1.1) as printed, no wire in $\mathbf R^3$ is a framed basic, so the two strata are not covered by framed basics. That the family is not essentially tame is right with Definition 3.1.0.14 (tame bundles) corrected. See \mention{cex:hei-progressivity}.\\
+Definition 4.2.2.2 (Manifold diagram) & inconsistent & With Definitions 4.2.1.8 (stability) and 4.2.1.1 (progressive atoms) as printed, only the empty diagram remains for $n\geq2$. See \mention{cex:hei-two-points}, \mention{cex:hei-progressivity}.\\
+Observation 4.2.2.3 (Orthogonality to the cube is radial constancy near the boundary) & disproved & Orthogonality to the cube is said to be radial invariance near its boundary. For $n\geq2$ neither implies the other: test the lines $x_1=\frac12$ and $x_1=2x_2$. Lemma 4.2.6.9 extends diagrams radially. This does not depend on Definition 4.2.1.8 (stability). See \mention{cex:hei-radial}.\\
+Observation 4.2.3.3 (Local characterisation of bundles) & inconsistent & Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$. In addition, the word ``stable'' is missing before ``framed basic'', without which the converse fails. See \mention{cex:hei-two-points}.\\
+Definition 4.2.3.5 (The space of manifold diagrams) & inconsistent & Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$. In addition, essential tameness of a family over $\Delta^k$ has to be tested with isomorphisms over the identity of $\Delta^k$. If the isomorphism may move the base, this does not give an isomorphism for the restriction to a face. See \mention{cex:hei-two-points}.\\
+Definition 4.2.3.8 (Diagrams orthogonal with a fixed width) & inconsistent & Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$. In addition, the map to a smaller width is called a monomorphism, and it need not be one if blank regions and wires are admitted as stable: two diagrams can differ close to $X$ and agree still closer to it. See \mention{cex:hei-two-points}, \mention{cex:hei-sloped-segment}.\\
+Observation 4.2.3.9 (Filtered colimit and deformation retract) & inconsistent & With blank regions and wires admitted as stable, the map from diagrams of width $\varepsilon$ to all diagrams is not injective for a sloped segment in the plane and small $\varepsilon$. So it is not the inclusion of a deformation retract. We do not refute that it is a homotopy equivalence. Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed. See \mention{cex:hei-sloped-segment}, \mention{cex:hei-two-points}.\\
+Theorem 4.2.5.1 (Manifold diagrams form a diagrammatic space) & inconsistent & The proof rests on Lemmas 4.2.5.9 (Segal condition) and 4.2.5.10 (regularity), whose proofs have gaps: they use Lemma 4.2.5.8 and Observation 4.2.3.9, which fail also when stability is repaired. Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed. See \mention{cex:hei-boundary-sheets}, \mention{cex:hei-stretch}, \mention{cex:hei-two-points}.\\
+Corollary 4.2.5.2 (The induced n-uple Segal space) & inconsistent & Only the Segal condition is needed, Lemma 4.2.5.9. Its proof has a gap: it uses Lemma 4.2.5.8, which fails also when stability is repaired. Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed. See \mention{cex:hei-boundary-sheets}, \mention{cex:hei-two-points}.\\
+Lemma 4.2.5.3 (Boundary restriction for the cube is a Kan fibration) & inconsistent & Uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed. In addition, one constant in the proof is misprinted: the interpolation $\tau$ uses a collar of width $2\varepsilon$, whereas the diagram is given only on one of width $\varepsilon$. The proof also does not show that the interpolated family is essentially tame. See \mention{cex:hei-two-points}.\\
+Lemma 4.2.5.4 (The same for degenerate cubes) & inconsistent & The proof stretches the diagram in the directions with $s_i=0$ and so evaluates it at points where it is not defined (\mention{cex:hei-stretch}). Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed. See \mention{cex:hei-two-points}.\\
+Lemma 4.2.5.5 (The same for singular shapes) & inconsistent & The proof applies Lemma 4.2.5.4 (degenerate cubes), whose proof fails. Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed. See \mention{cex:hei-stretch}, \mention{cex:hei-two-points}.\\
+Lemma 4.2.5.7 (A cell compared with a nearby cube) & inconsistent & The proof does not show that the maps with one common width $\varepsilon$ exist, and states without argument that the square is a pullback. The width also has to be small compared with the cell. For $n=1$, $X=[-\frac12,\frac12]$ and $\varepsilon=\frac12$ there are two diagrams on $X$, but infinitely many on every larger interval $[-\frac{1+t}2,\frac{1+t}2]$. Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed. See \mention{cex:hei-two-points}.\\
+Lemma 4.2.5.8 (Boundary restriction for a cell is a Kan fibration) & inconsistent & If blank regions and flat sheets are admitted as stable, it fails for a cube in $\mathbf R^4$ whose bottom face is subdivided. Diagrams on the faces can each be essentially tame without having an essentially tame extension, and a path of extendable data can end in such data. The proof also rests on Lemmas 4.2.5.5 (singular shapes) and 4.2.5.7 (a cell and a nearby cube), whose proofs have gaps. Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed. See \mention{cex:hei-boundary-sheets}, \mention{cex:hei-two-points}.\\
+Lemma 4.2.5.9 (Segal condition) & inconsistent & The proof rests on Lemma 4.2.5.8 (restriction to the boundary of a cell), which fails also when stability is repaired. The Segal condition itself, up to homotopy, is not refuted. Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed. See \mention{cex:hei-boundary-sheets}, \mention{cex:hei-two-points}.\\
+Lemma 4.2.5.10 (Regularity condition) & inconsistent & The proof rests on Lemma 4.2.5.7 (a cell and a nearby cube), whose proof has gaps, and on the deformation retract of Observation 4.2.3.9, which fails also when stability is repaired. The regularity condition itself is not refuted. Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed. See \mention{cex:hei-sloped-segment}, \mention{cex:hei-two-points}.\\
+Proposition 4.2.6.8 (Extended and ordinary diagrams agree) & inconsistent & The proof rests on Lemma 4.2.6.11 (trivial fibration over all closed meshes), whose proof has gaps. Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed. See \mention{cex:hei-cube-extension}, \mention{cex:hei-two-points}.\\
+Lemma 4.2.6.9 (Trivial fibration for the cube) & inconsistent & The extension $E_1$ in the proof evaluates the given diagram outside its domain (\mention{cex:hei-cube-extension}), and it is in general not orthogonal to the cube, since it is radial (Observation 4.2.2.3, \mention{cex:hei-radial}). Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed. See \mention{cex:hei-two-points}.\\
+Construction 4.2.6.10 (Cylinders of a closed mesh bundle) & caveat & The stacked product needs a common base, so $\mathbb I^m\to\Delta[0]$ has to be pulled back to $B$.\\
+Lemma 4.2.6.11 (Trivial fibration over all closed meshes) & inconsistent & Step 4 of the proof cites the lemma that is being proved, and the base case is Lemma 4.2.6.9, whose proof fails. Step 2 identifies a cylinder over $|\Delta^k|$ with one over $B_i$; one has to take the $(m+1)$-fold cylinder on a slice bundle over $|\Delta^k|$. Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed. See \mention{cex:hei-cube-extension}, \mention{cex:hei-two-points}.\\
+Definition 4.3.1.3 (Submersive bordism) & caveat & The definition speaks of the active/inert factorisation of $f\circ i$ (Corollary 3.5.3.9), which need not exist for $n\geq3$. That it exists has to be part of the condition. See \mention{cex:hei-no-factorisation}.\\
+Proposition 4.3.1.4 (Bordisms of diagrammatic meshes are the submersive ones) & inconsistent & The proof uses one interval of triviality for a noncompact framed basic, which stability gives only for compact subspaces, and calls the converse clear without argument. Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed. In addition, the proof uses the active/inert factorisation of Corollary 3.5.3.9. For $n\geq3$ it need not exist, also if all strata are labelled $n$, and then a bordism in $\mathrm{BMeshDiag}^n$ is not submersive. See \mention{cex:hei-two-points}, \mention{cex:hei-no-factorisation}.\\
+Lemma 4.3.1.6 (Submersive bordisms compose) & caveat & The proof uses the active/inert factorisation of Corollary 3.5.3.9 and its functoriality, which need not exist for $n\geq3$. If Definition 4.3.1.3 asks that the factorisation exists, the two squares given by the definition can be pasted directly. See \mention{cex:hei-no-factorisation}.\\
+Corollary 4.3.1.7 (Diagrammatic meshes form an $\infty$-subcategory) & inconsistent & The proof rests on Proposition 4.3.1.4 (bordisms are submersive), whose proof has gaps. Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed. See \mention{cex:hei-two-points}.\\
+Observation 4.3.1.8 (Lifting the active/inert factorisation) & inconsistent & Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$. In addition, the lifted factorisation system uses the active/inert factorisation of Corollary 3.5.3.9, which need not exist for $n\geq3$. See \mention{cex:hei-two-points}, \mention{cex:hei-no-factorisation}.\\
+Lemma 4.3.2.3 (Cocartesian fibration of meshed diagrams) & inconsistent & Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$. In addition, the proof uses Lemma 3.6.5.8 (projection of orthogonal configurations), whose proof fails. See \mention{cex:hei-two-points}, \mention{cex:hei-tilting-wire}.\\
+Lemma 4.3.2.6 (Diagrams are the classifying space of meshed diagrams) & inconsistent & The proof uses the coarsest refinements of Proposition 3.4.3.4 and Observation 3.4.3.5, whose proofs fail (\mention{cex:hei-s-curve}). The proof also identifies a boundary simplex of $\mathrm{Ex}^\infty$ with the restriction of $p$. The transition maps are last-vertex maps, so the two agree only up to homotopy, and a comparison is missing. Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed. See \mention{cex:hei-two-points}.\\
+Observation 4.3.3.5 (Combinatorial and meshed versions agree) & inconsistent & Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$. In addition, the observation uses that orthogonal configurations are equivalent to transverse ones (Lemma 3.6.5.9), whose proof fails. See \mention{cex:hei-two-points}, \mention{cex:hei-tilting-wire}.\\
+Lemma 4.3.4.2 (Retraction onto non-extended diagrams) & inconsistent & Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$. In addition, the proof uses the active/inert factorisation of Corollary 3.5.3.9, which need not exist for $n\geq3$. See \mention{cex:hei-two-points}, \mention{cex:hei-no-factorisation}.\\
+Construction 4.3.4.3 (The non-extended meshed version is equivalent to the extended one) & disproved & The inclusion of the non-extended diagrams is said to be a categorical equivalence. It is not essentially surjective, already for $n=1$. Later units use only Corollary 4.3.4.4 (the retraction). This does not depend on Definition 4.2.1.8 (stability). See \mention{cex:hei-inert-diagram}.\\
+Corollary 4.3.4.4 (The retraction for meshes) & inconsistent & Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$. In addition, the retraction comes from Lemma 4.3.4.2, whose proof uses the active/inert factorisation of Corollary 3.5.3.9. See \mention{cex:hei-two-points}, \mention{cex:hei-no-factorisation}.\\
+Section 4.4, p.~143, first sentence & inconsistent & The text gives no argument for this sentence. Separately, it uses stable and progressive basics (Definitions 4.2.1.8 and 4.2.1.1); as printed there are none for $n\geq2$. See \mention{cex:hei-two-points}, \mention{cex:hei-progressivity}.\\
+Definition 4.4.1.1 (Diagrammatic computad) & inconsistent & Even on stable basics and open meshes, the condition on active bordisms excludes basic examples for $n\geq2$: a vertex with one wire below and one above has the same label on both wires (\mention{cex:hei-globe-collapse}), and the region left of a wall determines the label of the wall (\mention{cex:hei-side-walls}). Separately, Definition 4.2.1.8 (stability) as printed leaves no diagrammatic $n$-meshes for $n\geq2$, which makes the category of computads trivial (\mention{cex:hei-two-points}).\\
+Observation 4.4.1.2 (Computads on trusses) & inconsistent & Restates Definition 4.4.1.1 (computads) for trusses, which even on stable basics excludes the basic examples (\mention{cex:hei-globe-collapse}). In addition, the inclusions in the triangle are drawn in the wrong direction. Separately, Definition 4.2.1.8 (stability) as printed leaves no diagrammatic $n$-meshes for $n\geq2$, which makes the category of computads trivial (\mention{cex:hei-two-points}).\\
+Example 4.4.1.3 (Computads of monoidal presentations and homotopy.io signatures) & disproved & Signatures of monoidal categories and of homotopy.io are said to give computads. Even on stable basics and open meshes, for $n=2$ two objects $a\neq b$ and a morphism $a\to b$ give no computad: its source and target would agree (\mention{cex:hei-globe-collapse}), and with one region label, $a$ and $b$ cannot both label walls (\mention{cex:hei-side-walls}). Separately, Definition 4.2.1.8 (stability) as printed leaves no diagrammatic $n$-meshes for $n\geq2$, which makes the category of computads trivial (\mention{cex:hei-two-points}).\\
+Lemma 4.4.1.5 (Pushing atoms forward along bordisms) & inconsistent & The proof uses Proposition 4.3.1.4 (bordisms are submersive), whose proof has gaps, and calls an inert map active. Separately, the statement uses stable framed basics (Definition 4.2.1.8), of which there are none for $n\geq2$ as printed. In addition, the proof uses the active/inert factorisation of Corollary 3.5.3.9, which need not exist for $n\geq3$. See \mention{cex:hei-two-points}, \mention{cex:hei-no-factorisation}.\\
+Lemma 4.4.1.6 (Pulling atoms back along active bordisms) & disproved & Fails for $n=1$: if a second point is created next to the given one, the interval between them comes from no atom of $M$ as required. This does not depend on Definition 4.2.1.8 (stability). See \mention{cex:hei-short-interval}.\\
+Proposition 4.4.1.7 (Computads form a topos of sheaves) & inconsistent & Computads (Definition 4.4.1.1) are said to form an $\infty$-topos. Even on stable basics and open meshes this fails for $n\geq2$: a pushout along a monomorphism is not a pullback square (\mention{cex:hei-side-walls}). In addition, the proof uses Lemma 4.4.1.6 (pulling atoms back), which is false already for $n=1$ (\mention{cex:hei-short-interval}). Separately, Definition 4.2.1.8 (stability) as printed leaves no diagrammatic $n$-meshes for $n\geq2$, which makes the category of computads trivial (\mention{cex:hei-two-points}).\\
+Theorem 4.4.2.5 (Labelled diagrams form a diagrammatic space) & inconsistent & The proof rests on Theorem 4.2.5.1 and Lemmas 4.4.2.11 and 4.4.2.12, whose proofs have gaps. The labels are in a computad (Definition 4.4.1.1). That definition excludes basic examples even on stable basics, and as printed it admits only the trivial computad for $n\geq2$, because of Definition 4.2.1.8 (stability). See \mention{cex:hei-globe-collapse}, \mention{cex:hei-two-points}.\\
+Observation 4.4.2.6 (Forgetting labels need not be a fibration) & inconsistent & The labels are in a computad (Definition 4.4.1.1). That definition excludes basic examples even on stable basics, and as printed it admits only the trivial computad for $n\geq2$, because of Definition 4.2.1.8 (stability). See \mention{cex:hei-globe-collapse}, \mention{cex:hei-two-points}.\\
+Lemma 4.4.2.8 (Labelled extended and non-extended diagrams agree) & inconsistent & The left square in the proof is no pullback, already for $n=1$ (\mention{cex:hei-label-pullback}). The labels are in a computad (Definition 4.4.1.1). That definition excludes basic examples even on stable basics, and as printed it admits only the trivial computad for $n\geq2$, because of Definition 4.2.1.8 (stability). See \mention{cex:hei-globe-collapse}, \mention{cex:hei-two-points}.\\
+Lemma 4.4.2.9 (Forgetting labels is a Kan fibration for non-extended diagrams) & inconsistent & The labels are in a computad (Definition 4.4.1.1). That definition excludes basic examples even on stable basics, and as printed it admits only the trivial computad for $n\geq2$, because of Definition 4.2.1.8 (stability). See \mention{cex:hei-globe-collapse}, \mention{cex:hei-two-points}.\\
+Lemma 4.4.2.10 (Homotopy limits of Kan fibrations) & caveat & Condition 1 has to be asked for all $i\in I^{\triangleleft}$, the cone point included, as the proof uses. As printed the lemma fails for $I=\{i\}$ and $E(i)=B(i)=*$, if $B(\bot)$ is the nerve of the contractible groupoid on two objects and $E(\bot)$ consists of its two vertices.\\
+Lemma 4.4.2.11 (Segal condition for labelled diagrams) & inconsistent & The proof applies the sheaf condition to a covering $V$ that need not be the atomic one (\mention{cex:hei-side-walls}). It also rests on Theorem 4.2.5.1 and Lemma 4.4.2.8, whose proofs have gaps. The labels are in a computad (Definition 4.4.1.1). That definition excludes basic examples even on stable basics, and as printed it admits only the trivial computad for $n\geq2$, because of Definition 4.2.1.8 (stability). See \mention{cex:hei-globe-collapse}, \mention{cex:hei-two-points}.\\
+Lemma 4.4.2.12 (Regularity for labelled diagrams) & inconsistent & The proof refers to that of Lemma 4.4.2.11 and uses Proposition 4.2.6.8, whose proofs have gaps. The labels are in a computad (Definition 4.4.1.1). That definition excludes basic examples even on stable basics, and as printed it admits only the trivial computad for $n\geq2$, because of Definition 4.2.1.8 (stability). In addition, ``left fibration'' is printed for ``right fibration''. See \mention{cex:hei-globe-collapse}, \mention{cex:hei-two-points}.\\
+Construction 4.4.3.1 (The free functor) & inconsistent & The construction rests on Theorem 4.4.2.5 (labelled diagrams form a diagrammatic space), whose proof has gaps. The labels are in a computad (Definition 4.4.1.1). That definition excludes basic examples even on stable basics, and as printed it admits only the trivial computad for $n\geq2$, because of Definition 4.2.1.8 (stability). See \mention{cex:hei-globe-collapse}, \mention{cex:hei-two-points}.\\
+Lemma 4.4.3.2 (The free functor as a left Kan extension) & inconsistent & Uses stable framed basics (Definition 4.2.1.8); as printed there are none for $n\geq2$. In addition, the proof uses that orthogonal configurations are equivalent to transverse ones (Lemma 3.6.5.9), whose proof fails. See \mention{cex:hei-two-points}, \mention{cex:hei-tilting-wire}.\\
+Proposition 4.4.3.3 (The free functor has a right adjoint) & inconsistent & Even on stable basics and open meshes, the free functor has no right adjoint for $n\geq2$: it does not preserve a pushout of computads (Definition 4.4.1.1) gluing integer-valued region labellings (increasing by $1$ across walls) along values $\leq0$ (Proposition 4.4.1.7, \mention{cex:hei-side-walls}). Separately, Definition 4.2.1.8 (stability) as printed leaves no diagrammatic $n$-meshes for $n\geq2$, which makes the category of computads trivial (\mention{cex:hei-two-points}). In addition, the proof uses the active/inert factorisation of Corollary 3.5.3.9, which need not exist for $n\geq3$. See \mention{cex:hei-no-factorisation}.\\
+Observation 4.4.3.4 (The computad underlying a category) & inconsistent & Even on stable basics, the right adjoint described here does not exist for $n\geq2$ (Proposition 4.4.3.3, \mention{cex:hei-side-walls}). For $n=1$ the bound of the algebraic codimension by the label excludes identity cells that the text lists (\mention{cex:hei-codimension}). Separately, Definition 4.2.1.8 (stability) as printed leaves no diagrammatic $n$-meshes for $n\geq2$, which makes the category of computads trivial (\mention{cex:hei-two-points}).\\
+\hline
+\end{longtable}
+
+\subsection*{Findings}
+
+\subsubsection*{Definition 4.2.1.8 (Perturbations and stability)}
+The intended meaning is clear from the surrounding text: the framed isomorphism type of a framed basic has to survive small perturbations. The printed condition is too strong. It asks every compact subspace to be stable, and two points at one height are not, so for $n\geq2$ no nonempty framed basic is stable as printed. For $n\leq1$ nothing is excluded. A repair has to be a condition near the distinguished point. It is not enough that the whole framed basic is stable: the open set $\{(x,y,t)\mid ty<1+x^2\}\subset\mathbf R^2\times[0,1]$ is a perturbation of the plane, and for $t>0$ its slice at the height $y=2/t$ is $\{|x|>1\}$, which is not connected. See \mention{cex:hei-two-points}.
+The statements of the following 43 units use this definition, directly or through other units.
+They are inconsistent for this reason only, and were not judged independently of it:
+Introduction, p.~4, ``space of isotopies'', Introduction, p.~6, ``globularity condition'', Example~4.2.2.4, Example~4.2.2.5, Example~4.2.2.6, Definition~4.2.3.2, Definition~4.2.3.4, Lemma~4.2.3.6, Example~4.2.3.7, Definition~4.2.4.1, Definition~4.2.4.2, Proposition~4.2.4.3, Observation~4.2.4.4, Example~4.2.4.5, Example~4.2.4.6, Example~4.2.4.7, Definition~4.2.6.1, Proposition~4.2.6.2, Observation~4.2.6.3, Example~4.2.6.4, Example~4.2.6.5, Example~4.2.6.6, Observation~4.2.6.7, Definition~4.3.1.1, Definition~4.3.1.2, Remark~4.3.1.5, Definition~4.3.2.1, Observation~4.3.2.2, Observation~4.3.2.4, Observation~4.3.2.5, Example~4.3.2.7, Definition~4.3.3.1, Observation~4.3.3.2, Definition~4.3.3.3, Observation~4.3.3.4, Observation~4.3.3.6, Construction~4.3.4.1, Observation~4.4.1.4, Construction~4.4.2.1, Lemma~4.4.2.2, Observation~4.4.2.3, Definition~4.4.2.4, Construction~4.4.2.7.
+
+\subsection*{Counterexamples}
+In the thesis the projection $\mathbf R^n\to\mathbf R^m$ keeps the last $m$ coordinates, so the last coordinate is the height, and $x\sim_m y$ means that $x$ and $y$ have the same last $m$ coordinates.
+The set $[k]$ is $\{0,\dots,k\}$. The strata of the stratified simplex are the sets on which the largest index with nonzero coordinate is a given $i$, so the stratified interval has the strata $\{0\}$ and $(0,1]$.
+An exit path is a stratified map from the stratified interval. $\mathrm{Exit}(X)$ is the simplicial set of stratified maps from stratified simplices to $X$, and $X$ is fibrant when $\mathrm{Exit}(X)$ is a quasicategory.
+
+Each counterexample was found in one AI session and checked in another, in most cases by the same model.
+
+\begin{counterexample}[{Left lifting classes and pullbacks}]
+\label[{A class of maps of sets defined by a left lifting property that is not closed under pullback.}]{cex:hei-llp-closure}
+Work in the category of sets and let $S$ consist of the single map $g\colon\varnothing\to 1$. A map $f\colon A\to B$ has the left lifting property with respect to $g$ exactly if $A\neq\varnothing$ or $B=\varnothing$. Indeed, if $A\neq\varnothing$ there is no commutative square to consider, and if $A=\varnothing$ there is one square, whose lift is a map $B\to\varnothing$.
+
+So $\{0\}\hookrightarrow\{0,1\}$ has the property. Its pullback along $\{1\}\hookrightarrow\{0,1\}$ is $\varnothing\to\{1\}$, which does not have it. Hence $\mathrm{llp}(S)$ is not closed under pullbacks, which is what Paragraph~2.1.1.2 states.
+\end{counterexample}
+
+\begin{counterexample}[{A homotopy that moves the boundary}]
+\label[{The inclusion of the base point in the classifying space of the integers satisfies the printed lifting criterion but is not a Kan equivalence.}]{cex:hei-boundary-relative}
+Let $X=\Delta[0]$, let $Y$ be the nerve of the group $\mathbf Z$, regarded as a groupoid with one object, and let $f\colon X\to Y$ be the unique map. Take any square as in Paragraph~2.1.1.13, with lower map $v\colon\Delta[k]\to Y$, and let $w\colon\Delta[k]\to X$ be the unique map. The upper left triangle commutes, since $X$ is a point. The map $v$ is a functor $[k]\to\mathbf Z$. The values of $v$ on the maps $0\to i$ are the components of a natural isomorphism from the constant functor to $v$, so $f\circ w\simeq v$.
+
+All hypotheses hold, and both simplicial sets are Kan complexes. But $\pi_1(Y)=\mathbf Z$, so $f$ is neither a Kan equivalence nor a categorical equivalence. The natural isomorphism is in general not the identity on $\partial\Delta[k]$, already for $k=1$.
+\end{counterexample}
+
+\begin{counterexample}[{Closed under composition, but not a quasicategory}]
+\label[{The boundary of the 3-simplex satisfies the printed condition for a subcategory but is not a quasicategory.}]{cex:hei-subcategory-skeleton}
+Let $\mathcal C=\Delta[3]$, the nerve of $[3]$, and let $X=\partial\Delta[3]\subseteq\mathcal C$. The simplicial set $X$ contains every simplex of $\mathcal C$ of dimension at most $2$. So $X\hookrightarrow\mathcal C$ has the right lifting property with respect to $\Lambda^1[2]\to\Delta[2]$, and $X$ is a subcategory in the sense of Paragraph~2.1.1.14.
+
+The paragraph then states that $X$ is a quasicategory. The inclusion $\Lambda^1[3]\hookrightarrow X$ has no extension to $\Delta[3]$. Indeed an extension followed by $X\hookrightarrow\mathcal C$ is a functor $[3]\to[3]$ that is the identity on objects. So it is the nondegenerate $3$-simplex of $\Delta[3]$, which is not in $X$.
+\end{counterexample}
+
+\begin{counterexample}[{The limit of the empty diagram}]
+\label[{With the slice over a functor as printed, no object is a limit of the empty diagram.}]{cex:hei-limit-empty-shape}
+Let $\mathcal C$ be a quasicategory with a terminal object $t$, for example $\mathcal C=\Delta[0]$. Let $I=\varnothing$. Then $I^{\triangleleft}=\Delta[0]$, and an extension $\hat f$ of the empty diagram $f$ is an object of $\mathcal C$. Take $\hat f=t$.
+
+Paragraph~2.1.1.9 defines $\mathcal C_{/g}$, for a functor $g\colon\mathcal B\to\mathcal C$, as the pullback of the codomain map along $g$. With this definition $\mathcal C_{/f}=\varnothing$, while $\mathcal C_{/\hat f}=\mathcal C_{/t}$ contains the identity of $t$. So there is no restriction map $\mathcal C_{/\hat f}\to\mathcal C_{/f}$, and $t$ is not a limit of the empty diagram in the sense of Paragraph~2.1.1.16.
+\end{counterexample}
+
+\begin{counterexample}[{Weak equivalences without the 2-out-of-3 property}]
+\label[{Three classes of maps of sets that satisfy the printed axioms of a model structure although the weak equivalences fail the 2-out-of-3 property.}]{cex:hei-model-two-of-three}
+In the category of sets let the weak equivalences be the injective maps, the fibrations the surjective maps, and the cofibrations all maps. Each class is a wide subcategory closed under retracts.
+
+Trivial cofibrations are injective maps, and these have the left lifting property with respect to surjective maps: extend the given partial lift by choosing preimages. Trivial fibrations are bijections, and all maps have the left lifting property with respect to them. A map $A\to B$ factors as the injection $A\to A\sqcup B$ followed by a surjection onto $B$, and as itself followed by the identity. So the four conditions of Paragraph~2.1.2.4 hold.
+
+The maps $1\to2$ and $1\to2\to1$ are injective, but $2\to1$ is not. So the weak equivalences do not have the 2-out-of-3 property of Paragraph~2.1.2.2.
+\end{counterexample}
+
+\begin{counterexample}[{Inner horns do not detect categorical fibrations}]
+\label[{An inclusion that lifts against all inner horns and against the inclusion of a point in the walking isomorphism, but is not a fibration of the Joyal model structure.}]{cex:hei-joyal-generators}
+Let $B$ be the quotient of $\Delta[2]$ in which the edge from $0$ to $1$ is collapsed to a point. Its nondegenerate simplices are two vertices $x$ (the image of $0$ and $1$) and $y$, two edges $e,g\colon x\to y$, the images of the edges $02$ and $12$, and one triangle $\sigma$ with faces $d_0\sigma=g$, $d_1\sigma=e$ and $d_2\sigma$ degenerate. Let $A\cong\Delta[1]$ be the subcomplex $\{x,y,e\}$ and $j\colon A\hookrightarrow B$ the inclusion.
+
+\emph{Inner horns.} Let $\tau\colon\Delta[n]\to B$ be a simplex, $n\ge2$, with $\tau(\Lambda^k[n])\subseteq A$ and $0<k<n$. If $\tau$ is not in $A$, it is a degeneracy of $g$ or of $\sigma$, and some edge of $\Delta[n]$ goes to $g$. For $n\ge3$ every edge lies in $\Lambda^k[n]$, a contradiction. For $n=2$ and $k=1$, the horn contains the edges $01$ and $12$. If $\tau=\sigma$, the edge $12$ goes to $g$. If $\tau$ is a degeneracy of $g$, one of the two edges goes to $g$. This is again a contradiction. So $\tau$ is in $A$, and $j$ has the lifting property.
+
+\emph{The point in $E[1]$.} There is no edge from $y$ to $x$ in $B$, so a map $E[1]\to B$ sends both vertices to one vertex and every edge to a degenerate edge. Every nondegenerate simplex of $B$ of positive dimension has a nondegenerate edge. So the map is constant and lands in $A$.
+
+\emph{$j$ is a categorical equivalence.} The monotone map $[2]\to[1]$ with values $0,0,1$ induces $r\colon B\to A$ with $rj=\mathrm{id}$. The monotone map $h\colon[1]\times[2]\to[2]$ with $h(0,-)=(0,0,2)$ and $h(1,-)=\mathrm{id}$ sends $[1]\times\{0,1\}$ into $\{0,1\}$. So it induces a map $\Delta[1]\times B\to B$ from $jr$ to $\mathrm{id}_B$, whose edges at $x$ and $y$ are degenerate. For every quasicategory $\mathcal C$ it induces a natural equivalence between the identity and $(jr)^*$ on $\mathrm{Fun}(B,\mathcal C)$. So $j^*$ is an equivalence.
+
+Thus $j$ is a monomorphism and a categorical equivalence. If it were a fibration of the Joyal model structure, it would have the right lifting property with respect to itself and be an isomorphism. It is not, although it has the right lifting property with respect to the set $I$ of Paragraph~2.1.2.6.
+\end{counterexample}
+
+\begin{counterexample}[{An equaliser of a Reedy fibrant diagram}]
+\label[{A Reedy fibrant diagram on the equaliser shape whose limit is empty although its homotopy limit is a point.}]{cex:hei-reedy-equalizer}
+Let $\mathcal I$ have two objects $a,b$ and two nonidentity maps $a\rightrightarrows b$, with $\deg a=0$ and $\deg b=1$. It is a Reedy category in which $\mathcal I_+=\mathcal I$ and $\mathcal I_-$ contains only identities. So all matching objects are terminal, and fibrations and trivial fibrations of the Reedy model structure are objectwise.
+
+In simplicial sets with the Kan--Quillen model structure let $X(a)=\Delta[0]$ and $X(b)=E[1]$, and let the two maps select the two vertices. Then $X$ is Reedy fibrant and $X\to\Delta[0]$ is a trivial fibration of diagrams. The limit of $X$ is $\varnothing$, and $\varnothing\to\Delta[0]$ is not a trivial fibration. So the limit is not a right Quillen functor. In the $\infty$-category of spaces the diagram is equivalent to the constant diagram at a point, whose limit is a point. So the localisation does not preserve the limit of $X$. Both facts are contrary to Paragraph~2.1.2.13.
+\end{counterexample}
+
+\begin{counterexample}[{Localisation at the inclusion of the empty space}]
+\label[{For the map from the empty space to a point, the weak equivalences of the printed definition of a left Bousfield localisation do not belong to a model structure.}]{cex:hei-bousfield-empty}
+Take simplicial sets with the Kan--Quillen model structure, and let $W$ consist of $w\colon\varnothing\to\Delta[0]$. Paragraph~2.1.2.18 asks for a model structure with the monomorphisms as cofibrations, whose weak equivalences are the maps that become invertible when the Kan equivalences and $w$ are inverted.
+
+Let $F(X)$ be the free abelian group on $\pi_0X\times\pi_0X$ modulo the subgroup generated by the diagonal. This is a functor to abelian groups. It inverts Kan equivalences, and it inverts $w$, since $F(\varnothing)=0=F(\Delta[0])$. So it inverts every weak equivalence of the definition. But $F(\Delta[0]\sqcup\Delta[0])\cong\mathbf Z^2$, so the inclusion $\Delta[0]\to\Delta[0]\sqcup\Delta[0]$ is not a weak equivalence.
+
+If the model structure existed, $w$ would be a trivial cofibration, and so would its pushout along $\varnothing\to\Delta[0]$, which is $\Delta[0]\to\Delta[0]\sqcup\Delta[0]$. So it does not exist. The left Bousfield localisation in the usual sense exists here: all maps are weak equivalences.
+\end{counterexample}
+
+\begin{counterexample}[{A composite of cartesian maps}]
+\label[{An inner fibration over a union of two triangles in which two cartesian maps have a composite that is not cartesian.}]{cex:hei-cartesian-composite}
+Let $B\subset\Delta[3]$ be the union of the faces $\Delta^{\{1,2,3\}}$ and $\Delta^{\{0,1,3\}}$, and let $E\subset B$ be the union of $\Delta^{\{1,2,3\}}$ and the edge $\Delta^{\{0,3\}}$. A simplex of $B$ that is not in $E$ has both $0$ and $1$ among its vertices, so one of its edges between consecutive vertices is $0\to1$, which is not in $E$. An inner horn contains all these edges. So no inner horn in $E$ has such a filler, and $E\to B$ is an inner fibration.
+
+A simplex of $B$ whose last two vertices are $1,2$ or $2,3$ lies in $\Delta^{\{1,2,3\}}$, hence in $E$. So the edges $1\to2$ and $2\to3$ of $E$ are cartesian. Their composite $1\to3$ is not. The edges $0\to3$ and $1\to3$ form a horn $\Lambda^2[2]$ in $E$, and its filler in $B$ is the triangle $\{0,1,3\}$, which is not in $E$. So cartesian maps are not closed under composition here, against Paragraph~2.1.3.12. The base $B$ is no quasicategory. Over a quasicategory the statement holds.
+\end{counterexample}
+
+\begin{counterexample}[{The two free fibrations exchanged}]
+\label[{For the inclusion of the object 0 in the arrow category, the functor printed as the free cocartesian fibration is not a cocartesian fibration.}]{cex:hei-free-cocartesian}
+Let $\mathcal K=[1]$ and let $f$ be the inclusion of $\mathcal E=\{0\}$. In the first diagram of Paragraph~2.1.3.20 the pullback consists of the arrows of $[1]$ with codomain $0$. The only one is $\mathrm{id}_0$, and its domain is $0$. So $F$ is the inclusion $\{0\}\to[1]$. This is not a cocartesian fibration, since the arrow $0\to1$ has no lift.
+
+For $\mathcal E=\{1\}$, the second diagram gives the arrows with domain $1$, and $G$ is the inclusion $\{1\}\to[1]$, which is not a cartesian fibration.
+\end{counterexample}
+
+\begin{counterexample}[{The order of a composite of polynomial functors}]
+\label[{A constant functor and the squaring functor on sets, for which the printed map induces the composite in the other order.}]{cex:hei-polynomial-composite}
+In the category of sets let $f\colon\varnothing\to\{0,1\}$ and $g\colon\{0,1\}\to\{0\}$. The polynomial functor of a map $h\colon E\to K$ sends $X$ to the set of pairs $(k,\varphi)$ with $k\in K$ and $\varphi\colon h^{-1}(k)\to X$. So $f$ gives the constant functor with value $\{0,1\}$, and $g$ gives $X\mapsto X\times X$. The functor of Lemma~2.2.2.4 sends $X$ to $g[f[X]]$, which has $4$ elements.
+
+The target of the map printed in the lemma is $f[g[1]]=\{0,1\}$. Its source maps to the total space of $f$ over $g[1]$, which is empty because $f$ has empty fibres. So the printed map is $\varnothing\to\{0,1\}$, whose polynomial functor is constant with $2$ elements. This is $X\mapsto f[g[X]]$.
+\end{counterexample}
+
+\begin{counterexample}[{A point in the contractible groupoid}]
+\label[{An inner fibration that is equivalent in the arrow category to a flat one, but is not flat.}]{cex:hei-flat-point}
+Let $E[1]$ be the nerve of the groupoid with two objects $0,1$ and exactly one map between any two. Consider the inclusion $p\colon\{0\}\to E[1]$. An inner horn in $\{0\}$ contains all vertices of its simplex, so $p$ is an inner fibration. The inclusion $\{0\}\to E[1]$ over the identity of $E[1]$ is an equivalence in the arrow category from $p$ to $\mathrm{id}_{E[1]}$, and the identity is flat.
+
+Pull $p$ back along the $2$-simplex $0\to1\to0$. The result is the edge $\Delta^{\{0,2\}}\to\Delta[2]$. Its restriction to $\Lambda^1[2]$ consists of the two vertices $0$ and $2$, and the inclusion of two points in an edge is not a categorical equivalence. So $p$ is not flat, against Paragraph~2.2.3.1. The map $p$ is not a categorical fibration, since the isomorphism $0\to1$ has no lift. The later chapters use the claim only for categorical fibrations.
+\end{counterexample}
+
+\begin{counterexample}[{A star with infinitely many edges}]
+\label[{A poset with finite down-sets whose realisation is not locally compact and has no conical chart with compact link at its centre.}]{cex:hei-infinite-star}
+Let $P=\{0\}\cup\{x_1,x_2,\dots\}$ with $0<x_n$ for all $n$ and no other relations. Every set $P_{/p}$ has at most two elements, so $P$ is a locally finite triangulation in the sense of Paragraph~2.3.1.3. Its realisation is a star with centre $0$ and infinitely many closed edges.
+
+A compact subset of a realisation lies in a finite subcomplex. Every neighbourhood of $0$ contains points of every edge other than $0$. So $0$ has no compact neighbourhood and $|P|$ is not locally compact, contrary to the last statement of that paragraph.
+
+Give $|P|$ any stratification, and suppose that $0$ has an open neighbourhood homeomorphic to a product of $\mathbf R^i$, or of a locally compact neighbourhood of $0$ in its stratum, with an open or closed cone on a compact Hausdorff space. The product is locally compact, a contradiction. In the stratified realisation of $P$ the stratum of $0$ is $\{0\}$. So this realisation is not conical, contrary to Paragraph~2.3.2.12, whether the cone is taken open or closed. In the same way, no refinement of $|P|$ has a chart of the form $\mathbf R^i\times cL$ with $L$ compact onto an open neighbourhood of $0$.
+\end{counterexample}
+
+\begin{counterexample}[{The unit at a simplicial circle}]
+\label[{For the simplicial circle with one vertex the unit into the exit path category of the realisation is not a categorical equivalence.}]{cex:hei-unit-circle}
+Let $X=\Delta[1]/\partial\Delta[1]$. Its stratified realisation is a circle whose two strata are identified with each other, so it has one stratum, and $\mathrm{Exit}(\|X\|)$ is the singular complex of the circle, a Kan complex.
+
+Let $\mathcal N$ be the nerve of the additive monoid $\mathbf N$, and let $\varphi\colon X\to\mathcal N$ send the edge to $1$. If the unit $X\to\mathrm{Exit}(\|X\|)$ were a categorical equivalence, $\varphi$ would be equivalent to a composite $X\to\mathrm{Exit}(\|X\|)\to\mathcal N$. Every edge of a Kan complex is invertible, so the edge of $X$ would go to an invertible element of $\mathbf N$, hence to $0$. The only invertible element of $\mathbf N$ is $0$, so a natural equivalence between functors to $\mathcal N$ is an equality, and $1=0$, a contradiction.
+\end{counterexample}
+
+\begin{counterexample}[{Closure without exit paths}]
+\label[{A stratified space with two strata, one in the closure of the other, in which one point of the lower stratum has no exit path to the upper one.}]{cex:hei-frontier-exit-path}
+Start with $[0,1]$ and a further point $q$. For each $t\in(0,1]$ attach a closed interval $H_t$, with one end at $t$ and the other at $q$. A subset of the resulting space $X$ is open if its intersections with $[0,1]$ and with all $H_t$ are open. Let $X_1$ be the union of $q$ and the interiors of the $H_t$, and let $X_0=[0,1]$. Stratify $X$ over $\{0<1\}$ by these two sets.
+
+This is a stratified space. The set $X_1$ is open. The topology is the final one for the intervals $[0,1]$ and $H_t$, and these are covered by stratified intervals. Both strata are path-connected, and $H_t$ gives an exit path from $t$ into $X_1$. So any two points with $s(x_0)\le s(x_1)$ are joined by a sequence of exit paths.
+
+Every $t>0$ is in the closure of $X_1$, hence so is $0$. So $X_0$ lies in the closure of $X_1$, and the first condition of Paragraph~2.3.2.11 holds.
+
+Suppose that $\gamma$ is an exit path with $\gamma(0)=0$ and $\gamma(1)\in X_1$. Then $\gamma((0,1])\subseteq X_1$. For small $s>0$ the point $\gamma(s)$ lies in the open set $X\setminus\{q\}$, hence in the interior of some $H_t$. These interiors are open and disjoint, so $t$ is the same for all small $s$. Then $\gamma(0)$ lies in the closed set $H_t$, which does not contain $0$. So there is no such path, and the second condition fails.
+\end{counterexample}
+
+\begin{counterexample}[{The cone on a compact space is compact}]
+\label[{With the printed cone, the line with a marked point is not conical, nor is the realisation of a poset with three elements, and the printed cone differs from the open cone of the reference.}]{cex:hei-cone-closed}
+In Paragraph~2.3.2.12 the cone $cL$ is a pushout of $\|\Delta[1]\|\times L$, and $\|\Delta[1]\|$ is the closed interval $[0,1]$. So $cL$ is compact for every compact $L$, and it is connected.
+
+\emph{The line.} Stratify $\mathbf R$ with the strata $\{0\}$ and the two open half-lines. If it were conical at $0$, there would be an open neighbourhood $U$ of $0$ isomorphic to $cL\times\{0\}$. So $U$ would be a nonempty subset of $\mathbf R$ that is open and compact. There is none.
+
+\emph{A poset.} Let $P=\{a,b,c\}$ with $a<c$ and $b<c$. Then $\|P\|$ is a closed interval with its end points $a$ and $b$ and its interior as strata. At $a$ the stratum is $\{a\}$, so a chart is an open set $U\cong cL$. It is compact and nonempty, hence all of $\|P\|$. But the strata of $cL$ have a least element and those of $\|P\|$ do not. So $\|P\|$ is not conical, contrary to the last statement of the paragraph.
+
+\emph{The teardrop topology.} The open cone of the reference cited in Remark~2.3.2.13 has underlying set $\{*\}\cup L\times\mathbf R_{>0}$. For $L$ a point it is $[0,\infty)$, which is not compact, while the printed pushout is $[0,1]$. So the two constructions do not agree for compact Hausdorff $L$.
+\end{counterexample}
+
+\begin{counterexample}[{A marked edge of a triangle}]
+\label[{For the ordered set with three elements and the long arrow marked, the unit of the marked realisation is not a marked equivalence.}]{cex:hei-marked-triangle}
+Let $S=\{0<1<2\}$, where the only marked arrow that is not an identity is $0\to2$. The poset quotient that identifies $0$ and $2$ also identifies $1$, because $0\le1\le2$. So the realisation of $S$ in Paragraph~2.3.2.14 is a triangle with one stratum, and its exit path category is a contractible Kan complex with all edges marked.
+
+Let $\varphi$ be the functor from $[2]$ to finite sets given by $\{0\}\to\{0,1\}\to\{0\}$. It sends the marked arrow to an identity. If the unit $S\to\mathrm{Exit}^+(\|S\|^+)$ were a marked equivalence, $\varphi$ would be equivalent to a functor that factors through a contractible Kan complex, and it would send every arrow to a bijection. It does not.
+\end{counterexample}
+
+\begin{counterexample}[{Charts that are points}]
+\label[{Every piecewise linear stratified space satisfies the printed definition of a PL stratified pseudomanifold; the frontier condition, fibrancy and the manifold condition on strata can fail.}]{cex:hei-link-empty}
+The empty space is a compact PL stratified pseudomanifold, since the condition of Definition~2.3.3.1 on its points is empty. Its cone is a point. Let $X$ be any stratified space with piecewise linear underlying space. For $x\in X$ take $L=\varnothing$ and $i=0$, and let $u\colon\mathbf R^0\times cL\to X$ be the inclusion of $x$. This is a PL stratified embedding with $u(0,*)=x$. The definition does not ask that the image of $u$ is a neighbourhood of $x$, a condition that the definition of conical spaces in Paragraph~2.3.2.12 prints. So $X$ is a PL stratified pseudomanifold.
+
+Let $X=[0,2]$ with the strata $X_0=[0,1]$ and $X_1=(1,2]$ over $\{0<1\}$. It is a stratified space, since $\{1\}\cup X_1$ is an exit path. The stratum $X_0$ is not contained in the closure $[1,2]$ of $X_1$, so the frontier condition fails. There is a path from $0$ to $1$ in $X_0$ and an exit path from $1$ to $2$. A filler of this inner horn would contain an exit path from $0$ to $2$. Its points at positive times would lie in $X_1$, so its starting point would lie in $[1,2]$. So $X$ is not fibrant. Finally, let $Y$ be three closed intervals with one common end point and with one stratum. Its stratum is not a manifold. These are the three statements of Observation~2.3.3.3.
+\end{counterexample}
+
+\begin{counterexample}[{A link with as many strata as the space}]
+\label[{For the circle with one marked point, the link of that point has as many strata as the circle.}]{cex:hei-link-strata}
+Stratify the circle by a point $x$ and its complement. There are two strata. The link of $x$ consists of two points, with one stratum each. So it has two strata, and not fewer than the circle, contrary to Remark~2.3.3.2.
+\end{counterexample}
+
+\begin{counterexample}[{The intrinsic dimension of an interval}]
+\label[{On the closed interval the intrinsic dimension is not continuous as a map to the opposite of the natural numbers.}]{cex:hei-intrinsic-dimension}
+Let $X=[0,1]$ with one stratum and with the empty family $A$. A point of $(0,1)$ is in the interior of an edge of some triangulation, and the points $0$ and $1$ never are. So $\dim(0)=\dim(1)=0$ and $\dim(x)=1$ for the other points.
+
+In the Alexandroff topology of $\mathbf N^{\mathrm{op}}$ the upward closed set $\{n\le0\}$ is open. Its preimage $\{0,1\}$ is not open in $X$. So $\dim\colon X\to\mathbf N^{\mathrm{op}}$, as used in the proof of Proposition~2.3.3.4, is not continuous and does not define a pre-stratification.
+\end{counterexample}
+
+\begin{counterexample}[{A retract of maps without a map of polynomial functors}]
+\label[{A retract diagram in sets for which no natural map $R$ from the polynomial functor of the larger map to that of the smaller one exists.}]{cex:hei-retract}
+Work in the category of sets. Let $K_0=\{0\}$, $K_1=\{0,1\}$ and $E_0=E_1=\{e\}$, with $f_0(e)=0$ and $f_1(e)=0$. Let $i$ be the inclusion, $r$ the unique map, and $i'=r'=\mathrm{id}$. Both squares commute and both rows compose to the identity, so the hypotheses of Construction~2.2.1.3 hold.
+
+The polynomial functor of $f\colon E\to K$ sends $X$ to the set of pairs $(k,\varphi)$ with $k\in K$ and $\varphi\colon f^{-1}(k)\to X$. Hence the functor of $f_0$ is $X\mapsto X$. Since $f_1^{-1}(1)=\varnothing$, the functor of $f_1$ is $X\mapsto X\sqcup\{\ast\}$. A transformation $R$ from the second to the first has a component $\{\ast\}\to\varnothing$ at $X=\varnothing$, and there is no such map. The transformation $I\colon X\to X\sqcup\{\ast\}$ does exist.
+\end{counterexample}
+
+\begin{counterexample}[{Reflections are framed isomorphisms}]
+\label[{The reflection of the line, or of the height coordinate of the plane, satisfies the printed definition of a framed map.}]{cex:hei-reflection}
+Definition~3.1.0.2 asks of a framed map $\varphi$ only that $x\sim_m y$ implies $\varphi(x)\sim_m\varphi(y)$ for all $m$. The map $x\mapsto -x$ on $\mathbf R$ and the map $(x_1,x_2)\mapsto(x_1,-x_2)$ on $\mathbf R^2$ have this property, since each is a product of bijections of the coordinates. Both are their own inverses, so they are framed isomorphisms.
+
+Example~3.1.0.3 says that up to framed isomorphism one of two points has to remain above the other. But the second map carries the stratification of the plane with a point $a=(0,0)$ and a point $b=(0,1)$ to the one with $a=(0,0)$ and $b=(0,-1)$. Moreover, the linear interpolation $(1-t)x+t(-x)$ between the identity and the first map is constant at $t=\tfrac12$ and is no embedding there. This is the framing that Construction~3.4.1.2 puts on the mapping cylinder of the refinement map $x\mapsto-x$ of the closed mesh $[-1,1]$, or of the open mesh $\mathbf R$.
+\end{counterexample}
+
+\begin{counterexample}[{A fibre with a finer topology}]
+\label[{A framed stratified bundle over the strip whose pullback to a line is not embedded in the line, because the pullback has a finer topology.}]{cex:hei-fine-pullback}
+Let $C\subset[0,1]$ be the Cantor set and let $g(x)$ be the distance of $x$ to $C$. Let $E$ be the strip $[0,1]\times\mathbf R$ with the graph $y=g(x)$ and the two regions beside it as strata. The homeomorphism $(x,y)\mapsto(x,y-g(x))$ takes the graph to a straight line. Let $B$ be the same strip with one stratum. The identity $E\to B$ is a $0$-framed stratified bundle. Let $A=[0,1]$ with one stratum and $\psi\colon A\to B$, $x\mapsto(x,0)$.
+
+A stratified simplex in the pullback $\psi^*E$ is a map to the line $y=0$ that is stratified for $E$. The open stratum of the simplex is connected and dense, and it goes to one stratum of $E$. So its image lies in $C$, or in the complement of $C$ in $[0,1]$. In the first case the simplex is constant. In the second case it lies in the closure of one gap of $C$. The topology of a stratified space is determined by such simplices. Hence $\psi^*E$ is the disjoint union of the closed gaps and of the remaining points of $C$. Its bijection to $A$ is not an embedding, so there is no induced $0$-framing as in Construction~3.1.0.7.
+
+The map $\psi$ is a $0$-framed stratified bundle too. So the stacked product of $E\to B$ and $\psi$, which is formed from this pullback, has no framing as in Construction~3.2.6.1. For Definition~3.1.0.5 take the projection $E\to\mathbf R$, $(x,y)\mapsto y$, with the $1$-framing $x$. Its fibre over $0$ is the same stratified space $\psi^*E$, which is not embedded in $\mathbf R$. For Definition~3.6.5.2 extend $g$ by the distance to $C$ to all of $\mathbf R$ and stratify the plane by its graph. The slice at the height $0$, with the topology of the line, is no stratified space.
+\end{counterexample}
+
+\begin{counterexample}[{A comb times an infinite wedge}]
+\label[{A framed space that is not locally compact, for which the product with an infinite wedge of intervals is not embedded in the product of the plane with the wedge.}]{cex:hei-comb-product}
+Let $H=\{(x,x/m)\mid0\le x\le1,\ m\ge1\text{ an integer}\}\subset\mathbf R^2$. It is locally path connected, and it is a $2$-framed space with one stratum. Let $B$ be the wedge of countably many copies of $[0,1]$ at the point $0$, with the weak topology and one stratum. Let $b_{n,m}$ be the point at distance $1/m$ from $0$ on the $n$-th interval, and let
+\[
+D=\bigl\{\bigl((\tfrac1n,\tfrac1{nm}),\,b_{n,m}\bigr)\mid n,m\ge1\bigr\}\subset H\times B .
+\]
+Products are taken in the category of $\Delta$-generated spaces. The image of a simplex in $B$ is compact, so away from $0$ it meets only finitely many intervals. For fixed $n$ the points $(\frac1n,\frac1{nm})$ have no limit in $H$ as $m\to\infty$. So a simplex in $H\times B$ meets $D$ in finitely many points, and $D$ is closed in $H\times B$.
+
+In $\mathbf R^2\times B$ the point $(0,0)$ is a limit of $D$. Indeed, a neighbourhood of $0$ in $B$ contains an interval of some length $\varepsilon_n>0$ on the $n$-th copy. Choose $n$ large and then $m$ with $1/m<\varepsilon_n$. Since $(0,0)$ lies in $H\times B$ and not in $D$, the map $H\times B\to\mathbf R^2\times B$ is not an embedding.
+
+This map is the framing of the pullback of the submersion $H\to\ast$ along $B\to\ast$, and of the framed product of $H\to\ast$ with $\mathrm{id}_B$. So Lemma~3.1.0.10 and Construction~3.1.0.12 fail here. The lemma holds if the charts of the submersion have locally compact fibres, and the construction if one factor is $\mathbf R^d$.
+\end{counterexample}
+
+\begin{counterexample}[{A singular point that escapes to infinity}]
+\label[{A family of one-point closed meshes over the stratified interval that satisfies the four printed conditions but has no lift of the exit path ending at its generic point.}]{cex:hei-escaping-mesh}
+Let $B$ be the stratified interval $[0,1]$ with strata $\{0\}$ and $(0,1]$, and let
+\[
+X=\{(0,0)\}\cup\{(1/t,t)\mid 0<t\le 1\}\subset\mathbf R\times[0,1],
+\]
+with the two pieces as strata and the projection $\xi\colon X\to B$. Then:
+(1) $\xi$ is a bundle over each stratum of $B$;
+(2) each fibre is a single singular point, which is a closed $1$-mesh;
+(3) the set of singular points is all of $X$, so it is closed in $X$;
+(4) $X$ is closed in $\mathbf R\times[0,1]$, because $1/t\to\infty$ as $t\to0$.
+So $\xi$ satisfies the four conditions of Definition~3.2.1.2. The points $(1/t,t)$ do not converge to $(0,0)$, so no path in $X$ ending at $(1,1)$ (indeed no continuous section) lies over the exit path $t\mapsto t$ of $B$. This contradicts the right-covering lifting property of singular points in Lemma~3.2.1.9. In particular the map of finite ordinals that Construction~3.2.1.10 assigns to a bundle over the $1$-simplex has no value here, although $\xi$ is a $1$-simplex of the simplicial set of Definition~3.2.1.11.
+\end{counterexample}
+
+\begin{counterexample}[{Two half-lines that cancel}]
+\label[{An isomorphism of framed spaces for which the interpolated framing of the mapping cylinder is not an embedding.}]{cex:hei-cylinder-framing}
+Consider the closed subspaces
+\[
+X_0=\{(0,0)\}\cup\{(1/u,u)\mid0<u\le1\},\qquad X_1=\{(0,0)\}\cup\{(-1/u,u)\mid0<u\le1\}
+\]
+of $\mathbf R^2$, each with the two pieces as strata. The origin is isolated in both. The map $X_0\to X_1$ that fixes the origin and sends $(1/u,u)$ to $(-1/u,u)$ is an isomorphism of $2$-framed spaces, and it preserves the height $u$. Different points have different heights, so it also preserves the order of the coordinates.
+
+Construction~3.4.1.2 interpolates linearly between the two framings. At the parameter $\frac12$ the point of height $u$ goes to $(\frac12(1/u-1/u),u)=(0,u)$. The image is the interval $\{0\}\times[0,1]$, in which the origin is not isolated. So the interpolated map is not an embedding, and the construction gives no framing. For refinements of proper closed mesh bundles and of open mesh bundles that preserve the order of the coordinates, the interpolation is an embedding. Without properness it can fail also for closed mesh bundles: project $X_0$ and $X_1$ to the height $u$.
+\end{counterexample}
+
+\begin{counterexample}[{A surjection of stratum posets that collapses edges when realised}]
+\label[{A degeneracy of closed one-dimensional meshes whose surjection of posets has a realisation that is not injective.}]{cex:hei-collapsing-realisation}
+Let $X$ be the closed $1$-mesh with singular points $s_0,s_1,s_2$ and regular intervals $r_0,r_1$, and $Y$ the one with singular points $s_0',s_1'$ and regular interval $r_0'$. Forgetting the middle point of $X$ is a refinement $X\to Y$, and its map of stratum posets is
+\[
+s_0\mapsto s_0',\qquad r_0,\,s_1,\,r_1\mapsto r_0',\qquad s_2\mapsto s_1'.
+\]
+The realisation of the poset of $X$ is a chain of four edges $s_0r_0,\;r_0s_1,\;s_1r_1,\;r_1s_2$. The realisation of the poset map sends the two middle edges to the single vertex $r_0'$. It is not injective, so it is not a refinement map, which is a homeomorphism of underlying spaces. So the refinement map that the proof of Proposition~3.4.1.6 takes from the surjection of posets is not the realisation of that surjection. A refinement map $X\to Y$ with this map of posets does exist, and the proposition is not affected.
+\end{counterexample}
+
+\begin{counterexample}[{A folded arc with full image}]
+\label[{A piecewise linear arc over the interval whose strata have images with full closure, although the number of points in the fibres changes.}]{cex:hei-s-curve}
+Let $K=[0,1]$ without stratification, and stratify $E=[-1,1]\times[0,1]$ by the piecewise linear arc $S$ through
+\[
+(-\tfrac12,0),\quad(-\tfrac16,\tfrac23),\quad(\tfrac16,\tfrac13),\quad(\tfrac12,1)
+\]
+and the two components of its complement. The projection $\varphi$ to the second coordinate satisfies the hypotheses of Lemma~3.4.3.2. The arc rises to height $\tfrac23$, falls to $\tfrac13$ and rises to $1$, so its image is $[0,1]$. The closed image of each of the other two strata is $[0,1]$ as well. Hence the condition that these closed images be constructible does not subdivide the base at the heights $\tfrac13$ and $\tfrac23$. The fibre over $t$ meets $S$ in one point for $t<\tfrac13$, in three points for $\tfrac13<t<\tfrac23$, and in one point for $t>\tfrac23$. So the step in the proof that the number of strata in the fibres is constant over each stratum of $X_0$ because these images are constructible is false. (The lemma itself holds here, with the base subdivided at $\tfrac13$ and $\tfrac23$.)
+\end{counterexample}
+
+\begin{counterexample}[{An arc with a horizontal piece}]
+\label[{A piecewise linear arc without singular points that meets one horizontal line in a closed interval.}]{cex:hei-flat-arc}
+Let $K=[-1,1]$ without stratification. Stratify $[-1,1]\times K$ by the piecewise linear arc through
+\[
+(-\tfrac12,-1),\quad(-\tfrac14,0),\quad(\tfrac14,0),\quad(\tfrac12,1)
+\]
+and the two components of its complement. The closed images of all strata are $[-1,1]$, so the proof of Lemma~3.4.3.2 subdivides the base at its end points, but not at $0$. The arc is a submanifold, so it remains one stratum in the interior. Its fibre over $0$ is the closed interval $[-\frac14,\frac14]$. So the step that closed intervals in the fibres are excluded, because the total space is a PL stratified pseudomanifold, does not follow. The lemma holds here, with the base subdivided at $0$ and the points $(\pm\frac14,0)$ added as strata.
+\end{counterexample}
+
+\begin{counterexample}[{Two wires that meet at infinity}]
+\label[{A bundle that is already an open 2-mesh bundle, for which every closed refinement of the compactification subdivides the base.}]{cex:hei-meet-at-infinity}
+Let $K=(-1,1)$ with coordinate $s$ and one stratum. In $(-1,1)^2\times K$ take the two surfaces
+\[
+x=0\qquad\text{and}\qquad x=\tfrac14(1-y+|s|).
+\]
+For $y<1$ they do not meet, and $x$ stays between $0$ and $\frac34$. So this is an open $2$-mesh bundle over $K$, and it is its own coarsest refinement.
+
+The proof of Proposition~3.4.3.4 passes to $[-1,1]^2\times K$. At $y=1$ the closures of the surfaces are at $x=0$ and $x=\frac14|s|$. In a closed $2$-mesh bundle that refines the compactification, the surfaces consist of singular points, and so do these closures. The points with $y=1$ are singular in the direction of $y$. Over a stratum of the base the singular points above $y=1$ form disjoint continuous sections, so each of the two closures is one of these sections. If they agree at one point of the stratum, they agree on the whole stratum. They agree for $s=0$ and for no other $s$. So every such refinement has $s=0$ as a stratum of the base, and its restriction to $(-1,1)^2\times K$ is not the coarsest open refinement. This concerns the proof, not the existence of a coarsest refinement.
+\end{counterexample}
+
+\begin{counterexample}[{Two corners without a smallest submesh}]
+\label[{Two closed submeshes of the square contain two opposite corners, but no closed submesh is contained in both.}]{cex:hei-no-smallest-submesh}
+Let $X$ be the square $[0,1]^2$ as a closed $2$-mesh over the point, with its four corners, four open edges and interior as strata. The base mesh $Y$ is the interval of heights, with singular points $s_0=0$, $s_1=1$ and regular interval $r=(0,1)$. Let $Q$ consist of the corners $(0,0)$ and $(1,1)$ (first coordinate, height). It is closed downwards. Consider the closed unions of strata
+\[
+A=\{x_1=0\}\cup\{x_2=1\},\qquad B=\{x_2=0\}\cup\{x_1=1\}.
+\]
+Both contain $Q$. Over $s_0,r,s_1$ the fibres of $A$ are $\{0\},\{0\},[0,1]$ and those of $B$ are $[0,1],\{1\},\{1\}$. Every fibre is a closed $1$-mesh, and over $r$ the singular point extends continuously to a singular point over $s_0$ and over $s_1$. So $A$ and $B$ are closed $2$-submeshes of $X$.
+
+A smallest closed $2$-submesh $X'$ containing $Q$ would lie in $A\cap B$, which consists of the two corners. The image of $X'$ in $Y$ would be a closed $1$-submesh containing $s_0$ and $s_1$, so it would contain $r$, and the fibre of $X'$ over $r$ would be non-empty. But $A\cap B$ is empty over $r$. This contradicts Lemma~3.5.3.3 for $n=2$.
+\end{counterexample}
+
+\begin{counterexample}[{A square that opens along its sides}]
+\label[{A bordism of closed 3-meshes that is not an inert bordism followed by an active one.}]{cex:hei-no-factorisation}
+Use coordinates $(x,y,z)$ with projections $(x,y,z)\mapsto(y,z)\mapsto z$. Over $t\in[0,1]$, with strata $\{0\}$ and $(0,1]$, let
+\[
+E=\{0\le z\le t,\ y=0,\ 0\le x\le1\}\cup\{z=0,\ x=0\}\cup\{z=t,\ x=1\}\cup\{z=t=0,\ 0\le x\le1\},
+\]
+where $0\le y\le1$ throughout. The singular heights are $z=0$ and $z=t$. The singular values of $y$ are $0$ everywhere and $1$ for $z\in\{0,t\}$. The singular values of $x$ are the ends of each fibre. These sets are closed, so $E$ is a closed $3$-mesh bundle and defines a bordism $f\colon X\to Y$. Here $X$ is the square $0\le x,y\le1$. The points of $X$ in the closure of $E|_{t>0}$ are those with $y=0$, $x=0$ or $x=1$. In particular the open top edge $\tau=\{0<x<1,\ y=1\}$ lies below no stratum of $Y$.
+
+Suppose that $f$ is an inert bordism $X\to Z$ followed by an active one $Z\to Y$. The bundles are proper, as Lemma~3.2.1.9 needs. Singular points extend uniquely to lower strata (Lemma~3.2.1.9). So each vertex $v$ of $Z$, that is, a stratum singular in all coordinates, has exactly one stratum of $X$ below it, a vertex $w(v)$. Since $X\to Z$ is inert (Definition~3.5.1.4), different vertices have different $w(v)$.
+
+\emph{$Z$ has one height.} Otherwise take neighbouring singular heights of $Z$ and a singular point over the interval between them. It extends to a vertex over each of the two heights. Both have the same $w$, because $X$ has only one height, a contradiction.
+
+\emph{The top.} The vertices $(0,1,0)$ and $(1,1,t)$ of $Y$ extend to vertices $v_1,v_2$ of $Z$ with $w(v_1)=(0,1)$ and $w(v_2)=(1,1)$. If $v_1$ and $v_2$ had different $y$, then as before two neighbouring singular values of $y$ between them would give two vertices with the same $w$. So $v_1$ and $v_2$ lie in one fibre of $Z$ in the direction of $x$. This fibre is an interval, and it contains neighbouring singular points whose limits in $X$ are $(0,1)$ and $(1,1)$. Let $e$ be the interval between them. Then $\tau\le e$. Since $Z\to Y$ is active, $e\le q$ for a stratum $q$ of $Y$, so $\tau\le q$, a contradiction.
+
+So Lemma~3.5.3.4 fails for $n=3$. For $n>3$ append coordinates that are constantly $0$; the first step then applies to each of them. With one label this is a counterexample to Proposition~3.5.3.5, and its dual is one to Corollary~3.5.3.9.
+\end{counterexample}
+
+\begin{counterexample}[{Triangulations that ignore the projection}]
+\label[{The two families that the text gives as not tame satisfy the printed definition of tameness.}]{cex:hei-tame}
+Definition~3.1.0.14 asks for finite relative triangulations of $E$ and of $\mathbf R^n\times B$ for which the inclusion is simplicial. Those triangulations are merely topological homeomorphisms, neither piecewise linear in $\mathbf R^n$ nor compatible with the projections.
+
+(1) In Example~3.1.0.15, the total space $X$ is the compact semialgebraic set of all $((1-y)x/y,x,y)$ with $0\le x\le y\le1$, $0<y$, together with $[0,1]\times\{(0,0)\}$. It is closed, because $(1-y)x/y$ stays in $[0,1]$. Embed $\mathbf R\times B$ as $(-2,2)\times B$ in $[-2,2]\times B$ by a semialgebraic homeomorphism that is the identity on $[0,1]\times B$. By the triangulation theorem for compact semialgebraic sets (Bochnak, Coste and Roy, \emph{Real algebraic geometry}, Theorem~9.2.1) there is a finite triangulation of $[-2,2]\times B$ in which $\{\pm2\}\times B$ and all strata of $X$ are unions of open simplices. Removing $\{\pm2\}\times B$ gives a finite relative triangulation of $\mathbf R\times B$ with $X$ as a subcomplex. So the bundle is tame, while the text states that it is not essentially tame.
+
+(2) In Example~3.1.0.16, read $t\sin(1/t)$ as $0$ at $t=0$. The map $h(x,y,t)=(x,\;y-x\,t\sin(1/t),\;t)$ is a homeomorphism of $\mathbf R^3$ with inverse $(x,\;y+x\,t\sin(1/t),\;t)$. It fixes $X=\{(0,0,t)\}$ and maps $Y=\{(1,t\sin(1/t),t)\}$ onto $Z=\{(1,0,t)\}$. A finite relative triangulation of $\mathbf R^3$ with $X\cup Z$ as a subcomplex, pulled back along $h$, is one with $X\cup Y$ as a subcomplex. So $Y$ and $X\cup Y$ are tame, while the text states that $Y$ is not tame and that $X\cup Y$ is not even essentially tame. If the triangulations are linear in the coordinates and compatible with the projection, the statements of the text in both examples hold.
+\end{counterexample}
+
+\begin{counterexample}[{A graph that blows up at a corner}]
+\label[{A compact semialgebraic family with one point in every fibre except one, where the fibre is an interval.}]{cex:hei-blowup}
+Let $K=\{(u,v)\mid0\le u\le v\le1\}$, let $S=\{(u/v,u,v)\mid(u,v)\in K,\ v>0\}$ and let $\bar S=S\cup([0,1]\times\{(0,0)\})$ be its closure in $\mathbf R\times K$. The set $\bar S$ is compact and semialgebraic, so with any of the finite semialgebraic partitions below it is tame in the sense of Definition~3.1.0.14, by the argument of \mention{cex:hei-tame}.
+
+(1) Lemma~3.2.1.7. Give $K$ the strata $\{(0,0)\}$ and its complement, and $\bar S$ the strata $S$, $(0,1)\times\{(0,0)\}$ and the two end points $(0,0,0)$, $(1,0,0)$. Over $K\setminus\{(0,0)\}$ the projection $S\to K\setminus\{(0,0)\}$ is a homeomorphism, so the projection is a bundle over each stratum. The fibres are a point or $[0,1]$ with singular end points, which are closed $1$-meshes. The frontier condition holds, since the closure of $S$ is everything, and the framing is a closed embedding. So all five hypotheses hold. The set of singular points is $S$ with the two end points. It is not closed, so this is not a closed $1$-mesh bundle.
+
+(2) Lemma~3.4.3.2 and Proposition~3.4.3.4. Stratify $E=[-1,1]\times K$ by the closed set $\bar S$ and the components of its complement, and let $K$ have one stratum. Suppose that a closed $1$-mesh bundle refines $E\to K$. For $(u,v)\ne(0,0)$ the fibre of $\bar S$ is the single point $u/v$, so this point is a stratum of the refining fibre, that is, a singular point. Singular points form a closed set, so all points of $[0,1]\times\{(0,0)\}$ are singular. But a closed $1$-mesh has only isolated singular points. So no closed $1$-mesh bundle refines $E\to K$, and there is no coarsest one. The same argument with $\mathbf R\times K$ and open mesh bundles applies to Proposition~3.4.3.4.
+
+If tameness is read with triangulations that are linear for the projection to $K$, this family is not tame, and the example says nothing.
+\end{counterexample}
+
+\begin{counterexample}[{A marked edge that skips a vertex}]
+\label[{A closed 1-mesh bundle over the 2-simplex that is constant along the edge 0 to 2 but not at the vertex 1.}]{cex:hei-marked}
+Let $S=\{0<1<2\}$, where the only marked arrow that is not an identity is $0\to2$. Use coordinates $(b_0,b_1,b_2)$ on the stratified $2$-simplex, with strata $\{b_1=b_2=0\}$, $\{b_1>0,\,b_2=0\}$ and $\{b_2>0\}$, and let
+\[
+X=\{(0,b)\}\cup\{(x,b)\mid b_2=0,\ 0\le x\le b_1\}\subset\mathbf R\times\Delta^2 .
+\]
+The fibre is $[0,b_1]$ over the second stratum and a point over the two others. The singular points are $x=0$ everywhere and $x=b_1$ where $b_2=0$. They form a closed set, $X$ is compact, and $X$ is a product over each stratum. So $X$ is a closed $1$-mesh bundle and defines a map $\varphi$ from $S$. Over the edge $0\to2$ it is constant, so $\varphi$ respects the marking.
+
+The realisation of the marked poset identifies the strata $0$ and $2$, hence also $1$, because $0\le1\le2$. It has one stratum, and a closed $1$-mesh bundle over it has isomorphic fibres. But the fibre of $\varphi$ over the vertex $1$ has two singular points and the one over $0$ has one. So there is no bundle as in Lemma~3.2.1.16, nor in Lemma~3.2.2.10 for $n=1$.
+\end{counterexample}
+
+\begin{counterexample}[{A framing that is not closed}]
+\label[{A family with an inner fibration on exit paths whose framing is not a closed embedding.}]{cex:hei-notclosed}
+Over the stratified $1$-simplex $[0,1]$, with strata $\{0\}$ and $(0,1]$, let $X=\{(0,0)\}\cup([0,1]\times(0,1])$ with the end points of the fibres as singular points. It is a union of strata of the product bundle $[0,1]\times[0,1]$, so its exit path simplicial set is a full simplicial subset of the one of the product, and the map to the base is again an inner fibration. It is a product over each stratum and its fibres, $\{0\}$ and $[0,1]$, are closed $1$-meshes. So the three hypotheses of Lemma~3.2.1.21 hold. The points $(1,t)$ converge to $(1,0)\notin X$ as $t\to0$, so the framing is not a closed embedding and $X$ is not a closed $1$-mesh bundle.
+\end{counterexample}
+
+\begin{counterexample}[{The order of the gaps}]
+\label[{A bundle of open 1-meshes in which one point escapes to plus infinity, for which the two maps of ordinals differ.}]{cex:hei-reversal}
+Let $M=\mathbf R\times[0,1]$ over the stratified $1$-simplex, with singular points $(1/t,t)$ for $t>0$. The fibre over $0$ has one regular stratum. The regular strata over $t>0$ are $0=(-\infty,1/t)$ and $1=(1/t,\infty)$. The first is the one that contains nearby points, so $\mathrm{reg}(M)$ is the map $\alpha\colon[0]\to[1]$, $0\mapsto0$. In the compactification the singular strata over $t>0$ are $-\infty<1/t<+\infty$. They converge to $-\infty,+\infty,+\infty$, so $\mathrm{sing}$ gives the map $[2]\to[1]$ with values $0,1,1$.
+
+Observation~3.2.5.11 sends $\alpha$ to the precomposition map from the order-preserving maps $[1]\to[1]$, in the pointwise order $00<01<11$, to the order-preserving maps $[0]\to[1]$. The values are $0,0,1$. So the square of Lemma~3.2.5.13 does not commute as printed. In its proof the map assigned to a singular stratum $s$ sends a region to $0$ when it lies below $s$. A larger $s$ gives a smaller map, so the assignment reverses the order.
+\end{counterexample}
+
+\begin{counterexample}[{A shear and the compactified plane}]
+\label[{A framed isomorphism of the plane that does not extend to the square.}]{cex:hei-shear}
+The map $\varphi(x_1,x_2)=(x_1+x_2,x_2)$ is a framed isomorphism of the open $2$-mesh $\mathbf R^2$ and preserves the order in both coordinates. Compactify each coordinate to $[-\infty,\infty]$. For $c\in\mathbf R$ the points $(c-s,s)$ converge to the corner $(-\infty,\infty)$ as $s\to\infty$, but their images $(c,s)$ converge to $(c,\infty)$, which depends on $c$. So $\varphi$ has no continuous extension to the compactification. The proof of Proposition~3.4.2.2 uses such extensions for all refinement maps between open $n$-mesh bundles. The statement of the proposition is not refuted by this.
+\end{counterexample}
+
+\begin{counterexample}[{An oscillating line in the plane}]
+\label[{An open 2-mesh with one singular line that has no fibrewise compactification over the closed interval of heights.}]{cex:hei-sine}
+Let $M$ be the plane with the line $\{(\sin s,s)\mid s\in\mathbf R\}$ as singular stratum over the trivially stratified line of heights. It is an open $2$-mesh. Construction~3.2.5.3 compactifies open $1$-mesh bundles over a fixed base, so it adds end points to each horizontal line. For a closed $2$-mesh the line of heights has to be compactified as well. Suppose that a closed $2$-mesh over $[-\infty,\infty]$ restricts to the compactified lines over all finite heights. Its singular points form a closed set, and the points $(\sin s,s)$ accumulate at every point of $[-1,1]\times\{\infty\}$. So the fibre over $\infty$ has infinitely many singular points, which is impossible in a closed $1$-mesh. So the compactification that Observation~3.4.2.5 uses for open $n$-meshes is not defined by the text when $n\ge2$. (The mesh is isomorphic to one with a straight line, for which such an extension exists.)
+\end{counterexample}
+
+\begin{counterexample}[{A wire that comes in from infinity}]
+\label[{A degeneracy bordism of open 2-meshes that is induced by no refinement and whose compactification is not a degeneracy bordism.}]{cex:hei-late-wire}
+We use $(-1,1)^2$ as a model of the plane and write $y_+=\max(y,0)$. Over the stratified interval $t\in[0,1]$ take the wire
+\[
+x=1-\tfrac13(t+y_+)\qquad\text{where }t+y_+>0,
+\]
+with the singular height $y=0$ for $t=0$ only. This is an open $2$-mesh bundle, that is, a bordism $f\colon M\to N$. For $t>0$ there is one wire $W'$ with regions $L'$ and $R'$ beside it. For $t=0$ there are the half-plane $y<0$, the line $y=0$, and over $y>0$ a wire $W$ with regions $L$ and $R$. A point of $M$ with $y\le0$ has $x<1$, so near it only $L'$ is met for small $t$. Each stratum of $M$ therefore has a least stratum of $N$ above it: $L'$ for the half-plane, the line and $L$, then $W'$ for $W$ and $R'$ for $R$. This map is surjective, so $f$ is a degeneracy bordism by Definition~3.4.2.4.
+
+(1) Observation~3.4.2.5. Compactify in each coordinate: add $y=\pm1$ and $x=\pm1$ as singular points and keep the formula of the wire where $t+y_+>0$. In this compactification the points with $t=0$, $x=1$, $-1<y<0$ form a stratum. They are limits of the wire $W'$ and of the boundary $x=1$ of the fibres over $t>0$. These two strata are not comparable, and no stratum over $t>0$ below both of them has these points in its closure. So there is no least one, and the compactification is not a degeneracy bordism.
+
+(2) Proposition~3.4.2.6. Up to equivalence, $f$ would be induced by a framed refinement $\varphi\colon M\to N$. Such a map is a homeomorphism of planes that takes horizontal lines onto horizontal lines. The line $y=-\frac12$ lies in one stratum of $M$. Every horizontal line meets three strata of $N$. So $\varphi$ is not a stratified map.
+\end{counterexample}
+
+\begin{counterexample}[{Labels in a retract}]
+\label[{A labelled open 2-mesh for which no coarsest framed stratified space carries the labels.}]{cex:hei-no-coarsest}
+Let $\mathcal C$ be a category with objects $c,d$ and maps $i\colon c\to d$, $r\colon d\to c$ with $ri=\mathrm{id}$ and $ir\ne\mathrm{id}$, for example a set with two elements and a one-element subset. Let $M$ be the plane with the two coordinate axes as an open $2$-mesh. Its strata are the origin $p$, the four half-axes and the four quadrants. Label the lower vertical half-axis $\ell$ by $d$ and all other strata by $c$. Give $p\to\ell$ the map $i$, the arrows from $\ell$ to the two lower quadrants the map $r$, and all other arrows the identity. This is a functor, since $ri=\mathrm{id}$.
+
+The labels factor through each of these two coarser stratifications of the plane.
+\begin{enumerate}
+\item $E_1$: the ray $\{x_1=0,\ x_2\ge0\}$, the stratum $\ell$, and the two open half-planes $x_1<0$ and $x_1>0$.
+\item $E_2$: the half-plane $\{x_2\ge0\}$, the stratum $\ell$, and the two open lower quadrants.
+\end{enumerate}
+In both, the first stratum lies below $\ell$ and $\ell$ lies below the others, and the labels are $c\to d\to c$ with maps $i$ and $r$.
+
+Suppose that $E$ is a coarsest such stratification. It is coarser than $E_1$ and $E_2$. The half-plane $\{x_2\ge0\}$ meets all strata of $E_1$ except $\ell$, so one stratum $A$ of $E$ contains everything outside $\ell$. The origin lies in the closure of $\ell$, and $\ell$ lies in the closure of the lower quadrants. So the stratum of $E$ containing $\ell$ is above and below $A$, hence equal to $A$. Then $E$ has one stratum, and labels that factor through it send every arrow to an isomorphism. But $i$ is not one. So the space $E$ that the proof of Proposition~3.4.4.2 starts from does not exist here. The statement of the proposition is not refuted by this.
+\end{counterexample}
+
+\begin{counterexample}[{Two ways to extend a wire}]
+\label[{A labelled open 2-mesh whose degeneracy bordisms, in the sense of the printed definition, have no terminal object.}]{cex:hei-two-extensions}
+We use $(-1,1)^2$ as a model of the plane. Let $a=-\frac13$, $b=\frac13$ and $s_+=\max(s,0)$. Let $M$ be the open $2$-mesh with singular heights $a,b$, a lower wire $W_1\colon x=1-\frac14(a-y)$ for $y<a$, and an upper wire $W_2\colon x=1-\frac14(y-b)$ for $y>b$. Label $W_1$ by $0$, $W_2$ by $1$ and all other strata by $2$ in the ordered set $[2]$. A wire lies only below the regions beside it, so this is a labelling.
+
+Replace the lower wire by $x=1-\frac14\bigl((a-y)_++t(b-y)_+\bigr)$ for $y<b$ and $t\in[0,1]$, and drop the singular height $a$ for $t>0$. As in \mention{cex:hei-late-wire}, each stratum of $M$ has a least stratum over $t>0$ above it, with the same label, and all strata are reached. This is a degeneracy bordism $M\to N_0$. It identifies the heights below $b$. In the same way the upper wire extends downwards to $a$. This is a degeneracy bordism $M\to N_1$, which identifies the heights above $a$.
+
+In both cases the labels of $M$ are the labels of the least strata, as Definition~3.4.2.8 asks.
+
+Suppose that $M\to T$ is a terminal degeneracy. It factors through $N_0$ and $N_1$, so the three regular strata of heights of $M$ go to one stratum of heights of $T$. Every stratum of $T$ is reached, so $T$ has no singular height. Let $L_1$ and $L_2$ be the regions to the left of $W_1$ and $W_2$. The line $y=a$ lies below $L_1$ and below the strip $a<y<b$, and the line $y=b$ lies below this strip and below $L_2$. All these strata are regular in the direction of $x$, so their images are regular. Comparable regular strata of $T$ are equal, since $T$ has one stratum of heights. So $L_1$ and $L_2$ have the same image $V$. The labels of $W_1$ and $W_2$ differ from those of the regions beside them, so $W_1$ and $W_2$ go to wires of $T$. Each of these is the right boundary of $V$. So they are the same wire, although their labels are $0$ and $1$. This is a contradiction. So there is no terminal degeneracy, against Proposition~3.4.4.2.
+
+The two bordisms are induced by no framed refinement. If only degeneracies induced by refinements are allowed, this example says nothing.
+\end{counterexample}
+
+\begin{counterexample}[{Two minimal strata}]
+\label[{The line with two points has minimal strata but no least one.}]{cex:hei-minimal}
+Let $M$ be the line with two singular points $a<b$. Its strata are $a$, $b$ and three intervals, and the relations are $a\le(-\infty,a)$, $a\le(a,b)$, $b\le(a,b)$, $b\le(b,\infty)$. Both $a$ and $b$ are minimal elements, so $M$ is an atom by the wording of Definition~3.5.4.1. The same holds for every open $n$-mesh, because a finite nonempty poset has a minimal element. But $M$ is the grid mesh of $[2]$, which Example~3.5.4.4 excludes, and its exit path category has no initial object, against Remark~3.5.4.6.
+\end{counterexample}
+
+\begin{counterexample}[{The singularity type of a line}]
+\label[{For a point in the line and a horizontal line in the plane the printed singularity type does not give the singular shape that the text describes; the family that should give the active map needs bounded wires.}]{cex:hei-stype}
+(1) Let $A$ be the line with one singular point $0$. The only projection is $f_1\colon A\to\ast$. A stratified bundle $F\times B\to B$ is trivial by Paragraph~2.3.2.16, so $f_1$ is trivial with $F=A$. Hence the type of $A$ is $[0]$ and its singular depth is $1$. But $A$ is not isomorphic to $B\rtimes\mathbf R$ with $B$ a point, since that is the line without singular points. So the largest $d$ in Observation~3.5.5.2 is $0$, not $1$. In the same way the first entry of the type is $0$ for every atom and every cell. The correction is to call a bundle trivial if it is a product with an unstratified fibre: a line for atoms, a point for cells.
+
+(2) Read ``trivial'' in this way. Let $A$ be the plane with the horizontal line $\{x_2=0\}$. The projection $f_1$ is the one from the line of heights to the point, and it has a singular point. The fibres of $f_2$ have none. So the type is $[1,0]$. By Construction~3.5.5.5 the stratum of $x$ in the shape is determined by the sign of $x_1$, and Example~3.5.4.4 draws the grid of $[1,0]$ as the vertical line $\{x_1=0\}$. So the shape of a horizontal line is a vertical line. For the same reason the bent line $A_1$ of Example~3.5.5.6 has type $[0,1]$ and a horizontal line as shape, while a vertical one is drawn, and the bent segment $C_1$ of Example~3.5.5.8 has a horizontal segment as shape, while a vertical one is drawn. If $k_i$ is read off from $f_{n+1-i}$ instead, the horizontal line has type $[0,1]$ and is its own shape, and all pictures are right. The singular depth counts the trivial bundles $f_1,\dots,f_d$ in the printed order.
+
+(3) With both corrections, let $A$ be the plane with the horizontal axis, the ray $\{x_1=0,\ x_2>0\}$ and the two rays $\{x_1=\pm x_2,\ x_2<0\}$, which is the atom $A_0$ of Example~3.5.5.6 with its wires continued as straight lines in $\mathbf R^2$. Its type is $[1,1]$. The family of Construction~3.5.5.5 has the fibre $tA$ over $t>0$, and $tA=A$. So the points $(\pm x_2,x_2,t)$ with $x_2<0$ are singular for $t>0$. Their limits $(\pm x_2,x_2,0)$ are regular points of the grid. Hence the regular points do not form an open set, and the family is not an open mesh bundle (Definition~3.2.5.2). The framed isomorphism $(x_1,x_2)\mapsto(x_1/(1+|x_2|),x_2)$ moves $A$ to an atom whose wires have bounded first coordinate. For that atom the singular points over $t$ converge to those of the grid, and the construction works.
+\end{counterexample}
+
+\begin{counterexample}[{A smooth stratum with one horizontal tangent}]
+\label[{A smooth singular curve in an open 2-mesh whose tangent map meets two Schubert cells.}]{cex:hei-schubert}
+Let $M$ be the plane with the curve $\{(s,s^3)\mid s\in\mathbf R\}$ as singular stratum. At height $x_2$ the curve has the single point $x_1=\sqrt[3]{x_2}$, which depends continuously on $x_2$, so $M$ is an open $2$-mesh over the unstratified line of heights. Its strata are smooth submanifolds of $\mathbf R^2$. The tangent line at $s$ is spanned by $(1,3s^2)$. It is horizontal at $s=0$ and not horizontal at $s\ne0$. The Schubert cells of the Grassmannian of lines in $\mathbf R^2$, for the projection to $x_2$, are the horizontal line and its complement. So the tangent map of this stratum does not factor through one Schubert cell, against Remark~3.5.5.3.
+\end{counterexample}
+
+\begin{counterexample}[{An interval with one cut}]
+\label[{A configuration for which the comparison maps of labels on the closed mesh, the open mesh and their intersection cannot be compatible.}]{cex:hei-cut-interval}
+Let $\xi$ be the closed interval $[0,1]$ with singular end points, and $f$ the line with the singular point $\frac12$. This is a transverse configuration over the identity of $[1]$. Its intersection has the two regular intervals $(0,\frac12)$ and $(\frac12,1)$. They lie in the same stratum of $\xi$ and in different strata of $f$.
+
+Let $\mathcal C$ be the groupoid with two objects $c,d$ and exactly one map between any two. A labelling in $\mathcal C$ of an exit path category is then any assignment of objects to points. The proof of Lemma~3.6.3.6 needs maps $R$ from labellings of meshes to labellings of trusses, for the closed mesh and for the intersection, which are compatible with restriction to the intersection. They are retractions of maps $I$, so $RI=\mathrm{id}$.
+
+Label the truss of the intersection over $\mathrm{id}_{[1]}$ so that its two regular intervals have the labels $c$ and $d$. Since $RI=\mathrm{id}$, this is the image under $R$ of a labelling of the intersection for some configuration over $\mathrm{id}_{[1]}$. In every such configuration the two regular intervals lie in the same stratum of the closed mesh, and the intersection has the same underlying set as the closed mesh. So the labelling is the restriction of a labelling of the closed mesh. (There the labels are in $\mathcal C^{\mathrm{op}}$, which is $\mathcal C$ here.) By compatibility the labelling of the truss of the intersection is the restriction of a labelling of the closed truss, where both intervals are one element. So $c=d$, a contradiction. This concerns only strictly compatible retractions, not the statement of the lemma.
+\end{counterexample}
+
+\begin{counterexample}[{Orthogonality is lost in the limit fibre}]
+\label[{A family orthogonal to an interval in every fibre whose coarsest refining mesh is not orthogonal to it over one point.}]{cex:hei-ortho-limit}
+Let $K=[0,\tfrac12]$ with one stratum and stratify $E=\mathbf R\times K$ by the open set $S=\{(x,b)\mid b>0,\ x>b\}$ and its closed complement $C$. Let $X=[0,1]$ with singular points $0$ and $1$, a closed $1$-mesh. The fibre $E_0$ lies in $C$, so it is unstratified and orthogonal to $X$. For $b>0$ the stratum of $x$ in $E_b$ changes only at $x=b$. Since $0<b\le\tfrac12$, it is constant for $|x|<b$ and for $|x-1|<\tfrac12$. So $X\perp_\varepsilon E_b$ with $\varepsilon=\min(b,\tfrac12)$, and $X$ is orthogonal to every fibre of $E$.
+
+Let $f\colon M\to B$ be an open $1$-mesh bundle that refines $E$. For $b>0$ the point $b$ is in $C$ and is a limit of points of $S$ in its fibre, so no open interval stratum contains it, and $(b,b)$ is singular in $M$. Singular points form a closed set, so $(0,0)$ is singular in $M$. Such bundles exist: take the singular set $\{(b,b)\}$ and base strata $\{0\}$ and $(0,\tfrac12]$. So in the fibre of the coarsest one over $0$ the stratum changes at $x=0$, which is a singular point of $X$. Hence $X$ is not orthogonal to this fibre, against Observation~3.6.5.5.
+\end{counterexample}
+
+\begin{counterexample}[{A wire that tilts away from the horn}]
+\label[{A family of open 2-meshes that is orthogonal to a point over an inner horn, but at no interior parameter.}]{cex:hei-tilting-wire}
+Let $X=\{(0,0)\}$, a closed $2$-mesh, and take the constant bundle over the stratified $2$-simplex with barycentric coordinates $b_0,b_1,b_2$. Let $f$ be the open $2$-mesh bundle over the same base with no singular height and the single wire
+\[
+x=1+b_0b_2\,y .
+\]
+Over the inner horn $\Lambda^1[2]$ we have $b_0b_2=0$. There the wire is vertical, and the configuration is $\varepsilon$-orthogonal for every $\varepsilon<1$. In the interior $b_0b_2>0$. The point $(1,0)$ is on the wire, and $(1,h)$ is not for $h\ne0$. Since $0$ is a singular height of $X$, the first condition of Definition~3.6.5.2 fails for every $\varepsilon$.
+
+(1) Lemma~3.6.5.8. The proof is said to be analogous to that of Lemma~3.6.1.5, which extends the open mesh first and uses that transversality persists near the horn. The family $f$ is an extension of its restriction to the horn, and orthogonality does not persist. The horn has another filler, with $x=1$ everywhere. So the statement is not refuted.
+
+(2) Remark~3.6.5.10. In the interior the stratum of a point on the wire changes with the height at every height. A closed $2$-mesh has at least one singular height. So no closed mesh bundle over the $2$-simplex is orthogonal to $f$, and the projection to open meshes is not an inner fibration for $n=2$.
+\end{counterexample}
+
+\begin{counterexample}[{A vertex close to a sloped segment}]
+\label[{Two different diagrams of a fixed collar width near a sloped segment that agree on the segment and on smaller neighbourhoods of it.}]{cex:hei-sloped-segment}
+We assume that blank regions and ordinary wires are admitted as stable, which Definition~4.2.1.8 as printed does not give. Let $n=2$ and $X=\{(4h,h)\mid-1\le h\le1\}$, a closed $2$-mesh with one point in each slice. Let $0<\varepsilon<\frac14$. On the open $\varepsilon$-neighbourhood of $X$ in the maximum norm consider two diagrams: the blank one, and the one with the wire
+\[
+x=2\varepsilon+8\min(|y|,\tfrac12),
+\]
+which has the label $1$, and with the label $2$ on the regions beside it.
+
+For $|y|\le\frac12$ the wire satisfies $x-4y\ge2\varepsilon$, and for $|y|\ge\frac12$ it is at $x=4+2\varepsilon$, so $x-4y\ge2\varepsilon$ holds there too for $|y|\le1$. So in each slice the wire has distance at least $2\varepsilon$ from $X$, and near the singular heights $\pm1$ it is constant. Hence both diagrams are $\varepsilon$-orthogonal to $X$. A point $(x,y)$ with $|x-4h|\le\delta$ and $|y-h|\le\delta$ has $x-4y\le5\delta$. For $|y|>1$ the wire is at least $2\varepsilon$ away from $X$. So the wire has distance at least $\frac25\varepsilon$ from $X$, and the point $(2\varepsilon,0)$ has this distance, at $h=\frac25\varepsilon$. So the wire meets the $\varepsilon$-neighbourhood of $X$, but not the $\frac14\varepsilon$-neighbourhood.
+
+So the two diagrams are different points of $\mathbb D^{2,\varepsilon}(X)$ with the same image in $\mathbb D^{2,\varepsilon/4}(X)$ and in $\mathbb D^2(X)$. Hence the map to the smaller width in Definition~4.2.3.8 is not a monomorphism, and for no small $\varepsilon$ is $\mathbb D^{2,\varepsilon}(X)\to\mathbb D^2(X)$ the inclusion of a deformation retract, as Observation~4.2.3.9 says. The neighbourhood in the maximum norm is larger than the part that orthogonality controls slice by slice. We do not show that the map fails to be a homotopy equivalence.
+\end{counterexample}
+
+\begin{counterexample}[{Two points at one height}]
+\label[{A pair of points at the same height is a compact subspace that is not stable, so no nonempty basic of dimension at least two is stable.}]{cex:hei-two-points}
+Let $n\ge2$ and let $M$ be an $n$-framed basic. It has a stratum that is open in $\mathbf R^n$. Choose in it two points $p\ne q$ with the same last coordinate, and let $K=\{p,q\}$, a compact subspace. The bundle over $[0,1]$ with fibre $\{p,\,q+(0,\ldots,0,t)\}$ at $t$ has fibre $K$ at $0$, is a trivial bundle without its framing, and is a framed submersion, since locally it is a single moving point. For $t>0$ the two points have different last coordinates, so the fibre is not isomorphic to $K$ as a framed space, because framed isomorphisms preserve and reflect $\sim_1$. So $K$ is not stable. Definition~4.2.1.8 asks every compact subspace to be stable, so $M$ is not stable.
+
+Hence for $n\ge2$ a manifold diagram (Definition~4.2.2.2), which has to be covered by stable basics, is empty. No extended manifold diagram exists, since its underlying space is $\mathbf R^n$. So there are no diagrammatic $n$-meshes (Definition~4.3.1.1), the category of diagrammatic $n$-computads (Definition~4.4.1.1) consists of presheaves on the empty category and has one object up to equivalence, and the free functor (Construction~4.4.3.1) sends this object to the empty $(\infty,n)$-category. For $n=0$ and $n=1$ the definition excludes nothing: for $n=1$ every homeomorphism of the fibres is compatible with $\sim_1$ and $\sim_0$.
+\end{counterexample}
+
+\begin{counterexample}[{Progressive atoms as printed}]
+\label[{The printed definition of a progressive atom excludes a point on a vertical wire and, from dimension three, every wire, and it admits a horizontal line labelled zero.}]{cex:hei-progressivity}
+Let $n=2$; the second coordinate is the height. The singular depth is read as in Observation~3.5.5.2.
+
+(a) Let $U$ be the plane with a point $q=(0,0)$ labelled $0$ on a vertical wire labelled $1$, and regions labelled $2$. Any atom $A$ refining $U$ has the height of $q$ as a singular height, since $q$ is a point stratum. At this height, the part of $A$ to the left of $q$ belongs to a region of $U$, so it has label $2$. Let $B$ be the subatom of a stratum there. Its projection to the height coordinate still has a singular point, so its singular depth is $0$, and $0\ne2$. So $A$ is not progressive under Definition~4.2.1.1, although $U$ is of the kind shown in Example~4.2.1.3.
+
+(b) Let $A$ be the plane with the horizontal line $H=\{x_2=0\}$ labelled $0$ and the two open half-planes labelled $2$. The height is singular on $H$, so the singular depth of $A$ is $0$, the label of $H$. The proper subatoms are the half-planes, of depth $2$ and label $2$. So $A$ is progressive under the printed definition, but its stratum $H$ is a line labelled $0$, which does not immerse in $\mathbf R^0$ as in Observation~4.2.1.6.
+
+(c) Let $n\ge3$ and let $U$ be $\mathbf R^n$ with the last coordinate axis as a wire labelled $1$ and its complement labelled $n$. Any atom $A$ refining $U$ has the wire over a singular position $x_{n-1}=0$ of the second coordinate from the last, since the wire has dimension one. The points with $x_{n-1}=0$ and $x_1<0$ belong to the region labelled $n$. The subatom of a stratum there still has the singular position $x_{n-1}=0$, so its singular depth is at most $1$, and $1\ne n$. So $A$ is not progressive, and $U$ is not a framed basic.
+
+If subatoms are brought to normal form before their singular depth is taken, the diagrams in (a) and (c) are admitted. The atom in (b) is still admitted, because it and its two half-planes are already in normal form.
+\end{counterexample}
+
+\begin{counterexample}[{Radial invariance is not orthogonality to the square}]
+\label[{A vertical line is orthogonal to the square but not radially invariant, and a sloped line through the centre is radially invariant but not orthogonal.}]{cex:hei-radial}
+Let $n=2$. Stratify $\mathbf R^2$ by a line and the two open half-planes beside it, and consider the square $[-1,1]^2$.
+
+(a) Let $V=\{x_1=\tfrac12\}$. It does not depend on $x_2$, and it stays away from $x_1=\pm1$, so it is orthogonal to the square, for instance with $\varepsilon=\tfrac14$. For every $\delta>0$ the point $x=\bigl(\tfrac12(1+\delta),1+\delta\bigr)$ has $\|x\|_\infty=1+\delta$ and is not on $V$, while $\|x\|_\infty^{-1}x=(\tfrac12,1)$ is on $V$. So the condition of Observation~4.2.2.3 fails for every $\varepsilon$.
+
+(b) Let $L=\{(2s,s)\mid s\in\mathbf R\}$. It is invariant under scaling, so it satisfies the condition of Observation~4.2.2.3. At height $\tfrac12$ it passes through $(1,\tfrac12)$, and $(1+t,\tfrac12)$ is not on $L$ for $t\ne0$. So the slice at height $\tfrac12$ is not constant near the singular point $1$ of the slice of the square, and $L$ is not orthogonal to it.
+
+Products with $\mathbf R^{n-2}$ in the last coordinates give the same for (b) in every dimension $n\ge2$. For (a) take the wall $x_1=\tfrac12$ in $\mathbf R^n$.
+
+The proof of Lemma~4.2.6.9 extends a diagram beyond the cube along $e\mapsto\|e\|_\infty^{-1}e$. For $V$ this gives above the square the line $x_1=\tfrac12x_2$. It is not constant in $x_2$ on any interval $(1,1+\varepsilon)$, so the extended diagram is not orthogonal to the square, as the proof claims.
+\end{counterexample}
+
+\begin{counterexample}[{A cell with equal source and target}]
+\label[{A vertex with one wire below and one wire above restricts to the same wire twice in every diagrammatic computad.}]{cex:hei-globe-collapse}
+Let $n=2$. We use Definition~4.4.1.1 and admit the plane, the vertical wire $W$ labelled $1$ between two regions labelled $2$, and the vertex $C$, a point labelled $0$ on a vertical wire. (As printed, none of these is admitted, see \mention{cex:hei-two-points}.) Let $L,U\subset C$ be the open submeshes given by the part of $C$ strictly below the vertex and the part strictly above it. Both are isomorphic to $W$, so a computad $\Sigma$ has two restriction maps
+\[
+s,t\colon\Sigma(C)\to\Sigma(W),
+\]
+which give the wire below the vertex and the wire above it. We show that $s$ and $t$ are homotopic.
+
+\emph{The submesh.} The coarsest mesh of $C$ has one singular height, that of the vertex. At this height it has the vertex, a ray to its left and a ray to its right. Let $Z\subset C$ be the open submesh obtained by removing the vertex and the right ray. Its fibre over the singular height is the left ray, a line without singular points. So $Z$ consists of the wires of $L$ and $U$, one common region on their left, and a separate region on the right of each wire. It contains $L$ and $U$.
+
+\emph{The bordism.} In the model $(0,1)^2$ of the plane, with coordinates $(u,v)$ and height $v$, consider for $\tau\in[0,1]$ the wire
+\[
+u=1-\tfrac12\bigl|v-\tfrac12\bigr|-\tfrac14\tau .
+\]
+For $\tau>0$ it is a wire over all $v\in(0,1)$, so the diagram is $W$. For $\tau=0$ it lies in the square exactly for $v\ne\tfrac12$, so the diagram is that of $Z$. Near a point of the wire the family is a product after a shift of $u$, and near every other point it is constant. So it is an isotopy in the sense of Definition~4.2.3.2. With $Z$ at $\tau=0$ and $W$ at $\tau>0$ it is refined by an open $2$-mesh bundle over the stratified interval, that is, by a bordism $f\colon Z\to W$ of diagrammatic meshes. Every stratum of $W$ has a stratum of $Z$ in its closure at $\tau=0$: the left region, a wire and a right region. So $f$ is active.
+
+\emph{The comparison.} The restriction of the family to $v<\tfrac12$ is a wire that moves with $\tau$. So the composite of $L\subset Z$ with $f$ is the isomorphism $L\cong W$, and in the same way the composite of $U\subset Z$ with $f$ is the isomorphism $U\cong W$. Let $l,u\colon\Sigma(Z)\to\Sigma(W)$ be the restrictions to $L$ and $U$. Then $l\circ\Sigma(f)\simeq\mathrm{id}\simeq u\circ\Sigma(f)$. By the isotopy condition $\Sigma(f)$ is an equivalence, so $l\simeq u$. The maps $s$ and $t$ are the composites of $\Sigma(C)\to\Sigma(Z)$ with $l$ and $u$. Hence $s\simeq t$.
+
+So in every diagrammatic $2$-computad the two wires at a vertex with one wire below and one wire above have the same label. For the monoidal category generated by two objects $a,b$ and a morphism $a\to b$ there is no such computad, against Example~4.4.1.3.
+\end{counterexample}
+
+\begin{counterexample}[{Stretching a point to an interval}]
+\label[{For a point in dimension one, and a vertical segment in dimension two, the stretched diagram in the proof of Lemma 4.2.5.4 is evaluated where no diagram is given.}]{cex:hei-stretch}
+Let $n=1$, $s_1=0$ and $k=1$ in Lemma~4.2.5.4. Then $X=\{0\}$ has empty boundary. A lifting problem for the horn $\{0\}\subset\Delta[1]$ is therefore a diagram near $0\in\mathbf R$ over the end point $0$ of the interval only. The proof forms the stratification with value
+\[
+s_{E_0}(s_1e,b)=s_{E_0}(0,b)\qquad\text{for }1-\varepsilon<|e|<1+\varepsilon\text{ and all }b\in[0,1].
+\]
+For $b\ne0$ nothing is given at the point $(0,b)$. The printed domain of $E_0$ contains $|e|<\varepsilon$ for all $b$, which is more than the lifting problem provides.
+
+For $n=2$ and $(s_1,s_2)=(0,1)$ the space $X$ is the segment $\{0\}\times[-1,1]$. The point $(e_1,e_2)=(1,0)$ has norm $1$, and the proof takes its value from $E_0$ at $(0,0)$. Outside the horn the printed domain of $E_0$ requires $1-\varepsilon<|e_2|<1+\varepsilon$, so it does not contain $(0,0)$. These examples concern the construction in the proof, not the statement of the lemma.
+\end{counterexample}
+
+\begin{counterexample}[{Two sheets that meet a cell from below}]
+\label[{A path of diagrams on the boundary of a four-dimensional cell that starts at the restriction of a diagram on the cell and does not lift.}]{cex:hei-boundary-sheets}
+We assume that blank regions and flat sheets are admitted as stable, which Definition~4.2.1.8 as printed does not give. Tame means tame for piecewise linear projections. Let $n=4$, with coordinates $(x,y,z,w)$. Let $X$ be the cube $[-1,1]^4$ whose bottom face $w=-1$ is subdivided at $x=0$. It is a cell, as the triangle with subdivided base in Example~3.5.5.8 is. Let $\chi$ be a piecewise linear function with $\chi=1$ near $0$ and $\chi(z)=0$ for $|z|\ge\frac12$, and put
+\[
+  g(z)=\tfrac14\chi(z)\,z\sin(1/z),\qquad g(0)=0 .
+\]
+
+\emph{The path.} For $t\in[0,1]$ consider the following diagrams on the proper cells of $X$. On the left bottom cell there is the sheet $x=-\frac12$, $y=t\,g(z)$. On the right bottom cell there is the sheet $x=\frac12$, $y=0$. On the other faces there are the restrictions of the two flat sheets $x=\pm\frac12$, $y=0$. Near the bottom
+all sheets are constant in $w$. The sheets have the label $2$, and their complement has the label $4$. On the common faces the diagrams agree, because $g(\pm1)=0$ and because no sheet meets $x=0$. On each proper cell the diagram is essentially tame: on the left bottom cell the shift $y\mapsto y-t\,g(z)$, cut off away from the sheet, straightens it and
+preserves the framing. So we have a path in $\mathbb D^4(\partial X)$. At $t=0$ the two flat sheets on all of $X$ extend the diagram.
+
+\emph{There is no lift.} Suppose that the diagram for $t=1$ extends to $X$. The extension is orthogonal to $X$, so near $w=-1$ it is constant in $w$ and contains both sheets. The point of the left sheet and the point of the right sheet with the same $z$ and $w$ have the same last three coordinates exactly if $g(z)=0$. The zeros of $g$
+accumulate at $z=0$ and are isolated near it otherwise. So the set of these pairs of points is not locally connected. In a tame diagram such a set is a finite union of polyhedral pieces, and an isomorphism of framed stratified spaces preserves it. So the extension is not essentially tame. This is the obstruction of Remark~4.2.2.1. Hence the path has
+no lift that starts at the flat sheets, and $\mathbb D^4(X)\to\mathbb D^4(\partial X)$ is not a Kan fibration, contrary to Lemma~4.2.5.8.
+
+Each boundary diagram is essentially tame by itself, but the isomorphisms to tame ones cannot be chosen together. The example does not refute the Segal condition up to homotopy (Lemma~4.2.5.9).
+\end{counterexample}
+
+\begin{counterexample}[{Extension beyond the cube near the end of a path}]
+\label[{In dimension one the function used to extend a diagram beyond the cube takes values where the given diagram is not defined.}]{cex:hei-cube-extension}
+In the proof of Lemma~4.2.6.9 let $n=1$, $k=1$ and $\varepsilon=\tfrac12$. The given diagram $E_0$ is defined on
+\[
+\{(e,b)\mid|e|<\tfrac32\}\cup(\mathbf R\times\{0,1\})\subset\mathbf R\times[0,1].
+\]
+Take the collar $N(0,t)=\tfrac13t$ and $N(1,t)=1-\tfrac13t$. For $b=\tfrac1{12}=N(0,\tfrac14)$ and $e=3$ the proof defines
+\[
+P(e,b)=(1-\tfrac14)\cdot3+\tfrac14\cdot\tfrac33=\tfrac52 .
+\]
+The point $(\tfrac52,\tfrac1{12})$ is not in the domain of $E_0$, so $s_{E_1}(e,b)=s_{E_0}(P(e,b),b)$ is not defined. For every collar and every $\varepsilon$ the same happens with $t$ small and $|e|$ large. The example concerns the construction in the proof, not the statement of the lemma.
+\end{counterexample}
+
+\begin{counterexample}[{Labels are not pulled back along the retraction}]
+\label[{In dimension one a square in the proof of Lemma 4.4.2.8, which is said to be a pullback, has fibres with two elements and with one element.}]{cex:hei-label-pullback}
+Let $n=1$, and let $\Sigma$ be the computad of the graph with one vertex and two loops: $\Sigma(M)$ is the set of paths in the graph whose length is the number of points of $M$ labelled $0$. This presheaf satisfies both conditions of Definition~4.4.1.1. Let $X$ be the closed $1$-mesh with one point. An extended meshed diagram on $X$ is a diagrammatic mesh $M$ with a chosen regular interval.
+
+Let $M$ be the line with one point labelled $0$, with the left interval chosen. The retraction $r$ of Corollary~4.3.4.4 sends it to the chosen interval, a line without points. The fibre of labelled extended diagrams over $M$ is $\Sigma(M)$, which has two elements. The fibre of labelled non-extended diagrams over $r(M)$ is $\Sigma(r(M))$, which has one element. In a pullback along $r$ these fibres would be equivalent. So the left square in the proof of Lemma~4.4.2.8 is not a pullback. The example concerns the proof, not the statement of the lemma.
+\end{counterexample}
+
+\begin{counterexample}[{Identity cells and the bound on the label}]
+\label[{In dimension one the printed bound on the algebraic codimension excludes identity cells that the text lists and admits labels of cells that are not identities.}]{cex:hei-codimension}
+Let $n=1$ and let $A$ be the atom with one singular point, corresponding to $[1]$. A cell $A\to C$ is a morphism of $C$. It factors through the line without singular points, which has singular depth $1$, exactly if it is an identity. So in Observation~4.4.3.4 the algebraic codimension of an identity is $1$ and that of any other morphism is $0$.
+
+The observation says that the algebraic codimension is bounded above by the label. Give the point of $A$ the label $0$. Then $1\le0$ fails for $\mathrm{id}_x$, so this cell is excluded, although the text says that the object $x$ is represented as an identity $1$-cell. Now give the point of $A$ the label $1$. Then $0\le1$ holds for a morphism $f$ that is not an identity, so $f$ is admitted. But $A$ with this label maps to the line without singular points by an active bordism, so by the isotopy condition the labels of $A$ in a computad are those of the line, which here are the objects of $C$.
+\end{counterexample}
+
+\begin{counterexample}[{An extended diagram that is not equivalent to an active one}]
+\label[{Over a point mesh there is one active diagram up to isomorphism, but there are further extended diagrams.}]{cex:hei-inert-diagram}
+Let $n=1$ and let $X$ be the closed $1$-mesh with a single point. Its dual $X^\dagger$ is the open $1$-truss with one regular element, corresponding to $[0]$. Objects of the category of extended combinatorial diagrams on $X$ are pairs $(S,f)$ of a diagrammatic $1$-truss $S$ and a bordism $f\colon X^\dagger\to S$. If $S$ has regular elements $[m]$, then $f$ is the choice of an element of $[m]$, and $f$ is active only for $m=0$. So the subcategory of Construction~4.3.4.1 contains only pairs with $S=[0]$.
+
+Let $S$ have one singular element, labelled $0$, and regular elements $[1]$, and let $f$ choose the element $0$. An isomorphism of pairs gives a bijection of the sets of regular elements, so $(S,f)$ is not isomorphic to a pair with $m=0$. The categories involved are ordinary categories, so the inclusion of the subcategory is not essentially surjective. It is therefore not a categorical equivalence, although Construction~4.3.4.3 says so; the definition made there is not affected. The retraction and the natural transformation of Lemma~4.3.4.2 show only that the inclusion induces an equivalence of classifying spaces.
+\end{counterexample}
+
+\begin{counterexample}[{An interval created at a point}]
+\label[{An active bordism in dimension one whose target has an atom that comes from no atom of the source as the lemma requires.}]{cex:hei-short-interval}
+Let $n=1$. Let $M$ be the line with one singular point $s_0$ labelled $0$ and regular intervals $r_0,r_1$ labelled $1$. Let $N$ be the line with singular points $s_0',s_1'$ and regular intervals $r_0',r_1',r_2'$, where $s_0'$ has label $0$ and all other strata have label $1$. Let $f\colon M\to N$ be the bordism given over $t\in[0,1]$ by the line with singular points at $0$ and, for $t>0$, also at $t$. It refines the constant isotopy of the line with a point labelled $0$ at the origin, so $f$ is a bordism of diagrammatic $1$-meshes. In its total space
+\[
+r_0\le r_0',\qquad r_1\le r_2',\qquad s_0\le r_0',s_0',r_1',s_1',r_2',
+\]
+so every stratum of $N$ lies above one of $M$, and $f$ is active.
+
+Let $B$ be the atom $r_1'$ of $N$. Lemma~4.4.1.6 asks for an atom $A$ of $M$ with an active bordism to a submesh $S\supseteq B$ of $N$ over $f$, such that $A$, $S$ and $B$ have equivalent normal forms. The atoms of $M$ are $r_0$, $r_1$ and $M$ itself. For $A=r_0$ and $A=r_1$ the submesh $S$ is $r_0'$ and $r_2'$, which do not contain $r_1'$. For $A=M$ the normal form is a line with a point labelled $0$, while that of $B$ is the line without singular points. So no such $A$ exists. Products with $\mathbf R^{n-1}$, with the label $0$ replaced by $n-1$ and $1$ by $n$, give the same in every dimension $n\ge1$.
+\end{counterexample}
+
+\begin{counterexample}[{Two walls that join at the side}]
+\label[{Two walls entering from the right merge into one wall, so in every diagrammatic computad a wall is determined by the region on its left; hence computads do not form an infinity-topos and the free functor has no right adjoint.}]{cex:hei-side-walls}
+Let $n\ge2$. We read stability (Definition~4.2.1.8) and progressivity (Definition~4.2.1.1) as the examples of the text describe them. Then the plain space $E=\mathbf R^n$ labelled $n$, and the wall $W=\{x_1=0\}\subset\mathbf R^n$ labelled $n-1$ between two regions labelled $n$, are diagrammatic $n$-meshes. (Read literally, stability leaves no manifold diagrams on $\mathbf R^n$ at all, see \mention{cex:hei-two-points}.) Let $e_L,e_R\colon E\to W$ be the inert bordisms given by the regions left and right of the wall.
+
+\emph{Step 1: the bordism.} We use the open cube $(0,1)^n$ as a model of $\mathbf R^n$, and write $v=x_2$. Let $h\colon(0,1)\to[0,1]$ be piecewise linear, positive on two disjoint intervals $J_1,J_2$ whose closures are disjoint and lie in $(0,1)$, and zero elsewhere. For $t\in[0,1]$ consider in $(0,1)^n$ the wall
+\[
+x_1=1-\tfrac14h(v)-\tfrac14t .
+\]
+For $t>0$ it is a wall over all $v$, so the diagram is isomorphic to $W$. For $t=0$ it lies in the cube only where $h(v)>0$. So the diagram $D_0$ at $t=0$ has two walls, one over $J_1$ and one over $J_2$, each with its own region on the right, and one common region on the left. Near each point of the wall the family is a product after a shift of $x_1$; near each other point it is constant. So the family is an isotopy of $n$-manifold diagrams in the sense of Definition~4.2.3.2. It is refined by an open $n$-mesh bundle over the stratified interval, whose fibre $M$ at $0$ has the four end points of $J_1,J_2$ as singular heights in the coordinate $v$. This bundle is a bordism $f\colon M\to W$ of diagrammatic $n$-meshes. Each of the three strata of $W$ contains strata of $M$ in its closure, so $f$ is active (Definition~3.5.3.6). That strata may leave through the sides is part of the text: see Examples~3.5.2.1 and~4.2.6.4.
+
+\emph{Step 2: a wall is determined by its left side.} Let $\Sigma$ be a diagrammatic $n$-computad (Definition~4.4.1.1). By the sheaf condition $\Sigma(M)$ is the limit of $\Sigma$ over the atoms of $M$. The atoms in the common left region and in the slabs without wall are connected to each other, and by the isotopy condition all restriction maps between their values are equivalences, with common value $\Sigma(E)$. Ordered by height, the strata of $M$ outside the walls and the regions on their right form a chain of neighbours in the common left region, and each wall is attached to it at one place. The region on the right of a wall lies above that wall only. So the limit is
+\[
+\Sigma(M)\simeq\Sigma(W)\times_{\Sigma(E)}\Sigma(W),
+\]
+with both maps $\Sigma(W)\to\Sigma(E)$ given by $e_L$. Restricted to the atom of either wall of $M$, the bordism $f$ is an active bordism onto $W$, and it is the canonical one that forgets the additional strata. So $\Sigma(f)$ is the diagonal of $\Sigma(W)$ over $\Sigma(E)$. Since $f$ is active, $\Sigma(f)$ is an equivalence. Hence:
+\[
+(\ast)\qquad e_L^*\colon\Sigma(W)\to\Sigma(E)\ \text{is a monomorphism for every computad }\Sigma .
+\]
+
+\emph{A remark on Lemma~4.4.2.11.} Let $X$ be the closed mesh dual to $M$, and consider the diagram $W$ on $X$, which is active by Step~1. The cells of $X$ then cover the wall of $W$ twice. So the covering diagram $V$ in that proof is not the atomic covering of the sheaf condition; here $\Sigma(V(-))$ is a limit diagram because of $(\ast)$, which uses the isotopy condition.
+
+\emph{Consequence for Example~4.4.1.3.} For the string diagrams of a plain monoidal category with two generating objects $a,b$, take $n=2$. The diagram $E$ has one labelling, and the wall $W$ has at least the two labellings $a$ and $b$. This contradicts $(\ast)$. So no diagrammatic $2$-computad has these labellings.
+
+\emph{Step 3: a computad.} For a diagrammatic $n$-mesh $D$, let $\Sigma(D)$ be the set of functions $c$ from the part of $D$ labelled $n$ to $\mathbf Z$ that are locally constant and increase by $1$ across each wall labelled $n-1$ from left to right; let $\Sigma(D)=\varnothing$ if $D$ has a label below $n-1$. In a family over the interval such a function on the fibre at $1$ extends uniquely over the total space, by the local products, and restricts to the fibre at $0$; also, a label below $n-1$ on the fibre at $0$ persists for $t>0$. This makes $\Sigma$ a presheaf. These functions are given by local conditions, so $\Sigma$ satisfies the sheaf condition. For the isotopy condition let $D_0\to D_1$ be active. Each stratum over $t>0$ then has a point at $t=0$ in its closure. By the local products, $D_0$ has a label below $n-1$ if and only if $D_1$ has. If there is none, the walls form a closed two-sided hypersurface in the simply connected space $\mathbf R^n\times[0,1]$. So functions $c$ exist on the total space and on each fibre and are unique up to adding a constant, and restriction is a bijection $\Sigma(D_1)\to\Sigma(D_0)$.
+
+Let $A\subset\Sigma$ consist of the functions with values $\le0$. It is a presheaf and satisfies the sheaf condition. If $D_0\to D_1$ is active, each region at $t>0$ has a region at $t=0$ next to it with the same value, so $c$ and its restriction have the same values. Hence $A$ is a computad too. We have $\Sigma(E)=\mathbf Z$ and $A(E)=\{c\le0\}$. Let $w\in\Sigma(W)$ be the function with value $0$ on the left and $1$ on the right.
+
+\emph{Step 4: Proposition~4.4.1.7.} Let $P$ be the pushout of $\Sigma\leftarrow A\to\Sigma$ in the category of computads, with maps $j_1,j_2\colon\Sigma\to P$. The elements $j_1(w),j_2(w)$ of $P(W)$ have left restrictions $j_1(0)$ and $j_2(0)$, which agree in $P(E)$ because $0\in A(E)$. By $(\ast)$ for $P$ we get $j_1(w)=j_2(w)$, and restricting to the right gives $j_1(1)=j_2(1)$ in $P(E)$, up to a path. The inclusion $A\to\Sigma$ is a monomorphism of computads. In an $\infty$-topos the pushout square of a monomorphism is also a pullback square (Anel, Biedermann, Finster and Joyal, \emph{A generalized Blakers--Massey theorem}, Proposition~2.2.6, \href{https://arxiv.org/abs/1703.09050}{arXiv:1703.09050}), so we would have $\Sigma\times_P\Sigma\simeq A$. But $(1,1)$ is a point of $(\Sigma\times_P\Sigma)(E)$, and $1\notin A(E)$. So the computads do not form an $\infty$-topos.
+
+\emph{Step 5: Proposition~4.4.3.3.} Regard the ordered set $\mathbf Z$ as an $(\infty,n)$-category, and let $T$ be the partially ordered set obtained from two copies of $\mathbf Z$ by identifying them on $\{c\le0\}$, with inclusions $i_1,i_2\colon\mathbf Z\to T$. By Lemma~4.4.3.2, maps from the free $(\infty,n)$-category $\mathbf F(\Pi)$ of a computad $\Pi$ to $C$ correspond to maps from $\Pi$ to the presheaf $D\mapsto C(D)$ of diagrams in $C$ of shape $D$. An element $c\in\Sigma(D)$ is constant on each region and increases from left to right across walls, so it gives a diagram of shape $D$ in $\mathbf Z$. This defines $\varphi\colon\mathbf F(\Sigma)\to\mathbf Z$.
+
+If $\mathbf F$ had a right adjoint, it would preserve the pushout $P$. The functors $i_1\varphi$ and $i_2\varphi$ agree on $\mathbf F(A)$, so they would give a functor $g\colon\mathbf F(P)\to T$ with $g\circ\mathbf F(j_k)=i_k\varphi$ for $k=1,2$. Evaluate the corresponding maps of presheaves at $1\in\Sigma(E)$. Since $j_1(1)=j_2(1)$, we get $i_1(1)=i_2(1)$ in $T$, which is false. So $\mathbf F$ has no right adjoint.
+\end{counterexample}
+
+\end{document}

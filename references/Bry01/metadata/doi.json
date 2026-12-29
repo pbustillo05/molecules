@@ -1,0 +1,7 @@
+{
+  "doi": "10.1016/b978-044482432-5/50006-8",
+  "requested_url": "https://doi.org/10.1016/B978-044482432-5/50006-8",
+  "resolved_url": "https://api.crossref.org/v1/works/10.1016%2FB978-044482432-5%2F50006-8/transform",
+  "content_type": "application/x-bibtex",
+  "sha256": "e77deb302201aa22193441f684a578e88c2b11853df3f0de6cf9e351ba204d87"
+}

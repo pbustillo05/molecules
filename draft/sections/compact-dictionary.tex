@@ -1,0 +1,669 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\SemanTeXContext{ctx:8fad21046c054e3abffc64a0d87d29a9}
+
+\chapter{The compact dictionary}\label{chap:cdict}
+
+The degree-zero array $\ArrayR{n}_0$ is the universal free $(\infty,n)$-category $\Univ{n}$ (\mention{thm:cdict-universal-array}).
+Its $j$-cells form $\PastR{j}_0\simeq\Mol_j^{\simeq}$ (\mention{cor:cdict-universal-cells}).
+The geometric cone corresponds to the atom functor $\At$ (\mention{prop:cdict-cone-atoms}).
+The inert classifier sends each generator of positive dimension to the geometric cone on the image of its boundary (\mention{cor:cdict-classifier-generators}).
+Under $\mol$, the face $\partial_j^\epsilon$ corresponds to end restriction in coordinate $j+1$ followed by removal of the $n-1-j$ invariant tail coordinates, and the unit $\walkingid^*$ to the product with $\R$ (\mention{prop:cdict-faces-units}).
+The geometric globe $\GlobeR{j}{n}$ represents $(\walkingid^{n-j})^*c_j$ (\mention{prop:cdict-globes}).
+Cells of a free category $\Free X$ are colimits of $X$-labelled pasting diagrams over their spaces of shapes (\mention{prop:cdict-labelled-diagrams}).
+A pasting-labellable shape has contractible moduli (\mention{cor:cdict-labellable-components}).
+Coordinate reflections act on compact pasting diagrams (\mention{lem:cdict-reflection-action}).
+For every $1\leq i\leq n$, the reflection $r_i$ of the $i$th coordinate corresponds under $\mol$ to the duality $(-)^{\opd{i}}$ reversing $i$-cells, as \mention{chap:edict} proves (\mention{cor:edict-compact-duality}).
+The flag projections give local PL coordinates on every stratum (\mention{prop:cdict-strata-geometry}).
+
+This chapter relies on \mention{sec:anchor-models} and \mention{sec:anchor-pl} of the literature appendix.
+
+\section{The universal object and the dictionary}\label{sec:cdict-universal-dictionary}
+
+The degree-zero array $\ArrayR{n}_0$ is the universal free $(\infty,n)$-category (\mention{thm:cdict-universal-array}).
+Evaluating $\mol$ on its cells gives the dictionary below.
+
+\begin{theorem}[The degree-zero array is the universal free $(\infty,n)$-category]
+\label[{Proves that the degree-zero component $\Psi_{\ArrayR{n}_\bullet,0}\colon\ArrayR{n}_0\to\Univ{n}$ of \mention{cor:cmod-arrays-uchain} is an inert equivalence.}]{thm:cdict-universal-array}
+Let $n\geq0$.
+The degree-$0$ component
+\[
+  \Psi_{\ArrayR{n}_\bullet,0}\colon\ArrayR{n}_0\xrightarrow{\;\simeq\;}\Univ{n}
+\]
+of \use{cor:cmod-arrays-uchain} is an inert equivalence.
+\end{theorem}
+\begin{proof}[
+  label={prf:cdict-universal-array},
+  proves={thm:cdict-universal-array},
+  description={Evaluates the equivalence $\Psi_{\ArrayR{n}_\bullet}$ of \mention{cor:cmod-arrays-uchain} at degree~$0$ and reads off inertness from \mention{item:suprec-uchain-classifier-inertness-components}.}
+]
+By \use{cor:cmod-arrays-uchain} and \use{prop:suprec-uchain-representability}, evaluating $\Psi_{\ArrayR{n}_\bullet}$ at degree~$0$ yields an equivalence
+\[
+  \Psi_{\ArrayR{n}_\bullet,0}\colon\ArrayR{n}_0\xrightarrow{\;\simeq\;}\UChain{n}{0}=\Univ{n}.
+\]
+By \use{item:suprec-uchain-classifier-inertness-components}, this equivalence is inert.
+Hence $\Psi_{\ArrayR{n}_\bullet,0}$ is the unique inert functor $\ArrayR{n}_0\inertto\Univ{n}$ of \use{cor:cpd-universal-classifier}.
+\end{proof}
+
+\begin{corollary}[Cells of the universal array are compact pasting diagrams]
+\label[{Proves that for every $0\leq j\leq n$, truncation to $\ArrayR{j}_0$ and the equivalence $\mol$ induce equivalences $\Map(c_j,\ArrayR{n}_0)\xrightarrow{\simeq}\PastR{j}_0\xrightarrow{\simeq}\Mol_j^{\simeq}$.}]{cor:cdict-universal-cells}
+Let $n\geq0$.
+For every $0\leq j\leq n$, truncation to $\ArrayR{j}_0$ and $\mol$ (\use{thm:cmod-compact-moduli}) induce equivalences
+\[
+  \Map\bigl(c_j,\ArrayR{n}_0\bigr)
+  \xrightarrow{\;\simeq\;}
+  \PastR{j}_0
+  \xrightarrow[\;\mol\;]{\;\simeq\;}
+  \Mol_j^{\simeq}.
+\]
+\end{corollary}
+\begin{proof}[
+  label={prf:cdict-universal-cells},
+  proves={cor:cdict-universal-cells},
+  description={Reduces $\Map(c_j,\ArrayR{n}_0)$ to $\Map(c_j,\ArrayR{j}_0)$ by truncation, identifies it with $\PastR{j}_0$ via the Array Theorem, and applies the Compact Moduli Theorem.}
+]
+Let $0\leq j\leq n$.
+By \use{item:cells-basic-truncations} and \use{item:arrgen-free-generation-truncations-agree}, truncation induces an equivalence
+\[
+  \Map\bigl(c_j,\ArrayR{n}_0\bigr)
+  \xrightarrow{\;\simeq\;}
+  \Map\bigl(c_j,\ArrayR{j}_0\bigr).
+\]
+For $j=0$, we have $\ArrayR{0}_0=\{\bullet\}$ and $\PastR{0}_0\simeq\ast$ (\use{item:cells-basic-spaces}, \use{def:flfam-moduli-spaces}).
+For $j\geq1$, \use{item:arrgen-array-top-cells-boundaries} gives $\Map(c_j,\ArrayR{j}_0)\simeq\PastR{j}_0$.
+In every dimension $0\leq j\leq n$, \use{thm:cmod-compact-moduli} gives $\mol\colon\PastR{j}_0\xrightarrow{\simeq}\Mol_j^{\simeq}$.
+\end{proof}
+
+\begin{notation}[Boundary molecule equivalence]
+\label[{Defines the boundary molecule equivalence $\partial\mol\colon\partial\PastR{j}_0\xrightarrow{\simeq}\partial\Mol_j^{\simeq}$ via the support-chain equivalence on $\partial c_j$.}]{not:cdict-boundary-mol}
+For $j\geq1$, write $\partial\mol$ for the composite equivalence
+\[
+  \partial\mol\colon
+  \partial\PastR{j}_0
+  \;\simeq\;
+  \Map\bigl(\partial c_j,\ArrayR{j}_0\bigr)
+  \xrightarrow[\;\simeq\;]{\;\sigma_{\ArrayR{j}_\bullet,0,\partial c_j}\;}
+  \Mol(\partial c_j)_0
+  \;\simeq\;
+  \partial\Mol_j^{\simeq}
+\]
+(\use{item:arrgen-array-top-cells-boundaries}, \use{thm:arrgen-free-generation}, \use{con:cmod-support-chain-map}, \use{item:cmod-compact-moduli-support-chains}, \use{item:mola-descent-profiles}).
+\end{notation}
+
+\begin{construction}[Ambient geometric cones]
+\label[{For $1\leq j\leq n$, defines the ambient geometric cone $\Cone_{n,j}=t_{n,j}^{-1}\circ\Cone\colon\partial\PastR{j}_0\to\Gen_j(\ArrayR{n}_0)$ from the geometric cone in dimension $j$ and the truncation equivalence $t_{n,j}$.}]{con:cdict-ambient-cone}
+Let $1\leq j\leq n$, and let $t_{n,j}\colon\Gen_j(\ArrayR{n}_0)\xrightarrow{\simeq}\Gen_j(\ArrayR{j}_0)$ be the truncation equivalence (\use{item:arrgen-generators-top-spaces}).
+The \emph{ambient geometric cone} $\Cone_{n,j}$ is the composite
+\[
+  \Cone_{n,j}\colon
+  \partial\PastR{j}_0
+  \xrightarrow{\;\Cone\;}\Gen_j\bigl(\ArrayR{j}_0\bigr)
+  \xrightarrow[\;\simeq\;]{\;t_{n,j}^{-1}\;}\Gen_j\bigl(\ArrayR{n}_0\bigr)
+\]
+of the geometric cone of \use{def:cmod-geometric-cone} and the inverse of $t_{n,j}$.
+\end{construction}
+
+\begin{proposition}[The geometric cone is the atom functor]
+\label[{For $1\leq j\leq n$, identifies the ambient geometric cone $\Cone_{n,j}\colon\partial\PastR{j}_0\xrightarrow{\simeq}\Gen_j(\ArrayR{n}_0)$ as inverse to $\partial\gamma$, and proves $\mol\circ\gamma\circ\Cone_{n,j}\simeq\At\circ\partial\mol$ on $\partial\PastR{j}_0$.}]{prop:cdict-cone-atoms}
+Let $1\leq j\leq n$.
+The ambient geometric cone $\Cone_{n,j}$ (\use{con:cdict-ambient-cone}) is inverse to $\partial\gamma\colon\Gen_j(\ArrayR{n}_0)\xrightarrow{\simeq}\partial\PastR{j}_0$ (\use{not:cdict-boundary-mol}).
+Under $\mol$ (\use{thm:cmod-compact-moduli}), $\partial\mol$ (\use{not:cdict-boundary-mol}), and $\gamma\colon\Gen_j(\ArrayR{n}_0)\to\Map(c_j,\ArrayR{n}_0)\simeq\PastR{j}_0$ (\use{cor:cdict-universal-cells}), the diagram
+\[
+  \begin{tikzcd}[column sep=large]
+    \partial\PastR{j}_0
+      \arrow[r,"\Cone_{n,j}","\simeq"']
+      \arrow[d,"\partial\mol"',"\simeq"] &
+    \Gen_j\bigl(\ArrayR{n}_0\bigr)
+      \arrow[r,"\gamma"] &
+    \PastR{j}_0
+      \arrow[d,"\mol","\simeq"'] \\
+    \partial\Mol_j^{\simeq}
+      \arrow[rr,"\At"'] &&
+    \Mol_j^{\simeq}
+  \end{tikzcd}
+\]
+commutes in $\Spa$, where $\At\colon\partial\Mol_j^{\simeq}\to\Mol_j^{\simeq}$ is the atom functor of \use{def:mola-atoms} and \use{thm:mola-atom-adjunction}.
+\end{proposition}
+\begin{proof}[
+  label={prf:cdict-cone-atoms},
+  proves={prop:cdict-cone-atoms},
+  description={Reduces $\Map(\partial c_j,\ArrayR{n}_0)$ and $\Gen_j(\ArrayR{n}_0)$ to $\ArrayR{j}_0$ by truncation, applies the degree-zero Cone Classification, and matches $\partial\gamma$ with that of $\Univ{j}$ along $\Psi_{\ArrayR{j}_\bullet,0}$.}
+]
+Truncation to $\ArrayR{j}_0$ yields equivalences
+\[
+  \Map\bigl(\partial c_j,\ArrayR{n}_0\bigr)\xrightarrow{\;\simeq\;}\Map\bigl(\partial c_j,\ArrayR{j}_0\bigr),
+  \qquad
+  \Gen_j\bigl(\ArrayR{n}_0\bigr)\xrightarrow{\;\simeq\;}\Gen_j\bigl(\ArrayR{j}_0\bigr)
+\]
+(\use{item:cells-basic-truncations} and \use{item:arrgen-free-generation-truncations-agree} for the first; \use{cor:arrgen-generators} for the second).
+The second map is $t_{n,j}$.
+The $j$-generator map of $\ArrayR{n}_0$ is the top generator map of its $j$-truncation followed by the truncation counit (\use{def:cpd-generator-maps}, \use{cor:pasting-context-truncation}).
+Hence both equivalences commute with generator evaluation and with restriction along $\partial c_j\to c_j$.
+By \use{item:arrgen-array-top-cells-boundaries} and \use{thm:arrgen-free-generation}, the boundary map $\partial\gamma\colon\Gen_j(\ArrayR{j}_0)\to\Map(\partial c_j,\ArrayR{j}_0)$ identifies with
+\[
+  \partial\colon\Gen_j\bigl(\ArrayR{j}_0\bigr)\longrightarrow\partial\PastR{j}_0.
+\]
+By \use{item:cmod-cone-geometric-coning-inverts-boundary-map}, this map is an equivalence with inverse $\Cone$.
+
+By \use{thm:cdict-universal-array}, the inert equivalence $\Psi_{\ArrayR{j}_\bullet,0}\colon\ArrayR{j}_0\xrightarrow{\simeq}\Univ{j}$ yields a commutative square of equivalences
+\[
+  \begin{tikzcd}[column sep=large]
+    \Gen_j\bigl(\ArrayR{j}_0\bigr)
+      \arrow[r,"\partial\gamma","\simeq"']
+      \arrow[d,"\Gen_j(\Psi_{\ArrayR{j}_\bullet,0})"',"\simeq"] &
+    \Map\bigl(\partial c_j,\ArrayR{j}_0\bigr)
+      \arrow[d,"(\Psi_{\ArrayR{j}_\bullet,0})_*","\simeq"'] \\
+    \Gen_j\bigl(\Univ{j}\bigr)
+      \arrow[r,"\partial\gamma"',"\simeq"] &
+    \Map\bigl(\partial c_j,\Univ{j}\bigr).
+  \end{tikzcd}
+\]
+By \use{item:suprec-uchain-classifier-parameterized-naturality}, we have $\theta_0\circ(\Psi_{\ArrayR{j}_\bullet,0})_*\simeq\sigma_{\ArrayR{j}_\bullet,0}$, so under $\Map(c_j,\Univ{j})\simeq\Mol_j^{\simeq}$ and $\Map(\partial c_j,\Univ{j})\simeq\partial\Mol_j^{\simeq}$ (\use{item:suprec-uchain-representability-molecular-chains}, \use{item:mola-descent-profiles}), the right vertical arrow identifies with $\partial\mol$.
+The inverse of the bottom horizontal arrow composed with $\gamma$ is $\At\colon\partial\Mol_j^{\simeq}\to\Mol_j^{\simeq}$ (\use{thm:mola-atom-adjunction}, \use{prop:mola-generator-supports}).
+Inverting the horizontal arrows in the square therefore gives $\mol\circ\gamma\circ\Cone_{n,j}\simeq\At\circ\partial\mol$ after transport by $t_{n,j}$.
+\end{proof}
+
+\needspace{6\baselineskip}
+\begin{corollary}[The universal inert classifier sends generators to geometric cones]
+\label[{Shows that for every computad $X\in\Cpd_n$, the unique inert classifying functor $u_X\colon\Free X\inertto\ArrayR{n}_0$ sends each $j$-generator $e\in\Gen_j(X)$ with $j\geq1$ to $\Cone_{n,j}((u_X)_*(\partial\gamma(e)))$.}]{cor:cdict-classifier-generators}
+Let $n\geq0$, let $X\in\Cpd_n$ be a computad, and let $u_X\colon\Free X\inertto\ArrayR{n}_0$ be the unique inert classifying functor (\use{cor:cpd-universal-classifier}, \use{thm:cdict-universal-array}).
+For every $1\leq j\leq n$, $\Gen_j(u_X)$ sends each $e\in\Gen_j(X)$ to the geometric $j$-atom (\use{con:cdict-ambient-cone})
+\[
+  \Cone_{n,j}\bigl((u_X)_*(\partial\gamma(e))\bigr)\in\Gen_j\bigl(\ArrayR{n}_0\bigr)
+\]
+under the identification $\Map(\partial c_j,\ArrayR{n}_0)\simeq\partial\PastR{j}_0$ of \use{prop:cdict-cone-atoms}.
+\end{corollary}
+\begin{proof}[
+  label={prf:cdict-classifier-generators},
+  proves={cor:cdict-classifier-generators},
+  description={Uses inert naturality of $\partial\gamma$ along $u_X$ and inverts the right vertical equivalence via $\Cone_{n,j}$.}
+]
+Fix $1\leq j\leq n$.
+By \use{not:cpd-generating-computad} and \use{def:pasting-free-context}, inertness of $u_X$ yields a commutative square
+\[
+  \begin{tikzcd}[column sep=large]
+    \Gen_j(X)
+      \arrow[r,"\Gen_j(u_X)"]
+      \arrow[d,"\partial\gamma"'] &
+    \Gen_j\bigl(\ArrayR{n}_0\bigr)
+      \arrow[d,"\partial\gamma","\simeq"'] \\
+    \Map(\partial c_j,\Free X)
+      \arrow[r,"(u_X)_*"'] &
+    \Map\bigl(\partial c_j,\ArrayR{n}_0\bigr)\simeq\partial\PastR{j}_0.
+  \end{tikzcd}
+\]
+By \use{prop:cdict-cone-atoms}, the inverse of the right vertical equivalence is $\Cone_{n,j}$.
+Hence $\Gen_j(u_X)\simeq\Cone_{n,j}\circ(u_X)_*\circ\partial\gamma$, sending each $e\in\Gen_j(X)$ to $\Cone_{n,j}((u_X)_*(\partial\gamma(e)))$.
+\end{proof}
+
+\begin{proposition}[Moduli of a shape]
+\label[{Decomposes the space $\PastR{n}_0$ of compact pasting diagrams into classifying spaces $B\!\Aut_{\Mol_n}(P)$ indexed by equivalence classes of $n$-molecules, identifying the loop space at every diagram $Y$ with $\Aut_{\Mol_n}(\mol Y)$.}]{prop:cdict-dictionary}
+For every $n\geq0$, $\mol\colon\PastR{n}\xrightarrow{\simeq}\Mol_n$ (\use{thm:cmod-compact-moduli}) induces on underlying spaces an equivalence
+\[
+  \PastR{n}_0\xrightarrow{\;\simeq\;}\Mol_n^{\simeq}\simeq\coprod_{[P]\in\pi_0\Mol_n^{\simeq}}B\!\Aut_{\Mol_n}(P).
+\]
+In particular, for every compact pasting diagram $Y\in\PastR{n}_0$, its path component in $\PastR{n}_0$ is equivalent to $B\!\Aut_{\Mol_n}(\mol Y)$, and its loop space at $Y$ is equivalent to $\Aut_{\Mol_n}(\mol Y)$:
+\[
+  \Omega_Y\PastR{n}_0\simeq\Aut_{\Mol_n}(\mol Y).
+\]
+\end{proposition}
+\begin{proof}[
+  label={prf:cdict-dictionary},
+  proves={prop:cdict-dictionary},
+  description={Passes to underlying spaces of the complete Segal equivalence $\mol\colon\PastR{n}\xrightarrow{\simeq}\Mol_n$ and decomposes $\Mol_n^{\simeq}$ into path components $B\!\Aut_{\Mol_n}(P)$.}
+]
+Taking degree-$0$ spaces of the complete Segal equivalence $\mol\colon\PastR{n}\xrightarrow{\simeq}\Mol_n$ (\use{thm:cmod-compact-moduli}) gives $\mol_0\colon\PastR{n}_0\xrightarrow{\simeq}\Mol_n^{\simeq}$.
+Decomposing $\Mol_n^{\simeq}$ into its path components identifies the component of every $P\in\Mol_n^{\simeq}$ with $B\Omega_P(\Mol_n^{\simeq})\simeq B\!\Aut_{\Mol_n}(P)$, giving both displayed equivalences upon setting $P=\mol Y$ and taking loops at $Y$.
+\end{proof}
+
+\begin{example}[Compact diagrams on the line]
+\label[{Specializes the Compact Moduli Theorem to dimension $n=1$: $\PastR{1}_0\simeq\N$ is discrete and $\mol\colon\PastR{1}\xrightarrow{\simeq}\Mol_1\simeq\Delta^{\Act}$ sends a configuration of $m$ points on $\R$ to $[m]$.}]{ex:cdict-compact-line}
+For $n=1$, \use{thm:cmod-compact-moduli} and \use{cor:mola-one-molecules} combine into equivalences of complete Segal spaces
+\[
+  \mol\colon\PastR{1}\xrightarrow{\;\simeq\;}\Mol_1\simeq\Delta^{\Act},
+\]
+and $\PastR{1}_0\simeq\Mol_1^{\simeq}\simeq\N$ is homotopy discrete.
+Every compact pasting diagram $Y\in\Past(\FlagR{1})$ consists of a finite set of $m\geq0$ points in $\R$ separating $m+1$ open intervals (\use{def:flfam-pasting-families}).
+The empty configuration $\ast\times\R$, with $m=0$, maps under $\mol$ to $\walkingid^*c_0\simeq[0]$ (\use{item:arrgen-array-units}).
+A single point ($m=1$) is a geometric $1$-atom (\use{def:arrgen-geometric-atoms}), mapping to the unique $1$-atom $c_1\simeq[1]$ (\use{prop:cdict-cone-atoms}, \use{cor:mola-one-molecules}).
+Let $m\geq2$, compress $\R$ to an open interval (\use{not:flfam-compression}), and place one cut in each of the $m-1$ gaps of a configuration of $m$ points.
+This gives a moving array in $\Mov^{\geq0}_{1,0}(m)$ (\use{def:arrgen-moving-arrays}) whose $m$ consecutive edges are one-point configurations and whose long edge, which forgets the cuts, is the given configuration (\use{item:arrgen-moving-array-operators-spatial}).
+Hence the configuration is the composite of $m$ one-point configurations in $\ArrayR{1}_0$ (\use{con:arrgen-unital-extension}, \use{thm:arrgen-array}).
+By naturality of the support comparison (\use{item:cmod-compact-moduli-support-chains}), $\mol$ carries this composite to the composite of molecules (\use{item:mola-descent-composition}), which is $[1]\circ_0\cdots\circ_0[1]\simeq[m]$.
+\end{example}
+
+\begin{construction}[Geometric faces of compact pasting diagrams]
+\label[{For $0\leq j<n$ and $\epsilon\in\{-,+\}$, defines the geometric face functor $\partial_j^\epsilon\colon\PastR{n}\to\PastR{j}$ as end restriction at $\epsilon x_{j+1}\to+\infty$ followed by the inverse of $-\times\R^{n-1-j}$.}]{con:cdict-geometric-faces}
+For $0\leq r\leq m$ and $k\geq0$, write $\PastR[\geq r]{m}_k=\abs[\big]{\Past^{\geq r}(\FlagR{m}\times\DSt{k}\times\Delta^\bullet)}$ (\use{con:flfam-bisimplicial-families}).
+Let $n\geq1$, $0\leq j<n$, and $\epsilon\in\{-,+\}$.
+The \emph{geometric face functor} $\partial_j^\epsilon\colon\PastR{n}\to\PastR{j}$ is the composite
+\[
+  \PastR{n}
+  \xrightarrow{\;(-)_{\{j+1\}}^\epsilon\;}
+  \PastR[\geq n-1-j]{n-1}
+  \xleftarrow[\;\simeq\;]{\;-\times\R^{n-1-j}\;}
+  \PastR{j},
+\]
+given by end restriction at $\epsilon x_{j+1}\to+\infty$ (\use{def:flfam-end-restrictions}) followed by the inverse of the equivalence $-\times\R^{n-1-j}$ (\use{cor:arrgen-iterated-inflation}, \use{prop:flfam-normal-model-products}, \use{cor:flfam-bisimplicial-model}).
+On individual diagrams, we represent this inverse by successive restriction to the negative ends of the coordinates $n,n-1,\ldots,j+2$.
+\end{construction}
+
+\begin{remark}[Iterated end restriction]
+\label[{Notes that $\partial_j^\epsilon(Y)$ equals the iterated end restriction $Y_{\{j+1,\ldots,n\}}^{(\epsilon,-,\ldots,-)}$ and redefines the symbol $\partial_j^\epsilon$ for the tail-stripped $j$-dimensional face rather than the unstripped $(n-1)$-dimensional end restriction $Y_{\{j+1\}}^\epsilon$.}]{rem:cdict-iterated-end-restriction}
+On an individual diagram $Y\in\Past(\FlagR{n})$, the face $\partial_j^\epsilon(Y)$ of \mention{con:cdict-geometric-faces} equals the iterated end restriction $Y_{\{j+1,\ldots,n\}}^{(\epsilon,-,\ldots,-)}$ (\mention{item:flfam-native-ends-commutation-iterated}).
+Thus \mention{con:cdict-geometric-faces} redefines $\partial_j^\epsilon$ for the tail-stripped $j$-dimensional face, whereas \mention{def:flfam-end-restrictions} and \mention{item:flfam-globes-signed-faces-geometric} wrote $\partial_j^\epsilon Y$ for the unstripped $(n-1)$-dimensional end restriction $Y_{\{j+1\}}^\epsilon$.
+\end{remark}
+
+\begin{proposition}[$\mol$ commutes with faces and units]
+\label[{Proves that $\mol\colon\PastR{n}\xrightarrow{\simeq}\Mol_n$ commutes with geometric and algebraic faces $\partial_j^\epsilon$ compatibly with all incidences in $\Face_n$, inducing $\partial\PastR{n}\xrightarrow{\simeq}\partial\Mol_n$ whose degree-zero component agrees with $\partial\mol$, and commutes with $-\times\R$ and $\walkingid^*$.}]{prop:cdict-faces-units}
+Let $n\geq1$.
+Under the molecule equivalence $\mol\colon\PastR{n}\xrightarrow{\simeq}\Mol_n$ (\use{thm:cmod-compact-moduli}):
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Faces.}]{item:cdict-faces-units-faces} For every $0\leq j<n$ and $\epsilon\in\{-,+\}$, the square
+  \[
+    \begin{tikzcd}[column sep=large]
+      \PastR{n}
+        \arrow[r,"\mol","\simeq"']
+        \arrow[d,"\partial_j^\epsilon"'] &
+      \Mol_n
+        \arrow[d,"\partial_j^\epsilon"] \\
+      \PastR{j}
+        \arrow[r,"\mol"',"\simeq"] &
+      \Mol_j
+    \end{tikzcd}
+  \]
+  commutes (\use{con:cdict-geometric-faces}, \use{def:mola-faces}), compatibly with the incidences $(i,\epsilon)\leq(j,\epsilon')$ in $\Face_n$.
+  On limits over $\Face_n^{\op}$, these squares induce an equivalence
+  \[
+    \partial\PastR{n}\xrightarrow{\;\simeq\;}\partial\Mol_n
+  \]
+  whose degree-$0$ component agrees with $\partial\mol$ of \mention{not:cdict-boundary-mol}.
+  \item\label[{Units.}]{item:cdict-faces-units-units} The square
+  \[
+    \begin{tikzcd}[column sep=large]
+      \PastR{n-1}
+        \arrow[r,"\mol","\simeq"']
+        \arrow[d,"-\times\R"'] &
+      \Mol_{n-1}
+        \arrow[d,hook,"\walkingid^*"] \\
+      \PastR{n}
+        \arrow[r,"\mol"',"\simeq"] &
+      \Mol_n
+    \end{tikzcd}
+  \]
+  commutes (\use{item:mola-descent-identity-extension}).
+\end{enumerate}
+\end{proposition}
+\begin{proof}[
+  label={prf:cdict-faces-units},
+  proves={prop:cdict-faces-units},
+  description={Matches $\partial_j^\epsilon$ with the iterated collar-profile restriction at $(\{j+1,\ldots,n\},(\epsilon,-,\ldots,-))$, identifies its boundary-profile component with $(\sigma_j^\epsilon)^*$ via \mention{prop:arrgen-normal-model-faces}, compares truncations via \mention{cor:suprec-uchain-classifier-truncation}, and extracts the unit square from \mention{item:arrgen-array-units}.}
+]
+\emph{Assertion~\mention[short]{item:cdict-faces-units-faces}.}
+Fix $0\leq j<n$ and $\epsilon\in\{-,+\}$.
+Consider the signed face $J=\{j+1,\ldots,n\}$ with signs $\underline\epsilon=(\epsilon,-,\ldots,-)$ in $\cF_n$.
+
+\emph{Step~1: the face $(J,\underline\epsilon)$ is realized by the iterated collar-profile restriction.}
+By \use{not:flfam-face-threshold} and \use{lem:arrgen-face-index-finality}, the face $(J,\underline\epsilon)$ satisfies $r_J=0$ and $\operatorname{lead}_n^{\op}(J,\underline\epsilon)=(j,\epsilon)$.
+By \use{prop:flfam-normal-model-faces} and \use{cor:flfam-bisimplicial-model}, end restriction at $\epsilon x_{j+1}\to+\infty$ corresponds on normal families to the collar-profile restriction $\partial_{\{j+1\}}^\epsilon$ in coordinate $j+1$.
+Put $t=n-1-j$.
+Since $r_{\{j+1\}}=t$ at threshold $0$, this restriction takes values in $\Norm_{n-1,\bullet}^{\geq t}$ (\use{not:flfam-face-threshold}, \use{item:flfam-normal-model-collar-profiles-end-restrictions}).
+For every $1\leq s\leq t$, the slab insertion $\operatorname{Infl}_{j+s}\colon\Norm_{j+s-1,\bullet}^{\geq s-1}\to\Norm_{j+s,\bullet}^{\geq s}$ is an external simplicial homotopy equivalence with retraction $\partial_{\{j+s\}}^-$ (\use{thm:arrgen-normal-inflation}).
+After external realization, the composite
+\[
+  \partial_{\{j+1\}}^-\circ\cdots\circ\partial_{\{j+t\}}^-\colon
+  \Norm_{n-1,\bullet}^{\geq t}\longrightarrow\Norm_{j,\bullet}
+\]
+is therefore inverse to $\operatorname{Infl}^t$, which models $-\times\R^t$ (\use{cor:arrgen-iterated-inflation}, \use{cor:flfam-bisimplicial-model}).
+Its factors restrict to the negative ends of $x_{j+2},\ldots,x_n$ in the original coordinates, so
+\[
+  \partial_{\{j+1\}}^-\circ\cdots\circ\partial_{\{j+t\}}^-\circ\partial_{\{j+1\}}^\epsilon
+  =\partial_J^{\underline\epsilon}
+\]
+by transitivity of collar profiles (\use{item:flfam-normal-model-collar-profiles-end-restrictions}).
+Hence $\partial_j^\epsilon\colon\PastR{n}\to\PastR{j}$ (\use{con:cdict-geometric-faces}) is realized on normal models by the iterated collar-profile restriction $\partial_J^{\underline\epsilon}\colon\Norm_{n,\bullet}\to\Norm_{j,\bullet}$.
+
+\emph{Step~2: its boundary-profile component is precomposition with $\sigma_j^\epsilon$.}
+In coordinate $j+1$, the sign $-$ corresponds to vertex~$0$, that is $d_1$, and $+$ corresponds to vertex~$1$, that is $d_0$.
+The $(J,\underline\epsilon)$-component of the boundary comparison of \use{item:arrgen-array-top-cells-boundaries} is the natural equivalence $\operatorname{nm}_n(J,\underline\epsilon)$ of \use{item:arrgen-normal-model-square-naturality-comparison}.
+By \use{item:arrgen-top-cell-boundary-profiles-globular-face-limits} and \use{lem:arrgen-face-index-finality}, projecting the boundary profile to its $(j,\epsilon)$-component matches restriction from $\ArrayR{n}_\bullet(1^n)$ to $\ArrayR{n}_\bullet(1^j0^{n-j})$.
+By \use{src:cells-segal-model}, this restriction is precomposition with $\sigma_j^\epsilon\colon c_j\to c_n$.
+
+\emph{Step~3: the truncation identification $\Map(c_j,\ArrayR{n}_\bullet)\simeq\Map(c_j,\ArrayR{j}_\bullet)$.}
+Consider the degreewise inert equivalence of \use{item:arrgen-free-generation-truncations-agree} and the truncation equivalence of \use{cor:suprec-uchain-truncation}:
+\[
+  T_{n,j}\colon\ArrayR{j}_\bullet\xrightarrow{\;\simeq\;}(\ArrayR{n}_\bullet)_{\leq j},
+  \qquad
+  \operatorname{trunc}_{n,j}\colon(\UChain{n}{\bullet})_{\leq j}\xrightarrow{\;\simeq\;}\UChain{j}{\bullet}.
+\]
+By \use{cor:suprec-uchain-classifier-truncation} and naturality of the classifier along $T_{n,j}$ (\use{item:suprec-uchain-classifier-parameterized-naturality}),
+\[
+  \operatorname{trunc}_{n,j}\circ\bigl(\Psi_{\ArrayR{n}_\bullet}\bigr)_{\leq j}\circ T_{n,j}
+  \;\simeq\;
+  \Psi_{(\ArrayR{n}_\bullet)_{\leq j}}\circ T_{n,j}
+  \;\simeq\;
+  \Psi_{\ArrayR{j}_\bullet}.
+\]
+Hence the equivalence
+\[
+\Map(c_j,\ArrayR{n}_\bullet)\simeq\Map(c_j,\ArrayR{j}_\bullet)
+\]
+commutes with $\sigma_{\ArrayR{n}_\bullet}$ and $\sigma_{\ArrayR{j}_\bullet}$ (\use{item:cmod-compact-moduli-support-chains}).
+For each $j+1\leq m\leq n$, let
+\[
+  \tau_m(-,0^{m-j-1})\colon\ArrayR{m-1}_\bullet(-,0^{m-j-1})\xrightarrow{\;\simeq\;}\ArrayR{m}_\bullet(-,0^{m-j})
+\]
+be the truncation equivalence of \use{item:arrgen-array-truncation}.
+By \use{item:arrgen-free-generation-truncations-agree}, $T_{n,j}$ is induced by the composite
+\[
+  \tau_n(-,0^{n-j-1})\circ\cdots\circ\tau_{j+2}(-,0)\circ\tau_{j+1}\colon\ArrayR{j}_\bullet\xrightarrow{\;\simeq\;}\ArrayR{n}_\bullet(-,0^{n-j}).
+\]
+
+\emph{Step~4: the commutative diagram.}
+Applying \use{prop:arrgen-normal-model-faces} $n-j$ times, with $\delta=-$ in coordinates $n,\ldots,j+2$ and $\delta=\epsilon$ in coordinate $j+1$, gives
+\[
+  \operatorname{nm}_n(J,\underline\epsilon)
+  \simeq\tau_n(1^j0^{n-j-1})\circ\cdots\circ\tau_{j+1}(1^j)\circ\varphi^{\geq0}_{j,\bullet}.
+\]
+Hence the left-hand square below commutes.
+By \use{item:cmod-compact-moduli-support-chains}, the equivalence
+\[
+  \sigma_{\ArrayR{n}_\bullet}\colon\Map\bigl(-,\ArrayR{n}_\bullet\bigr)\xrightarrow{\;\simeq\;}\Mol(-)_\bullet
+\]
+is natural in $\Free_n^{\op}$.
+Evaluating this naturality at $\sigma_j^\epsilon\colon c_j\to c_n$ (\use{def:mola-faces}, \use{lem:mola-dimension-change}) makes the right-hand square commute in $\Fun(\Delta^{\op},\Spa)$:
+\[
+  \begin{tikzcd}[column sep=3.8em]
+    \PastR{n}_\bullet
+      \arrow[r,"\simeq"]
+      \arrow[d,"\partial_j^\epsilon"'] &
+    \Map\bigl(c_n,\ArrayR{n}_\bullet\bigr)
+      \arrow[r,"\sigma_{\ArrayR{n}_\bullet}","\simeq"']
+      \arrow[d,"(\sigma_j^\epsilon)^*"] &
+    (\Mol_n)_\bullet
+      \arrow[d,"\partial_j^\epsilon"] \\
+    \PastR{j}_\bullet
+      \arrow[r,"\simeq"'] &
+    \Map\bigl(c_j,\ArrayR{j}_\bullet\bigr)
+      \arrow[r,"\sigma_{\ArrayR{j}_\bullet}"',"\simeq"] &
+    (\Mol_j)_\bullet .
+  \end{tikzcd}
+\]
+
+\emph{Step~5: compatibility with the incidences of $\Face_n$.}
+The boundary comparison of \use{item:arrgen-array-top-cells-boundaries} is induced by the natural equivalence of \use{item:arrgen-normal-model-square-naturality-comparison} on all of $\cF_n$ and passes to limits along $\operatorname{lead}_n^{\op}\colon\cF_n\to\Face_n^{\op}$ (\use{item:arrgen-top-cell-boundary-profiles-globular-face-limits}, \use{lem:arrgen-face-index-finality}).
+We transport the diagram $(j,\epsilon')\mapsto\Map(c_j,\ArrayR{n}_\bullet)$ on $\Face_n^{\op}$ along the equivalences of Steps~1--4.
+Let $(i,\epsilon)<(j,\epsilon')$ in $\Face_n$.
+By the formula of Step~3, $T_{n,i}\simeq(T_{n,j})_{\leq i}\circ T_{j,i}$.
+Hence Step~4 in dimension $j$ identifies the transition map from $(j,\epsilon')$ to $(i,\epsilon)$ with $\partial_i^\epsilon\colon\PastR{j}\to\PastR{i}$, and $\partial_i^\epsilon\circ\partial_j^{\epsilon'}\simeq\partial_i^\epsilon$ coherently in $\Face_n$.
+Passing to limits over $\Face_n^{\op}$ yields the equivalence $\partial\PastR{n}\xrightarrow{\simeq}\partial\Mol_n$ (\use{item:mola-descent-profiles}); in degree~$0$, because both maps are induced by the natural equivalence $\sigma_{\ArrayR{n}_\bullet,0}$ evaluated on $\partial c_n\simeq\colim_{\Face_n}c_i$, it agrees with $\partial\mol$ of \use{not:cdict-boundary-mol}.
+
+\emph{Assertion~\mention[short]{item:cdict-faces-units-units}.}
+By \use{item:arrgen-array-units}, under \use{thm:arrgen-array}\mention[short]{item:arrgen-array-top-cells-boundaries}--\mention[short]{item:arrgen-array-truncation}, the functor $-\times\R\colon\PastR{n-1}\to\PastR{n}$ corresponds to precomposition with $\walkingid\colon c_n\actto c_{n-1}$.
+By naturality of $\sigma_{\ArrayR{n}_\bullet}$ (\use{item:cmod-compact-moduli-support-chains}) and \use{cor:suprec-uchain-classifier-truncation}, precomposition with $\walkingid$ corresponds under $\mol$ to $\walkingid^*\colon\Mol_{n-1}\hookrightarrow\Mol_n$ (\use{item:mola-descent-identity-extension}).
+\end{proof}
+
+\begin{proposition}[Geometric globes are globes]
+\label[{Proves that for every $0\leq j\leq n$, the lexicographic sign-stratified geometric globe $\GlobeR{j}{n}$ maps under $\mol$ to $(\walkingid^{n-j})^*c_j$; in particular $\mol(\GlobeR{n}{n})\simeq c_n$.}]{prop:cdict-globes}
+Let $n\geq0$.
+For every $0\leq j\leq n$, the geometric globe $\GlobeR{j}{n}\in\Past(\FlagR{n})$ (\use{def:flfam-globes}, \use{prop:flfam-globes}) satisfies
+\[
+  \mol\bigl(\GlobeR{j}{n}\bigr)\simeq(\walkingid^{n-j})^*c_j.
+\]
+In particular, $\mol(\GlobeR{n}{n})\simeq c_n$.
+\end{proposition}
+\begin{proof}[label={prf:cdict-globes}, proves={prop:cdict-globes}, description={Uses origin incidence in the normal model to establish atomicity without an angular-trace identification, then inducts on the full coherent boundary profile and applies the atom adjunction and identity-extension compatibility.}]
+By \use{item:flfam-globes-geometric-identity-extensions}, $\GlobeR{j}{n}=\GlobeR{j}{j}\times\R^{n-j}$, so iterating \use{item:cdict-faces-units-units} reduces the assertion to the case $j=n$.
+We prove that case by induction on $n$; at $n=0$, \use{lem:mola-dimension-zero} gives the assertion.
+
+Let $n\geq1$ and assume the assertion in all smaller dimensions.
+Put $E=\GlobeR{n}{n}$, and let $G_n=\widehat E\in\Norm_{n,0,0}$ be its closed-cube normal model on $D^n=[-1,1]^n$, so that $\operatorname{int}(G_n)=E$ (\use{thm:flfam-normal-model}).
+The spatial-interior strata of $G_n$ are the origin and the lexicographic sign loci restricted to the open cube, and the coordinatewise compression of \use{not:flfam-compression} preserves zero coordinates and their signs.
+For every point $x$ of a nonzero such stratum and every $0<t\leq1$, the point $tx$ lies in the same stratum, and $tx\to0$ as $t\to0$.
+Thus the origin is a spatial-interior $0$-stratum in the closure of every spatial-interior stratum of $G_n$.
+By \use{thm:arrgen-atom-incidence}\mention[short]{item:arrgen-atom-incidence-vertex} and~\mention[short]{item:arrgen-intrinsic-continuation-atom}, applied with the transverse tree consisting of the single root $Q=D^n$, $E$ is a geometric $n$-atom.
+Geometric $n$-atoms in ambient dimension $n$ form the top generator space (\use{item:arrgen-generators-top-spaces}), which the cone equivalence covers (\use{item:cmod-cone-geometric-coning-inverts-boundary-map}); the cone-atom comparison carries its image to the image of the atom functor (\use{prop:cdict-cone-atoms}).
+Thus $P:=\mol(E)$ is an algebraic $n$-atom.
+
+For every $0\leq a<n$ and $\epsilon\in\{-,+\}$, the unstripped end restriction of $E$ is $\GlobeR{a}{a}\times\R^{n-1-a}$ (\use{item:flfam-globes-signed-faces-geometric}), so its geometric $a$-face is $\GlobeR{a}{a}$ (\use{con:cdict-geometric-faces}).
+By \use{item:cdict-faces-units-faces} and the induction hypothesis,
+\[
+  \partial_a^\epsilon P\simeq\mol(\GlobeR{a}{a})\simeq c_a.
+\]
+The marked globe $c_a$ is initial in $\Mol_a$ (\use{def:mola-molecules}), so the component $\mathcal C_a$ of $c_a$ in $\Mol_a^\simeq$ is contractible.
+Globular face restriction carries $\mathcal C_a$ to the smaller globe components, so these components form a subdiagram of the face diagram, and by \use{item:mola-descent-profiles} the subspace of boundary profiles with all faces in them is
+\[
+  \lim_{(a,\epsilon)\in\Face_n^{\op}}\mathcal C_a\simeq*.
+\]
+It contains both $\partial P$ and $\partial c_n$, so $\partial P\simeq\partial c_n$ in $\partial\Mol_n^{\simeq}$.
+Since $P$ is an atom, \use{cor:mola-atoms-primitive}, \use{thm:mola-atom-adjunction}, and the atom pushout at the identity boundary map (\use{def:mola-atoms}) give
+\[
+  P\simeq\At(\partial P)\simeq\At(\partial c_n)\simeq c_n.
+\]
+\end{proof}
+
+\section{Labelled pasting diagrams and pasting computads}\label{sec:cdict-labelled-pasting}
+
+Evaluating the universal array on computads expresses cells of free $(\infty,n)$-categories as colimits of labelled compact pasting diagrams (\mention{prop:cdict-labelled-diagrams}).
+It characterizes pasting computads by contractible labelling stabilizers (\mention{prop:cdict-pasting-criteria}) and identifies cells of free homotopy polygraphs with path components of labelled diagrams (\mention{cor:cdict-polygraph-cells}).
+It also shows that an automorphism of a homotopy polygraph fixing a cell fixes every generator in the image of its support (\mention{cor:cdict-cell-fixing-automorphisms}).
+
+\begin{proposition}[Labelled pasting diagrams]
+\label[{Expresses the mapping space $\Map(D,\Free X)$ and in particular $\Map(c_n,\Free X)$ as colimits of $X$-labellings over $\Map(D,\ArrayR{n}_0)$ and $\PastR{n}_0$, decomposing $\Map(c_n,\Free X)$ into homotopy quotients $X(\mol Y)_{h\Aut_{\Mol_n}(\mol Y)}$.}]{prop:cdict-labelled-diagrams}
+Let $n\geq0$ and let $X\in\Cpd_n$ be a computad.
+Write $X(P)=\Map_{\Cpd_n}(\Gen P,X)$ for the labelling space of $P\in\Mol_n$ (\use{not:mola-labellings}).
+The following equivalences hold naturally in $X\in\Cpd_n$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{General free sources.}]{item:cdict-labelled-diagrams-general} For every $D\in\Free_n$,
+  \[
+    \Map(D,\Free X)
+    \simeq\colim_{f\in\Map(D,\ArrayR{n}_0)}X\bigl(\sigma_{\ArrayR{n}_\bullet,0}(f)\bigr).
+  \]
+  \item\label[{Top cells and homotopy orbits.}]{item:cdict-labelled-diagrams-globes} For $D=c_n$,
+  \[
+    \Map(c_n,\Free X)
+    \simeq\colim_{Y\in\PastR{n}_0}X(\mol Y)
+    \simeq\coprod_{[Y]\in\pi_0\PastR{n}_0}X(\mol Y)_{h\Aut_{\Mol_n}(\mol Y)}.
+  \]
+\end{enumerate}
+\end{proposition}
+\begin{proof}[
+  label={prf:cdict-labelled-diagrams},
+  proves={prop:cdict-labelled-diagrams},
+  description={Transports the labelled-cell colimit and homotopy-orbit decompositions (\mention{prop:mola-cells-labelled}) across the equivalences $\ArrayR{n}_0\simeq\Univ{n}$ and $\mol_0\colon\PastR{n}_0\xrightarrow{\simeq}\Mol_n^{\simeq}$.}
+]
+By \use{thm:cdict-universal-array} and \use{item:cmod-compact-moduli-support-chains}, for every $D\in\Free_n$ the triangle of equivalences
+\[
+  \begin{tikzcd}[column sep=5em]
+    \Map\bigl(D,\ArrayR{n}_0\bigr)
+      \arrow[r,"(\Psi_{\ArrayR{n}_\bullet,0})_*","\simeq"']
+      \arrow[dr,"\sigma_{\ArrayR{n}_\bullet,0}"',"\simeq"] &
+    \Map\bigl(D,\Univ{n}\bigr)
+      \arrow[d,"\theta_0","\simeq"'] \\
+    & \Mol(D)^{\simeq}
+  \end{tikzcd}
+\]
+commutes in $\Spa$ because $\theta_0\circ(\Psi_{\ArrayR{n}_\bullet,0})_*\simeq\sigma_{\ArrayR{n}_\bullet,0}$ (\use{item:suprec-uchain-classifier-parameterized-naturality}), where $\theta_0$ is the equivalence of \use{item:suprec-uchain-representability-molecular-chains}.
+Transporting \use{item:mola-cells-labelled-mapping-spaces-colimits-molecular-labelings} along $\sigma_{\ArrayR{n}_\bullet,0}$ gives~\mention[short]{item:cdict-labelled-diagrams-general}.
+Setting $D=c_n$ and transporting \use{item:mola-cells-labelled-homotopy-orbit-formula-labeled} along $\mol_0\colon\PastR{n}_0\xrightarrow{\simeq}\Mol_n^{\simeq}$ (\use{prop:cdict-dictionary}) gives~\mention[short]{item:cdict-labelled-diagrams-globes}.
+\end{proof}
+
+The support and labelling formulas translate the pasting-computad criteria into statements about compact diagrams.
+
+\begin{proposition}[Pasting computads are those whose labelled diagrams have contractible stabilizers]
+\label[{Characterizes pasting $n$-computads by homotopy discreteness of $\Map(c_k,\Free X)$ and by contractibility of the loop-action homotopy stabilizers on $X(\mol Y)$ for all $0\leq k\leq n$.}]{prop:cdict-pasting-criteria}
+Let $n\geq0$ and let $X\in\Cpd_n$.
+The following conditions are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{The pasting-computad condition.}]{item:cdict-pasting-criteria-computad} $X$ is a pasting $n$-computad (\use{def:pcpd-pasting-computads});
+  \item\label[{Discreteness of spaces of labelled pasting diagrams.}]{item:cdict-pasting-criteria-discrete} for every $0\leq k\leq n$, the space $\Map(c_k,\Free X)$ of $X$-labelled $k$-dimensional compact pasting diagrams is homotopy discrete;
+  \item\label[{Contractibility of homotopy stabilizers of labellings.}]{item:cdict-pasting-criteria-stabilizers} for every $0\leq k\leq n$, every compact pasting diagram $Y\in\PastR{k}_0$, and every labelling $\ell\in X(\mol Y)$, the homotopy stabilizer
+  \[
+    \operatorname{Stab}(\ell)
+    =\fib_\ell\Bigl(\Omega_Y\PastR{k}_0\xrightarrow{\;\cdot\ell\;}X(\mol Y)\Bigr)
+  \]
+  is contractible.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[
+  label={prf:cdict-pasting-criteria},
+  proves={prop:cdict-pasting-criteria},
+  description={Combines the globe $0$-truncation test and molecular stabilizer characterization of the Pasting Theorem with the loop identification $\Omega_Y\PastR{k}_0\simeq\Aut_{\Mol_k}(\mol Y)$.}
+]
+By \use{src:pcpd-bsp21-gaunt}, condition~\mention[short]{item:cdict-pasting-criteria-computad} holds if and only if $\Free X$ is $0$-truncated.
+Hence~\mention[short]{item:cdict-pasting-criteria-computad}$\;\Leftrightarrow\;$\mention[short]{item:cdict-pasting-criteria-discrete} is \use{lem:pcpd-globe-test} for $C=\Free X$.
+By \use{prop:cdict-dictionary}, $\mol_0\colon\PastR{k}_0\xrightarrow{\simeq}\Mol_k^{\simeq}$ induces $\Omega_Y\PastR{k}_0\simeq\Aut_{\Mol_k}(\mol Y)$ for every $Y\in\PastR{k}_0$.
+Transporting \use{thm:pcpd-strictness}\mention[short]{item:pcpd-strictness-pasting-computad-condition}$\;\Leftrightarrow\;$\mention[short]{item:pcpd-strictness-contractible-stabilizers-molecular-labelings} across this equivalence (\use{prop:cdict-labelled-diagrams}) gives~\mention[short]{item:cdict-pasting-criteria-computad}$\;\Leftrightarrow\;$\mention[short]{item:cdict-pasting-criteria-stabilizers}.
+\end{proof}
+
+\begin{corollary}[Pasting-labellable shapes have contractible moduli]
+\label[{Deduces from all-dimensional rigidity that every path component of $\PastR{n}_0$ whose molecule is pasting-labellable is contractible.}]{cor:cdict-labellable-components}
+Let $n\geq0$, and let $Y\in\PastR{n}_0$ be a compact pasting diagram whose molecule $\mol Y\in\Mol_n$ is pasting-labellable (\use{item:pcpd-pasting-labellable-molecules}).
+Then the path component of $Y$ in $\PastR{n}_0$ is contractible.
+\end{corollary}
+\begin{proof}[
+  label={prf:cdict-labellable-components},
+  proves={cor:cdict-labellable-components},
+  description={Applies all-dimensional rigidity to identify $\Aut_{\Mol_n}(\mol Y)\simeq\ast$ inside the path-component decomposition of \mention{prop:cdict-dictionary}.}
+]
+Because $\mol Y$ is pasting-labellable, \use{thm:pcpd-all-dim-rigidity} yields $\Aut_{\Mol_n}(\mol Y)\simeq\ast$.
+By \use{prop:cdict-dictionary}, the path component of $Y$ in $\PastR{n}_0$ is equivalent to $B\!\Aut_{\Mol_n}(\mol Y)\simeq\ast$.
+\end{proof}
+
+\needspace{6\baselineskip}
+\begin{corollary}[Cells of free polygraphs are path components of labelled pasting diagrams]
+\label[{For a homotopy $n$-polygraph $K$ with pasting computad lift $X$, identifies the space of $X$-labelled compact pasting diagrams with the discrete coproduct $\coprod_{[Y]\in\pi_0\PastR{n}_0}X(\mol Y)$ and with $\Map(c_n,\Free_{\Pol_n}(K))$, inducing a natural bijection on path components.}]{cor:cdict-polygraph-cells}
+Let $n\geq0$, and let $K\in\Pol_n^{\mathrm{htpy}}$ be a homotopy $n$-polygraph (\use{def:pcpd-homotopy-polygraphs}) with pasting computad lift $X\in\Cpd_n^{\mathrm{paste}}$ (\use{item:pcpd-strictness-equivalence-homotopy-polygraphs}).
+Then there are equivalences
+\[
+  \colim_{Y\in\PastR{n}_0}X(\mol Y)
+  \simeq\coprod_{[Y]\in\pi_0\PastR{n}_0}X(\mol Y)
+  \simeq\Map\bigl(c_n,\Free_{\Pol_n}(K)\bigr).
+\]
+Consequently, the path components of the space of $X$-labelled compact pasting diagrams are in natural bijection with the $n$-cells of $\Free_{\Pol_n}(K)$.
+\end{corollary}
+\begin{proof}[
+  label={prf:cdict-polygraph-cells},
+  proves={cor:cdict-polygraph-cells},
+  description={Contracts the automorphism groups of all shapes admitting an $X$-labelling via all-dimensional rigidity and passes to $\pi_0$.}
+]
+Every $Y\in\PastR{n}_0$ with $X(\mol Y)\neq\varnothing$ has $\mol Y$ pasting-labellable, so \use{thm:pcpd-all-dim-rigidity} gives $\Aut_{\Mol_n}(\mol Y)\simeq\ast$.
+Hence the canonical map $X(\mol Y)\to X(\mol Y)_{h\Aut_{\Mol_n}(\mol Y)}$ is an equivalence in \use{item:cdict-labelled-diagrams-globes}.
+Combining this with $\Free X\simeq\Free_{\Pol_n}(K)$ (\use{item:pcpd-strictness-equivalence-homotopy-polygraphs}) and \use{src:pcpd-bsp21-gaunt} yields the displayed equivalences.
+Taking $\pi_0$ of the displayed equivalences gives the asserted natural bijection between the path components of the space of $X$-labelled compact pasting diagrams and the $n$-cells of $\Free_{\Pol_n}(K)$.
+\end{proof}
+
+\begin{corollary}[Automorphisms fixing a cell fix its support]
+\label[{Shows that every automorphism of a homotopy $n$-polygraph $K$ fixing an $n$-cell of $\Free_{\Pol_n}(K)$ fixes every generator in the image of $\pi_0\Gen_k(\Supp y)\to E_k(K)$ for every $0\leq k\leq n$.}]{cor:cdict-cell-fixing-automorphisms}
+Let $n\geq0$ and let $K\in\Pol_n^{\mathrm{htpy}}$ be a homotopy $n$-polygraph (\use{def:pcpd-homotopy-polygraphs}).
+If $\sigma\in\Aut_{\Pol_n}(K)$ fixes an $n$-cell $y$ of $\Free_{\Pol_n}(K)$ under $\Free_{\Pol_n}(\sigma)$, then for every $0\leq k\leq n$, $\sigma$ fixes every generator in the image of $\pi_0\Gen_k(\Supp y)\to E_k(K)$.
+\end{corollary}
+\begin{proof}[
+  label={prf:cdict-cell-fixing-automorphisms},
+  proves={cor:cdict-cell-fixing-automorphisms},
+  description={Lifts $\sigma$ to the pasting computad $X$, tracks its action on the factorization model of labelled cells, and uses the equivalence $X(P)\xrightarrow{\simeq}X(P)_{h\Aut_{\Mol_n}(P)}$ for $P=\Supp y$.}
+]
+Let $X\in\Cpd_n^{\mathrm{paste}}$ be the pasting computad lift of $K$ and lift $\sigma$ to $\tilde\sigma\in\Aut_{\Cpd_n}(X)$ by \use{item:pcpd-strictness-equivalence-homotopy-polygraphs}.
+Let $g\in X(P)$ be the label of $y$ on its support $P=\Supp(y)$.
+In the factorization model of \use{lem:mola-free-factorizations}, postcomposition by $\Free(\tilde\sigma)$ fixes the active factor and sends the inert factor $\Free(g)$ to $\Free(\tilde\sigma g)$.
+Thus the labelled-cell decomposition of \use{prop:cdict-labelled-diagrams} identifies the action of $\sigma$ on $y$ with postcomposition by $\tilde\sigma$ on $X(P)$.
+Since $P$ is pasting-labellable, \use{thm:pcpd-all-dim-rigidity} makes $X(P)\to X(P)_{h\Aut_{\Mol_n}(P)}$ an equivalence; because $\sigma$ fixes $y$, we obtain $\tilde\sigma g\simeq g$ in $X(P)$.
+For every $0\leq k\leq n$, the isomorphism $X^{\mathrm{str}}\cong K$ induces a bijection $\pi_0\Gen_k(X)\cong E_k(K)$ that intertwines $\pi_0\Gen_k(\tilde\sigma)$ with $E_k(\sigma)$ (\use{item:pcpd-strictness-equivalence-homotopy-polygraphs}).
+Applying $\pi_0\Gen_k$ to $\tilde\sigma g\simeq g$ therefore shows that $\sigma$ fixes every generator in the image of $\pi_0\Gen_k(P)\to E_k(K)$.
+\end{proof}
+
+\section{Duality is reflection}\label{sec:cdict-duality}
+
+Coordinate reflections act on compact pasting diagrams (\mention{lem:cdict-reflection-action}).
+Under $\mol$ they become the cell-reversal dualities of molecules, as \mention{chap:edict} proves (\mention{cor:edict-compact-duality}).
+
+\begin{definition}[Coordinate reflections]
+\label[{Defines the coordinate reflection $r_S$ on $\R^n$ negating the coordinates indexed by a subset $S\subseteq\{1,\ldots,n\}$ and the notation $r_j$ for a single-coordinate reflection.}]{def:cdict-reflection}
+Let $n\geq0$ and put $G=(\Z/2)^n$, identified with the power set of $\{1,\ldots,n\}$ under symmetric difference $\triangle$.
+For $S\subseteq\{1,\ldots,n\}$, let $r_S\colon\R^n\to\R^n$ be the linear involution negating $x_j$ for $j\in S$ and fixing $x_i$ for $i\notin S$, and write $r_j=r_{\{j\}}$ for $1\leq j\leq n$.
+\end{definition}
+
+\begin{lemma}[Reflections preserve compact pasting families]
+\label[{Coordinate reflections preserve compact pasting families and normal families, commute with base change, and define matching strict group actions under the normal model.}]{lem:cdict-reflection-action}
+For $n\geq0$, coordinate reflections (\use{def:cdict-reflection}) define a strict $(\Z/2)^n$-action on
+\[
+  \Past(\FlagR{n}\times\DSt{\bullet}\times\Delta^\bullet)
+\]
+and hence on $\PastR{n}$.
+For $n\geq1$, $0\leq t\leq n$, $k\geq0$, and a parameter polytope $P$, reflection of $D^n$ preserves $\Norm^{\geq t}_{n,k}(P)$.
+For every directed or external base change $g$, we have $r_S\circ g^*=g^*\circ r_S$, and the normal-model bijection of \use{thm:flfam-normal-model} is $(\Z/2)^n$-equivariant.
+\end{lemma}
+\begin{proof}[label={prf:cdict-reflection-action}, proves={lem:cdict-reflection-action}, description={Coordinate reflections preserve the flag, submersion and end-radius conditions; the group law and base-change identities hold on the ambient products and transport through the normal model.}]
+For $n=0$, the only reflection is the identity.
+Let $n\geq1$.
+Every $r_S$ preserves the coordinate flag $\FlagR{n}$.
+Since $r_S$ is an involution, pushing forward along $r_S\times\id_B$ is pulling back along the same map.
+A flagged-stratified family over $B$ is a substratification of $\R^n\times B$ (\use{cor:flfam-naive-families-agree}), so this operation preserves $\PLStrat$ (\use{item:flfam-component-pullbacks-pullback-piecewise-linear-homeomorphisms}) and flagged-stratified families (\use{prop:flfam-flag-transport}, \use{item:flfam-flag-compatible-examples-interval-product}).
+It also preserves the end-radius and dimension-threshold conditions (\use{def:flfam-pasting-families}).
+The group laws are
+\[
+  r_S\circ r_T=r_{S\triangle T},
+  \qquad
+  r_\varnothing=\id.
+\]
+For every base change $g\colon B'\to B$, we have
+\[
+  (r_S\times\id_B)\circ(\id_{\R^n}\times g)
+  =(\id_{\R^n}\times g)\circ(r_S\times\id_{B'}).
+\]
+These identities give the strict action and the base-change equation $r_S\circ g^*=g^*\circ r_S$.
+Coordinate reflection preserves the cubical faces and their collars.
+The odd compression $\varrho^n\colon\R^n\xrightarrow{\cong}\mathring D^n$ (\use{not:flfam-compression}) satisfies $\varrho^n\circ r_S=r_S\circ\varrho^n$; hence the normal-model bijection $\operatorname{int}$ of \use{def:flfam-interior} and \use{thm:flfam-normal-model} is $(\Z/2)^n$-equivariant.
+\end{proof}
+
+\section{Geometry of the strata}\label{sec:cdict-strata-geometry}
+
+The strata of a compact pasting diagram are PL manifolds with local coordinates given by the tail projections.
+There are finitely many strata, and the one-dimensional strata are open intervals (\mention{prop:cdict-strata-geometry}).
+
+\begin{proposition}[Strata are PL manifolds \'etale over their tail coordinates]
+\label[{Proves that for a compact pasting diagram $Y\in\Past(\FlagR{n})$ with end radius $R$, $\Str^c(Y)$ is a PL $(n-c)$-manifold without boundary \'etale under $\last_{n-c}$, lies in $[-R,R]^c\times\R^{n-c}$ with finitely many components (so $\Str^n(Y)$ is finite), and for $c=n-1$ each component maps homeomorphically onto an open interval under $x_n$.}]{prop:cdict-strata-geometry}
+Let $n\geq0$, let $Y\in\Past(\FlagR{n})$, and let $0\leq c\leq n$; if $n\geq1$, let $R>0$ be an end radius of $Y$ (\use{def:flfam-pasting-families}).
+Write $\Str^c(Y)$ as in \use{not:flfam-skeleta}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Stratum manifolds and local tail coordinates.}]{item:cdict-strata-geometry-manifolds} $\Str^c(Y)$ is a PL $(n-c)$-manifold without boundary, and $\last_{n-c}\colon\Str^c(Y)\to\R^{n-c}$ is a local PL homeomorphism.
+  \item\label[{Bounded heads and finitely many components.}]{item:cdict-strata-geometry-bounded-finite} If $n\geq1$, then $\Str^c(Y)\subseteq[-R,R]^c\times\R^{n-c}$.
+  For every $n\geq0$, $\Str^c(Y)$ has finitely many connected components; in particular, $\Str^n(Y)$ is finite.
+  \item\label[{One-dimensional strata are open intervals.}]{item:cdict-strata-geometry-intervals} For $n\geq1$, the coordinate $x_n$ carries every connected component of $\Str^{n-1}(Y)$ by a PL homeomorphism onto an open interval in $\R$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[
+  label={prf:cdict-strata-geometry},
+  proves={prop:cdict-strata-geometry},
+  description={Reads the manifold and local homeomorphism structure from row charts, confines strata to $[-R,R]^c\times\R^{n-c}$ by ruling out constant $\last_{n-c}$-rays, obtains finiteness from the closed-cube extension, and uses local injectivity of $x_n$ on open intervals for (iii).}
+]
+If $n=0$, then $c=0$ and $Y=\Str^0(Y)=\R^0$ is a point; assertions~\mention[short]{item:cdict-strata-geometry-manifolds} and~\mention[short]{item:cdict-strata-geometry-bounded-finite} hold for a point, and~\mention[short]{item:cdict-strata-geometry-intervals} concerns only $n\geq1$.
+Assume now that $n\geq1$, and let $\widehat Y\in\Norm_{n,0,0}$ be the closed-cube extension of $Y$ on $D^n=[-1,1]^n$ (\use{thm:flfam-normal-model}), so $\varrho^{-n}\colon\mathring D^n\xrightarrow{\cong}\R^n$ (\use{not:flfam-compression}, \use{def:flfam-interior}) carries the open-cube strata of $\widehat Y$ onto the strata of $Y$.
+
+\emph{Assertion~\mention[short]{item:cdict-strata-geometry-manifolds}.}
+Let $x$ be a point of a codimension-$c$ stratum $S$ of $Y$.
+By \use{cor:flfam-naive-families-agree}, $Y$ admits a row chart at $x$ over the one-point base, and its spatial dimension is $\dim S=n-c$ (\use{lem:flfam-row-chart-dimension}).
+This is a PL homeomorphism $\varphi\colon V\times\Cone(L)\xrightarrow{\cong}Y|_W$ with $V\subseteq\R^{n-c}$ open and $L$ compact, $\last_{n-c}\circ\varphi=\pr_V$, and $\varphi(V\times\{0\})=S\cap W$ (\use{def:flfam-row-chart}, \use{def:sp-cone-chart-over-base}).
+Hence $S$ is a connected PL $(n-c)$-manifold without boundary on which $\last_{n-c}$ is a local PL homeomorphism.
+Distinct equal-dimensional strata are mutually separated by the frontier property (\use{item:conpl-strata-frontier-local-finiteness-dimension-inequality}).
+
+\emph{Assertion~\mention[short]{item:cdict-strata-geometry-bounded-finite}.}
+If $x\in\Str^c(Y)$ satisfied $\epsilon x_j>R$ for some $1\leq j\leq c$ and $\epsilon\in\{-,+\}$, then translation invariance on $\{\epsilon x_j>R\}$ (\use{def:flfam-pasting-families}) would place $\{x+t\epsilon e_j:t\geq0\}$ in the same stratum of $\Str^c(Y)$, contradicting local injectivity of $\last_{n-c}$ in~\mention[short]{item:cdict-strata-geometry-manifolds}.
+Thus $\Str^c(Y)\subseteq[-R,R]^c\times\R^{n-c}$.
+The strata of $\widehat Y$ form a locally finite family (\use{item:conpl-strata-frontier-local-finiteness-dimension-inequality}), which is finite because $D^n$ is compact.
+Since $\varrho^{-n}$ carries those in the open cube onto the strata of $Y$, $\Str^c(Y)$ has finitely many connected components.
+In particular, $\Str^n(Y)$ is a finite union of $0$-dimensional connected manifolds, hence finite.
+
+\emph{Assertion~\mention[short]{item:cdict-strata-geometry-intervals}.}
+Let $c=n-1$, let $S$ be a connected component of $\Str^{n-1}(Y)$, and put $\widehat S=\varrho^n(S)\subseteq\mathring D^n$ with compact closure $K=\overline{\widehat S}\subseteq D^n$ and frontier $L=K\setminus\widehat S$.
+Since $x_n\colon S\to\R$ is a local PL homeomorphism (\mention[short]{item:cdict-strata-geometry-manifolds}), $x_n(S)$ is open in $\R$ and therefore $S$ is noncompact, so $L\neq\varnothing$.
+Choose a finite triangulation of $\widehat Y$ in which $K$ and $L$ are subcomplexes (\use{src:conpl-pl-foundations}, \use{def:naive-pl-stratification}).
+By \use{item:conpl-strata-frontier-local-finiteness-dimension-inequality}, the strata of $\widehat Y$ in $L$ have dimension $0$, so $L$ consists of vertices of the finite graph $K$.
+Every other vertex of $K$ has degree~$2$, because $\widehat S=K\setminus L$ is a $1$-manifold without boundary.
+Split each vertex of $L$ into one endpoint for every incident edge.
+The complement of these endpoints in the resulting finite graph is $\widehat S$, which is connected and noncompact.
+Hence this graph, whose vertices have degree $1$ or $2$, is an arc with the split endpoints as its two ends, and $\widehat S$ is PL homeomorphic to $(-1,1)$, hence to $\R$ (\use{not:flfam-compression}).
+Under a PL homeomorphism $\varphi\colon\R\xrightarrow{\cong}S$, the locally injective map $x_n\circ\varphi\colon\R\to\R$ (\mention[short]{item:cdict-strata-geometry-manifolds}) has no local extremum, so it is strictly monotone and therefore a PL homeomorphism onto an open interval in $\R$.
+\end{proof}
+
+\end{document}

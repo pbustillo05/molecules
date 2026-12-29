@@ -1,0 +1,7 @@
+{
+  "content_type": "application/x-bibtex",
+  "doi": "10.1006/aima.2001.2056",
+  "requested_url": "https://doi.org/10.1006/aima.2001.2056",
+  "resolved_url": "https://api.crossref.org/v1/works/10.1006%2Faima.2001.2056/transform",
+  "sha256": "d352de96db1498c155de93dc0ddf6467775aacc02eb8667a9a2ee994be19bd59"
+}

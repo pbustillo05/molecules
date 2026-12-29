@@ -1,0 +1,306 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\SemanTeXContext{ctx:5d33e9b168e74c4d866245b82ccc17ac}
+
+\chapter{The PL Ehresmann Theorem}\label{chap:ehres-ehresmann}
+
+Let $q\colon E\to B$ be a proper PL map with local products preserving a PL map $\Phi$ and the label loci of $\lambda$, over a compact base $B$ that is PL contractible to $b_*$.
+By the PL Ehresmann Theorem, every prescribed product of $q$ at $b_*$ extends to a product $E_{b_*}\times B\cong E$ (\mention{thm:ehres-isotopy}).
+The interval argument uses a PL partition of unity and graph interpolation (\mention{prop:ehres-interval-products}).
+Siebenmann's Union Lemma joins two product charts by a different argument (\cite[text={Union Lemma~6.9, p.~150}, file={paper.pdf}, page=28]{Sie72}).
+
+This chapter relies on \mention{sec:anchor-simplicial} and \mention{sec:anchor-pl} of the literature appendix.
+
+\section{Globalizing local products}\label{sec:ehres-theorem}
+
+\begin{definition}[Local products preserving a map and label loci]
+\label[{For PL maps $q\colon E\to B$ and $\Phi\colon E\to Z$ of polyhedra and a label map $\lambda\colon E\to\mathcal A'$, defines charts of $q$ preserving $\Phi$ and the label loci of $\lambda$, local products of $q$, and preservation of an arbitrary family of subsets via its indicator map.}]{def:ehres-local-products}
+Let $q\colon E\to B$ and $\Phi\colon E\to Z$ be PL maps of polyhedra (\use{def:polyhedra}), and let $\lambda\colon E\to\mathcal A'$ be a map to a set $\mathcal A'$.
+The nonempty fibres $\lambda^{-1}(a)$ ($a\in\mathcal A'$) are the \emph{label loci} of $\lambda$ (compare \mention{def:conpl-labelled-polyhedron}).
+Write $E_b=q^{-1}(b)$ for $b\in B$.
+A \emph{chart} of $q$ preserving $\Phi$ and the label loci of $\lambda$ consists of:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item a polyhedron $V$ with a map $\lambda_V\colon V\to\mathcal A'$;
+  \item a relatively open subset $J\subseteq B$;
+  \item a PL map $u\colon V\to Z$;
+  \item a PL homeomorphism $\phi\colon V\times J\xrightarrow{\;\cong\;}O$ onto an open subset $O\subseteq E$;
+\end{enumerate}
+such that, for every $(v,b)\in V\times J$,
+\[
+  q\bigl(\phi(v,b)\bigr)=b,
+  \qquad
+  \Phi\bigl(\phi(v,b)\bigr)=u(v),
+  \qquad
+  \lambda\bigl(\phi(v,b)\bigr)=\lambda_V(v).
+\]
+We say that $q$ has \emph{local products preserving $\Phi$ and the label loci of $\lambda$} if the images of its charts cover $E$.
+For a family of subsets $(D_\alpha)_{\alpha\in\mathcal A}$ of $E$, we say that a chart or product \emph{preserves $(D_\alpha)_{\alpha\in\mathcal A}$} if it preserves the label loci of the map $E\to\mathcal P(\mathcal A)$, $e\mapsto\{\alpha\in\mathcal A:e\in D_\alpha\}$.
+\end{definition}
+
+\begin{definition}[Normalized products]
+\label[{At a reference fibre $E_{b_*}$, a normalized product is a PL homeomorphism $G\colon E_{b_*}\times B\xrightarrow{\cong}E$ over $B$ preserving $\Phi$ and the label loci of $\lambda$ and equal to the identity at $b_*$.}]{def:ehres-normalized-product}
+Let $q$, $\Phi$, and $\lambda$ be as in \use{def:ehres-local-products}, and fix $b_*\in B$.
+A \emph{normalized product} of $q$ at $b_*$ preserving $\Phi$ and the label loci of $\lambda$ is a PL homeomorphism
+\[
+  G\colon E_{b_*}\times B\xrightarrow{\;\cong\;}E
+\]
+such that, for every $(x,b)\in E_{b_*}\times B$,
+\[
+  q\bigl(G(x,b)\bigr)=b,
+  \qquad
+  \Phi\bigl(G(x,b)\bigr)=\Phi(x),
+  \qquad
+  G(x,b_*)=x,
+  \qquad
+  \lambda\bigl(G(x,b)\bigr)=\lambda(x).
+\]
+\end{definition}
+
+\begin{definition}[Prescribed product]
+\label[{At a reference fibre $E_{b_*}$, a prescribed product is a normalized product $\Theta$ of the restriction $q|_O$ to an open subset $O\subseteq E$, together with a compact subpolyhedron $A$ of its fibre $O_*=O\cap E_{b_*}$; a global product extends it if it agrees with $\Theta$ on $A\times B$.}]{def:ehres-prescribed-product}
+Let $q$, $\Phi$, and $\lambda$ be as in \use{def:ehres-local-products}, and fix $b_*\in B$.
+A \emph{prescribed product} of $q$ at $b_*$ consists of an open subset $O\subseteq E$, a normalized product
+\[
+  \Theta\colon O_*\times B\xrightarrow{\;\cong\;}O,
+  \qquad
+  O_*=O\cap E_{b_*},
+\]
+of $q|_O\colon O\to B$ at $b_*$ preserving $\Phi|_O$ and the label loci of $\lambda|_O$ (\use{def:ehres-normalized-product}, \use{def:sp-open-pl-structure}), and a compact subpolyhedron $A\subseteq O_*$.
+A PL homeomorphism $G\colon E_{b_*}\times B\xrightarrow{\cong}E$ \emph{extends} the prescribed product if, for every $(a,b)\in A\times B$, $G(a,b)=\Theta(a,b)$.
+\end{definition}
+
+\begin{lemma}[Comparison of PL functions on a compact polyhedron]
+\label[{Nonnegative PL functions $u,v$ on a compact polyhedron with $v^{-1}(0)\subseteq u^{-1}(0)$ satisfy $u\leq Cv$. In particular, PL maps on a compact polyhedron with PL inclusion into $\R^N$ are globally Lipschitz.}]{lem:ehres-simplicial-lipschitz}
+Let $A$ be a compact polyhedron and $u,v\colon A\to\R_{\geq0}$ PL functions with $v^{-1}(0)\subseteq u^{-1}(0)$.
+Then $u\leq Cv$ on $A$ for some $C\geq0$.
+In particular, if $A\subseteq\R^N$ and the inclusion $A\to\R^N$ is PL, then for every PL map $f\colon A\to\R^d$ there exists $C\geq0$ such that
+\[
+  \norm{f(x)-f(y)}_1\leq C\norm{x-y}_1
+  \qquad(x,y\in A).
+\]
+\end{lemma}
+\begin{proof}[
+  label={prf:ehres-simplicial-lipschitz},
+  proves={lem:ehres-simplicial-lipschitz},
+  description={Bounds the ratio at vertices where the denominator is positive and extends the inequality by affine interpolation. Applying the comparison to the two distance functions gives the Lipschitz bound.}
+]
+Applying \use{lem:sp-pl-simplexwise} to $u$ and then to $v$ gives a triangulation of $A$, finite by \use{lem:sp-compact-triangulations}, on every simplex of which $u$ and $v$ are affine.
+Take $C$ to be the maximum of $0$ and all ratios $u(w)/v(w)$ at vertices with $v(w)>0$.
+At the remaining vertices both functions vanish.
+Hence $u\leq Cv$ at all vertices, and hence on every simplex.
+For the Lipschitz bound, apply the comparison on $A\times A$ to $u(x,y)=\norm{f(x)-f(y)}_1$ and $v(x,y)=\norm{x-y}_1$.
+Both are PL on $A\times A$, since $f$ and the inclusion $A\to\R^N$ are PL (\use{lem:sp-product-pl-maps}, \use{src:conpl-finite-pl-calculus}, \use{item:sp-lf-composition}), and $v(x,y)=0$ implies $u(x,y)=0$.
+\end{proof}
+
+\begin{lemma}[Stationary PL contraction of a convex polytope]
+\label[{Every nonempty compact convex polytope $B$ admits a PL contraction $H\colon B\times[0,1]\to B$ from the constant map at every chosen basepoint $b_*\in B$ to $\id_B$ that is stationary at $b_*$.}]{lem:ehres-stationary-contraction}
+Let $B\subseteq\R^N$ be a nonempty compact convex polytope and fix $b_*\in B$.
+Then there exists a PL map $H\colon B\times[0,1]\to B$ such that, for every $b\in B$, $H(b,0)=b_*$ and $H(b,1)=b$, and for every $s\in[0,1]$, $H(b_*,s)=b_*$.
+\end{lemma}
+\begin{proof}[
+  label={prf:ehres-stationary-contraction},
+  proves={lem:ehres-stationary-contraction},
+  description={Triangulates $B\times[0,1]$ compatibly with $B\times\{0,1\}$ and $\{b_*\}\times[0,1]$, sends $(p,1)\mapsto p$ and all other vertices to $b_*$, and extends affinely on each simplex.}
+]
+Triangulate the compact convex polytope $B\times[0,1]$ compatibly with its closed subpolyhedra $B\times\{0\}$, $B\times\{1\}$, and $\{b_*\}\times[0,1]$ (\use{src:conpl-polyhedral-operations}, \use{src:conpl-pl-foundations}).
+Define $H$ on vertices by sending $(p,1)\mapsto p$ and every other vertex to $b_*$, and extend affinely over each simplex.
+Since $B$ is convex, $H(B\times[0,1])\subseteq B$, and $H$ is PL (\use{src:conpl-finite-pl-calculus}).
+Evaluating at the vertices of $B\times\{0\}$, $B\times\{1\}$, and $\{b_*\}\times[0,1]$ gives $H(b,0)=b_*$, $H(b,1)=b$, and $H(b_*,s)=b_*$.
+\end{proof}
+
+\begin{lemma}[PL maps into a convex set form a contractible Kan complex]
+\label[{Proves that for every nonempty convex subset $I\subseteq\R^d$, the simplicial set whose $p$-simplices are the PL maps $\Delta^p\to\R^d$ with image in $I$ is a contractible Kan complex.}]{lem:emod-pl-convex-kan}
+Let $d\geq1$, and let $I\subseteq\R^d$ be a nonempty convex subset.
+Then the simplicial set $\mathcal P(I)$ whose $p$-simplices are the PL maps $\Delta^p\to\R^d$ with image in $I$ (with simplicial operators given by precomposition with external ordinal maps) is a contractible Kan complex.
+\end{lemma}
+\begin{proof}[
+  label={prf:emod-pl-convex-kan},
+  proves={lem:emod-pl-convex-kan},
+  description={Extends every PL boundary map $\partial\Delta^p\to I$ by triangulating $\partial\Delta^p$ and coning to the barycentre at a chosen basepoint $x_*\in I$.}
+]
+Fix $x_*\in I$, which fills $\partial\Delta^0\to\mathcal P(I)$.
+For $p\geq1$, a simplicial map $\partial\Delta^p\to\mathcal P(I)$ specifies a PL map $f\colon\partial\Delta^p\to\R^d$ with image in $I$ (\use{src:conpl-finite-pl-calculus}).
+Choose a finite triangulation of $\partial\Delta^p$ on which $f$ is affine, and cone it to the barycentre of $\Delta^p$ with value $x_*$ (\use{src:conpl-finite-pl-calculus}, \use{src:conpl-pl-foundations}).
+Convexity of $I$ ensures that the resulting PL extension $\Delta^p\to\R^d$ takes values in $I$, giving a $p$-simplex of $\mathcal P(I)$.
+Hence $\mathcal P(I)\to\Delta^0$ is a trivial Kan fibration (\use{src:ehres-kan-fibrations}), so $\mathcal P(I)$ is a contractible Kan complex.
+\end{proof}
+
+\begin{construction}[Pullback along a homotopy]
+\label[{For $q\colon E\to B$ with label map $\lambda\colon E\to\mathcal A'$ and a PL homotopy $H\colon X\times[0,1]\to B$, defines the polyhedral fibre product $H^*E$, its time projection $\pi$, the map $(\Phi,\pr_X)$ on it, and the pulled-back label map $\widetilde\lambda$.}]{con:ehres-homotopy-pullback}
+Let $q$, $\Phi$, and $\lambda$ be as in \use{def:ehres-local-products}, let $X$ be a polyhedron, and let $H\colon X\times[0,1]\to B$ be a PL map.
+The \emph{pullback} of $q$ along $H$ is the polyhedral fibre product (\use{def:sp-polyhedral-fibre-product})
+\[
+  H^*E=\bigl\{(e,x,t)\in E\times X\times[0,1]:q(e)=H(x,t)\bigr\},
+\]
+equipped with the PL maps
+\[
+  \pi\colon H^*E\longrightarrow[0,1],\quad(e,x,t)\longmapsto t,
+  \qquad
+  (\Phi,\pr_X)\colon H^*E\longrightarrow Z\times X,\quad(e,x,t)\longmapsto(\Phi(e),x),
+\]
+and the pulled-back label map $\widetilde\lambda\colon H^*E\to\mathcal A'$, $(e,x,t)\mapsto\lambda(e)$.
+For $t\in[0,1]$, write $H_t^*E=\pi^{-1}(t)$.
+\end{construction}
+
+\begin{hypothesis}[Proper maps with local products]
+\label[{Fixes PL maps $q\colon E\to B$ and $\Phi\colon E\to Z$ of polyhedra and a label map $\lambda\colon E\to\mathcal A'$ such that $q$ is proper and has local products preserving $\Phi$ and the label loci of $\lambda$.}]{hyp:ehres-proper-local-products}
+Let $q\colon E\to B$ and $\Phi\colon E\to Z$ be PL maps of polyhedra, and let $\lambda\colon E\to\mathcal A'$ be a map such that $q$ is proper and has local products preserving $\Phi$ and the label loci of $\lambda$ (\use{def:ehres-local-products}).
+\end{hypothesis}
+
+\begin{lemma}[Local products of a pullback along a homotopy]
+\label[{Under \mention{hyp:ehres-proper-local-products}, for a PL homotopy $H\colon X\times[0,1]\to B$ on a compact polyhedron, $H^*E$ is compact and substituting $H$ into charts of $q$ yields charts of $\pi\colon H^*E\to[0,1]$ preserving $(\Phi,\pr_X)$ and the label loci of $\widetilde\lambda$.}]{lem:ehres-homotopy-pullback-products}
+Assume \use{hyp:ehres-proper-local-products}, let $X$ be a compact polyhedron, let $H\colon X\times[0,1]\to B$ be a PL map, and form the pullback $\pi\colon H^*E\to[0,1]$ with $(\Phi,\pr_X)$ and $\widetilde\lambda$ (\use{con:ehres-homotopy-pullback}).
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Compactness of the homotopy pullback.}]{item:ehres-homotopy-pullback-compact} The polyhedron $H^*E$ is compact, so $\pi$ is proper.
+  \item\label[{Pullback charts of the time projection.}]{item:ehres-homotopy-pullback-chart} For every chart $\phi\colon V\times J\xrightarrow{\cong}O$ of $q$ with $\Phi\circ\phi=u\circ\pr_V$ and $\lambda\circ\phi=\lambda_V\circ\pr_V$, every open subset $U_X\subseteq X$, and every relatively open interval $I_0\subseteq[0,1]$ satisfying $H(U_X\times I_0)\subseteq J$, the map
+  \[
+    \psi\colon(V\times U_X)\times I_0\xrightarrow{\;\cong\;}H^*E\cap(O\times U_X\times I_0),
+    \qquad
+    \psi(v,x,s)=\bigl(\phi(v,H(x,s)),\,x,\,s\bigr),
+  \]
+  is a chart of $\pi$ preserving $(\Phi,\pr_X)$ and the label loci of $\widetilde\lambda$.
+  In particular, $\pi$ has local products preserving $(\Phi,\pr_X)$ and the label loci of $\widetilde\lambda$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[
+  label={prf:ehres-homotopy-pullback-products},
+  proves={lem:ehres-homotopy-pullback-products},
+  description={Realizes $H^*E$ inside the compact preimage of the image of $H$, and substitutes $H$ into the base variable of a chart of $q$ over an open product $U_X\times I_0$.}
+]
+\emph{Assertion~\mention[short]{item:ehres-homotopy-pullback-compact}.}
+The image $H(X\times[0,1])$ is compact, so $E_H:=q^{-1}(H(X\times[0,1]))$ is compact by properness of $q$.
+The pullback $H^*E$ (\use{con:ehres-homotopy-pullback}) is the inverse image of the closed diagonal of $B$ under $q|_{E_H}\times H$, hence closed in the compact space $E_H\times X\times[0,1]$.
+Thus $H^*E$ is compact and $\pi$ is proper.
+
+\emph{Assertion~\mention[short]{item:ehres-homotopy-pullback-chart}.}
+By \use{def:sp-open-pl-structure}, \use{def:sp-product-pl-structure}, \use{item:sp-lf-composition}, \use{lem:sp-product-pl-maps}, and \use{lem:sp-pl-preimages}, $U_X$ and $V\times U_X$ are polyhedra, and $\psi$ is a PL homeomorphism with inverse $(e',x,s)\mapsto(\pr_V\phi^{-1}(e'),x,s)$.
+For every $(v,x,s)\in(V\times U_X)\times I_0$, we have $\pi(\psi(v,x,s))=s$, $(\Phi,\pr_X)(\psi(v,x,s))=(u(v),x)$, and $\widetilde\lambda(\psi(v,x,s))=\lambda_V(v)$.
+Hence $\psi$ is a chart of $\pi$ preserving $(\Phi,\pr_X)$ and the label loci of $\widetilde\lambda$.
+For every $(e,x,t)\in H^*E$, choosing a chart $\phi\colon V\times J\xrightarrow{\cong}O$ of $q$ at $e$, an open neighbourhood $U_X\subseteq X$ of $x$, and a relatively open interval $I_0\subseteq[0,1]$ containing $t$ with $H(U_X\times I_0)\subseteq J$ (by continuity of $H$) covers $(e,x,t)$ by the image of $\psi$.
+\end{proof}
+
+\needspace{10\baselineskip}
+\begin{proposition}[Products over compact intervals]
+\label[{Globalizes local products of a proper PL map over a compact interval $[a,b]$ preserving $\Phi$ and the label loci of $\lambda$ to a normalized PL product at any $t_*\in[a,b]$, extending every given prescribed product.}]{prop:ehres-interval-products}
+Assume \use{hyp:ehres-proper-local-products} with $B=[a,b]$ ($a\leq b$), and fix $t_*\in B$.
+Then every prescribed product of $q$ at $t_*$ (\use{def:ehres-prescribed-product}) extends to a normalized product $G\colon E_{t_*}\times B\xrightarrow{\cong}E$ (\use{def:ehres-normalized-product}).
+In particular, taking the empty prescribed product, a normalized product of $q$ at $t_*$ exists.
+\end{proposition}
+\begin{proof}[
+  label={prf:ehres-interval-products},
+  proves={prop:ehres-interval-products},
+  description={Interpolates from the reference fibre to the target fibre by PL graphs of partial sums of a partition of unity subordinate to charts, matches successive graphs along chart lines, and chains the local products across $[a,b]$.}
+]
+Write $I=[a,b]$.
+If $E=\varnothing$ or $a=b$, the assertion holds with $G=\pr_E$; assume $E\neq\varnothing$ and $a<b$.
+Since $q$ is proper, $E$ is compact.
+The image $q(E)$ is open in $I$ by local products and closed by compactness, so $q(E)=I$.
+Fix a prescribed product $\Theta\colon O_*\times I\xrightarrow{\cong}O$ at $t_*$ around a compact subpolyhedron $A\subseteq O_*$.
+Given $c\in[a,b)$ and a prescribed product $\Xi\colon U_*\times I\xrightarrow{\cong}U$ of $q$ at $c$ around a compact subpolyhedron $A_0\subseteq U_*$, Steps~1--4 construct a normalized product over $[c,c+\varepsilon]\subseteq I$ for some $\varepsilon>0$ extending $\Xi$ on $A_0\times[c,c+\varepsilon]$; translating $I$, we assume $c=0$ in Steps~1--4.
+Step~5 then applies Steps~1--4 to induced prescribed products $\Theta^{(c)}$ around $A_c=\Theta(A\times\{c\})$ and chains the resulting local products over $I$.
+
+\emph{Step~1: a PL partition of unity subordinate to charts $\phi_i$.}
+Take $\phi_1=\Xi$, and choose a compact subpolyhedron $W_1\subseteq U_*$ with $A_0\subseteq\operatorname{int}W_1$.
+The set $E_0\setminus\phi_1(\operatorname{int}W_1\times\{0\})$ is compact and disjoint from the closed set $\Xi(A_0\times I)$.
+Hence there are charts $\phi_i\colon V_i\times J_i\xrightarrow{\cong}O_i$ ($2\leq i\leq m$) of $q$ and compact subpolyhedra $W_i\subseteq V_i$ such that the sets $\phi_i(\operatorname{int}W_i\times\{0\})$ ($1\leq i\leq m$) cover $E_0$ and $\phi_i(W_i\times\{0\})\cap\Xi(A_0\times I)=\varnothing$ for $i\geq2$.
+Since $q$ is proper, every open neighbourhood of $E_0$ contains $q^{-1}([0,r])$ for some $r>0$ with $[0,r]\subseteq I$.
+Hence there is $r>0$ with $[0,r]\subseteq I$ such that, with $K=q^{-1}([0,r])$, the products
+\[
+  P_i=\phi_i(W_i\times[0,r])\qquad(1\leq i\leq m)
+\]
+are defined, the sets $\operatorname{int}_K P_i$ cover $K$, and $P_i\cap\Xi(A_0\times[0,r])=\varnothing$ for $i\geq2$.
+On a sufficiently fine finite triangulation of $K$, assign to each vertex an index $i$ such that $\operatorname{int}_K P_i$ contains its closed star (\use{src:conpl-barycentric-covers}).
+Define $u_i$ affinely on each simplex by setting $u_i(v)=1$ when the index of $v$ is at most $i$, and $u_i(v)=0$ otherwise.
+Then $0=u_0\leq\cdots\leq u_m=1$, and $\supp(u_i-u_{i-1})\subseteq\operatorname{int}_K P_i$ for every $1\leq i\leq m$.
+All $u_j\circ\phi_i$ are PL on the compact products $W_i\times[0,r]$.
+On $W_i\times[0,r]^2$, the comparison clause of \use{lem:ehres-simplicial-lipschitz} gives $C_{ij}\geq0$ with
+\[
+ \abs{u_j(\phi_i(v,s))-u_j(\phi_i(v,s'))}\leq C_{ij}\abs{s-s'}.
+\]
+Indeed the two sides before scaling are nonnegative PL functions and the left side vanishes wherever $\abs{s-s'}=0$.
+Choose $0<\varepsilon\leq r$ with $\varepsilon C_{ij}<1$ for every $i,j$.
+
+\emph{Step~2: PL isomorphisms $D_{i-1}\cong D_i$ over $[0,\varepsilon]$.}
+For $0\leq i\leq m$, consider the compact polyhedron
+\[
+  D_i=\bigl\{(z,t)\in K\times[0,\varepsilon]:q(z)=\min(t,\varepsilon u_i(z))\bigr\}.
+\]
+We show that $D_{i-1}\cap(P_i\times[0,\varepsilon])$ and $D_i\cap(P_i\times[0,\varepsilon])$ both project PL homeomorphically onto $W_i\times[0,\varepsilon]$ by $(\phi_i(v,s),t)\mapsto(v,t)$.
+For $j\in\{i-1,i\}$, the function $s\mapsto s-\min(t,\varepsilon u_j(\phi_i(v,s)))$ is strictly increasing by the choice of $\varepsilon$, nonpositive at $0$, and nonnegative at $r$.
+Hence it has exactly one zero.
+Thus each projection is a bijective PL map of compact polyhedra, hence a PL isomorphism (\use{item:sp-pl-inverse-homeo}).
+Matching the two graphs at the same $(v,t)$ gives a PL isomorphism $D_{i-1}\cap(P_i\times[0,\varepsilon])\cong D_i\cap(P_i\times[0,\varepsilon])$.
+It is the identity on the frontier of $P_i$, since $u_i=u_{i-1}$ there and the zero is unique.
+Outside $\operatorname{int}_K P_i$ the sets $D_{i-1}$ and $D_i$ coincide.
+Gluing with the identity gives a PL isomorphism $D_{i-1}\to D_i$ over $t$ preserving $\Phi$ and the label loci of $\lambda$, since it preserves the chart coordinate $v$.
+
+\emph{Step~3: a normalized product $E_0\times[0,\varepsilon]\cong q^{-1}([0,\varepsilon])$.}
+Since $u_0=0$ and $u_m=1$, we have $D_0=E_0\times[0,\varepsilon]$, and $D_m$ is the graph of $q$ on $q^{-1}([0,\varepsilon])$.
+Composing the isomorphisms of Step~2 gives a PL isomorphism $D_0\to D_m$ over $t$ preserving $\Phi$ and the label loci of $\lambda$, equal to the identity at $t=0$.
+Composing with $\pr_K\colon D_m\cong q^{-1}([0,\varepsilon])$ gives a normalized product $G^{+}$ of $q|_{q^{-1}([0,\varepsilon])}$ at $0$.
+
+\emph{Step~4: $G^{+}=\Xi$ on $A_0\times[0,\varepsilon]$.}
+Every simplex meeting $\Xi(A_0\times[0,r])$ has all its vertices of index $1$, since $P_i\cap\Xi(A_0\times[0,r])=\varnothing$ for $i\geq2$.
+Hence $u_1=\cdots=u_m=1$ on $\Xi(A_0\times[0,r])$.
+For $x\in A_0$ and $t\in[0,\varepsilon]$, the chart $\phi_1=\Xi$ matches $(x,t)\in D_0$ with $(\Xi(x,t),t)\in D_1$, because $q(\Xi(x,t))=t=\min(t,\varepsilon u_1(\Xi(x,t)))$.
+The isomorphisms $D_{i-1}\to D_i$ with $i\geq2$ are the identity outside $\operatorname{int}_K P_i$, hence on these points.
+Thus $G^{+}(x,t)=\Xi(x,t)$.
+If $0$ is not the left endpoint of $I$, applying Steps~1--4 to $-q$ and $(x,t)\mapsto\Xi(x,-t)$ around $A_0$ gives, for some $\varepsilon_->0$ with $[-\varepsilon_-,0]\subseteq I$, a normalized product on $[-\varepsilon_-,0]$ equal to $\Xi$ on $A_0\times[-\varepsilon_-,0]$.
+
+\emph{Step~5: a normalized product over $I$.}
+Fix $c\in I$.
+The map $\Theta(-,c)\colon O_*\xrightarrow{\cong}O\cap E_c$ is a PL homeomorphism preserving $\Phi$ and the label loci of $\lambda$, so
+\[
+  \Theta^{(c)}\colon(O\cap E_c)\times I\xrightarrow{\;\cong\;}O,
+  \qquad
+  \Theta^{(c)}(y,t)=\Theta\bigl(\Theta(-,c)^{-1}(y),t\bigr),
+\]
+is a prescribed product of $q$ at $c$ around the compact subpolyhedron $A_c=\Theta(A\times\{c\})$ (\use{def:ehres-prescribed-product}).
+Steps~1--4 at $c$ with $\Xi=\Theta^{(c)}$ and $A_0=A_c$, together with their reversal, give a relatively open interval $J\ni c$ in $I$ and a product $T\colon E_c\times J\xrightarrow{\cong}q^{-1}(J)$ over $J$ preserving $\Phi$ and the label loci of $\lambda$, with $T(y,c)=y$ and, for every $x\in A$ and every $t\in J$, $T(\Theta(x,c),t)=\Theta(x,t)$.
+Choose a finite subdivision $a=s_0<\cdots<s_N=b$ such that, for each $1\leq j\leq N$, $[s_{j-1},s_j]$ lies in such an interval $J_j\ni c_j$ with product $T^{(j)}\colon E_{c_j}\times J_j\xrightarrow{\cong}q^{-1}(J_j)$, and write $T^{(j)}_t=T^{(j)}(-,t)$.
+Set $F_a=\id_{E_a}$ and define $F_t\colon E_a\xrightarrow{\cong}E_t$ inductively for $j=0,\ldots,N-1$ by
+\[
+  F_t=T^{(j+1)}_t\circ\bigl(T^{(j+1)}_{s_j}\bigr)^{-1}\circ F_{s_j}
+  \qquad\bigl(t\in[s_j,s_{j+1}]\bigr).
+\]
+These PL maps and their inverses agree at every $s_j$ and glue (\use{src:conpl-finite-pl-calculus}) to a normalized product $F\colon E_a\times I\xrightarrow{\cong}E$ at $a$.
+We verify by induction on $j\in\{0,\ldots,N-1\}$ that, for every $x\in A$ and every $t\in[s_j,s_{j+1}]$, $F_t(\Theta(x,a))=\Theta(x,t)$.
+For every $x\in A$, we have $F_{s_0}(\Theta(x,a))=F_a(\Theta(x,a))=\Theta(x,a)$.
+Given $0\leq j<N$ and $x\in A$ satisfying the induction hypothesis $F_{s_j}(\Theta(x,a))=\Theta(x,s_j)$, the property of $T^{(j+1)}$ yields $(T^{(j+1)}_{s_j})^{-1}(\Theta(x,s_j))=\Theta(x,c_{j+1})$, and hence, for every $t\in[s_j,s_{j+1}]$, $F_t(\Theta(x,a))=T^{(j+1)}_t(\Theta(x,c_{j+1}))=\Theta(x,t)$.
+Setting $G(y,t)=F(F_{t_*}^{-1}(y),t)$ yields a normalized product $G\colon E_{t_*}\times I\xrightarrow{\cong}E$ at $t_*$.
+For every $x\in A$, we have $F_{t_*}(\Theta(x,a))=\Theta(x,t_*)=x$, so for every $t\in I$, $G(x,t)=F(\Theta(x,a),t)=\Theta(x,t)$.
+\end{proof}
+
+\begin{definition}[PL contractible polyhedra]
+\label[{A nonempty compact polyhedron $B$ is PL contractible to $b_*\in B$ if there is a PL homotopy $H\colon B\times[0,1]\to B$ with $H(-,0)\equiv b_*$ and $H(-,1)=\id_B$.}]{def:ehres-pl-contractible}
+A nonempty compact polyhedron $B$ is \emph{PL contractible} to $b_*\in B$ if there exists a PL map $H\colon B\times[0,1]\to B$ such that, for every $b\in B$, $H(b,0)=b_*$ and $H(b,1)=b$.
+\end{definition}
+
+\begin{theorem}[The PL Ehresmann Theorem]
+\label[{Under \mention{hyp:ehres-proper-local-products}, if $B$ is PL contractible to $b_*\in B$, then every prescribed product of $q$ at $b_*$ extends to a normalized product $E_{b_*}\times B\xrightarrow{\cong}E$.}]{thm:ehres-isotopy}
+Assume \use{hyp:ehres-proper-local-products}, and let $B$ be PL contractible to $b_*\in B$ (\use{def:ehres-pl-contractible}).
+Then every prescribed product of $q$ at $b_*$ (\use{def:ehres-prescribed-product}) extends to a normalized product $G\colon E_{b_*}\times B\xrightarrow{\cong}E$ (\use{def:ehres-normalized-product}).
+In particular, taking the empty prescribed product, a normalized product of $q$ at $b_*$ exists.
+\end{theorem}
+\begin{proof}[
+  label={prf:ehres-isotopy},
+  proves={thm:ehres-isotopy},
+  description={Integrates local products along a PL contraction of $B$ to $b_*$, evaluates at $s=1$, and corrects the fibre automorphism over $b_*$ to normalize at $b_*$.}
+]
+Let $H\colon B\times[0,1]\to B$ be a PL contraction of $B$ to $b_*$ (\use{def:ehres-pl-contractible}). Form $\pi\colon H^*E\to[0,1]$ as in \use{con:ehres-homotopy-pullback} with $X=B$. It is proper and has local products preserving $(\Phi,\pr_B)$ and the label loci of $\widetilde\lambda$ (\use{lem:ehres-homotopy-pullback-products}).
+Here $H_0^*E\cong E_{b_*}\times B$ and $H_1^*E\cong E$.
+A prescribed product $\Theta\colon O_*\times B\xrightarrow{\cong}O\subseteq E$ around a compact subpolyhedron $A\subseteq O_*\subseteq E_{b_*}$ induces the prescribed product $((x,b),s)\mapsto(\Theta(x,H(b,s)),b,s)$ of $\pi$ at $0$ around $A\times B$.
+By \use{prop:ehres-interval-products} at $s=0$, this product extends to a normalized product $(H_0^*E)\times[0,1]\xrightarrow{\cong}H^*E$. Evaluating at $s=1$ gives a PL homeomorphism $G^{(0)}\colon E_{b_*}\times B\xrightarrow{\cong}E$ over $B$ preserving $\Phi$ and the label loci of $\lambda$, with $G^{(0)}=\Theta$ on $A\times B$.
+The PL automorphism $g=G^{(0)}(-,b_*)$ of $E_{b_*}$ fixes $A$ pointwise.
+Hence $G(x,b)=G^{(0)}(g^{-1}(x),b)$ is a normalized product at $b_*$ extending $\Theta$.
+\end{proof}
+
+\begin{remark}[Relation to the literature]
+\label[{Places the PL Ehresmann Theorem in relation to Siebenmann's submersion theorem and G\'omez L\'opez's account of PL fibrewise regularity and respectful PL isotopy extension.}]{rem:ehres-literature}
+For closed PL submersions with compact fibres, Siebenmann gives PL bundle charts over neighbourhoods in the base \cite[text={Corollary~6.14, p.~152}, file={paper.pdf}, page=30]{Sie72}.
+His proof uses Union Lemma~6.9 \cite[text={p.~150}, file={paper.pdf}, page=28]{Sie72}.
+Siebenmann asserts respectful PL isotopy extension for suitable families in \cite[text={\S6.7, p.~149}, file={paper.pdf}, page=27]{Sie72} and uses it as a hypothesis in the respectful union lemma \cite[text={Complement~6.10, p.~150}, file={paper.pdf}, page=28]{Sie72}.
+G\'omez L\'opez constructs a PL family of maps for which the set of parameters whose map has $0$ as a regular value is not open \cite[text={\S1.2}, label={intro2}]{GL25a}, and reports knowing no published proof of respectful PL isotopy extension \cite[text={\S1.3}, label={intro3}]{GL25a}.
+\end{remark}
+
+\end{document}

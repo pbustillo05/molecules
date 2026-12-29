@@ -1,0 +1,7 @@
+{
+  "doi": "10.1090/jams/972",
+  "requested_url": "https://doi.org/10.1090/jams/972",
+  "resolved_url": "https://api.crossref.org/v1/works/10.1090%2Fjams%2F972/transform",
+  "content_type": "application/x-bibtex",
+  "sha256": "804f135c5361ac8784bd42f0f529f611014a7e62b0f658ce231e84285832b231"
+}

@@ -1,0 +1,898 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\SemanTeXContext{ctx:8aae0d3b04544aabb952d99dc69eee36}
+
+\chapter{Recognition by supports}\label{chap:suprec-recognition}
+
+A functor $p\colon C\to C'$ out of a free category is cofree if and only if it passes a cellwise test on generators and their boundary spheres (\mention{prop:suprec-cell-test}).
+In particular, this test characterizes the universal free category $\Univ{n}$ (\mention{cor:suprec-universal-free}).
+Iterating the comonad $\Free U_n$ on $\{\bullet\}$ produces a simplicial object $\UChain{n}{\bullet}\colon\Delta^{\op}\to\Free_n$ representing chains of molecules (\mention{prop:suprec-uchain-representability}).
+Its evaluation at $c_n$ is the simplicial space $\Fun([\bullet],\Mol_n)^{\simeq}$ of chains of $n$-molecules (\mention{cor:suprec-uchain-nerve}).
+In dimension one, $\Univ{1}\simeq\Bdeloop{1}\N$ and $\UChain{1}{1}\simeq\Bdeloop{1}\N^{\ast}$ (\mention{prop:suprec-universal-dim-one}).
+For a simplicial free category $Z_\bullet$ with inert initial-vertex operators, the supports of the iterated faces $d_0$ assemble into a comparison $\sigma_Z\colon\Map(-,Z_\bullet)\to\Mol(-)_\bullet$ (\mention{thm:suprec-tail-supports}).
+This comparison lifts to a morphism $\Psi_Z\colon Z_\bullet\to\UChain{n}{\bullet}$ (\mention{cor:suprec-uchain-classifier}).
+The object $\UChain{n}{\bullet}$ is terminal among simplicial free categories with inert initial-vertex operators and degreewise inert morphisms (\mention{cor:suprec-uchain-terminal}).
+By Cofree Recognition (\mention{thm:suprec-cofree-recognition}), $\sigma_Z$ and $\Psi_Z$ are equivalences if and only if $d_0\colon Z_k\to Z_{k-1}$ is cofree for every $k\geq0$, where $Z_{-1}=\{\bullet\}$.
+The Compact Moduli Theorem (\mention{thm:cmod-compact-moduli}) applies this criterion to moving arrays.
+Terminality also supplies a degreewise inert comparison $\UChain{a}{\bullet}\otimes\UChain{b}{\bullet}\to\UChain{a+b}{\bullet}$ classifying the degreewise Gray product of molecule chains (\mention{cor:suprec-gray-uchain}).
+
+This chapter relies on \mention{sec:anchor-models} of the literature appendix.
+
+\section{Cofree functors and the cell test}\label{sec:suprec-cofree}
+
+\begin{definition}[Cofree functors]
+\label[{Defines a functor $p\colon C\to C'$ out of a free $(\infty,n)$-category to be cofree when postcomposition with $p$ identifies inert functors $D\inertto C$ with arbitrary functors $D\to C'$ for every free test category $D\in\Free_n$.}]{def:suprec-cofree-functor}
+Let $n\geq0$.
+A functor $p\colon C\to C'$ in $\Catn{n}$ with $C\in\Free_n$ is \emph{cofree} if for every $D\in\Free_n$ postcomposition with $p$ is an equivalence
+\[
+  p\circ-\colon\Map^{\Inert}(D,C)\xrightarrow{\ \simeq\ }\Map(D,C')
+\]
+with $\Map^{\Inert}(D,C)$ as in \use{not:cells-inert-mapping-spaces}.
+\end{definition}
+
+\begin{proposition}[Cofree functors are counits]
+\label[{Proves that a functor $p\colon C\to C'$ out of a free $(\infty,n)$-category is cofree if and only if its adjoint computad map $\kappa\colon\Gen(C)\to U_nC'$ is an equivalence, if and only if $p$ is equivalent over $C'$ to the counit $\varepsilon_{C'}\colon\Free U_nC'\to C'$.}]{prop:suprec-cofree-counit}
+Let $n\geq0$, let $p\colon C\to C'$ be a functor in $\Catn{n}$ with $C\in\Free_n$, and let $\kappa\colon\Gen(C)\to U_nC'$ be the computad map adjoint to $p$ under $\Free\dashv U_n$ (\use{not:cpd-generating-computad}, \use{prop:past-synthesis-realization-right-adjoint}).
+The following conditions are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{The cofree-functor condition.}]{item:suprec-cofree-counit-functor-condition}
+    $p$ is cofree (\use{def:suprec-cofree-functor});
+  \item\label[{The generator comparison is an equivalence.}]{item:suprec-cofree-counit-generator-comparison-equivalence}
+    $\kappa\colon\Gen(C)\to U_nC'$ is an equivalence in $\Cpd_n$;
+  \item\label[{Identification with the realization counit.}]{item:suprec-cofree-counit-identification-realization}
+    $p$ is equivalent in $(\Catn{n})_{/C'}$ to the counit $\varepsilon_{C'}\colon\Free U_nC'\to C'$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[label={prf:suprec-cofree-counit}, proves={prop:suprec-cofree-counit}, description={Identifies inert functors between free categories with computad maps and arbitrary functors with maps into the cofree computad, turning postcomposition with $p$ into postcomposition with its adjoint $\kappa$, and reads invertibility of $\kappa$ from Yoneda and the counit factorization $p\simeq\varepsilon_{C'}\circ\Free\kappa$.}]
+Put $X=\Gen(C)$ and identify $C=\Free X$ (\use{not:cpd-generating-computad}).
+By $\Free\dashv U_n$ (\use{prop:past-synthesis-realization-right-adjoint}, \use{not:cpd-monad}) and \use{thm:past-synthesis-context-conduche}, we have $p\simeq\varepsilon_{C'}\circ\Free\kappa$ and, for every $Y\in\Cpd_n$, a commutative square of spaces
+\[
+  \begin{tikzcd}[column sep=large]
+    \Map_{\Cpd_n}(Y,X)\arrow[r,"\kappa_*"]\arrow[d,"\Free"',"\simeq"] &
+    \Map_{\Cpd_n}(Y,U_nC')\arrow[d,"\varepsilon_{C'}\circ\Free(-)","\simeq"']\\
+    \Map^{\Inert}(\Free Y,\Free X)\arrow[r,"p\circ-"'] &
+    \Map(\Free Y,C').
+  \end{tikzcd}
+\]
+Since every $D\in\Free_n$ satisfies $D\simeq\Free Y$ for $Y=\Gen(D)$ (\use{not:cpd-generating-computad}), \mention[short]{item:suprec-cofree-counit-functor-condition} holds if and only if $\kappa_*$ is an equivalence for every $Y\in\Cpd_n$.
+By the Yoneda lemma (\cite[text={Theorem~8.3.3.13}, tag={03NJ}]{Lur18}), this is equivalent to~\mention[short]{item:suprec-cofree-counit-generator-comparison-equivalence}.
+
+If $\kappa$ is an equivalence, then $\Free\kappa$ exhibits $p\simeq\varepsilon_{C'}\circ\Free\kappa$ as equivalent over $C'$ to $\varepsilon_{C'}$, proving~\mention[short]{item:suprec-cofree-counit-generator-comparison-equivalence}$\Rightarrow$\mention[short]{item:suprec-cofree-counit-identification-realization}.
+Conversely, let $h\colon C\xrightarrow{\simeq}\Free U_nC'$ be an equivalence over $C'$.
+Then $h$ is inert (\use{item:cells-ofs-composition-retracts-equivalence-closure}), so $h\simeq\Free\phi$ for an equivalence $\phi\colon X\xrightarrow{\simeq}U_nC'$ in $\Cpd_n$ (\use{thm:past-synthesis-context-conduche}).
+Since $p\simeq\varepsilon_{C'}\circ\Free\phi$, uniqueness of adjoint transposes identifies $\kappa\simeq\phi$, proving~\mention[short]{item:suprec-cofree-counit-identification-realization}$\Rightarrow$\mention[short]{item:suprec-cofree-counit-generator-comparison-equivalence}.
+\end{proof}
+
+\begin{corollary}[Counits are cofree]
+\label[{Deduces that every realization counit $\varepsilon_{C'}\colon\Free U_nC'\to C'$ is cofree.}]{cor:suprec-counit-cofree}
+For every $n\geq0$ and every $C'\in\Catn{n}$, the counit $\varepsilon_{C'}\colon\Free U_nC'\to C'$ (\use{not:cpd-monad}) is cofree (\use{def:suprec-cofree-functor}).
+\end{corollary}
+\begin{proof}[label={prf:suprec-counit-cofree}, proves={cor:suprec-counit-cofree}, description={Applies the counit characterization to the counit itself.}]
+The counit $\varepsilon_{C'}$ satisfies \mention[short]{item:suprec-cofree-counit-identification-realization} of \use{prop:suprec-cofree-counit}, so it is cofree by \mention[short]{item:suprec-cofree-counit-identification-realization}$\Rightarrow$\mention[short]{item:suprec-cofree-counit-functor-condition}.
+\end{proof}
+
+\begin{notation}[Cell-test maps]
+\label[{Defines the cell-test map associated to a functor out of a free category.}]{not:suprec-cell-test-map}
+Let \(p\colon C\to C'\) be a functor in \(\Catn{n}\), with \(C\in\Free_n\) and \(0\leq j\leq n\).
+Write $\gamma=\gamma_{\Gen(C),j}\colon\Gen_j(C)\to\Map(c_j,C)$ for the $j$-generator map (\use{def:cpd-generator-maps}, \use{not:cpd-generating-computad}) and $\partial\colon\Map(c_j,-)\to\Map(\partial c_j,-)$ for restriction along $\partial c_j\to c_j$ (\use{not:globular-boundaries}), with $\partial c_0=\varnothing$.
+The \emph{\(j\)-th cell-test map} of \(p\) is
+\[
+  \operatorname{ct}_j(p)=(p\circ\gamma,\,\partial\gamma)\colon\Gen_j(C)\longrightarrow\Map(c_j,C')\mathop{\times}_{\Map(\partial c_j,C')}\Map(\partial c_j,C),
+\]
+with the restriction homotopy \(\partial(p\circ\gamma)\simeq p\circ\partial\gamma\) given by naturality of \(\partial\) along \(p\).
+\end{notation}
+
+\begin{proposition}[The cell test]
+\label[{Characterizes cofree functors $p\colon C\to C'$ out of a free $(\infty,n)$-category as those for which every $j$-generator space $\Gen_j(C)$ ($0\leq j\leq n$, with $\partial c_0=\varnothing$) maps equivalently to the pullback of $j$-cells of $C'$ and $(j-1)$-spheres of $C$ over $(j-1)$-spheres of $C'$.}]{prop:suprec-cell-test}
+Let $n\geq0$ and let $p\colon C\to C'$ be a functor in $\Catn{n}$ with $C\in\Free_n$.
+Then \(p\) is cofree (\use{def:suprec-cofree-functor}) if and only if \(\operatorname{ct}_j(p)\) is an equivalence for every \(0\leq j\leq n\) (\use{not:suprec-cell-test-map}).
+\end{proposition}
+\begin{proof}[label={prf:suprec-cell-test}, proves={prop:suprec-cell-test}, description={Reads off the cell-test equivalence for the counit $\varepsilon_{C'}$ from the recursive construction of $U_nC'$, compares a general functor $p\simeq\varepsilon_{C'}\circ\Free\kappa$ with $\varepsilon_{C'}$ by naturality of generator maps, and inducts on dimension using generator detection of computad equivalences.}]
+Put $X=\Gen(C)$ so that $C=\Free X$, put $Y=U_nC'$ and $\varepsilon=\varepsilon_{C'}\colon\Free Y\to C'$, and let $\kappa\colon X\to Y$ be adjoint to $p$ (\use{prop:past-synthesis-realization-right-adjoint}), so that $p\simeq\varepsilon\circ\Free\kappa$.
+For every $Z\in\Cpd_n$, $\partial c_0=\varnothing$ gives $\Map(\partial c_0,-)\simeq\ast$ and $\gamma_{Z,0}\colon\Gen_0(Z)\xrightarrow{\simeq}\Map(c_0,\Free Z)$ (\use{def:cpd-generator-maps}, \use{cor:pasting-context-truncation}, \use{item:cells-basic-spaces}).
+Hence at $j=0$, the map $\operatorname{ct}_j(p)$ identifies with $\Map(c_0,p)\circ\gamma_{X,0}\colon\Gen_0(X)\to\Map(c_0,C')$, which is an equivalence if and only if $\Map(c_0,p)$ is an equivalence.
+
+\emph{Step~1: the counit satisfies the cell test.}
+For $j=0$, $\Map(c_0,\varepsilon)\circ\gamma_{Y,0}$ is the adjunction equivalence $\Gen_0(Y)\simeq\Map_{\Cpd_n}(\mathrm{incl}_{0,n}\ast,Y)\xrightarrow{\simeq}\Map(c_0,C')$ (\use{lem:cpd-colimits}, \use{prop:past-synthesis-realization-right-adjoint}), so $\Map(c_0,\varepsilon)$ is an equivalence.
+For $1\leq j\leq n$, by \use{prop:past-synthesis-realization-right-adjoint} and \use{not:cpd-monad}, $Y_{\leq j}\simeq U_j(C'_{\leq j})$ satisfies
+\[
+  \Gen_j(Y)\simeq\Map(c_j,C'_{\leq j})\mathop{\times}_{\Map(\partial c_j,C'_{\leq j})}\Map(\partial c_j,\Free Y_{<j}),
+\]
+with attaching map $\pr_2$.
+Put $D=C'_{\leq j}$, let $i\colon\Free Y_{<j}\to\Free Y_{\leq j}$ be the inclusion of the base of the cell attachment (\use{def:cpd-cell-attachment}), and let $c_D\colon\Free Y_{<j}\to D$ be the functor of \use{con:cpd-cofree}.
+The counit $\varepsilon_D$ corresponds to $\id_{Y_{\leq j}}$ under the adjunction equivalence $\Map_{\Cpd_j}(-,Y_{\leq j})\simeq\Map(\Free(-),D)$ of \use{prop:past-synthesis-realization-right-adjoint}.
+Hence $\varepsilon_D\circ i\simeq c_D$ and $\varepsilon_D\circ\gamma_{Y_{\leq j}}\simeq\pr_1$, and the homotopy of the pullback is the composite
+\[
+  \partial(\varepsilon_D\circ\gamma_{Y_{\leq j}})
+  \simeq\varepsilon_D\circ\partial\gamma_{Y_{\leq j}}
+  \simeq\varepsilon_D\circ i\circ\pr_2
+  \simeq c_D\circ\pr_2
+\]
+of the naturality homotopy of $\partial$ along $\varepsilon_D$, the attaching square of $Y_{\leq j}$, and $\varepsilon_D\circ i\simeq c_D$.
+Under the equivalences $\Map(\partial c_j,\Free Y_{<j})\xrightarrow{\simeq}\Map(\partial c_j,\Free Y)$ and $\Map(T,C'_{\leq j})\xrightarrow{\simeq}\Map(T,C')$ for $T\in\{c_j,\partial c_j\}$ (\use{cor:pasting-context-truncation}, \use{lem:cells-lower-objects}\mention[short]{item:cells-lower-objects-dimensional-inclusion-preserves-globular-structure}, \mention[short]{item:cells-lower-objects-mapping-spaces-truncation-counit}), the description of $\Gen_j(Y)$ becomes the equivalence
+\[
+  (\varepsilon\circ\gamma_{Y,j},\,\partial\gamma_{Y,j})\colon\Gen_j(Y)\xrightarrow{\ \simeq\ }\Map(c_j,C')\mathop{\times}_{\Map(\partial c_j,C')}\Map(\partial c_j,\Free Y).
+\]
+
+\emph{Step~2: dimension induction on $\kappa$.}
+At $j=0$, naturality of $\gamma$ along $\kappa$ gives $\Map(c_0,p)\circ\gamma_{X,0}\simeq\Map(c_0,\varepsilon)\circ\gamma_{Y,0}\circ\Gen_0(\kappa)$.
+By Step~1, $\Gen_0(\kappa)$ is an equivalence if and only if $\Map(c_0,p)\circ\gamma_{X,0}$ is an equivalence.
+For $1\leq j\leq n$, naturality of $\gamma$ and $\partial$ on $p\simeq\varepsilon\circ\Free\kappa$ yields the commutative square
+\[
+  \begin{tikzcd}[column sep=4.0em]
+    \Gen_j(X)\arrow[r,"\Gen_j(\kappa)"]\arrow[d,"{\operatorname{ct}_j(p)}"'] &
+    \Gen_j(Y)\arrow[d,"{\operatorname{ct}_j(\varepsilon)}","\simeq"']\\
+    \Map(c_j,C')\mathop{\times}\limits_{\Map(\partial c_j,C')}\Map(\partial c_j,\Free X)
+    \arrow[r,"{\id\times(\Free\kappa)_*}"'] &
+    \Map(c_j,C')\mathop{\times}\limits_{\Map(\partial c_j,C')}\Map(\partial c_j,\Free Y),
+  \end{tikzcd}
+\]
+whose right vertical arrow is an equivalence by Step~1.
+Since $\partial c_j\in\Catn{j-1}$ (\use{item:cells-lower-objects-dimensional-inclusion-preserves-globular-structure}), \use{cor:pasting-context-truncation} and \use{item:cells-lower-objects-mapping-spaces-truncation-counit} identify $(\Free\kappa)_*$ on $\Map(\partial c_j,-)$ with $\Map(\partial c_j,\Free(\kappa_{\leq j-1}))$.
+Whenever $\kappa_{\leq j-1}$ is an equivalence, the bottom arrow is therefore an equivalence, so $\Gen_j(\kappa)$ is an equivalence if and only if $\operatorname{ct}_j(p)$ is an equivalence.
+By \use{prop:suprec-cofree-counit} and \use{lem:cpd-generator-detection}, $p$ is cofree if and only if $\Gen_j(\kappa)$ is an equivalence for every $0\leq j\leq n$, equivalently $\kappa_{\leq j}$ is an equivalence for every $0\leq j\leq n$.
+Induction on $j=0,\ldots,n$ concludes the proof.
+\end{proof}
+
+\begin{corollary}[Recognizing the universal free category]
+\label[{Characterizes $\Univ{n}$ among free $(\infty,n)$-categories by having a contractible space of $0$-generators and an equivalence $\partial\gamma\colon\Gen_j(C)\xrightarrow{\simeq}\Map(\partial c_j,C)$ in every dimension $1\leq j\leq n$.}]{cor:suprec-universal-free}
+Let $n\geq0$ and let $C\in\Free_n$.
+Then $C$ is equivalent to $\Univ{n}$ in $\Catn{n}$ if and only if $\Gen_0(C)\simeq\ast$ and
+\[
+  \partial\gamma\colon\Gen_j(C)\longrightarrow\Map(\partial c_j,C)
+\]
+is an equivalence of spaces for every $1\leq j\leq n$.
+\end{corollary}
+\begin{proof}[label={prf:suprec-universal-free}, proves={cor:suprec-universal-free}, description={Applies the counit characterization and the cell test to the unique functor $C\to\{\bullet\}$ into the terminal category.}]
+Let $p\colon C\to\{\bullet\}$ be the unique functor to the terminal category (\use{not:pasting-categories}).
+Because $\{\bullet\}$ is terminal in $\Catn{n}$, $C\simeq\Univ{n}$ in $\Catn{n}$ if and only if $p$ is equivalent to $\varepsilon_{\{\bullet\}}\colon\Univ{n}\to\{\bullet\}$ in $(\Catn{n})_{/\{\bullet\}}$, if and only if $p$ is cofree (\use{prop:suprec-cofree-counit}).
+For every $0\leq j\leq n$, we have $\Map(c_j,\{\bullet\})\simeq\ast$ and $\Map(\partial c_j,\{\bullet\})\simeq\ast$, while $\Map(\partial c_0,C)\simeq\ast$.
+Applying \use{prop:suprec-cell-test} to $p$ yields the stated equivalence.
+\end{proof}
+
+\section{First-support recognition and universal chains}\label{sec:suprec-universal}
+
+The supports of the iterated faces $d_0$ define maps $\theta_k\colon\Map(-,Z_k)\to\Mol(-)_k$.
+The first-support criterion (\mention{prop:suprec-first-support}) characterizes when these maps are equivalences.
+Applied to the counit tower, it constructs the universal chain object $\UChain{n}{\bullet}$ (\mention{prop:suprec-uchain-representability}).
+
+\begin{notation}[Yoneda embedding and the molecular chain presheaf]
+\label[Fixes the Yoneda embedding $\yo_{\Free_n}$ and the simplicial presheaf $\Mol(-)_\bullet$ of chains of molecules.]{not:suprec-chain-presheaf}
+Let $n\geq0$.
+Write $\yo_{\Free_n}\colon\Free_n\hookrightarrow\Fun(\Free_n^{\op},\Spa)$ for the Yoneda embedding of $\Free_n$ (\cite[text={Theorem~8.3.3.13}, tag={03NJ}]{Lur18}).
+Write
+\[
+  \Mol(-)_\bullet\colon\Delta^{\op}\longrightarrow\Fun(\Free_n^{\op},\Spa),
+  \qquad [k]\longmapsto\Fun\bigl([k],\Mol(-)\bigr)^{\simeq},
+\]
+for the simplicial presheaf obtained by postcomposing $\Mol\colon\Free_n^{\op}\to\CatInf$ (\use{def:mola-restriction}, \use{cor:mola-molecules-small}) with $[k]\mapsto\Fun([k],-)^{\simeq}$.
+\end{notation}
+
+% @related: prop:suprec-uchain-representability
+\begin{lemma}[Pointwise representable diagrams]
+\label[{Identifies postcomposition with the Yoneda embedding with the full inclusion of pointwise representable diagrams.}]{lem:suprec-pointwise-representable}
+Let $m\geq0$ and let $K$ be an $\infty$-category.
+In the shifted universe pair $(\mathcal U_1,\mathcal U_2)$ (\use{conv:cells-universes}, \use{not:suprec-chain-presheaf}), postcomposition with the Yoneda embedding $\yo_{\Free_m}\colon\Free_m\hookrightarrow\Fun(\Free_m^{\op},\Spa)$ defines a fully faithful functor
+\[
+  (\yo_{\Free_m})_*\colon\Fun(K,\Free_m)\longrightarrow\Fun\bigl(K,\Fun(\Free_m^{\op},\Spa)\bigr)
+\]
+whose essential image consists of those functors $F\colon K\to\Fun(\Free_m^{\op},\Spa)$ such that $F(x)$ is representable for every $x\in K$.
+\end{lemma}
+\begin{proof}[
+  label={prf:suprec-pointwise-representable},
+  proves={lem:suprec-pointwise-representable},
+  description={Factors $\yo_{\Free_m}$ as an equivalence onto the full subcategory $\mathrm{Rep}$ of representable presheaves and applies full faithfulness of postcomposition with a full subcategory inclusion.}
+]
+By the Yoneda lemma (\cite[text={Theorem~8.3.3.13}, tag={03NJ}]{Lur18}), $\yo_{\Free_m}$ factors as an equivalence $\Free_m\xrightarrow{\simeq}\mathrm{Rep}\hookrightarrow\Fun(\Free_m^{\op},\Spa)$ onto the full subcategory of representable presheaves.
+For each full subcategory $\cD\hookrightarrow\cE$, postcomposition $\Fun(K,\cD)\hookrightarrow\Fun(K,\cE)$ is the inclusion of the full subcategory spanned by the functors landing objectwise in $\cD$ (\cite[text={Definition~4.1.2.17}, tag={01CW}]{Lur18} and \cite[text={Remark~4.1.2.18}, tag={01CX}]{Lur18}).
+Applying this to $\mathrm{Rep}\hookrightarrow\Fun(\Free_m^{\op},\Spa)$ and transporting along $\Free_m\xrightarrow{\simeq}\mathrm{Rep}$ proves both full faithfulness of $(\yo_{\Free_m})_*$ and the characterization of its essential image.
+\end{proof}
+
+\begin{definition}[$d_0$-towers]
+\label[{Defines a $d_0$-tower as a sequence of functors $d_0\colon Z_k\to Z_{k-1}$ in $\Catn{n}$ with $Z_k\in\Free_n$ for every $k\geq0$ and $Z_{-1}=\{\bullet\}$.}]{def:suprec-d0-tower}
+Let $n\geq0$.
+A \emph{$d_0$-tower} is a sequence of functors in $\Catn{n}$
+\[
+  \cdots\xrightarrow{\ d_0\ }Z_2\xrightarrow{\ d_0\ }Z_1\xrightarrow{\ d_0\ }Z_0\xrightarrow{\ d_0\ }Z_{-1}=\{\bullet\}
+\]
+with $Z_k\in\Free_n$ for every $k\geq0$.
+\end{definition}
+
+\begin{lemma}[Chains starting at the identity]
+\label[{Shows that prepending the identity molecule to a support chain is unique up to contractible choice.}]{lem:suprec-initial-chains}
+Let \(D\in\Free_n\) and \(k\geq1\). The molecule \((D,\id_D)\) is initial in \(\Mol(D)\) (\use{def:mola-molecules}). Restriction along \(\delta^0\colon[k-1]\hookrightarrow[k]\), \(i\mapsto i+1\), is an equivalence from the subspace of \(\Mol(D)_k\) on chains with initial vertex \((D,\id_D)\) to \(\Mol(D)_{k-1}\).
+\end{lemma}
+\begin{proof}[label={prf:suprec-initial-chains}, proves={lem:suprec-initial-chains}, description={Identifies the initial-vertex chains with left Kan extensions from the opposite face.}]
+For every $D\in\Free_n$ and every $(E,a)\in\Mol(D)=(\Free_n)^{\Act}_{D/}$, we have $\Map_{\Mol(D)}((D,\id_D),(E,a))\simeq\fib_a(\id_D^*)\simeq\ast$ (\cite[text={Corollary~4.6.8.18}, tag={02R3}]{Lur18}).
+Hence $\id_D$ is initial in $\Mol(D)$ (\cite[text={Definition~4.7.3.1}, tag={02H7}]{Lur18}, \cite[text={Corollary~4.7.3.12}, tag={06R2}]{Lur18}).
+Let $k\geq1$.
+Since $\{i\in[k-1]:\delta^0(i)\leq0\}=\varnothing$, a functor $[k]\to\Mol(D)$ is a left Kan extension along $\delta^0\colon[k-1]\hookrightarrow[k]$ if and only if its value at $0$ is initial in $\Mol(D)$, and restriction along $\delta^0$ from such functors to $\Fun([k-1],\Mol(D))$ is an equivalence of $\infty$-categories (\cite[text={Corollary~7.3.6.15}, tag={030S}]{Lur18}).
+In particular, restriction along $\delta^0$ induces an equivalence on maximal subgroupoids.
+\end{proof}
+
+\begin{construction}[Support chains of a tower]
+\label[{Prescribes for a $d_0$-tower of free categories its support chains $u_k$ by prepending the identity and its support-chain maps $\theta_{k,D}$ by support transport.}]{con:suprec-support-chains}
+Let $n\geq0$, and let $(Z_k,d_0)$ be a $d_0$-tower (\use{def:suprec-d0-tower}).
+Set $u_0=(Z_0,\id_{Z_0})\in\Mol(Z_0)_0$, and recursively for $k\geq1$ define $u_k\in\Mol(Z_k)_k=\Fun([k],\Mol(Z_k))^{\simeq}$ (\use{def:mola-molecules}, \use{not:suprec-chain-presheaf}) to be the chain with \(u_k(0)\simeq(Z_k,\id_{Z_k})\) and \((\delta^0)^*u_k\simeq d_0^!u_{k-1}\), unique up to contractible choice by \use{lem:suprec-initial-chains}.
+For every $k\geq0$ and $D\in\Free_n$, define the \emph{support-chain map}
+\[
+  \theta_{k,D}\colon\Map(D,Z_k)\longrightarrow\Mol(D)_k,
+  \qquad f\longmapsto f^!u_k.
+\]
+Write $\theta_k=(\theta_{k,D})_{D\in\Free_n}$ for this family of maps.
+\end{construction}
+
+\begin{proposition}[Naturality and vertices of support chains]
+\label[{Proves naturality and first-face compatibility of the support-chain maps, and computes the vertices of every support chain $\theta_{k,D}(f)$.}]{prop:suprec-support-chains}
+Let $n\geq0$, and let $(Z_k,d_0)$ be a $d_0$-tower (\use{def:suprec-d0-tower}) with the support chains $u_k$ and maps $\theta_{k,D}$ of \use{con:suprec-support-chains}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Naturality of the support-chain comparison.}]{item:suprec-support-chains-naturality-chain-comparison}
+    For every $k\geq0$, the maps $\theta_{k,D}$ are natural in $D\in\Free_n^{\op}$ and define a natural transformation of presheaves
+    \[
+      \theta_k\colon\Map(-,Z_k)\longrightarrow\Mol(-)_k.
+    \]
+    For every $k\geq1$, they satisfy $(\delta^0)^*\circ\theta_k\simeq\theta_{k-1}\circ(d_0\circ-)$.
+  \item\label[{Vertices of support chains.}]{item:suprec-support-chains-vertices}
+    For every $k\geq0$, every $D\in\Free_n$, every $f\colon D\to Z_k$, and every $0\leq i\leq k$, the $i$-th vertex of $\theta_{k,D}(f)$ is $(\Supp(d_0^i\circ f),s_{d_0^i\circ f})$; that is, $\theta_{k,D}(f)$ is the chain of supports of $f,d_0f,\ldots,d_0^kf$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[label={prf:suprec-support-chains}, proves={prop:suprec-support-chains}, description={Applies the Yoneda lemma to establish naturality of $\theta_k$ and compatibility with $(\delta^0)^*$, and computes vertices via cartesian support transport.}]
+In the shifted universe pair $(\mathcal U_1,\mathcal U_2)$ of \use{conv:cells-universes}, the Yoneda lemma (\cite[text={Proposition~8.3.1.3}, tag={03M5}]{Lur18}, \cite[text={Proposition~8.4.2.5}, tag={03W6}]{Lur18}) applied to $\Mol(-)_k\in\Fun(\Free_n^{\op},\Spa)$ associates to $u_k$ the natural transformation $\theta_k\colon\Map(-,Z_k)\to\Mol(-)_k$, $f\mapsto f^!u_k$.
+For every $k\geq1$, both $(\delta^0)^*\circ\theta_k$ and $\theta_{k-1}\circ(d_0\circ-)$ evaluate at $\id_{Z_k}$ to $(\delta^0)^*u_k\simeq d_0^!u_{k-1}=\theta_{k-1,Z_k}(d_0)$, hence agree by the Yoneda lemma.
+This proves~\mention[short]{item:suprec-support-chains-naturality-chain-comparison}.
+
+Induction on \(k\) using \use{con:suprec-support-chains}, \use{lem:mola-restriction-formula} and \use{item:cells-support-composition-inert-postcomposition} gives \(u_k(i)\simeq(\Supp(d_0^i),s_{d_0^i})\) for \(0\leq i\leq k\).
+For every $k\geq0$, every $D\in\Free_n$, every $f\colon D\to Z_k$, and every $0\leq i\leq k$, \use{lem:mola-restriction-formula} and \use{item:cells-support-composition-inert-postcomposition} give
+\[
+  \bigl(\theta_{k,D}(f)\bigr)(i)\simeq f^!\bigl(u_k(i)\bigr)\simeq\bigl(\Supp(d_0^i\circ f),s_{d_0^i\circ f}\bigr),
+\]
+proving~\mention[short]{item:suprec-support-chains-vertices}.
+\end{proof}
+
+% @related: con:suprec-tail-factorization, prf:suprec-first-support
+\begin{construction}[The active-factor functor]
+\label[{Constructs once the factorization inverse $s\colon\Fun([1],\Free_n)\xrightarrow{\simeq}\Fun'([2],\Free_n)$ and active-factor functor $S=d_2\circ s\colon\Fun([1],\Free_n)\to\cA_n$ satisfying $\ev_0\circ S\simeq\ev_0$.}]{con:suprec-active-factor-functor}
+Let $n\geq0$.
+For the full subcategory $\Fun'([2],\Free_n)\subseteq\Fun([2],\Free_n)$ spanned by $2$-simplices $X\actto Y\inertto Z$ (\use{not:mola-active-arrows}), write $d_1=(d^1)^*\colon\Fun'([2],\Free_n)\to\Fun([1],\Free_n)$ for composition omitting vertex~$1$ and $d_2=(d^2)^*\colon\Fun'([2],\Free_n)\to\cA_n$ for the active-factor projection omitting vertex~$2$.
+Choose an inverse $s\colon\Fun([1],\Free_n)\xrightarrow{\simeq}\Fun'([2],\Free_n)$ of the equivalence $d_1$ over $\Free_n\times\Free_n$ (\use{item:cells-ofs-contractible-active-inert-factorizations}, \use{cor:cpd-free-factorization}, \use{src:cells-htt-factorization-fibration}), unique up to contractible choice, and set
+\[
+  S:=d_2\circ s\colon\Fun([1],\Free_n)\longrightarrow\cA_n
+  \qquad\textnormal{(\use{not:mola-active-arrows})}.
+\]
+The inverse $s$ over $\Free_n\times\Free_n$ supplies the coherent identification $\ev_0\circ S\simeq\ev_0$.
+\end{construction}
+
+% @related: lem:suprec-tail-cartesian, prf:suprec-first-support
+\begin{lemma}[Inert targets give cartesian active factors]
+\label[{Proves by right cancellation of inert morphisms that the active-factor functor $S$ carries every square in $\Fun([1],\Free_n)$ with inert target leg to an $\ev_0$-cartesian morphism of $\cA_n$.}]{lem:suprec-active-factor-cartesian}
+Let $n\geq0$, with $S\colon\Fun([1],\Free_n)\to\cA_n$ as in \use{con:suprec-active-factor-functor}.
+For every morphism $(g,r)\colon(f\colon X\to Y)\to(f'\colon X'\to Y')$ in $\Fun([1],\Free_n)$ whose target leg $r\colon Y\inertto Y'$ is inert, the morphism $S(g,r)$ is an $\ev_0$-cartesian morphism of $\cA_n$ (\use{lem:mola-cartesian-transport}).
+\end{lemma}
+\begin{proof}[
+  label={prf:suprec-active-factor-cartesian},
+  proves={lem:suprec-active-factor-cartesian},
+  description={Applies the factorization inverse $s$ to $(g,r)$ and uses right cancellation of inert maps to deduce that the middle vertical map is inert, hence the left square is $\ev_0$-cartesian in $\cA_n$.}
+]
+Applying the factorization inverse $s$ of \use{con:suprec-active-factor-functor} to $(g,r)$ yields a commutative diagram in $\Free_n$,
+\[
+  \begin{tikzcd}[column sep=large]
+    X\arrow[r,active,"a_0"]\arrow[d,"g"'] & E_0\arrow[r,inert,"m_0"]\arrow[d,"u"] & Y\arrow[d,inert,"r"]\\
+    X'\arrow[r,active,"a_1"'] & E_1\arrow[r,inert,"m_1"'] & Y'.
+  \end{tikzcd}
+\]
+Because $m_1\circ u\simeq r\circ m_0\in\Inert$, right cancellation yields $u\in\Inert$ (\use{prop:cells-ofs}\mention[short]{item:cells-ofs-composition-retracts-equivalence-closure}, \mention[short]{item:cells-ofs-cancellation-factorization-classes}).
+Thus the left square $S(g,r)$ is $\ev_0$-cartesian in $\cA_n$ by \use{lem:mola-cartesian-transport}.
+\end{proof}
+
+\begin{proposition}[First-support recognition]
+\label[{Proves that for a $d_0$-tower $(Z_k,d_0)$ of free categories, the support-chain maps $\theta_0,\ldots,\theta_k$ are equivalences for all free test categories if and only if each face $d_0\colon Z_i\to Z_{i-1}$ ($0\leq i\leq k$) is cofree.}]{prop:suprec-first-support}
+Let $n\geq0$, let $(Z_k,d_0)$ be a $d_0$-tower (\use{def:suprec-d0-tower}), and let $k\geq0$.
+The maps $\theta_{i,D}\colon\Map(D,Z_i)\to\Mol(D)_i$ of \use{con:suprec-support-chains} are equivalences for every $0\leq i\leq k$ and every $D\in\Free_n$ if and only if $d_0\colon Z_i\to Z_{i-1}$ is cofree (\use{def:suprec-cofree-functor}) for every $0\leq i\leq k$.
+\end{proposition}
+\begin{proof}[label={prf:suprec-first-support}, proves={prop:suprec-first-support}, description={Identifies the first vertex as the active support, compares the fibres over that vertex via undercategories and active precomposition, and inducts on degree.}]
+\emph{Step~1: degree zero and first-support fibres.}
+Fix $i\geq0$.
+Restricting $S$ of \use{con:suprec-active-factor-functor} to the fibre $(\Free_n)_{/Z_i}$ of $\ev_1$ gives a morphism of cartesian fibrations $(\Free_n)_{/Z_i}\to\cA_n$ over $\Free_n$ by \use{lem:suprec-active-factor-cartesian} with $r=\id_{Z_i}$ and \use{lem:mola-cartesian-transport}.
+Straightening (\cite[text={Theorem~3.2.0.1}, label={straightthm}]{Lur09}) yields a natural transformation $\Map(-,Z_i)\to\Mol(-)^{\simeq}$ whose component at each $D\in\Free_n$ is the active-factor projection of \use{lem:mola-free-factorizations},
+\[
+  \Map(D,Z_i)\simeq\Fact_{\Free_n}(D,Z_i)\longrightarrow\Mol(D)^{\simeq}.
+\]
+Both this projection and $\ev_0\circ\theta_i\colon\Map(-,Z_i)\to\Mol(-)^{\simeq}$ send $\id_{Z_i}$ to $(Z_i,\id_{Z_i})\in\Mol(Z_i)^{\simeq}$ (\use{con:suprec-support-chains}, \use{item:suprec-support-chains-naturality-chain-comparison}, \use{lem:mola-restriction-formula}), so they agree by the Yoneda lemma (\cite[text={Proposition~8.3.1.3}, tag={03M5}]{Lur18}, \cite[text={Proposition~8.4.2.5}, tag={03W6}]{Lur18}).
+Hence for every $D\in\Free_n$ and every $(E,a)\in\Mol(D)^{\simeq}$, the fibre of $\ev_0\circ\theta_{i,D}$ over $(E,a)$ is $\Map^{\Inert}(E,Z_i)$, with its map to $\Map(D,Z_i)$ given by $a^*\colon m\mapsto m\circ a$ (\use{lem:mola-free-factorizations}).
+At $i=0$, we have $\ev_0\circ\theta_0=\theta_0$ and $Z_{-1}=\{\bullet\}$.
+Thus $\theta_{0,D}$ is an equivalence for every $D\in\Free_n$ if and only if $\Map^{\Inert}(E,Z_0)\simeq\ast$ for every $E\in\Free_n$ (\use{lem:cells-space-monomorphisms}; for necessity, test at $(D,\id_D)$), which is cofreeness of $d_0\colon Z_0\to\{\bullet\}$.
+
+\emph{Step~2: fibre identification in positive degree.}
+Fix $i\geq1$, $D\in\Free_n$, and $(E,a)\in\Mol(D)^{\simeq}$.
+By Step~1, the fibre of $\ev_0\circ\theta_{i,D}$ over $(E,a)$ is $\Map^{\Inert}(E,Z_i)$ via $a^*$.
+For every $\infty$-category $\cC$ and every $x\in\cC$, writing $[i]=[0]\star[i-1]$, the universal property of the undercategory $\cC_{x/}$ (\cite[text={Theorem~4.6.2.8}, tag={01HV}]{Lur18}, \cite[text={Theorem~4.6.4.19}, tag={01KU}]{Lur18}) identifies $\{x\}\times_{\cC^{\simeq}}\Fun([i],\cC)^{\simeq}$ naturally in $(\cC,x)$ with $\Fun([i-1],\cC_{x/})^{\simeq}$, turning $(\delta^0)^*$ into postcomposition with the undercategory forgetful functor $\cC_{x/}\to\cC$ forgetting the cone vertex $x$.
+By \use{lem:mola-undercategories} and \use{lem:mola-active-precomposition} applied to $a\colon D\actto E$ and $(E,\id_E)\in\Mol(E)$, the base-forgetting functors $\operatorname{forg}_{\id_E}\colon\Mol(E)_{\id_E/}\xrightarrow{\simeq}\Mol(E)$ and $\operatorname{forg}_a\colon\Mol(D)_{a/}\xrightarrow{\simeq}\Mol(E)$ are equivalences satisfying $\operatorname{forg}_a\circ a^!_{\id_E/}\simeq\operatorname{forg}_{\id_E}$.
+By two-out-of-three, $a^!_{\id_E/}\colon\Mol(E)_{\id_E/}\xrightarrow{\simeq}\Mol(D)_{a/}$ is an equivalence.
+Moreover, because $\id_E$ is initial in $\Mol(E)$ (\cite[text={Definition~4.7.3.1}, tag={02H7}]{Lur18}, \cite[text={Corollary~4.7.3.12}, tag={06R2}]{Lur18}), the undercategory forgetful functor $\Mol(E)_{\id_E/}\to\Mol(E)$ forgetting the cone vertex $\id_E$ is an equivalence, and is naturally equivalent to $\operatorname{forg}_{\id_E}$ via $h\circ\id_E\simeq h$.
+Applying $\Fun([i-1],-)^{\simeq}$ to $a^!_{\id_E/}$ and to this undercategory forgetful functor therefore yields the two equivalences
+\begin{equations*}[rL]
+  a^!&\colon\{\id_E\}\mathop{\times}_{\Mol(E)^{\simeq}}\Mol(E)_i\xrightarrow{\ \simeq\ }\{a\}\mathop{\times}_{\Mol(D)^{\simeq}}\Mol(D)_i,\\
+  (\delta^0)^*&\colon\{\id_E\}\mathop{\times}_{\Mol(E)^{\simeq}}\Mol(E)_i\xrightarrow{\ \simeq\ }\Mol(E)_{i-1}.
+\end{equations*}
+Naturality of $\ev_0\circ\theta_i$ along $a\colon D\actto E$ gives a map from the fibre of $\ev_0\circ\theta_{i,E}$ over $(E,\id_E)$ to the fibre of $\ev_0\circ\theta_{i,D}$ over $(E,a)$ induced by $a^*\colon\Map(E,Z_i)\to\Map(D,Z_i)$.
+We show that this map is the identity of $\Map^{\Inert}(E,Z_i)$ under the identifications of Step~1.
+Let $m\colon E\inertto Z_i$ be inert, so that $s(m)\simeq(\id_E,m)$ for the factorization inverse $s$ of \use{con:suprec-active-factor-functor}, and write $s(m\circ a)=(b,v)$.
+Applying $s$ to $(a,\id_{Z_i})\colon m\circ a\to m$ gives, naturally in $m$, a middle arrow $u$ with $u\circ b\simeq a$ and $m\circ u\simeq v$.
+By cancellation $u$ is active and inert, hence an equivalence (\use{prop:cells-ofs}).
+The square $S(a,\id_{Z_i})$ with target leg $u$ is the cartesian lift that computes the naturality of the active-factor projection (\use{lem:suprec-active-factor-cartesian}).
+Hence the map of fibres sends $(\id_E,m)$ to $(b,v)$, which $u$ identifies with $(a,m)$.
+
+Naturality of $\theta_i$ along $a\colon D\actto E$ over $\ev_0\circ\theta_i$ and the identity $(\delta^0)^*\circ\theta_{i,E}\simeq\theta_{i-1,E}\circ(d_0\circ-)$ (\use{item:suprec-support-chains-naturality-chain-comparison}) yield the commutative diagram of spaces
+\[
+  \begin{tikzcd}[column sep=large]
+    \Map^{\Inert}(E,Z_i)\arrow[r,"a^*","\simeq"']\arrow[d,"\theta_{i,E}"'] &
+    \{a\}\mathop{\times}_{\Mol(D)^{\simeq}}\Map(D,Z_i)\arrow[d,"\theta_{i,D}"]\\
+    \{\id_E\}\mathop{\times}_{\Mol(E)^{\simeq}}\Mol(E)_i\arrow[r,"a^!"',"\simeq"]\arrow[d,"(\delta^0)^*"',"\simeq"] &
+    \{a\}\mathop{\times}_{\Mol(D)^{\simeq}}\Mol(D)_i\\
+    \Mol(E)_{i-1}, &
+  \end{tikzcd}
+\]
+whose left vertical composite is $\theta_{i-1,E}\circ(d_0\circ-)\colon\Map^{\Inert}(E,Z_i)\to\Map(E,Z_{i-1})\to\Mol(E)_{i-1}$.
+
+\emph{Step~3: induction.}
+Suppose that $d_0\colon Z_i\to Z_{i-1}$ is cofree for every $0\leq i\leq k$.
+Induction on $i$ using Steps~1 and~2 shows that $\theta_{i,D}$ induces an equivalence on the fibres over every point of $\Mol(D)^{\simeq}$.
+For each $w\in\Mol(D)_i$, the fibre of $\theta_{i,D}$ over $w$ is the fibre over $w$ of the induced equivalence over $w(0)$.
+This fibre is contractible, so $\theta_{i,D}$ is an equivalence by \use{lem:cells-space-monomorphisms}.
+Conversely, suppose that $\theta_{i,D}$ is an equivalence for every $0\leq i\leq k$ and every $D\in\Free_n$.
+Then $d_0\colon Z_0\to\{\bullet\}$ is cofree by Step~1.
+For every $1\leq i\leq k$ and every $D\in\Free_n$, Step~2 at $(E,a)=(D,\id_D)$ makes $\theta_{i-1,D}\circ(d_0\circ-)$ an equivalence, so $d_0\circ-$ is an equivalence by two-out-of-three and $d_0\colon Z_i\to Z_{i-1}$ is cofree.
+\end{proof}
+
+\begin{construction}[The universal chain tower]
+\label[{Defines the universal chain tower $\UChain{n}{k}=(\Free U_n)^{k+1}(\{\bullet\})$ with $d_0$-faces given by the counits $\varepsilon$ of $\Free\dashv U_n$.}]{con:suprec-universal-chain-tower}
+Let $n\geq0$.
+For every $k\geq0$, set $\UChain{n}{k}=(\Free U_n)^{k+1}(\{\bullet\})\in\Free_n$ (\use{prop:past-synthesis-realization-right-adjoint}, \use{not:cpd-monad}), and set $\UChain{n}{-1}=\{\bullet\}$.
+The \emph{universal chain tower} is the $d_0$-tower (\use{def:suprec-d0-tower})
+\[
+  \cdots\xrightarrow{\ \varepsilon\ }\UChain{n}{2}\xrightarrow{\ \varepsilon\ }\UChain{n}{1}\xrightarrow{\ \varepsilon\ }\UChain{n}{0}\xrightarrow{\ \varepsilon\ }\{\bullet\}
+\]
+whose maps $d_0\colon\UChain{n}{k}\to\UChain{n}{k-1}$ are the counits $\varepsilon$ of $\Free\dashv U_n$ (\use{not:cpd-monad}).
+\end{construction}
+
+\begin{proposition}[The universal chain object]
+\label[{Proves that the universal chain tower $\UChain{n}{k}=(\Free U_n)^{k+1}(\{\bullet\})$ represents the chain presheaves $\Mol(-)_k$ and thereby acquires a contractibly unique simplicial structure $\UChain{n}{\bullet}\colon\Delta^{\op}\to\Free_n$ whose face $d_0$ is the counit.}]{prop:suprec-uchain-representability}
+Let $n\geq0$, and consider the universal chain tower $(\UChain{n}{k},\varepsilon)$ of \use{con:suprec-universal-chain-tower}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Representability of molecular chains.}]{item:suprec-uchain-representability-molecular-chains}
+    For every $k\geq0$, the map $\theta_k\colon\Map(-,\UChain{n}{k})\to\Mol(-)_k$ of \use{con:suprec-support-chains} (\use{not:suprec-chain-presheaf}) is an equivalence of presheaves on $\Free_n$.
+    Moreover, the objects $\UChain{n}{k}$ carry a simplicial structure $\UChain{n}{\bullet}\colon\Delta^{\op}\to\Free_n$, unique up to contractible choice, making these equivalences natural in $[k]\in\Delta^{\op}$ as an equivalence of simplicial presheaves
+    \[
+      \theta\colon\Map(-,\UChain{n}{\bullet})\xrightarrow{\ \simeq\ }\Mol(-)_\bullet .
+    \]
+  \item\label[{The first face is the counit.}]{item:suprec-uchain-representability-first-face-counit}
+    Augment $\UChain{n}{\bullet}$ by the unique functor $d_0\colon\UChain{n}{0}\to\UChain{n}{-1}=\{\bullet\}$.
+    For every $k\geq0$, the face $d_0\colon\UChain{n}{k}\to\UChain{n}{k-1}$ is equivalent to the counit $\varepsilon_{\UChain{n}{k-1}}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[label={prf:suprec-uchain-representability}, proves={prop:suprec-uchain-representability}, description={Applies first-support recognition to the counit tower, transports the simplicial structure along the fully faithful Yoneda embedding, and identifies $d_0$ by Yoneda.}]
+Put $C_k=\UChain{n}{k}\in\Free_n$ for every $k\geq0$; in particular, $C_0=\Univ{n}$.
+Every map in the counit tower is cofree (\use{cor:suprec-counit-cofree}), so by \use{prop:suprec-first-support} the map $\theta_k\colon\Map(-,C_k)\to\Mol(-)_k$ is an equivalence for every $k\geq0$.
+In the shifted universe pair $(\mathcal U_1,\mathcal U_2)$ (\use{conv:cells-universes}, \use{not:suprec-chain-presheaf}), $\yo_{\Free_n}\colon\Free_n\hookrightarrow\Fun(\Free_n^{\op},\Spa)$ is fully faithful.
+By \use{lem:suprec-pointwise-representable} with $K=\Delta^{\op}$, $(\yo_{\Free_n})_*$ is fully faithful and $\Mol(-)_\bullet$ lies in its essential image.
+Thus $\Mol(-)_\bullet$ lifts, uniquely up to contractible choice, to a simplicial object $\UChain{n}{\bullet}\colon\Delta^{\op}\to\Free_n$ with natural equivalence $\theta$, proving~\mention[short]{item:suprec-uchain-representability-molecular-chains}.
+
+For~\mention[short]{item:suprec-uchain-representability-first-face-counit}, when $k=0$ we have $d_0\simeq\varepsilon$ because $\{\bullet\}$ is terminal in $\Catn{n}$.
+For $k\geq1$, simplicial naturality of $\theta$ along $\delta^0\colon[k-1]\to[k]$ evaluated at $\id_{C_k}$ gives $\theta_{k-1}(d_0)\simeq(\delta^0)^*u_k\simeq\varepsilon^!u_{k-1}=\theta_{k-1}(\varepsilon)$ (\use{con:suprec-support-chains}).
+Since $\theta_{k-1}$ is an equivalence, $d_0\simeq\varepsilon$.
+\end{proof}
+
+\begin{definition}[Inert initial-vertex operators]
+\label[{Defines a simplicial free category to have inert initial-vertex operators when every operator fixing $0$ is inert, defines the subcategory $\Fun^{\Inert}_0(\Delta^{\op},\Free_n)$ with degreewise inert natural transformations, and specifies the first-vertex maps $e_0$.}]{def:suprec-inert-initial-vertex}
+For each $k\geq0$, write $e_0\colon[0]\to[k]$ for the morphism sending $0\mapsto0$.
+Let $n\geq0$.
+A simplicial object $Z_\bullet\colon\Delta^{\op}\to\Free_n$ has \emph{inert initial-vertex operators} if $Z(\alpha^{\op})\colon Z_k\to Z_l$ is inert (\use{def:cells-conduche}) for every morphism $\alpha\colon[l]\to[k]$ in $\Delta$ with $\alpha(0)=0$.
+Write
+\[
+  \Fun^{\Inert}_0(\Delta^{\op},\Free_n)\subseteq\Fun(\Delta^{\op},\Free_n)
+\]
+for the subcategory whose objects are the simplicial objects with inert initial-vertex operators and whose morphisms are the degreewise inert natural transformations.
+\end{definition}
+
+\begin{definition}[Families of simplicial free categories]
+\label[{Defines families of simplicial free categories with inert initial-vertex operators and degreewise inert transitions.}]{def:suprec-p-family}
+Let $n\geq0$ and let $P$ be a large $\infty$-category (\use{conv:cells-universes}).
+A \emph{$P$-family in $\Fun^{\Inert}_0(\Delta^{\op},\Free_n)$} is a functor $Z\colon P\times\Delta^{\op}\to\Free_n$ whose adjoint factors through $\Fun^{\Inert}_0(\Delta^{\op},\Free_n)$ (\use{def:suprec-inert-initial-vertex}).
+Thus $Z(\varphi,\id_{[k]})$ is inert for every morphism $\varphi$ of $P$ and every $k\geq0$, and $Z(\id_x,\alpha^{\op})$ is inert for every $x\in P$ and every $\alpha\colon[l]\to[k]$ with $\alpha(0)=0$.
+\end{definition}
+
+\begin{lemma}[Initial-vertex operators of $\UChain{n}{\bullet}$ are inert]
+\label[{Identifies the first-vertex operator $e_0^*\colon\UChain{n}{k}\to\Univ{n}$ with the structure functor $\operatorname{str}_{\UChain{n}{k}}$ and deduces that $\UChain{n}{\bullet}$ has inert initial-vertex operators.}]{lem:suprec-uchain-initial-vertex}
+Let $n\geq0$.
+For every $k\geq0$, the first-vertex operator $e_0^*\colon\UChain{n}{k}\to\Univ{n}$ of $\UChain{n}{\bullet}$ (\use{def:suprec-inert-initial-vertex}, \use{item:suprec-uchain-representability-molecular-chains}) is equivalent to the inert structure functor $\operatorname{str}_{\UChain{n}{k}}$ of \use{not:mola-labellings}.
+In particular, $\UChain{n}{\bullet}$ has inert initial-vertex operators (\use{def:suprec-inert-initial-vertex}).
+\end{lemma}
+\begin{proof}[label={prf:suprec-uchain-initial-vertex}, proves={lem:suprec-uchain-initial-vertex}, description={Compares $e_0^*$ with $\operatorname{str}_{\UChain{n}{k}}$ via the representability equivalence $\theta_0$ and deduces inertness of every operator fixing $0$ by right cancellation.}]
+Fix $k\geq0$ and put $C_k=\UChain{n}{k}$.
+Naturality of $\theta$ (\use{item:suprec-uchain-representability-molecular-chains}) along $e_0\colon[0]\to[k]$ evaluated at $\id_{C_k}$ gives the equivalences
+\[
+  \theta_0(e_0^*)\simeq u_k(0)\simeq\id_{C_k}\simeq\operatorname{str}_{C_k}^!\id_{\Univ{n}}=\theta_0(\operatorname{str}_{C_k})
+\]
+(\use{con:suprec-support-chains}, \use{not:mola-labellings}, \use{lem:mola-restriction-formula}).
+Since $\theta_0$ is an equivalence, $e_0^*\simeq\operatorname{str}_{C_k}$, which is inert (\use{not:mola-labellings}).
+Now let $\alpha\colon[l]\to[k]$ be a morphism in $\Delta$ with $\alpha(0)=0$.
+Then $\alpha\circ e_0=e_0$, so $e_0^*\circ\alpha^*\simeq e_0^*$ with both first-vertex operators inert.
+Hence $\alpha^*$ is inert by right cancellation (\use{item:cells-ofs-cancellation-factorization-classes}).
+\end{proof}
+
+\begin{corollary}[Chains of molecules from the $n$-globe]
+\label[{Evaluates the representability equivalence $\theta$ at $c_n$ to identify $\Map(c_n,\UChain{n}{\bullet})$ with the simplicial space of chains $\Fun([\bullet],\Mol_n)^{\simeq}$.}]{cor:suprec-uchain-nerve}
+For every $n\geq0$, evaluating $\theta$ of \use{item:suprec-uchain-representability-molecular-chains} at $D=c_n$ yields an equivalence of simplicial spaces
+\[
+  \theta_{c_n}\colon\Map(c_n,\UChain{n}{\bullet})\xrightarrow{\ \simeq\ }\Fun([\bullet],\Mol_n)^{\simeq}.
+\]
+\end{corollary}
+\begin{proof}[label={prf:suprec-uchain-nerve}, proves={cor:suprec-uchain-nerve}, description={Evaluates the representability equivalence $\theta$ at the free category $c_n$ and identifies the target by the definition of molecules.}]
+Since $c_n\in\Free_n$ (\use{lem:cpd-globes}), evaluating \use{item:suprec-uchain-representability-molecular-chains} at $D=c_n$ yields the equivalence $\theta_{c_n}\colon\Map(c_n,\UChain{n}{\bullet})\xrightarrow{\simeq}\Mol(c_n)_\bullet=\Fun([\bullet],\Mol_n)^{\simeq}$ (\use{def:mola-molecules}).
+\end{proof}
+
+\begin{notation}[Delooping of a monoid with trivial units]
+\label[{Defines $\Bdeloop{1}M\in\Catn{1}$ for a small discrete monoid $M$ whose only invertible element is the identity as the category whose complete Segal nerve is the ordinary nerve of $M$, with $y\circ x=xy$ for successive arrows $x,y$.}]{not:suprec-monoid-deloop}
+For a small discrete monoid $M$ whose only invertible element is the identity, write $\Bdeloop{1}M\in\Catn{1}$ for the object whose complete Segal nerve (\use{src:cells-segal-model}) is the ordinary nerve of the one-object category with set of arrows $M$ and composition $y\circ x=xy$ for successive arrows $x,y$.
+\end{notation}
+
+\begin{remark}[Cells of $\Bdeloop{1}M$]
+\label[{Records from the complete Segal nerve that $\Bdeloop{1}M$ has contractible space of $0$-cells and $1$-cell space $M$ with composition given by multiplication in $M$.}]{rem:suprec-monoid-deloop-cells}
+By \use{src:cells-segal-model}, $\Map(c_0,\Bdeloop{1}M)\simeq\ast$ and $\Map(c_1,\Bdeloop{1}M)\simeq M$, with composition given by multiplication in $M$.
+For $M=\N$, its ordinary nerve is the bar construction $\operatorname{Bar}_\bullet(\N)$.
+By \use{con:cpd-array-nerve} in dimension one, this simplicial space is $G_\N$, the complete Segal nerve of $\Bdeloop{1}\N$ from \use{def:cpd-deloop-n}.
+Full faithfulness of the complete Segal nerve identifies the two deloopings.
+\end{remark}
+
+\begin{proposition}[The universal chain object in dimension one]
+\label[{Computes $\Univ{1}\simeq\Bdeloop{1}\N$ and $\UChain{1}{1}\simeq\Bdeloop{1}\N^{\ast}$ for the free monoid $\N^{\ast}$ on $\N$, matching $m\in\N$ with $[m]$ and a word $(m_1,\ldots,m_p)\in\N^{\ast}$ with the active simplex map $[p]\actto[m_1+\cdots+m_p]$ sending $i\mapsto m_1+\cdots+m_i$, under which $d_0$ takes the sum and $d_1$ takes the length.}]{prop:suprec-universal-dim-one}
+Write $\N^{\ast}$ for the free monoid of finite words $(m_1,\ldots,m_p)$ ($p\geq0$, $m_r\in\N$) on $\N$ under concatenation.
+Then, with the notation of \use{not:suprec-monoid-deloop},
+\[
+  \Univ{1}\simeq\Bdeloop{1}\N,
+  \qquad
+  \UChain{1}{1}\simeq\Bdeloop{1}\N^{\ast}.
+\]
+Under the equivalence $\Map(c_1,\UChain{1}{\bullet})\simeq\Fun([\bullet],\Delta^{\Act})^{\simeq}$ of \use{cor:suprec-uchain-nerve} and \use{cor:mola-one-molecules}, each cell $m\in\N$ corresponds to $[m]\in\Delta^{\Act}$, and each word $(m_1,\ldots,m_p)\in\N^{\ast}$ corresponds to the active map
+\[
+  [p]\xactto[\alpha]{}[m_1+\cdots+m_p],
+  \qquad
+  \alpha(i)=m_1+\cdots+m_i\quad(0\leq i\leq p).
+\]
+The face $d_0\colon\Bdeloop{1}\N^{\ast}\to\Bdeloop{1}\N$ sends $(m_1,\ldots,m_p)$ to $m_1+\cdots+m_p$, and $d_1\colon\Bdeloop{1}\N^{\ast}\to\Bdeloop{1}\N$ sends $(m_1,\ldots,m_p)$ to its length $p$.
+\end{proposition}
+\begin{proof}[label={prf:suprec-universal-dim-one}, proves={prop:suprec-universal-dim-one}, description={Applies the Pasting Theorem for discrete graphs to identify words in the free monoid, then computes the two faces and the active support of each word.}]
+\emph{Step~1: words and their supports.}
+For a small set $S$, write $X_S=(\ast,S,\mathrm{const})$ for the one-object $1$-computad and $S^{\ast}$ for the free monoid on $S$.
+By the Pasting Theorem (\use{item:pcpd-strictness-equivalence-homotopy-polygraphs}, \use{cor:pcpd-dim-one-pasting}), this discrete computad realizes as its ordinary free category $\Bdeloop{1}S^{\ast}$, with composition given by concatenation.
+A word $(x_1,\ldots,x_p)\in S^{\ast}$ factors as
+\[
+  c_1\xactto[a_p]{}[p]\xinertto[g]\Bdeloop{1}S^{\ast},
+\]
+where $a_p$ is the active mark of $[p]$ (\use{def:mola-active-ordinals}, \use{cor:mola-one-molecules}) and $g$ is induced by the computad map labelling the successive edges of $[p]$ by $x_1,\ldots,x_p$ (\use{thm:past-synthesis-context-conduche}).
+This also describes the empty word, for which $p=0$.
+
+\emph{Step~2: degrees zero and one.}
+By \use{lem:cpd-terminal}, $U_1(\{\bullet\})\simeq X_\ast$.
+Since $\ast^{\ast}=\N$, Step~1 gives $\Univ{1}\simeq\Bdeloop{1}\N$, matching $m\in\N$ with $([m],a_m)\in\Mol_1$.
+By \use{not:suprec-monoid-deloop} and \use{src:cells-segal-model}, $\Map(c_0,\Bdeloop{1}\N)\simeq\ast$ and $\Map(c_1,\Bdeloop{1}\N)\simeq\N$, with composition given by addition and identities by $0$.
+Hence \use{prop:past-synthesis-realization-right-adjoint} gives $\Gen_0(U_1(\Bdeloop{1}\N))\simeq\ast$ and
+\[
+  \Gen_1\bigl(U_1(\Bdeloop{1}\N)\bigr)\simeq\Map(c_1,\Bdeloop{1}\N)\mathop{\times}_{\ast}\ast\simeq\N,
+\]
+so $U_1(\Univ{1})\simeq X_{\N}$.
+Step~1 therefore yields $\UChain{1}{1}=\Free U_1(\Univ{1})\simeq\Bdeloop{1}\N^{\ast}$.
+
+\emph{Step~3: faces and active maps.}
+Put $B=\Bdeloop{1}\N$, so that $d_0\simeq\varepsilon_B$ (\use{item:suprec-uchain-representability-first-face-counit}).
+The counit $\varepsilon_B$ corresponds to $\id_{U_1B}$ under the adjunction equivalence $\Map_{\Cpd_1}(-,U_1B)\simeq\Map(\Free(-),B)$ of \use{prop:past-synthesis-realization-right-adjoint}, which gives the equivalences
+\[
+  \Map(c_1,d_0)\circ\gamma\simeq\Map(c_1,\varepsilon_B)\circ\gamma\simeq\pr_1\colon\Gen_1(U_1B)\xrightarrow{\ \simeq\ }\Map(c_1,B)=\N.
+\]
+Under the identification $\Gen_1(U_1B)\simeq\N$ of Step~2, the projection $\pr_1$ is $\id_{\N}$.
+Thus $d_0$ sends each generator $m\in\N$ to $m$.
+Since composition in $\Bdeloop{1}\N$ is addition with identity $0$ (Step~2), $d_0(m_1,\ldots,m_p)=m_1+\cdots+m_p$.
+Since $\delta^1=e_0\colon[0]\to[1]$, \use{lem:suprec-uchain-initial-vertex} identifies $d_1=(\delta^1)^*$ with the structure functor $\operatorname{str}_{\UChain{1}{1}}=\Free(!_{X_{\N}})$ of \use{not:mola-labellings}, which sends each generator $m\in\N$ to $1\in\N$.
+The same composition law gives $d_1(m_1,\ldots,m_p)=p$.
+
+Finally, let $w=(m_1,\ldots,m_p)\in\N^{\ast}$ represent $x_w=g_w\circ a_p\colon c_1\xactto[a_p]{}[p]\xinertto[g_w]\UChain{1}{1}$.
+Put $l=m_1+\cdots+m_p$, and let $\alpha\colon[p]\actto[l]$ be the active map displayed in the statement (\use{item:cells-active-inert-delta-ordinal-maps}), so that $\alpha\circ a_p=a_l$.
+For $p=0$, we have $l=0$ and $[0]=c_0$, so $\Map(c_0,\Bdeloop{1}\N)\simeq\ast$ yields $d_0\circ g_w\simeq\operatorname{str}_{[0]}\circ\alpha$.
+For $p\geq1$, for every $1\leq r\leq p$, both $d_0\circ g_w$ and $\operatorname{str}_{[l]}\circ\alpha$ send the elementary edge $(r-1\to r)$ of $[p]$ to $m_r\in\N$, so $[p]\simeq c_1\amalg_{c_0}\cdots\amalg_{c_0}c_1$ (\use{item:cells-globular-sums-ordinals}) and $\Map(c_0,\Bdeloop{1}\N)\simeq\ast$ yield $d_0\circ g_w\simeq\operatorname{str}_{[l]}\circ\alpha$.
+Because $g_w$ and $\operatorname{str}_{[l]}$ are inert while $\alpha$ is active, \use{con:suprec-support-chains}, \use{item:suprec-support-chains-vertices}, \use{lem:mola-restriction-formula}, and \use{lem:mola-restriction-mapping-spaces} identify $g_w^!u_1$ with $\alpha\colon\id_{[p]}\to([l],\alpha)$ in $\Mol([p])$.
+Applying $a_p^!$ identifies $\theta_1(x_w)=x_w^!u_1\simeq a_p^!(g_w^!u_1)$ with $\alpha\colon([p],a_p)\to([l],a_l)$ in $\Mol_1\simeq\Delta^{\Act}$.
+\end{proof}
+
+\begin{construction}[Truncation comparison for universal chains]
+\label[{Defines the natural transformation $\tau_{n,m}$ between the Yoneda diagrams of the truncated and lower-dimensional universal chains.}]{con:suprec-uchain-truncation-map}
+Let $0\leq m\leq n$.
+Regard the $m$-truncation $(\UChain{n}{\bullet})_{\leq m}$ as a simplicial object in $\Free_m$ (\use{cor:cpd-free-dimension}), and for $D\in\Free_m$ and $k\geq0$, write $\Mol^{(m)}(D)_k$ for chains of molecules in dimension $m$ (\use{not:suprec-chain-presheaf}).
+Define the natural transformation of simplicial presheaves $\tau_{n,m}\colon\Map(-,(\UChain{n}{\bullet})_{\leq m})\to\Map(-,\UChain{m}{\bullet})$ on $\Free_m$ as the composite
+\begin{equations*}[rL]
+  \Map\bigl(D,(\UChain{n}{k})_{\leq m}\bigr)
+  &\longrightarrow\Map(D,\UChain{n}{k})\\
+  &\xrightarrow{\ \theta_k\ }\Mol(D)_k
+  \xleftarrow{\ \simeq\ }\Mol^{(m)}(D)_k
+  \xleftarrow{\ \theta_k^{(m)}\ }\Map(D,\UChain{m}{k}),
+\end{equations*}
+formed from the truncation-counit map (\use{item:cells-lower-objects-mapping-spaces-truncation-counit}), the representability map $\theta$ (\use{item:suprec-uchain-representability-molecular-chains}), and the inverses of dimension change (\use{lem:mola-dimension-change}) and $\theta^{(m)}$ (\use{item:suprec-uchain-representability-molecular-chains}).
+\end{construction}
+
+\begin{corollary}[Universal chains commute with truncation]
+\label[{Proves that the truncation comparison morphism $\operatorname{trunc}_{n,m}\colon(\UChain{n}{\bullet})_{\leq m}\to\UChain{m}{\bullet}$ exists, is unique up to contractible choice, and is an equivalence in $\Fun(\Delta^{\op},\Free_m)$.}]{cor:suprec-uchain-truncation}
+For every $0\leq m\leq n$, the transformation $\tau_{n,m}$ of \use{con:suprec-uchain-truncation-map} is an equivalence.
+There is an equivalence
+\[
+  \operatorname{trunc}_{n,m}\colon(\UChain{n}{\bullet})_{\leq m}\longrightarrow\UChain{m}{\bullet}
+\]
+in $\Fun(\Delta^{\op},\Free_m)$, unique up to contractible choice with $(\yo_{\Free_m})_*\operatorname{trunc}_{n,m}\simeq\tau_{n,m}$.
+\end{corollary}
+\begin{proof}[label={prf:suprec-uchain-truncation}, proves={cor:suprec-uchain-truncation}, description={Verifies that each step of $\tau_{n,m}$ is an equivalence and lifts and reflects invertibility along the fully faithful functor $(\yo_{\Free_m})_*$.}]
+For every $D\in\Free_m$ and every $k\geq0$, the four maps defining $\tau_{n,m}$ in \use{con:suprec-uchain-truncation-map} are equivalences natural in $D\in\Free_m^{\op}$ and $[k]\in\Delta^{\op}$ by \use{item:cells-lower-objects-mapping-spaces-truncation-counit}, \use{item:suprec-uchain-representability-molecular-chains}, and \use{lem:mola-dimension-change}.
+Hence $\tau_{n,m}\colon \yo_{\Free_m}\circ(\UChain{n}{\bullet})_{\leq m}\xrightarrow{\simeq}\yo_{\Free_m}\circ\UChain{m}{\bullet}$ is an equivalence in $\Fun(\Delta^{\op},\Fun(\Free_m^{\op},\Spa))$.
+Because $(\yo_{\Free_m})_*\colon\Fun(\Delta^{\op},\Free_m)\to\Fun(\Delta^{\op},\Fun(\Free_m^{\op},\Spa))$ is fully faithful (\use{lem:suprec-pointwise-representable}), $\tau_{n,m}$ lifts uniquely up to contractible choice to a morphism $\operatorname{trunc}_{n,m}\colon(\UChain{n}{\bullet})_{\leq m}\to\UChain{m}{\bullet}$, and this lift is an equivalence in $\Fun(\Delta^{\op},\Free_m)$.
+\end{proof}
+
+\section{Tail supports and Cofree Recognition}\label{sec:suprec-recognition}
+
+To assemble the degreewise support-chain maps $\theta_k$ of a simplicial free category with inert initial-vertex operators (\mention{def:suprec-inert-initial-vertex}) into a simplicial natural transformation, we organize all iterated $d_0$-faces into a single Grothendieck fibration over $\Delta^{\op}$.
+
+\begin{construction}[The tail category]
+\label[{Defines the tail category $\cT$ as the opposite of the full category of tail inclusions $t_{k,j}$, its projection $\pi$, its tail functor $\tau$, and the tail-inclusion transformation $\iota\colon\pi\Rightarrow\tau$.}]{con:suprec-tail-category}
+Define $\cT^{\op}$ to be the full subcategory of $\Fun([1],\Delta)$ spanned, for all $0\leq j\leq k$, by the tail inclusions $t_{k,j}=(\delta^0)^j\colon[k-j]\hookrightarrow[k]$ ($r\mapsto j+r$), and write $(k,j)$ for the object $t_{k,j}$ of the opposite category $\cT$.
+Set $\pi=(\ev_1)^{\op}\colon\cT\to\Delta^{\op}$ and define the \emph{tail functor} $\tau=(\ev_0)^{\op}\colon\cT\to\Delta^{\op}$, so that $\pi(k,j)=[k]$ and $\tau(k,j)=[k-j]$.
+Define the \emph{tail-inclusion transformation} $\iota\colon\pi\Rightarrow\tau$ as the opposite of the tautological natural transformation $\ev_0\Rightarrow\ev_1$ on $\cT^{\op}\hookrightarrow\Fun([1],\Delta)$, with component $t_{k,j}^{\op}\colon[k]\to[k-j]$ at $(k,j)$.
+\end{construction}
+
+\begin{lemma}[The tail category is a Grothendieck fibration over $\Delta^{\op}$]
+\label[{Computes morphisms and fibres of the tail category, identifies its projection $\pi$ as the cartesian fibration classified by $\mathrm{inc}_\Delta\colon[k]\mapsto[k]$, and computes the tail functor and tail-inclusion transformation on simplicial objects.}]{lem:suprec-tail-category}
+For the category $\cT$ and functors $\pi$, $\tau$ of \use{con:suprec-tail-category}, the following hold:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Morphisms and fibres of the tail category.}]{item:suprec-tail-category-morphisms-fibres}
+    a morphism $(k,j)\to(l,i)$ in $\cT$ is determined uniquely by a morphism $\alpha\colon[l]\to[k]$ of $\Delta$ satisfying $j\leq\alpha(i)$; in particular, the fibre of $\pi$ over $[k]$ is the poset $[k]$, with unique morphism $(k,j)\to(k,j')$ over $\id_{[k]}$ whenever $j\leq j'$;
+  \item\label[{The Grothendieck fibration of tails.}]{item:suprec-tail-category-grothendieck-fibration-tails}
+    $\pi\colon\cT\to\Delta^{\op}$ is a Grothendieck fibration, in which a morphism $(k,j)\to(l,i)$ over $\alpha^{\op}\colon[k]\to[l]$ is cartesian if and only if $j=\alpha(i)$, and $\mathrm{N}(\cT)\to\mathrm{N}(\Delta^{\op})$ is a cartesian fibration classified by $\mathrm{inc}_\Delta\colon\Delta\to\CatInf$, $[k]\mapsto[k]$;
+  \item\label[{Tail operators on cartesian and fibre morphisms.}]{item:suprec-tail-category-operators-cartesian-fibre-morphisms}
+    $\tau$ sends the $\pi$-cartesian morphism $(k,\alpha(i))\to(l,i)$ over $\alpha^{\op}$ to $\beta^{\op}$ where $\beta\colon[l-i]\to[k-\alpha(i)]$ satisfies $\beta(0)=0$, and sends every fibre morphism $(k,j)\to(k,j')$ with $j\leq j'$ to $((\delta^0)^{j'-j})^{\op}\colon[k-j]\to[k-j']$;
+  \item\label[{Iterated first-face maps as the tail transformation.}]{item:suprec-tail-category-iterated-first-face-maps-transformation}
+    for every simplicial object $Z_\bullet$, the natural transformation $Z\circ\iota$ has component $Z(t_{k,j}^{\op})=d_0^j\colon Z_k\to Z_{k-j}$ at $(k,j)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[label={prf:suprec-tail-category}, proves={lem:suprec-tail-category}, description={Reads functoriality of $\pi$ and $\tau$ and naturality of $\iota$ from $\cT^{\op}\hookrightarrow\Fun([1],\Delta)$, checks the lifting condition via monicity of $t_{k,j}$, and identifies the Grothendieck fibration classification via relative nerves.}]
+Functoriality of $\pi$ and $\tau$ and naturality of $\iota\colon\pi\Rightarrow\tau$ follow from the inclusion $\cT^{\op}\hookrightarrow\Fun([1],\Delta)$.
+Because $t_{k,j}\colon[k-j]\hookrightarrow[k]$ is monic in $\Delta$ with image $\{j,\ldots,k\}$, a morphism $\alpha\colon[l]\to[k]$ lifts to a commutative square $\alpha\circ t_{l,i}=t_{k,j}\circ\beta$ if and only if $\alpha(\{i,\ldots,l\})\subseteq\{j,\ldots,k\}$.
+By monotonicity, this is equivalent to $j\leq\alpha(i)$, and then $\beta$ is unique.
+Taking $\alpha=\id_{[k]}$ proves~\mention[short]{item:suprec-tail-category-morphisms-fibres}.
+
+For~\mention[short]{item:suprec-tail-category-grothendieck-fibration-tails}, every morphism $(m,h)\to(l,i)$ over $(\delta\circ\alpha)^{\op}$ satisfies $h\leq\delta(\alpha(i))$ and therefore factors uniquely over $\delta^{\op}$ through the morphism $(k,\alpha(i))\to(l,i)$ over $\alpha^{\op}$.
+Hence the latter is cartesian, and $\pi$ is a Grothendieck fibration.
+Cartesian lifts are unique up to isomorphism and the fibres of $\pi$ are posets, so every cartesian morphism $(k,j)\to(l,i)$ over $\alpha^{\op}$ satisfies $j=\alpha(i)$.
+It follows that $\mathrm{N}(\cT)\to\mathrm{N}(\Delta^{\op})$ is a cartesian fibration (\cite[text={Example~5.1.4.2}, tag={01UB}]{Lur18}).
+On simplices, $\mathrm{N}(\cT)^{\op}\to\mathrm{N}(\Delta)$ is the relative nerve of $[k]\mapsto\mathrm{N}([k]^{\op})$ (\cite[text={Definition~3.2.5.2}, label={sulke}]{Lur09}), so \cite[text={Corollary~3.2.5.20}, label={sandcor}]{Lur09} and \cite[text={Definition~3.3.2.2}, label={classer}]{Lur09} show that $\pi$ is classified by $\mathrm{inc}_\Delta\colon[k]\mapsto[k]$.
+
+For~\mention[short]{item:suprec-tail-category-operators-cartesian-fibre-morphisms}, evaluating $t_{k,\alpha(i)}\circ\beta=\alpha\circ t_{l,i}$ at $0$ gives $\alpha(i)+\beta(0)=\alpha(i)$ and hence $\beta(0)=0$.
+For a fibre morphism $(k,j)\to(k,j')$ with $j\leq j'$, the identity $t_{k,j}\circ(\delta^0)^{j'-j}=t_{k,j'}$ identifies $\beta=(\delta^0)^{j'-j}$.
+Assertion~\mention[short]{item:suprec-tail-category-iterated-first-face-maps-transformation} follows from $t_{k,j}=(\delta^0)^j$.
+\end{proof}
+
+\begin{construction}[Generic tail factorization]
+\label[{Constructs for a $P$-family $Z\colon P\times\Delta^{\op}\to\Free_n$ the transposed tail functor $\mathrm{Tl}_Z\colon\cT_B\to\Fun([1],\Free_n)$ and, from a factorization inverse $s$ of $d_1$ over $\Free_n\times\Free_n$, the tail factorization functor $\Phi_B\colon\cT_B\to\cA_Z$ over $B=P\times\Delta^{\op}$.}]{con:suprec-tail-factorization}
+Let $Z\colon B=P\times\Delta^{\op}\to\Free_n$ be a $P$-family (\use{def:suprec-p-family}).
+Pulling back $\pi$, $\tau$, and $\iota$ of \use{con:suprec-tail-category} along $\pr_2\colon B\to\Delta^{\op}$ gives the cartesian fibration $\pi_B=\id_P\times\pi\colon\cT_B=P\times\cT\to B$ (\use{item:suprec-tail-category-grothendieck-fibration-tails}, \cite[text={Remark~5.1.4.6}, tag={01UF}]{Lur18}), the functor $\tau_B=\id_P\times\tau\colon\cT_B\to B$, and the transformation $\iota_B=\id_P\times\iota\colon\pi_B\Rightarrow\tau_B$.
+Write $\mathrm{Tl}_Z\colon\cT_B\to\Fun([1],\Free_n)$ for the transpose of $Z\circ\iota_B$, with $\ev_0\circ\mathrm{Tl}_Z=Z\circ\pi_B$ and $\ev_1\circ\mathrm{Tl}_Z=Z\circ\tau_B$.
+Let $S\colon\Fun([1],\Free_n)\to\cA_n$ be the active-factor functor of \use{con:suprec-active-factor-functor}.
+The identification $\ev_0\circ S\simeq\ev_0$ yields the coherent identification $\ev_0\circ S\circ\mathrm{Tl}_Z\simeq Z\circ\pi_B$.
+Forming the pullback cartesian fibration $q_B\colon\cA_Z=B\times_{\Free_n}\cA_n\to B$ along $Z$ (\use{lem:mola-cartesian-transport}), this identification defines the \emph{tail factorization} functor
+\[
+  \Phi_B=(\pi_B,S\circ\mathrm{Tl}_Z)\colon\cT_B\longrightarrow\cA_Z
+\]
+over $B$.
+\end{construction}
+
+\begin{lemma}[The tail factorization preserves cartesian edges]
+\label[{Proves by right cancellation of inert functors that the tail factorization functor $\Phi_B\colon\cT_B\to\cA_Z$ sends $\pi_B$-cartesian edges to $q_B$-cartesian edges.}]{lem:suprec-tail-cartesian}
+Let $Z\colon B=P\times\Delta^{\op}\to\Free_n$ be a $P$-family (\use{def:suprec-p-family}).
+Then the functor $\Phi_B\colon\cT_B\to\cA_Z$ of \use{con:suprec-tail-factorization} sends every $\pi_B$-cartesian edge of $\cT_B$ to a $q_B$-cartesian edge of $\cA_Z$.
+\end{lemma}
+\begin{proof}[label={prf:suprec-tail-cartesian}, proves={lem:suprec-tail-cartesian}, description={Identifies the target leg of a cartesian tail edge as inert and applies \mention{lem:suprec-active-factor-cartesian}.}]
+By \use{item:suprec-tail-category-grothendieck-fibration-tails} and \cite[text={Remark~5.1.4.6}, tag={01UF}]{Lur18}, every $\pi_B$-cartesian edge of $\cT_B$ is equivalent to $e=(\varphi,f)\colon(x,(k,\alpha(i)))\to(x',(l,i))$ for a morphism $\varphi\colon x\to x'$ in $P$ and the $\pi$-cartesian morphism $f\colon(k,\alpha(i))\to(l,i)$ over $\alpha^{\op}\colon[k]\to[l]$ in $\cT$.
+By \use{item:suprec-tail-category-operators-cartesian-fibre-morphisms}, $\tau_B(e)=(\varphi,\beta^{\op})$ with $\beta(0)=0$.
+Since $Z$ is a $P$-family in $\Fun^{\Inert}_0(\Delta^{\op},\Free_n)$ (\use{def:suprec-p-family}), the target arrow
+\[
+  r=Z(\varphi,\beta^{\op})\simeq Z(\varphi,\id_{[l-i]})\circ Z(\id_x,\beta^{\op})
+\]
+of $\mathrm{Tl}_Z(e)$ is inert (\use{item:cells-ofs-composition-retracts-equivalence-closure}).
+Hence $S(\mathrm{Tl}_Z(e))$ is $\ev_0$-cartesian by \use{lem:suprec-active-factor-cartesian}, so $\Phi_B(e)$ is $q_B$-cartesian in the pullback $\cA_Z$.
+\end{proof}
+
+\begin{construction}[The tail-support comparison]
+\label[{Straightens the tail factorization $\Phi_B\colon\cT_B\to\cA_Z$ to a natural transformation $\chi_Z\colon\mathrm{inc}_\Delta\circ\pr_2^{\op}\Rightarrow\Mol\circ Z^{\op}$ and defines the tail-support comparison $\sigma_Z\colon\Map(-,Z(-))\to\Mol(-)_{\pr_2(-)}$ by functoriality of $\Mol$ followed by precomposition with $\chi_Z$.}]{con:suprec-tail-support-comparison}
+Let $Z\colon B=P\times\Delta^{\op}\to\Free_n$ be a $P$-family (\use{def:suprec-p-family}).
+Work in the shifted universe pair $(\mathcal U_1,\mathcal U_2)$ of \use{conv:cells-universes}, where $B$, $\Free_n$, and $\CatInf$ are small relative to $\mathcal U_2$.
+The cartesian fibrations $\pi_B\colon\cT_B\to B$ and $q_B\colon\cA_Z\to B$ of \use{con:suprec-tail-factorization} classify $\mathrm{inc}_\Delta\circ\pr_2^{\op}$ and $\Mol\circ Z^{\op}$, respectively (\use{item:suprec-tail-category-grothendieck-fibration-tails}, \use{def:mola-restriction}, \use{cor:mola-molecules-small}, \cite[text={Proposition~3.2.1.4}, label={formall}]{Lur09}, \cite[text={Definition~3.3.2.2}, label={classer}]{Lur09}).
+By \use{lem:suprec-tail-cartesian}, $\Phi_B\colon\cT_B\to\cA_Z$ is a morphism of cartesian fibrations over $B$; write
+\[
+  \chi_Z\colon\mathrm{inc}_\Delta\circ\pr_2^{\op}\Longrightarrow\Mol\circ Z^{\op}
+  \qquad\text{in }\Fun(B^{\op},\CatInf)
+\]
+for its straightening over $B$ (\cite[text={Theorem~3.2.0.1}, label={straightthm}]{Lur09}).
+Define the \emph{tail-support comparison}
+\[
+  \sigma_Z\colon\Map\bigl(-,Z(-)\bigr)\longrightarrow\Mol(-)_{\pr_2(-)}
+  \qquad\text{in }\Fun\bigl(P\times\Delta^{\op},\Fun(\Free_n^{\op},\Spa)\bigr)
+\]
+(\use{not:suprec-chain-presheaf}) to be the composite natural transformation
+\begin{equations*}[rL]
+  \Map\bigl(-,Z(-)\bigr)
+  &\xrightarrow{\ \Mol\ }
+  \Fun\bigl(\Mol(Z(-)),\Mol(-)\bigr)^{\simeq}\\
+  &\xrightarrow{\ \chi_Z^*\ }
+  \Fun\bigl(\mathrm{inc}_\Delta\circ\pr_2^{\op}(-),\Mol(-)\bigr)^{\simeq}
+  =\Mol(-)_{\pr_2(-)}
+\end{equations*}
+given by functoriality of $\Mol$ followed by precomposition with $\chi_Z$.
+At $b=(x,[k])\in B$ and $D\in\Free_n$, the map $\sigma_{Z,b}(D)$ sends $f\colon D\to Z_b$ to $f^!\circ\chi_{Z,b}\in\Mol(D)_k$.
+\end{construction}
+
+\begin{theorem}[Tail supports]
+\label[{Proves that the tail-support comparison $\sigma_Z$ of a $P$-family in $\Fun^{\Inert}_0(\Delta^{\op},\Free_n)$ has degreewise components given by the support-chain maps $\theta_k$ and commutes with pullback along functors $P'\to P$, yielding degreewise inert naturality in particular.}]{thm:suprec-tail-supports}
+Let $Z\colon P\times\Delta^{\op}\to\Free_n$ be a $P$-family (\use{def:suprec-p-family}).
+The tail-support comparison
+\[
+  \sigma_Z\colon\Map\bigl(-,Z(-,-)\bigr)\longrightarrow\Mol(-)_\bullet\circ\pr_2
+  \qquad\text{in }\Fun\bigl(P\times\Delta^{\op},\Fun(\Free_n^{\op},\Spa)\bigr)
+\]
+of \use{con:suprec-tail-support-comparison} is independent of the choice of factorization inverse $s$ up to contractible choice, and satisfies the following properties:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{The simplicial tail-support comparison.}]{item:suprec-tail-supports-simplicial-support-comparison}
+    for every $x\in P$ and every $k\geq0$, the component $\sigma_{Z,(x,[k])}\colon\Map(-,Z(x,[k]))\to\Mol(-)_k$ is equivalent to the support-chain map $\theta_k$ of the $d_0$-tower $Z(x,-)$ (\use{con:suprec-support-chains});
+  \item\label[{Naturality under inert parameter transformations.}]{item:suprec-tail-supports-naturality-inert-parameter-transformations}
+    formation of $\sigma_Z$ commutes with pullback along every functor $P'\to P$; in particular, $\sigma_Z$ restricts to $\sigma_{Z(x,-)}$ at every $x\in P$, and $\sigma_{Z'}\circ\varphi_*\simeq\sigma_Z$ for every morphism $\varphi\colon Z_\bullet\to Z'_\bullet$ in $\Fun^{\Inert}_0(\Delta^{\op},\Free_n)$.
+\end{enumerate}
+In particular, taking $P=\ast$ yields for every $Z_\bullet\in\Fun^{\Inert}_0(\Delta^{\op},\Free_n)$ a morphism of simplicial presheaves $\sigma_Z\colon\Map(-,Z_\bullet)\to\Mol(-)_\bullet$ whose degree-$k$ component is $\theta_k$.
+\end{theorem}
+\begin{proof}[label={prf:suprec-tail-supports}, proves={thm:suprec-tail-supports}, description={Identifies the fibrewise components of $\chi_Z$ with the support chains $u_k$ using uniqueness of chains with initial vertex, and notes that every step of the construction commutes with base change in $P$.}]
+Fix $x\in P$.
+We prove by induction on $k\geq0$ that $\chi_{Z,(x,[k])}\in\Mol(Z_{(x,[k])})_k$ is equivalent to $u_k$ of \use{con:suprec-support-chains} for the $d_0$-tower $Z(x,-)$.
+On the fibre $\{b\}\times[k]$ over $b=(x,[k])$, $\mathrm{Tl}_Z$ restricts to $j\mapsto(d_0^j\colon Z_b\to Z_{(x,[k-j])})$ (\use{item:suprec-tail-category-iterated-first-face-maps-transformation}).
+For every $k\geq0$, $\chi_{Z,(x,[k])}(0)$ is the active factor of $\id_{Z_{(x,[k])}}$, which is equivalent to $\id_{Z_{(x,[k])}}$ by uniqueness of active--inert factorizations (\use{item:cells-ofs-contractible-active-inert-factorizations}).
+At $k=0$, this gives $\chi_{Z,(x,[0])}\simeq u_0$.
+For $k\geq1$, it shows that $\chi_{Z,(x,[k])}$ is a chain with initial vertex $(Z_{(x,[k])},\id_{Z_{(x,[k])}})$.
+Naturality of $\chi_Z$ along $(\id_x,\delta^0)$ and the induction hypothesis give the equivalences
+\[
+  (\delta^0)^*\chi_{Z,(x,[k])}\simeq d_0^!\chi_{Z,(x,[k-1])}\simeq d_0^!u_{k-1}.
+\]
+By \use{lem:suprec-initial-chains}, we obtain $\chi_{Z,(x,[k])}\simeq u_k$, and hence $\sigma_{Z,(x,[k])}\simeq\theta_k$.
+This proves~\mention[short]{item:suprec-tail-supports-simplicial-support-comparison}.
+
+Every step of \use{con:suprec-tail-factorization} and \use{con:suprec-tail-support-comparison} commutes with pullback along every functor $P'\to P$, up to the contractible choice of the factorization inverse $s$.
+Taking $P'=\ast\xrightarrow{x}P$ shows that $\sigma_Z$ restricts to $\sigma_{Z(x,-)}$, and taking $P=[1]$ yields $\sigma_{Z'}\circ\varphi_*\simeq\sigma_Z$ for every morphism $\varphi\colon Z_\bullet\to Z'_\bullet$ in $\Fun^{\Inert}_0(\Delta^{\op},\Free_n)$.
+This proves~\mention[short]{item:suprec-tail-supports-naturality-inert-parameter-transformations}.
+\end{proof}
+
+\begin{corollary}[Comparison with the universal object]
+\label[{Lifts the tail-support comparison $\sigma_Z$ along the Yoneda embedding to a contractibly unique degreewise inert comparison morphism $\Psi_Z\colon Z\to\UChain{n}{\bullet}\circ\pr_2$ for every $P$-family in $\Fun^{\Inert}_0(\Delta^{\op},\Free_n)$, with degree-zero components given by structure functors and natural under pullback along $P'\to P$.}]{cor:suprec-uchain-classifier}
+Let $Z\colon P\times\Delta^{\op}\to\Free_n$ be a $P$-family (\use{def:suprec-p-family}).
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Parameterized existence, uniqueness, and naturality of the classifier.}]{item:suprec-uchain-classifier-parameterized-naturality}
+    There is a morphism
+    \[
+      \Psi_Z\colon Z\longrightarrow\UChain{n}{\bullet}\circ\pr_2
+      \qquad\text{in }\Fun(P\times\Delta^{\op},\Free_n),
+    \]
+    unique up to contractible choice with $(\theta\circ\pr_2)\circ(\Psi_Z)_*\simeq\sigma_Z$ (\use{item:suprec-uchain-representability-molecular-chains}, \use{con:suprec-tail-support-comparison}).
+    Formation of $\Psi_Z$ commutes with pullback along every functor $P'\to P$; in particular, $\Psi_Z$ restricts to $\Psi_{Z(x,-)}$ at every $x\in P$, and $\Psi_{Z'}\circ\varphi\simeq\Psi_Z$ for every morphism $\varphi\colon Z_\bullet\to Z'_\bullet$ in $\Fun^{\Inert}_0(\Delta^{\op},\Free_n)$.
+  \item\label[{Inertness and degree-zero value of the classifier.}]{item:suprec-uchain-classifier-inertness-components}
+    For every $x\in P$ and every $k\geq0$, the component $\Psi_{Z,(x,[k])}\colon Z(x,[k])\inertto\UChain{n}{k}$ is inert.
+    In degree zero, $\Psi_{Z,(x,[0])}\colon Z(x,[0])\inertto\Univ{n}$ is equivalent to the structure functor $\operatorname{str}_{Z(x,[0])}$ (\use{not:mola-labellings}).
+\end{enumerate}
+In particular, taking $P=\ast$ yields for every $Z_\bullet\in\Fun^{\Inert}_0(\Delta^{\op},\Free_n)$ a degreewise inert morphism $\Psi_Z\colon Z_\bullet\to\UChain{n}{\bullet}$, unique up to contractible choice with $\theta\circ(\Psi_Z)_*\simeq\sigma_Z$, satisfying $\Psi_{Z,0}\simeq\operatorname{str}_{Z_0}$.
+\end{corollary}
+\begin{proof}[label={prf:suprec-uchain-classifier}, proves={cor:suprec-uchain-classifier}, description={Lifts $\theta^{-1}\circ\sigma_Z$ along the fully faithful Yoneda embedding, and deduces the degree-zero identification and inertness by Yoneda and right cancellation.}]
+\emph{Assertion~\mention[short]{item:suprec-uchain-classifier-parameterized-naturality}.}
+Put $B=P\times\Delta^{\op}$.
+By \use{con:suprec-tail-support-comparison} and \use{item:suprec-uchain-representability-molecular-chains}, we have $\sigma_Z\colon \yo_{\Free_n}\circ Z\to\Mol(-)_\bullet\circ\pr_2$ (\use{not:suprec-chain-presheaf}) and an equivalence $\theta\circ\pr_2\colon \yo_{\Free_n}\circ\UChain{n}{\bullet}\circ\pr_2\xrightarrow{\simeq}\Mol(-)_\bullet\circ\pr_2$.
+Since $(\yo_{\Free_n})_*\colon\Fun(B,\Free_n)\to\Fun(B,\Fun(\Free_n^{\op},\Spa))$ is fully faithful (\use{lem:suprec-pointwise-representable}), the composite $(\theta\circ\pr_2)^{-1}\circ\sigma_Z$ lifts, uniquely up to contractible choice, to a morphism $\Psi_Z\colon Z\to\UChain{n}{\bullet}\circ\pr_2$ satisfying $(\theta\circ\pr_2)\circ(\Psi_Z)_*\simeq\sigma_Z$.
+Compatibility with pullback along every functor $P'\to P$ follows from \use{item:suprec-tail-supports-naturality-inert-parameter-transformations}, and taking $P=[1]$ gives $\Psi_{Z'}\circ\varphi\simeq\Psi_Z$.
+
+\emph{Assertion~\mention[short]{item:suprec-uchain-classifier-inertness-components}.}
+Fix $x\in P$ and write $Z_\bullet=Z(x,-)$.
+By~\mention[short]{item:suprec-uchain-classifier-parameterized-naturality}, $\Psi_{Z,(x,[k])}\simeq\Psi_{Z_\bullet,k}$.
+Evaluating $\theta_0\circ(\Psi_{Z_\bullet,0})_*\simeq\sigma_{Z_\bullet,0}$ at $\id_{Z_0}$ gives the equivalences
+\[
+  \theta_0(\Psi_{Z_\bullet,0})\simeq\id_{Z_0}\simeq\operatorname{str}_{Z_0}^!\id_{\Univ{n}}=\theta_0(\operatorname{str}_{Z_0})
+\]
+(\use{item:suprec-tail-supports-simplicial-support-comparison}, \use{lem:mola-restriction-formula}).
+Since $\theta_0$ is an equivalence (\use{item:suprec-uchain-representability-molecular-chains}), we obtain $\Psi_{Z_\bullet,0}\simeq\operatorname{str}_{Z_0}$.
+For every $k\geq0$, writing $C_k=\UChain{n}{k}$, naturality of $\Psi_{Z_\bullet}$ along $e_0\colon[0]\to[k]$ and \use{lem:suprec-uchain-initial-vertex} give the equivalences
+\[
+  \operatorname{str}_{C_k}\circ\Psi_{Z_\bullet,k}\simeq e_0^*\circ\Psi_{Z_\bullet,k}\simeq\Psi_{Z_\bullet,0}\circ Z(e_0^{\op})\simeq\operatorname{str}_{Z_0}\circ Z(e_0^{\op}).
+\]
+Since $Z(e_0^{\op})$, $\operatorname{str}_{Z_0}$, and $\operatorname{str}_{C_k}$ are inert, $\Psi_{Z_\bullet,k}$ is inert by right cancellation (\use{prop:cells-ofs}\mention[short]{item:cells-ofs-composition-retracts-equivalence-closure}, \mention[short]{item:cells-ofs-cancellation-factorization-classes}).
+\end{proof}
+
+\begin{corollary}[Classification commutes with truncation]
+\label[{Proves that $m$-truncation preserves $\Fun^{\Inert}_0$ and commutes with the universal comparison morphism $\Psi_Z$ via $\operatorname{trunc}_{n,m}$.}]{cor:suprec-uchain-classifier-truncation}
+Let $0\leq m\leq n$, and let $Z_\bullet\in\Fun^{\Inert}_0(\Delta^{\op},\Free_n)$ (\use{def:suprec-inert-initial-vertex}).
+Then the $m$-truncation $Z^{\leq m}_\bullet=(Z_\bullet)_{\leq m}$ belongs to $\Fun^{\Inert}_0(\Delta^{\op},\Free_m)$, and the equivalence $\operatorname{trunc}_{n,m}$ of \use{cor:suprec-uchain-truncation} satisfies
+\[
+  \operatorname{trunc}_{n,m}\circ(\Psi_Z)_{\leq m}\simeq\Psi_{Z^{\leq m}_\bullet}
+  \qquad\text{in }\Fun(\Delta^{\op},\Free_m).
+\]
+\end{corollary}
+\begin{proof}[label={prf:suprec-uchain-classifier-truncation}, proves={cor:suprec-uchain-classifier-truncation}, description={Transfers the comparison along the inert truncation counit and restricts the active--inert factorization section from $\Free_n$ to $\Free_m$.}]
+By \use{cor:cpd-free-dimension} and \use{item:cells-dimension-truncation-preserves-inert-maps}, the $m$-truncation $Z^{\leq m}_\bullet$ lies in $\Fun^{\Inert}_0(\Delta^{\op},\Free_m)$, and the truncation counit $\upsilon_m\colon Z^{\leq m}_\bullet\inertto Z_\bullet$ is degreewise inert.
+Write $\upsilon'_m\colon(\UChain{n}{\bullet})_{\leq m}\inertto\UChain{n}{\bullet}$ for the truncation counit of $\UChain{n}{\bullet}$.
+By \use{item:suprec-uchain-classifier-parameterized-naturality}, we obtain the equivalences
+\[
+  \upsilon'_m\circ(\Psi_Z)_{\leq m}\simeq\Psi_Z\circ\upsilon_m\simeq\Psi^{(n)}_{Z^{\leq m}_\bullet}
+  \qquad\text{in }\Fun(\Delta^{\op},\Free_n).
+\]
+Because $\Free_m\hookrightarrow\Free_n$ preserves active and inert functors (\use{item:pasting-orthogonal-marks-activeness-independent-ambient-dimension}, \use{item:cells-dimension-inertness-independent-ambient}) and $\cA_m\xrightarrow{\simeq}\cA_n\times_{\Free_n}\Free_m$ (\use{lem:mola-dimension-change}), restricting the factorization inverse $s$ of \use{con:suprec-active-factor-functor} from $\Free_n$ to $\Free_m$ identifies $\sigma^{(n)}_{Z^{\leq m}_\bullet}|_{\Free_m^{\op}}\simeq\sigma^{(m)}_{Z^{\leq m}_\bullet}$ under $\Mol^{(m)}(-)_\bullet\simeq\Mol(-)_\bullet|_{\Free_m^{\op}}$.
+By $(\yo_{\Free_m})_*\operatorname{trunc}_{n,m}\simeq\tau_{n,m}$ (\use{cor:suprec-uchain-truncation}) and the definition of $\tau_{n,m}$ (\use{con:suprec-uchain-truncation-map}), we obtain the equivalence
+\[
+  \theta^{(m)}\circ\bigl(\operatorname{trunc}_{n,m}\circ(\Psi_Z)_{\leq m}\bigr)_*\simeq\sigma^{(m)}_{Z^{\leq m}_\bullet}.
+\]
+Uniqueness in \use{item:suprec-uchain-classifier-parameterized-naturality} yields $\operatorname{trunc}_{n,m}\circ(\Psi_Z)_{\leq m}\simeq\Psi_{Z^{\leq m}_\bullet}$.
+\end{proof}
+
+\begin{theorem}[Cofree Recognition]
+\label[{Proves that for a simplicial free $(\infty,n)$-category $Z_\bullet\in\Fun^{\Inert}_0(\Delta^{\op},\Free_n)$, equivalence of the tail-support comparison $\sigma_Z$, cofreeness of every $d_0$-face, the generator pullback equivalences in every degree and dimension, and equivalence of $\Psi_Z\colon Z_\bullet\to\UChain{n}{\bullet}$ are all equivalent.}]{thm:suprec-cofree-recognition}
+Let $n\geq0$, and let $Z_\bullet\in\Fun^{\Inert}_0(\Delta^{\op},\Free_n)$ (\use{def:suprec-inert-initial-vertex}), regarded as a $d_0$-tower ending at $Z_{-1}=\{\bullet\}$ (\use{def:suprec-d0-tower}).
+The following conditions are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{The tail-support comparison is an equivalence.}]{item:suprec-cofree-recognition-tail-support-comparison-equivalence}
+    the tail-support comparison $\sigma_Z\colon\Map(-,Z_\bullet)\to\Mol(-)_\bullet$ of \use{thm:suprec-tail-supports} is an equivalence in $\Fun(\Delta^{\op},\Fun(\Free_n^{\op},\Spa))$;
+  \item\label[{Every first-face map is cofree.}]{item:suprec-cofree-recognition-first-face-map}
+    for every $k\geq0$, the face $d_0\colon Z_k\to Z_{k-1}$ is cofree (\use{def:suprec-cofree-functor});
+  \item\label[{The generator-boundary comparison criterion.}]{item:suprec-cofree-recognition-generator-boundary-comparison-criterion}
+    for every \(k\geq0\) and \(0\leq j\leq n\), the map \(\operatorname{ct}_j(d_0\colon Z_k\to Z_{k-1})\) is an equivalence (\use{not:suprec-cell-test-map});
+  \item\label[{The universal-chain comparison is an equivalence.}]{item:suprec-cofree-recognition-universal-chain-comparison-equivalence}
+    the comparison morphism $\Psi_Z\colon Z_\bullet\to\UChain{n}{\bullet}$ of \use{cor:suprec-uchain-classifier} is an equivalence in $\Fun(\Delta^{\op},\Free_n)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[label={prf:suprec-cofree-recognition}, proves={thm:suprec-cofree-recognition}, description={Combines first-support recognition, the cell test, and full faithfulness of the Yoneda lift to equate conditions (i)--(iv).}]
+Equivalences in functor $\infty$-categories are detected pointwise (\cite[text={Proposition~5.1.1.9}, tag={01TB}]{Lur18}, \use{src:emod-objectwise-equivalences}), and the degree-$k$ component of $\sigma_Z$ is $\theta_k$ (\use{item:suprec-tail-supports-simplicial-support-comparison}).
+Hence \mention[short]{item:suprec-cofree-recognition-tail-support-comparison-equivalence}$\Leftrightarrow$\mention[short]{item:suprec-cofree-recognition-first-face-map} follows from \use{prop:suprec-first-support} across all $k\geq0$.
+Applying \use{prop:suprec-cell-test} to $d_0\colon Z_k\to Z_{k-1}$ for every $k\geq0$ yields \mention[short]{item:suprec-cofree-recognition-first-face-map}$\Leftrightarrow$\mention[short]{item:suprec-cofree-recognition-generator-boundary-comparison-criterion}.
+Since $\theta\circ(\Psi_Z)_*\simeq\sigma_Z$ with $\theta$ an equivalence (\use{item:suprec-uchain-classifier-parameterized-naturality}, \use{item:suprec-uchain-representability-molecular-chains}) and $(\yo_{\Free_n})_*$ is fully faithful (\use{lem:suprec-pointwise-representable}), we obtain \mention[short]{item:suprec-cofree-recognition-tail-support-comparison-equivalence}$\Leftrightarrow$\mention[short]{item:suprec-cofree-recognition-universal-chain-comparison-equivalence}.
+\end{proof}
+
+\begin{corollary}[Truncation independence of the generator criterion]
+\label[{Proves that condition (iii) of Cofree Recognition in dimension $j$ depends only on the $j$-truncation $(Z_\bullet)_{\leq j}$.}]{cor:suprec-recognition-truncation}
+Let $n\geq0$, let $Z_\bullet\in\Fun^{\Inert}_0(\Delta^{\op},\Free_n)$ (\use{def:suprec-inert-initial-vertex}), regarded as a $d_0$-tower ending at $Z_{-1}=\{\bullet\}$ (\use{def:suprec-d0-tower}), and let $0\leq j\leq n$.
+For every \(k\geq0\), \(\operatorname{ct}_j(d_0\colon Z_k\to Z_{k-1})\) is equivalent to \(\operatorname{ct}_j(d_0\colon(Z_k)_{\leq j}\to(Z_{k-1})_{\leq j})\).
+\end{corollary}
+\begin{proof}[label={prf:suprec-recognition-truncation}, proves={cor:suprec-recognition-truncation}, description={Transfers the dimension-$j$ generator map to $(Z_\bullet)_{\leq j}$ via computad truncation and the lower-globe adjunction.}]
+Fix $k\geq0$.
+By \use{cor:pasting-context-truncation} and \use{not:cpd-generating-computad}, $\Gen((Z_k)_{\leq j})\simeq\Gen(Z_k)_{\leq j}$, which identifies $\Gen_j((Z_k)_{\leq j})$ with $\Gen_j(Z_k)$.
+Under this identification, the truncation counit $\upsilon\colon(Z_k)_{\leq j}\inertto Z_k$ satisfies
+\[
+  \gamma_{\Gen(Z_k),j}\simeq\Map(c_j,\upsilon)\circ\gamma_{\Gen((Z_k)_{\leq j}),j}
+\]
+by \use{def:cpd-generator-maps}.
+For every $T\in\{c_j,\partial c_j\}$ and $l\in\{k-1,k\}$, \use{lem:cells-lower-objects}\mention[short]{item:cells-lower-objects-dimensional-inclusion-preserves-globular-structure}, \mention[short]{item:cells-lower-objects-mapping-spaces-truncation-counit} gives an equivalence $\Map(T,(Z_l)_{\leq j})\xrightarrow{\simeq}\Map(T,Z_l)$, natural in $d_0$ and $\partial$.
+Hence \(\operatorname{ct}_j(d_0\colon Z_k\to Z_{k-1})\) is equivalent to \(\operatorname{ct}_j(d_0\colon(Z_k)_{\leq j}\to(Z_{k-1})_{\leq j})\).
+\end{proof}
+
+\begin{corollary}[Terminality of the universal chain object]
+\label[{Proves that $\UChain{n}{\bullet}$ is terminal in $\Fun^{\Inert}_0(\Delta^{\op},\Free_n)$, with unique morphism $\Psi_Z$ from every $Z_\bullet$.}]{cor:suprec-uchain-terminal}
+For every $n\geq0$, $\UChain{n}{\bullet}$ is a terminal object of $\Fun^{\Inert}_0(\Delta^{\op},\Free_n)$ (\use{def:suprec-inert-initial-vertex}), and for every $Z_\bullet\in\Fun^{\Inert}_0(\Delta^{\op},\Free_n)$ the unique morphism $Z_\bullet\to\UChain{n}{\bullet}$ is $\Psi_Z$ (\use{cor:suprec-uchain-classifier}).
+\end{corollary}
+\begin{proof}[label={prf:suprec-uchain-terminal}, proves={cor:suprec-uchain-terminal}, description={Applies family naturality of $\Psi$ to the universal family indexed by $\Fun^{\Inert}_0(\Delta^{\op},\Free_n)$ to obtain a natural transformation $\Psi\colon\id\to\const_{\UChain{n}{\bullet}}$ whose component at $\UChain{n}{\bullet}$ is an equivalence, and deduces contractibility of all mapping spaces into $\UChain{n}{\bullet}$ by naturality on each mapping space.}]
+Set $P=\Fun^{\Inert}_0(\Delta^{\op},\Free_n)$.
+By \use{item:cells-ofs-composition-retracts-equivalence-closure}, degreewise inert transformations make $P$ a subcategory of $\Fun(\Delta^{\op},\Free_n)$ containing all equivalences between its objects (\cite[text={Corollary~4.1.2.12}, tag={01CR}]{Lur18} and \cite[text={Definition~4.1.2.13}, tag={01CS}]{Lur18}).
+By \use{lem:suprec-uchain-initial-vertex}, $\UChain{n}{\bullet}\in P$.
+Since $P$ is large in $\mathcal U_1$, applying \use{item:suprec-uchain-classifier-parameterized-naturality} to the evaluation family $\ev\colon P\times\Delta^{\op}\to\Free_n$ and transposing yields a natural transformation $\Psi\colon\id_P\to\const_{\UChain{n}{\bullet}}$ in $\Fun(P,\Fun(\Delta^{\op},\Free_n))$ with components $\Psi_{Z_\bullet}$.
+By \use{item:suprec-uchain-classifier-inertness-components} and \use{item:cells-ofs-composition-retracts-equivalence-closure}, every component $\Psi_{Z_\bullet}$ and every composite $\Psi_{Z'_\bullet}\circ\varphi$ is degreewise inert, so $\Psi$ lies in $\Fun(P,P)$.
+Every face $d_0$ of $\UChain{n}{\bullet}$ is a counit (\use{item:suprec-uchain-representability-first-face-counit}) and hence cofree (\use{cor:suprec-counit-cofree}), so $\Psi_{\UChain{n}{\bullet}}\colon\UChain{n}{\bullet}\to\UChain{n}{\bullet}$ is an equivalence by \use{thm:suprec-cofree-recognition}.
+
+Fix $Z_\bullet\in P$ and write $K=\Map_P(Z_\bullet,\UChain{n}{\bullet})$.
+Since $\const_{\UChain{n}{\bullet}}$ sends every morphism $Z_\bullet\to\UChain{n}{\bullet}$ to $\id_{\UChain{n}{\bullet}}$, naturality of $\Psi$ gives a homotopy of maps on $K$,
+\[
+  (\Psi_{\UChain{n}{\bullet}})_*\simeq\bigl(K\longrightarrow\ast\xrightarrow{\;\Psi_{Z_\bullet}\;}K\bigr).
+\]
+Because $(\Psi_{\UChain{n}{\bullet}})_*$ is an equivalence, $K$ is contractible with basepoint $\Psi_{Z_\bullet}$.
+Therefore $\UChain{n}{\bullet}$ is terminal in $P$ (\cite[text={Definition~4.7.3.1}, tag={02H7}]{Lur18}, \cite[text={Corollary~4.7.3.12}, tag={06R2}]{Lur18}).
+\end{proof}
+
+% @related: cor:suprec-uchain-terminal
+\begin{remark}[Universal chains are the bar resolution]
+\label[{Identifies the universal chain object $\UChain{n}{\bullet}$ with the comonadic bar resolution $\operatorname{Bar}^{\Free U_n}_\bullet(\{\bullet\})$ via checked unconditional Higher Algebra \S4.4 and \S4.7 locators (not requiring monadicity of $U_n$) and \mention{thm:suprec-cofree-recognition}.}]{rem:suprec-uchain-bar-resolution}
+The adjunction $\Free\dashv U_n\colon\Cpd_n\rightleftarrows\Catn{n}$ (\use{not:cpd-monad}) equips $U_n$ with the endomorphism monad $\Tmon{n}=U_n\Free\in\Alg(\operatorname{End}(\Cpd_n))$ and exhibits $U_n(\{\bullet\})$ as a left $\Tmon{n}$-module (\cite[text={Lemma~4.7.3.1 and Proposition~4.7.3.3, p.~684}, page=684]{Lur17}).
+The two-sided bar construction $\operatorname{Bar}_{\Tmon{n}}(\Tmon{n},U_n(\{\bullet\}))_\bullet$ (\cite[text={Construction~4.4.2.7, p.~576}, page=576]{Lur17}, \cite[text={Example~4.7.2.7, p.~678}, page=678]{Lur17}) is a simplicial object of $\operatorname{LMod}_{\Tmon{n}}(\Cpd_n)$ whose $k$-simplices are the free $\Tmon{n}$-modules $\Free_{\Tmon{n}}(\Tmon{n}^k U_n(\{\bullet\}))$.
+Applying the partially defined left adjoint $F'$ of the proof of \cite[text={Lemma~4.7.3.13, p.~688}, page=688]{Lur17}---which is defined on all free $\Tmon{n}$-modules via $F'(\Free_{\Tmon{n}}(C))\simeq\Free(C)$ unconditionally for every adjunction $\Free\dashv U_n$, without requiring monadicity of $U_n$---yields the comonadic bar resolution $\operatorname{Bar}^{\Free U_n}_\bullet(\{\bullet\})\in\Fun(\Delta^{\op},\Catn{n})$ with $k$-simplices $(\Free U_n)^{k+1}(\{\bullet\})\in\Free_n$.
+
+Index the $k$-simplices by $\mathrm{LCut}$ on $\{-\infty\}\star[k]\simeq[k+1]$, as in \cite[text={Example~4.7.2.7, p.~678}, page=678]{Lur17}, whose printed formula has a superfluous factor $\star[0]$.
+For $k\geq1$, the face $d_0$ multiplies the leftmost two copies of $\Tmon{n}$, and $F'$ sends it to the counit $\varepsilon\colon\Free U_n\to\id$.
+In degree zero, the augmentation $\Free U_n(\{\bullet\})\to\{\bullet\}$ is the counit, because $\{\bullet\}$ is terminal.
+Every face $d_i$ ($1\leq i\leq k$) and every degeneracy $s_j$ ($0\leq j\leq k$) is $\Free_{\Tmon{n}}$ applied to a morphism in $\Cpd_n$, so $F'$ sends it to $\Free$ of a computad map, which is inert (\use{thm:past-synthesis-context-conduche}).
+Thus $\operatorname{Bar}^{\Free U_n}_\bullet(\{\bullet\})$ belongs to $\Fun^{\Inert}_0(\Delta^{\op},\Free_n)$ (\use{def:suprec-inert-initial-vertex}), and its unique morphism $\Psi$ to $\UChain{n}{\bullet}$ (\use{cor:suprec-uchain-terminal}) is an equivalence by \use{cor:suprec-counit-cofree} and \use{thm:suprec-cofree-recognition}.
+Hence the universal chain object $\UChain{n}{\bullet}$ is canonically equivalent to the comonadic bar resolution $\operatorname{Bar}^{\Free U_n}_\bullet(\{\bullet\})$, and \mention{cor:suprec-uchain-terminal} states that this resolution is terminal in the $\infty$-category $\Fun^{\Inert}_0(\Delta^{\op},\Free_n)$ of simplicial free categories with inert initial-vertex operators and degreewise inert natural transformations.
+\end{remark}
+
+\begin{corollary}[Gray products of universal chain objects]
+\label[{Proves that the levelwise lax Gray tensor product $\UChain{a}{\bullet}\otimes\UChain{b}{\bullet}$ lies in $\Fun^{\Inert}_0(\Delta^{\op},\Free_{a+b})$, admits a contractibly unique degreewise inert comparison $\Psi_{A_\bullet}\colon\UChain{a}{\bullet}\otimes\UChain{b}{\bullet}\to\UChain{a+b}{\bullet}$, and classifies the degreewise Gray product of molecule chains under the nerve equivalences.}]{cor:suprec-gray-uchain}
+Let $a,b\geq0$, and write $A_\bullet=\UChain{a}{\bullet}\otimes\UChain{b}{\bullet}\colon\Delta^{\op}\to\Catn{a+b}$ for the levelwise Campion Gray tensor product (\use{thm:opmol-gray-free}).
+Then $A_\bullet$ belongs to $\Fun^{\Inert}_0(\Delta^{\op},\Free_{a+b})$ (\use{def:suprec-inert-initial-vertex}) and therefore admits a degreewise inert morphism
+\[
+  \Psi_{A_\bullet}\colon\UChain{a}{\bullet}\otimes\UChain{b}{\bullet}\longrightarrow\UChain{a+b}{\bullet}
+\]
+in $\Fun^{\Inert}_0(\Delta^{\op},\Free_{a+b})$, unique up to contractible choice.
+Moreover, with the active atomic mark $t_{a,b}\colon c_{a+b}\actto c_a\otimes c_b$ of \use{thm:opmol-gray-globes}, write
+\begin{equations*}[c]
+  f:=(\Psi_{A_\bullet})_*\circ t_{a,b}^*\circ(-\otimes-)\colon\\
+  \Map(c_a,\UChain{a}{\bullet})\times\Map(c_b,\UChain{b}{\bullet})
+  \longrightarrow\Map(c_{a+b},\UChain{a+b}{\bullet});
+\end{equations*}
+then the diagram of simplicial spaces
+\[
+  \begin{tikzcd}[column sep=4.5em]
+    \Map(c_a,\UChain{a}{\bullet})\times\Map(c_b,\UChain{b}{\bullet})
+      \arrow[r,"f"]
+      \arrow[d,"\theta^{(a)}_{c_a}\times\theta^{(b)}_{c_b}"',"\simeq"] &
+    \Map(c_{a+b},\UChain{a+b}{\bullet})
+      \arrow[d,"\theta^{(a+b)}_{c_{a+b}}","\simeq"'] \\
+    \Fun([\bullet],\Mol_a)^{\simeq}\times \Fun([\bullet],\Mol_b)^{\simeq}
+      \arrow[r,"{\Fun([\bullet],\otimes)^{\simeq}}"'] &
+    \Fun([\bullet],\Mol_{a+b})^{\simeq}
+  \end{tikzcd}
+\]
+commutes in $\Fun(\Delta^{\op},\Spa)$, where $\theta^{(m)}_{c_m}$ is the equivalence of \use{cor:suprec-uchain-nerve} and $\otimes\colon\Mol_a\times\Mol_b\to\Mol_{a+b}$ is the bifunctor of \use{item:opmol-gray-molecules-products-marked}.
+\end{corollary}
+\begin{proof}[label={prf:suprec-gray-uchain}, proves={cor:suprec-gray-uchain}, description={Deduces existence of $\Psi_{A_\bullet}$ from terminality of $\UChain{a+b}{\bullet}$, lifts $\otimes$ to active--inert factorizations and molecule categories via preservation of active and inert functors, and compares the straightened tail-support transformations to identify the induced map on complete Segal nerves with $\Fun([\bullet],\otimes)^{\simeq}$.}]
+\emph{Step~1: existence of $\Psi_{A_\bullet}$.}
+For every $k\geq0$, $\UChain{a}{k}\otimes\UChain{b}{k}\in\Free_{a+b}$ by \use{item:opmol-gray-free-categories-generators-products}.
+For every morphism $\alpha\colon[l]\to[k]$ in $\Delta$ with $\alpha(0)=0$, the operators $\alpha^*$ on $\UChain{a}{\bullet}$ and $\UChain{b}{\bullet}$ are inert (\use{lem:suprec-uchain-initial-vertex}), so $A(\alpha^{\op})=\alpha^*\otimes\alpha^*$ is inert (\use{item:opmol-gray-free-products-preserve-inert-maps}).
+Hence $A_\bullet\in\Fun^{\Inert}_0(\Delta^{\op},\Free_{a+b})$ (\use{def:suprec-inert-initial-vertex}), and \use{cor:suprec-uchain-terminal} yields the degreewise inert morphism $\Psi_{A_\bullet}\colon A_\bullet\to\UChain{a+b}{\bullet}$, unique up to contractible choice.
+
+\emph{Step~2: Gray products preserve active--inert factorizations.}
+By \use{thm:opmol-gray-active}, \use{item:opmol-gray-free-categories-generators-products}, and \use{item:opmol-gray-free-products-preserve-inert-maps}, $\otimes$ preserves free categories, active functors, and inert functors.
+It therefore restricts, with $\Fun'([2],\Free_m)$ as in \use{con:suprec-active-factor-functor}, to a functor
+\[
+  \otimes\colon\Fun'([2],\Free_a)\times\Fun'([2],\Free_b)\longrightarrow\Fun'([2],\Free_{a+b})
+\]
+covering $\otimes\colon\Fun([1],\Free_a)\times\Fun([1],\Free_b)\to\Fun([1],\Free_{a+b})$, and induces a morphism of cartesian fibrations $\otimes_{\cA}\colon\cA_a\times\cA_b\to(\Free_a\times\Free_b)\times_{\Free_{a+b}}\cA_{a+b}$ over $\Free_a\times\Free_b$ (\use{not:mola-active-arrows}, \use{lem:mola-cartesian-transport}).
+By \use{cor:mola-molecules-small}, the functors $\Mol(-)\times\Mol(-)$ and $\Mol(-\otimes-)$ on $(\Free_a\times\Free_b)^{\op}$ take values in $\CatInf$.
+Straightening over $\Free_a\times\Free_b$ in $(\mathcal U_1,\mathcal U_2)$ (\use{def:mola-restriction}, \cite[text={Theorem~3.2.0.1}, label={straightthm}]{Lur09}) therefore yields a natural transformation
+\[
+  \mu\colon\Mol(-)\times\Mol(-)\Longrightarrow\Mol(-\otimes-)
+  \qquad\text{in }\Fun\bigl((\Free_a\times\Free_b)^{\op},\CatInf\bigr)
+\]
+sending $((E,u),(F,v))$ to $(E\otimes F,\,u\otimes v)$.
+Because $t_{a,b}\colon c_{a+b}\actto c_a\otimes c_b$ is active (\use{prop:opmol-gray-globe-attachment-active}), \use{lem:mola-restriction-formula} gives $t_{a,b}^!\circ\mu_{c_a,c_b}\simeq\otimes\colon\Mol_a\times\Mol_b\to\Mol_{a+b}$.
+
+\emph{Step~3: commutativity of the nerve square.}
+Write $\pr_2\colon(\Free_a\times\Free_b)\times_{\Free_{a+b}}\cA_{a+b}\to\cA_{a+b}$ for the second projection.
+For the factorization inverses $s_m$ and functors $S_m=d_2\circ s_m$ of \use{con:suprec-active-factor-functor}, postcomposition with the equivalence $d_1$ over $\Free_{a+b}\times\Free_{a+b}$ (\use{item:cells-ofs-contractible-active-inert-factorizations}) identifies $s_{a+b}\circ\otimes\simeq\otimes\circ(s_a\times s_b)$, whence $S_{a+b}\circ\otimes\simeq\pr_2\circ\otimes_{\cA}\circ(S_a\times S_b)$ over $\Free_{a+b}$, equivalently $((\ev_0,\ev_0),S_{a+b}\circ\otimes)\simeq\otimes_{\cA}\circ(S_a\times S_b)$ over $\Free_a\times\Free_b$.
+Since $\mathrm{Tl}_{A_\bullet}\simeq\otimes\circ(\mathrm{Tl}_{\UChain{a}{\bullet}},\mathrm{Tl}_{\UChain{b}{\bullet}})$ on $\cT$, pulling back $\otimes_{\cA}$ along $(\UChain{a}{\bullet},\UChain{b}{\bullet})\colon\Delta^{\op}\to\Free_a\times\Free_b$ gives a morphism of cartesian fibrations $\otimes_{\cA,\Delta^{\op}}\colon\cA_{\UChain{a}{\bullet}}\times_{\Delta^{\op}}\cA_{\UChain{b}{\bullet}}\to\cA_{A_\bullet}$ over $\Delta^{\op}$ satisfying $\Phi_{A_\bullet}\simeq\otimes_{\cA,\Delta^{\op}}\circ(\Phi_{\UChain{a}{\bullet}},\Phi_{\UChain{b}{\bullet}})$.
+Straightening over $\Delta^{\op}$ (\use{con:suprec-tail-support-comparison}) yields the identification
+\[
+  \chi_{A_\bullet}\simeq\mu_{\UChain{a}{\bullet},\UChain{b}{\bullet}}\circ\bigl(\chi_{\UChain{a}{\bullet}},\chi_{\UChain{b}{\bullet}}\bigr)
+  \qquad\text{in }\Fun(\Delta,\CatInf).
+\]
+View $\mu$ as a functor $(\Free_a\times\Free_b)^{\op}\to\Fun([1],\CatInf)$.
+Its action on the mapping spaces
+\[
+  \begin{aligned}
+    &\Map_{(\Free_a\times\Free_b)^{\op}}\bigl((\UChain{a}{\bullet},\UChain{b}{\bullet}),(c_a,c_b)\bigr)\\
+    &\qquad\simeq\Map(c_a,\UChain{a}{\bullet})\times\Map(c_b,\UChain{b}{\bullet})
+  \end{aligned}
+\]
+gives a homotopy in $\Fun(\Delta^{\op},\Spa)$ between $(\mu_{\UChain{a}{\bullet},\UChain{b}{\bullet}})^*\circ\Mol\circ(-\otimes-)$ and $(\mu_{c_a,c_b})_*\circ(\Mol\times\Mol)$ as maps
+\begin{equations*}[rL]
+  &\Map(c_a,\UChain{a}{\bullet})\times\Map(c_b,\UChain{b}{\bullet})\\
+  &\qquad\longrightarrow\Fun\bigl(\Mol(\UChain{a}{\bullet})\times\Mol(\UChain{b}{\bullet}),\Mol(c_a\otimes c_b)\bigr)^{\simeq}.
+\end{equations*}
+As maps $\Map(c_a\otimes c_b,A_\bullet)\to\Fun(\Mol(A_\bullet),\Mol_{a+b})^{\simeq}$ in $\Fun(\Delta^{\op},\Spa)$, functoriality of $\Mol$ gives $\Mol\circ t_{a,b}^*\simeq(t_{a,b}^!)_*\circ\Mol$, and we have $t_{a,b}^!\circ\mu_{c_a,c_b}\simeq\otimes$.
+Postcomposing with $(t_{a,b}^!)_*$ and with $(\chi_{\UChain{a}{\bullet}},\chi_{\UChain{b}{\bullet}})^*$ therefore yields the homotopy in $\Fun(\Delta^{\op},\Spa)$
+\[
+  \sigma_{A_\bullet,c_{a+b}}\circ t_{a,b}^*\circ(-\otimes-)
+  \simeq
+  \Fun([\bullet],\otimes)^{\simeq}\circ\bigl(\sigma_{\UChain{a}{\bullet},c_a}\times\sigma_{\UChain{b}{\bullet},c_b}\bigr).
+\]
+Finally, $\theta^{(a+b)}\circ(\Psi_{A_\bullet})_*\simeq\sigma_{A_\bullet}$ by \use{item:suprec-uchain-classifier-parameterized-naturality}, and for each $m\in\{a,b\}$ terminality of $\UChain{m}{\bullet}$ (\use{cor:suprec-uchain-terminal}) gives $\Psi_{\UChain{m}{\bullet}}\simeq\id_{\UChain{m}{\bullet}}$, whence $\sigma_{\UChain{m}{\bullet}}\simeq\theta^{(m)}\circ(\Psi_{\UChain{m}{\bullet}})_*\simeq\theta^{(m)}$.
+Evaluating at $c_a$, $c_b$, and $c_{a+b}$ establishes the commutativity of the square.
+\end{proof}
+
+\end{document}

@@ -1,0 +1,17 @@
+{
+  "corrections": [
+    {
+      "authority": "Provider metadata may be corrected where it is wrong, with recorded evidence.",
+      "evidence": [
+        "references/DI04/submit.tex (lines 137, 336-337, 436): abstract and introduction state that the paper constructs topological realization functors for the $\\mathbb{A}^1$-homotopy theory of schemes (macro \\A = \\field A).",
+        "Mathematische Zeitschrift 246(4) (2004), pp. 667-689 (DOI 10.1007/s00209-003-0607-y): published title is 'Topological hypercovers and $\\mathbb{A}^1$-realizations'; Springer's Crossref deposit stripped the blackboard-bold $\\mathbb{A}$ from both title ('1 -realizations') and abstract ('1-homotopy theory')."
+      ],
+      "field": "title",
+      "provider": "Topological hypercovers and 1 -realizations",
+      "reason": "Springer's Crossref metadata dropped the symbol $\\mathbb{A}$ from '$\\mathbb{A}^1$-realizations', leaving '1 -realizations'.",
+      "recorded": "2026-12-11",
+      "value": "Topological hypercovers and $\\mathbb{A}^1$-realizations"
+    }
+  ],
+  "schema_version": 1
+}

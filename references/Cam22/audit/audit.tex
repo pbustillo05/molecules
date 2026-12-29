@@ -1,0 +1,92 @@
+\documentclass[../../../draft/main.tex]{subfiles}
+\usepackage{longtable}
+\begin{document}
+\SemanTeXContext{ctx:79f6cb768f0f4652ab48d0fa92d98ab8}
+\section*{Audit of \emph{Cubes are dense in $(\infty,\infty)$-categories}}
+
+by Timothy Campion
+
+This is an audit of \cite{Cam22}. We read \href{https://arxiv.org/abs/2209.09376v1}{arXiv:2209.09376v1} (19 September 2022), the only version on arXiv. We know of no published version. Result numbers are those of v1.
+The checking was done by AI models. No person has verified it.
+The verdicts are explained in \texttt{references/AUDITS.md}.
+
+\textbf{Summary.} The main results, Theorems 2.1 and 2.2 and the density of the cubes in Corollaries 2.6 and 2.7, hold with small corrections. Lemma 1.9, which describes the suspension as a quotient of a Gray cylinder, is false for a general strict $\omega$-category in the tensor convention of its reference. The paper uses it only for cubes, where the difference disappears. The other findings are slips.
+
+\textbf{Not checked.} The results cited from other papers, except for the description of the suspension by Ara and Maltsiniotis that is used in Lemma 1.9.
+
+\begin{longtable}{>{\raggedright}p{0.32\textwidth}>{\raggedright}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}}
+\hline
+\textbf{Result} & \textbf{Verdict} & \textbf{Reason}\\
+\hline\noalign{\smallskip}
+\endhead
+Lemma 1.9 & disproved & The quotient of the cylinder is the suspension of the dual\\
+Theorem 2.2, Definition 4.2, Observation 4.3 & caveat & Use Lemma 1.9 for cubes, which are isomorphic to their duals\\
+Corollaries 2.3, 2.4, 2.6 and 2.7 & caveat & Rest on Theorem 2.2\\
+Corollary 2.6, proof & caveat & $\Theta$ lies in the idempotent completion of $\square$\\
+Remark 2.9 & caveat & Index of the set of spine inclusions\\
+Lemma 4.6 & caveat & A factor in a formula\\
+\hline
+\end{longtable}
+
+\subsection*{Findings}
+
+\subsubsection*{Lemma 1.9: the suspension as a quotient of the cylinder}
+\textbf{As printed.} For every strict $N$-category $C$ there is a canonical identification $\Sigma C=(\square^1\otimes C)\cup_{\partial\square^1\otimes C}\partial\square^1$, where $\Sigma C$ has $C$ as its hom from $0$ to $1$.
+
+\textbf{Verdict:} disproved (in the tensor convention of Ara--Maltsiniotis, the reference used there).
+
+\textbf{Counterexample.} See \mention{cex:cam22-collapsed-cylinder}. In the reference the hom of the suspension is the total dual $C^\circ$, in which the direction of the cells of every positive dimension is reversed; see \cite[text={Proposition~B.6.2}, label={prop:incl_susp_cone}]{AM20}. The picture of $\square^2$ in the introduction, with the first factor as the horizontal coordinate, agrees with this convention.
+
+\textbf{Unaffected.} With $C^\circ$ in place of $C$ the formula holds. The uses for cubes are discussed in the next entry.
+
+\subsubsection*{Theorem 2.2 and its consequences: suspensions of cubes}
+\textbf{As printed.} Theorem 2.2: $\Sigma\square^n$ is a bipointed retract of $\square^{n+1}$. Definition 4.2 and Observation 4.3 describe $\Sigma\square^n$ by Lemma 1.9.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} The printed quotient is $\Sigma((\square^n)^\circ)$. The total dual is compatible with the tensor product, and exchanging the end points gives $(\square^1)^\circ\cong\square^1$. Hence $(\square^n)^\circ\cong\square^n$, and one can insert this isomorphism.
+
+\textbf{Unaffected.} Theorem 2.2 and Corollaries 2.3, 2.4, 2.6 and 2.7 hold with this correction. Theorem 2.1 on wedge sums does not use Lemma 1.9.
+
+\subsubsection*{Corollary 2.6: the chain of inclusions}
+\textbf{As printed.} The proof begins with the full subcategory inclusions $\Theta\subset\square\subset\mathsf{Cat}_\omega\subset\mathsf{Cat}_\omega^{\mathrm{inc}}$.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} The second term should be the idempotent completion $\widetilde\square$, as in Corollary 2.4. For instance, $[2]$ is not a cube. The rest of the proof uses $\widetilde\square$.
+
+\subsubsection*{Remark 2.9: dimensions of the spine inclusions}
+\textbf{As printed.} $S_{<N}$ is the set of spine inclusions of dimension at most $N$. The formulas that follow use $S_{<N+1}$ for the localization on $\Theta_N$.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} The set $S_{<N}$ should consist of the spine inclusions of dimension less than $N$. The formulas are then consistent.
+
+\subsubsection*{Lemma 4.6: the long hom}
+\textbf{As printed.} If $\Sigma\square^n$ is a retract of a cube, then the map $\xi_n$ from $B=\Sigma\square^n\otimes\square^1$ to $C=\Sigma\square^{n+1}$ is an isomorphism on the long homs. In the proof, the second summand of the formula for $\mathrm{Hom}_C(0,1)$ is $\mathrm{Hom}_B(00,01)\times\mathrm{Hom}_B(10,11)$.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} It should be $\mathrm{Hom}_B(00,01)\times\mathrm{Hom}_B(01,11)$. The congruence described after the formula composes such pairs.
+
+\textbf{Unaffected.} The argument by normal forms is the same with this correction.
+
+\subsection*{Counterexamples}
+
+\begin{counterexample}[{The cylinder on a span}]
+\label[{Collapsing the two ends of the Gray cylinder on a category with two arrows out of one object gives a hom category with a terminal object, which the original category does not have.}]{cex:cam22-collapsed-cylinder}
+Let $C=(x\leftarrow z\to y)$, with arrows $u\colon z\to x$ and $w\colon z\to y$, and let $e\colon0\to1$ be the arrow of $\square^1$. In the convention of Ara--Maltsiniotis the differential of $\square^1\otimes C$ satisfies
+\[
+d(e\otimes u)=1\otimes u-0\otimes u-e\otimes(x-z)=(1\otimes u+e\otimes z)-(0\otimes u+e\otimes x).
+\]
+After the ends $0\otimes C$ and $1\otimes C$ are collapsed to points, $e\otimes u$ is a $2$-cell $e\otimes x\Rightarrow e\otimes z$. In the same way $e\otimes w$ is a $2$-cell $e\otimes y\Rightarrow e\otimes z$. So the hom from $0$ to $1$ in the quotient is $x\to z\leftarrow y$, which is $C^{\mathrm{op}}$ and has the terminal object $z$. The hom from $0$ to $1$ in $\Sigma C$ is $C$, which has no terminal object. The same category is used in \mention{cex:cam23b-span}.
+\end{counterexample}
+
+\subsection*{Misprints}
+\begin{itemize}
+\item Remark 1.4, Theorems 2.1 and 2.2: the tensor product raises the dimension, so $N$ should be $\omega$ or large enough.
+\item Definition 1.1: the two points of $C$ should be maps from $\square^0$ to $C$, not to $\mathcal C$.
+\item Lemma A.2: $x\in\square^n$ should be $x\in\square^m$.
+\end{itemize}
+
+\end{document}

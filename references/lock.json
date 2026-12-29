@@ -1,0 +1,1846 @@
+{
+  "records": [
+    {
+      "files": {
+        "metadata/doi-response.bib": "f609703b8d1ce1c833cf549bbb83830a2ebc54e04a59b29b5ccad1b34636de78",
+        "metadata/doi.json": "a83434dd987d34a6a6e25031a84d5bb3872712aad741b416c0f5d74a919e7d02",
+        "metadata/payload.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "r4be3aa6df2c95182",
+      "record": {
+        "doi": "10.1006/aima.1993.1055",
+        "id": "r4be3aa6df2c95182",
+        "key": "JS93"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "7febce6781e8e26215a06931aad689b4ed7c884d7062509f79df23d0ded18227",
+        "metadata/doi.json": "0c015f04ada32d7cca9f517af3d510e4dec6028c0f93182de751310c98d26e71",
+        "metadata/payload.json": "d03e607ddac8dea9601b46a553d352aae538327c7afd722bb965dd0e2981db8a",
+        "metadata/source.json": "170f52883025a15132ed71f6b592f1a4a6231c62bd65f745061abf79bbf71a03"
+      },
+      "id": "re7510c1db6dbc01b",
+      "record": {
+        "arxiv": "q-alg/9702014v1",
+        "doi": "10.1006/aima.1997.1695",
+        "id": "re7510c1db6dbc01b",
+        "key": "BD98"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "76905f763ff9ebd3e85c3006014f57149bac785ee606eb5fb57acd328348d42e",
+        "metadata/doi.json": "140750354d38e5078a136134f9867c3192a06cb60ef0551eedc266946e30e8f2",
+        "metadata/payload.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "r125039ad0197b5bb",
+      "record": {
+        "doi": "10.1006/aima.1998.1724",
+        "id": "r125039ad0197b5bb",
+        "key": "Bat98"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "d352de96db1498c155de93dc0ddf6467775aacc02eb8667a9a2ee994be19bd59",
+        "metadata/doi.json": "f3cc85779cfc7b098dacde083ba09bdd87bfd760a76150abe5b46e446e090774",
+        "metadata/payload.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "r0dd315a141754f6c",
+      "record": {
+        "doi": "10.1006/aima.2001.2056",
+        "id": "r0dd315a141754f6c",
+        "key": "Ber02"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "5a95caeb09994fec44e906446811b264c14a845a141cb375e43f2c6937d05692",
+        "metadata/doi.json": "d974bf12cf5e8c4ed752155d5530fa756a6de7cf9465698f070e473aea50f43a",
+        "metadata/payload.json": "e0dac3aa4c22706412547b1c342e7f9e4af9b9c26da38dffe493ece39d60f2a0",
+        "metadata/source.json": "3fd1465a8d8fa7630e338a6491b77f7f5cc767cd5bba446c2bb71e366ba9aab5"
+      },
+      "id": "rd57243216788266c",
+      "record": {
+        "arxiv": "alg-geom/9709035v1",
+        "doi": "10.1006/jabr.1998.7665",
+        "id": "rd57243216788266c",
+        "key": "Rie99"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "000c5666da072d6a933a6931135fc0781bab5b0b8e78e96ace89371380f5c067",
+        "metadata/doi.json": "59b0a77c49234363d5a736421bec6286e0a3857be2e77caca70a7f776f4e344c",
+        "metadata/payload.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "rc5f6a645578c1d3a",
+      "record": {
+        "doi": "10.1007/978-1-4757-4721-8",
+        "id": "rc5f6a645578c1d3a",
+        "key": "ML78"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "d7bddb9f93bba71b0ba0d74f56cc12132d60e68b45e75d2a02cf23189d3a5bc9",
+        "metadata/doi.json": "8c4e584b6f8cf7cb00e36ff313c0643179e742d68ddeecc642552729abe7f9a5",
+        "metadata/payload.json": "dabbe3310bd9201dd33ac7b2cba20a5bdc2512a5317b043720655abdeb7f7417",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "r7908a9218e2d2c63",
+      "record": {
+        "doi": "10.1007/978-1-4757-6848-0",
+        "id": "r7908a9218e2d2c63",
+        "key": "Bre93"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "f88aced243d7b1c964eaec7cd1962e42da19aecb9ebeb2ef246c8e050f8122ff",
+        "metadata/doi.json": "ac4c44eacbb54fbca9d8e88ed4fd238e16c0640d62157f3e1b5e6982afa71ef4",
+        "metadata/payload.json": "c3c17f5938ff9b6738e5a777212f1898da2970c6719725d98c1f13dd0aecf4b1",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "r5536c9ad62536d18",
+      "record": {
+        "doi": "10.1007/978-3-0346-0189-4",
+        "id": "r5536c9ad62536d18",
+        "key": "GJ09"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "32abb18c1952d7476472958837a3ce149f87f1dee1bc16820c0b7fd575bf8a6b",
+        "metadata/doi-response.bib": "55809e538e511c5a666a0de7a1d9fda63a48a5731fb6a058ce9c92b9afeb5a77",
+        "metadata/doi.json": "b2fe5a53eca1471ea6d8649b7789adcb17fa2d62ba11dd847352ba47ea322efe",
+        "metadata/payload.json": "1331d61af940ff518ded59214b207a30bfb8c0cd76098b9af1208faca645bf25",
+        "metadata/source.json": "7fae93461111a1ff6ad18373790f95d6b0617b04a6b302fde6ded2f0ff415aef"
+      },
+      "id": "re298b5ad0d34404e",
+      "record": {
+        "arxiv": "math/0210353v1",
+        "doi": "10.1007/978-3-0348-7863-0_5",
+        "id": "re298b5ad0d34404e",
+        "key": "CJY03"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "05b9290503d07308d4ca4ba73c80a6b430dc90568d7f175faad49e48877b5b14",
+        "metadata/doi.json": "1f7fddaf8793e5f03f8e848e6e0e6d4d6c284d65fc26354a4b966a36d8b99ddb",
+        "metadata/payload.json": "f1365baaa84c260835fb16bb473168aa664f8cc2e3d44a88bdde8b74c4936832",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "rcf367d56f32db44b",
+      "record": {
+        "doi": "10.1007/978-3-642-81735-9",
+        "id": "rcf367d56f32db44b",
+        "key": "RS72"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "a956ad7972f03eb2fb2353fb53e2e2f0c6808890cdd5c3babef767f076e75e73",
+        "metadata/doi.json": "6650885f4e071be2f37e197a317314169657b0efc74ce0b5070ae575a0dfb708",
+        "metadata/payload.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "r1433359a4a99e178",
+      "record": {
+        "doi": "10.1007/bf00873990",
+        "id": "r1433359a4a99e178",
+        "key": "Ste93"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "94aaec5492f14b397f9ce47132609b6f107bbf1c440dfc5fc6b504cd4092ac67",
+        "metadata/doi.json": "563398bcde8b28216d444ca91c6c86058d164b1cfadfe2e027ac9eabbe4f0aa1",
+        "metadata/payload.json": "1fd7380caf80350f8227e7057a43ca4bea9a71ca6329cebd7107611f1c7eb716",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "r92c8d088060178de",
+      "record": {
+        "doi": "10.1007/bf02566793",
+        "id": "r92c8d088060178de",
+        "key": "Sie72"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "707c359cbb983a2c2661d199a6f39092b543ac6a9de246b008794efcd2f7e77e",
+        "metadata/doi.json": "c3402cac0804f130b1ce9ef41867cd647a590ebbb3fc2ae6cb2f5779fd738776",
+        "metadata/payload.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "r50b67be56d5b1645",
+      "record": {
+        "doi": "10.1007/bf02684591",
+        "id": "r50b67be56d5b1645",
+        "key": "Seg68"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "e42f436b0f4621c599b3716cf469fdf02a92d2d574a2db6767c9bba6738e9c0d",
+        "metadata/doi-response.bib": "8f0c804a8440c327b1def2c808947c00c30515ae354f05fed9558f56a045fcce",
+        "metadata/doi.json": "f22933fbcddbcd7790af65b01c3ef339e87defd725d3c82fcd49784e5db0d2cf",
+        "metadata/payload.json": "2806aa6ca889d13ea78706648f397792e3c4449e6b471e9dc6d7b5c9f1983089",
+        "metadata/source.json": "0dabafd96bc064a88d60e4b832cc1375fc8fdbc425e34419770a2db1411b7f96"
+      },
+      "id": "r79535fce57718279",
+      "record": {
+        "arxiv": "math/9912128v1",
+        "doi": "10.1007/bf03024444",
+        "id": "r79535fce57718279",
+        "key": "FZ00"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "9f97fa9da475e79da3065f0ab0e6d48f7e327ddfcf14eb4654b15477973241c5",
+        "metadata/doi.json": "7d14f954ded6cfa3f7901ed4c29ae69d7db38a4b3d4b31028011025b486117fa",
+        "metadata/payload.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "r751456f5b9707aae",
+      "record": {
+        "doi": "10.1007/bfb0059396",
+        "id": "r751456f5b9707aae",
+        "key": "GU71"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "593606bcaacecf32775e020c7240ce1825881718cea24d6b8dc34d8683fcaa72",
+        "metadata/doi.json": "0737a918a7b66c6b3644903bbddd78e0e9e91c0d5818d8774bd6e1a708eacf54",
+        "metadata/payload.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "r2a5041d010f3ffba",
+      "record": {
+        "doi": "10.1007/bfb0061280",
+        "id": "r2a5041d010f3ffba",
+        "key": "Gra74"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "13bc56bf45a9722e56c018fa9ac700606d3ab125c45426ef9c8ec378b16282da",
+        "metadata/doi.json": "389547bc3a5e06a1fb564d0f73d241dcee29e7a8fc79824878f02c25f9a938bb",
+        "metadata/payload.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "ra2a4046df66c45d6",
+      "record": {
+        "doi": "10.1007/bfb0067491",
+        "id": "ra2a4046df66c45d6",
+        "key": "May72"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "b44f2f532ae8a9ec5ec7b4cb8903bbb0df052c0a89fc187e4840d6abbf7565a5",
+        "metadata/doi.json": "db3e28554be2d2d60635e36fd9f2641f233ea0d70437b239dd40413f71dfcf40",
+        "metadata/payload.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "rf53f8f3cdf54b4e6",
+      "record": {
+        "doi": "10.1007/bfb0068547",
+        "id": "rf53f8f3cdf54b4e6",
+        "key": "BV73"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "e8a1f3776e090eefe98449854129c95ef045a4f271316764094cb131d1d8b12b",
+        "metadata/doi.json": "ccd182d502a74e4079659fb73b867ab26b40404dbd78ea21f415633ef3a7519d",
+        "metadata/payload.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "r021e98a48af82a4d",
+      "record": {
+        "doi": "10.1007/bfb0074299",
+        "id": "r021e98a48af82a4d",
+        "key": "Bén67"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "c29d21411292bb4db563fa3382710a88f83832d87b5c78677cfb9631b410b345",
+        "metadata/doi.json": "62ff98898de3bd08cb67c0ab03c5a1e678df32dcbfbe10ffda9422393f4b24bd",
+        "metadata/payload.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "r8b1d95cef17b71b7",
+      "record": {
+        "doi": "10.1007/bfb0084230",
+        "id": "r8b1d95cef17b71b7",
+        "key": "Pow91"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "d86fcde67a7ffa92c484163a17a1f7326469f9f70a4ea58545285b77fe169894",
+        "metadata/doi.json": "3147eb236b8f90246c2f4dcd783111534ac7d8e793a5374fe4c1b0f92089bc33",
+        "metadata/payload.json": "aad56fbbacf3b862e9a4a1ba84bad9590698f557f78c1f0d7aeaf4d9805531eb",
+        "metadata/source.json": "6fcbf6edb54ffab3cfae8fabf30edb4192e0776f16805481bec31851c0f9999a"
+      },
+      "id": "rf67aad6230e02012",
+      "record": {
+        "arxiv": "1409.0848v3",
+        "doi": "10.1007/s00029-016-0242-1",
+        "id": "rf67aad6230e02012",
+        "key": "AFT16"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "37d420eefd007c5ddbf2aec8f903f8f13b3353fbd3525819090dcfda23d0cc68",
+        "metadata/doi-response.bib": "f304ae8e53ade80b8174066a093281226fa53c85be53f83a7c032c19a21d6343",
+        "metadata/doi.json": "6c2a83b7b2f71448ec6f681604c0bfa310dc82f424cdd68aa561ec1291447239",
+        "metadata/payload.json": "b57eea469a8e76d2d358b8930c3669dadb72823882e11898fe8aa40c5d165fb9",
+        "metadata/source.json": "1ff84a9c442c4fd8b2c0b19426e954e3da13b0fe042e60afb7aadb3fee8a7623"
+      },
+      "id": "r295eabd16bd50ee6",
+      "record": {
+        "arxiv": "math/0111287v1",
+        "doi": "10.1007/s00209-003-0607-y",
+        "id": "r295eabd16bd50ee6",
+        "key": "DI04"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "d50264b66420c092328256cc17d35a65334c0a61591216ac5a92bfca5816cb2c",
+        "metadata/doi-response.bib": "1165d933e6e5ddfae67a3a0814c278f49c77d3305b9999ec18cf71d5f7951dc6",
+        "metadata/doi.json": "30a3f24354fda88a1f07d51676a7bbad9d8429b3e687595bff6eac14e9d66f8a",
+        "metadata/payload.json": "777edf4c2336bdd5802a33cdef201c9e77f7a9429036f5bb58fbd9b2230996fe",
+        "metadata/source.json": "3d375915e02d20dfaac0f434b4ad50e3c9ad5f5f0310534d477ccfffe0d512de"
+      },
+      "id": "r721816065c8bcef7",
+      "record": {
+        "arxiv": "1312.4994v4",
+        "doi": "10.1007/s00209-015-1509-5",
+        "id": "r721816065c8bcef7",
+        "key": "AGG15"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "60bd12784e35bb5b327295037f916b94cfb25236e2e7eaedb674430c0f0610be",
+        "metadata/doi.json": "f018c37ebe79d4aee75748358c900792b4e80fb83eeccc62c7b9513dacda9d56",
+        "metadata/payload.json": "f387aeecbd9666df9168a83cb7aad11f18eac0f1b3a4325d3f76db3f84630513",
+        "metadata/source.json": "0263ae63c1f70d965de31518bec52f56f54a8d78f71bd6cd152471bf70654315"
+      },
+      "id": "r11f07c68d2a3bf6a",
+      "record": {
+        "arxiv": "math/0409598v2",
+        "doi": "10.1007/s10977-005-4556-6",
+        "id": "r11f07c68d2a3bf6a",
+        "key": "Toë05"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "0705938fed39069eca74b6e8638c1568d18e4b616833fd93ab04a45603f93a6e",
+        "metadata/doi.json": "008db3ba88d726cda9ea5dcf29465360161ce67d32545cf87e6b9fabd51816cd",
+        "metadata/payload.json": "d86a57744e7268daccb4c42ac28bd0763a286291f036a0090229af8ba324412e",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "r506cb829f63668a1",
+      "record": {
+        "doi": "10.1016/0001-8708(91)90003-p",
+        "id": "r506cb829f63668a1",
+        "key": "JS91"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "365ce7e4c8769c170d2ba34c8e9e667b76a8695c584d7b6ffd3f4a9f417a3160",
+        "metadata/doi.json": "943c1a3c8747f0bbaf24d58f16bf91dcb37c449508695442e73850ba1e416c8e",
+        "metadata/payload.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "rb4c2462c30e14744",
+      "record": {
+        "doi": "10.1016/0021-8693(90)90229-h",
+        "id": "rb4c2462c30e14744",
+        "key": "Pow90"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "1aa860cd8ea5c09f931f7b0da0d9a86eb6a8931adc4ade226d873b70295d5b39",
+        "metadata/doi.json": "3fd48baf16a269fb1a75a5be7bfe06aa1bee6c0003164d510a607e05e7035b51",
+        "metadata/payload.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "rfc74ffb5a11658f3",
+      "record": {
+        "doi": "10.1016/0022-4049(76)90013-x",
+        "id": "rfc74ffb5a11658f3",
+        "key": "Str76"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "33fa185c4b3a6f92400d15746800db1e5d8844afdcf9b630ae62d59ab1d00b43",
+        "metadata/doi.json": "da4982e839d500e936c0a7473eb71975c1014dc157ecdc59bdb6b0049dae6420",
+        "metadata/payload.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "r75bac157c26e560b",
+      "record": {
+        "doi": "10.1016/0022-4049(87)90137-x",
+        "id": "r75bac157c26e560b",
+        "key": "Str87"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "9234812a58122694dbe8b62311e36efccb6ebad9c535c3052944d9b0a118feb7",
+        "metadata/doi.json": "e32d51c41f23dd3e7fcc52ea7e8a93dce73ea08c275570645a0c254a8248a425",
+        "metadata/payload.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "r5716aac39d7fec7a",
+      "record": {
+        "doi": "10.1016/0022-4049(88)90103-x",
+        "id": "r5716aac39d7fec7a",
+        "key": "Dun88"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "9a5c2356334d1d72e65ab336f39e0c5fb64cfe23c9775fee6e27b56313a3c1ed",
+        "metadata/doi.json": "7711159fdd708468f34746e40da66addc881ae182d667dc93bedfe2dae0c127b",
+        "metadata/payload.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "r4b7f86cb2d88b37f",
+      "record": {
+        "doi": "10.1016/0022-4049(89)90136-9",
+        "id": "r4b7f86cb2d88b37f",
+        "key": "Joh89"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "ef930f4aa6473aa311e85eb5efaff1e1a0430e48b2733c3aa52a809330306587",
+        "metadata/doi.json": "c6482bd682aeb4d1488385382ec24acbb8379889880fb91058fcf5856bf74c1b",
+        "metadata/payload.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "rc29e44ff2352ad1d",
+      "record": {
+        "doi": "10.1016/0040-9383(74)90022-6",
+        "id": "rc29e44ff2352ad1d",
+        "key": "Seg74"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "141e36b9e63499346a7edb6da27b107232d147d2a7031652634a655ccccf4cbe",
+        "metadata/doi.json": "8f63c4600928a308912487c6175d67821862df0612f344609da336c785d68cee",
+        "metadata/payload.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "r7078cc8f0586d95f",
+      "record": {
+        "doi": "10.1016/0304-3975(93)90054-w",
+        "id": "r7078cc8f0586d95f",
+        "key": "Bur93"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "e77deb302201aa22193441f684a578e88c2b11853df3f0de6cf9e351ba204d87",
+        "metadata/doi.json": "6bd0145d1bfa09473e7a87153f130f93f91c61228f1774ae3aadd704268c9abf",
+        "metadata/payload.json": "c478e88b37da5dd3cc0fd93cf843a88e01bad28d322739c60d0825f082b12633",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "r8691b90c78d36731",
+      "record": {
+        "doi": "10.1016/b978-044482432-5/50006-8",
+        "id": "r8691b90c78d36731",
+        "key": "Bry01"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "64a57611b11ab537802d70dc0e6bebf481f039840fa3e96180f52ad1c05cd502",
+        "metadata/doi.json": "8b0779e246e0985c40e84cd5452e4c1aa449288e0f8930f664e72172917cfa6f",
+        "metadata/payload.json": "5c33d52773ae26e1655f70a5df2d34b5aad738ad46002359e6759cb64c215a50",
+        "metadata/source.json": "e453b083551b8132a9a8001be932069ed769bb5dc51e00054bf655953c9b40c4"
+      },
+      "id": "rf7706140e220f39d",
+      "record": {
+        "arxiv": "math/0512575v2",
+        "doi": "10.1016/j.aim.2006.12.006",
+        "id": "rf7706140e220f39d",
+        "key": "Ber07"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "6d54e4ae0379a7f6b1310460f355953cdc0e3566f6a32930e3f2e4609ae897f5",
+        "metadata/doi.json": "47e428f1acd1cc406f1e2952d431a6fe5ac021f8bdc6e476bda5afe7c07219b1",
+        "metadata/payload.json": "1a09ace6be8d04bc6855ac00b9ee0b81f400674688fff82c44c519f057dc2429",
+        "metadata/source.json": "4e732c7766efc09a2329a9bdd749c8e2dafba012126458660d041dea5887cd11"
+      },
+      "id": "r4315a5adaa60e03b",
+      "record": {
+        "arxiv": "math/0604414v3",
+        "doi": "10.1016/j.aim.2008.06.003",
+        "id": "r4315a5adaa60e03b",
+        "key": "Ver08"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "7f799146e74e1e50c44eabda5b5cf6ec01b694795bd2818afbd6cd0b63305454",
+        "metadata/doi.json": "cdb14141ef47d0b0630fcf62209e0768c32cf4825bba63d9ec6e7d5337caa6fb",
+        "metadata/payload.json": "0974722754d6f71a4a60da9aa0c43a11f29ef723e4a0fe1e9b47e89d522a930d",
+        "metadata/source.json": "c46264dfd704898186efd4e2e984b9329133df73e756608a7879b2dcb244bfd8"
+      },
+      "id": "r47a8685e53c5e558",
+      "record": {
+        "arxiv": "1102.1311v4",
+        "doi": "10.1016/j.aim.2014.10.020",
+        "id": "r47a8685e53c5e558",
+        "key": "FV15"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "8e2aeed93fa7c65dbe427ea2b8db27e5e8c92702a7860ac17153802303449ddc",
+        "metadata/doi-response.bib": "15580e3713c4cc0e5b2016c6317189cb6ff57ef9e2228ea01c7f058322a4bf9e",
+        "metadata/doi.json": "fe1201c1d8290c74b84fd06803639c8ca78b2ee3b68d389d3a42b5840efc5f0d",
+        "metadata/payload.json": "69b0bf022f89d5083c0f24e5e136382752f5f97925a8cf1110a01d5488973e9a",
+        "metadata/source.json": "b60a35cfa6af46f0a6866bdba4e678aa132bb155cea587a706071f6712274fef"
+      },
+      "id": "r43ebfc37b063d801",
+      "record": {
+        "arxiv": "1312.3178v4",
+        "doi": "10.1016/j.aim.2015.02.007",
+        "id": "r43ebfc37b063d801",
+        "key": "GH15"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "b19f153055bd6c67e7595717ec281182327b4bd9a71c804ee6fbe6d965dc2563",
+        "metadata/doi-response.bib": "3dc4828fa1ff57f413a4b68506f385d77c034bea231bd82ecbf9c286248dbd06",
+        "metadata/doi.json": "bb24e85e8e058bf36efe30e4b8cc8cf298e0dd6654b75192baa9b3c94215909e",
+        "metadata/payload.json": "0b829799ebb1bbd3b3971506aee1077cbb1369b006ca393b344687e81630849c",
+        "metadata/source.json": "add5d4c68ee41f79d25d074b774446f86a2e8010dbcd92b359bf623444c99d4e"
+      },
+      "id": "r82cf5fa5ebeb06f4",
+      "record": {
+        "arxiv": "1409.0501v6",
+        "doi": "10.1016/j.aim.2016.11.032",
+        "id": "r82cf5fa5ebeb06f4",
+        "key": "AFT17"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "a2580cc3f8a544ae509d5a315195403e4294f3c18202ec09abeb64d3e4f1c6de",
+        "metadata/doi-response.bib": "4ce41c6c7204bac5ac0369c1981f3a9a699a9830789373e40a6767df313b04fb",
+        "metadata/doi.json": "55508d924426689e8d715fc5ed30c808ffd6b147866ce5ab3e8d1d3d48fa0870",
+        "metadata/payload.json": "5cab66f14c2f1d0fa0040054150c68e355e36ba863daad55837ebc4d77516acc",
+        "metadata/source.json": "7a26c3ee597462f2012fc5fab551575737d19731004f0f2333b75d0ee034a184"
+      },
+      "id": "r884c8b15c745c341",
+      "record": {
+        "arxiv": "1512.07573v4",
+        "doi": "10.1016/j.aim.2018.03.016",
+        "id": "r884c8b15c745c341",
+        "key": "GCKT18"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "94d74eb615b159212b7ffb58bbb6e7ee836d7842f58e6d1654bb88b78926b982",
+        "metadata/doi-response.bib": "92725c67b4bad680c681ca2649b84ccd2a80498537ab79e112c6dd061f5f24ee",
+        "metadata/doi.json": "101730febafac2ecd5c8b0b197bd0440dd65fb28dcfafef1e3200102c8523c09",
+        "metadata/payload.json": "e45cecbe4b126d5021323e5ab4f3572f1eaeee242c71cc1a763f3f534058d8ef",
+        "metadata/source.json": "ad4342f2b8e9b30dd92e42fadb54189257d3dd78dcb1419f9f44c0b393451405"
+      },
+      "id": "r4102785a3ad74729",
+      "record": {
+        "arxiv": "1504.04007v7",
+        "doi": "10.1016/j.aim.2018.05.031",
+        "id": "r4102785a3ad74729",
+        "key": "AFR18a"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "906f9ca7fb96ff2dc24fdaa7ee1a1a3b7e38e3dec5b71ccabdebd28bd3039c72",
+        "metadata/doi-response.bib": "970d68d83144e3f192e785ce6f19391c69a8cae5549e5c199e86905d29e8b155",
+        "metadata/doi.json": "1edd548058ed2f9b29da17390862f5b2bfb95c9ef5f93fbfa78e051b8084d507",
+        "metadata/payload.json": "9bead4b1a82a2a6d6e93ba22de3c36e2429a702aee9f79e27d2ea22d8cc45b2c",
+        "metadata/source.json": "7f1c71d28a1a49ebaa2ad1297263866e8c4dcfff7c2a0a861bc8a21af5fc9805"
+      },
+      "id": "r38f70258105609ae",
+      "record": {
+        "arxiv": "1907.03977v3",
+        "doi": "10.1016/j.aim.2021.107733",
+        "id": "r38f70258105609ae",
+        "key": "CH21"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "92a1bfd2d8f14811cf8ddc18aeffa0b04b5651b4ba8f3ab8db926642e5abb1db",
+        "metadata/doi-response.bib": "0530a734e91d75a3b1af87afa1821a1d4e38cf4bc5bb13a890b703ccc563264b",
+        "metadata/doi.json": "5f1e71bf8c6c8b1f1bda01df1663c24c81cabec27772acc711812894d5d7ff92",
+        "metadata/payload.json": "902d42d16701823ffb757db89d469b584d0ac934ac952233bca684d8a47bafad",
+        "metadata/source.json": "e09d0d9652da9860f712f7d7a0e9b9466a921e35d5a2d45d5c1f65c804bf96f0"
+      },
+      "id": "r68b653e97fc92a41",
+      "record": {
+        "arxiv": "2206.05806v2",
+        "doi": "10.1016/j.aim.2022.108855",
+        "id": "r68b653e97fc92a41",
+        "key": "BK23"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "fc443d4c5996caeb8e0835dce2eadc6dd2d26ed0774d031b68eb342cce98738e",
+        "metadata/doi.json": "29528a65e8003513481549c2c1a8e15a61a632a9cd5a50bb021a3d2792eaba7c",
+        "metadata/payload.json": "799337678d3956ae6ce0d6a2a221d0b7420b176402565771652fe1f6356c12f5",
+        "metadata/source.json": "25b115c32c3a65294c44bfa573991f24629ff0424d3013332bc7d0bb518ad29c"
+      },
+      "id": "rd6717564ac3820a1",
+      "record": {
+        "arxiv": "1211.0529v5",
+        "doi": "10.1016/j.aim.2024.109740",
+        "id": "rd6717564ac3820a1",
+        "key": "BMS24"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "d829dad0a75a0104b0727f8e2fc583def2ce6c11d46f2e84b8a010609f8fd962",
+        "metadata/doi-response.bib": "8a11d73b02af61257e95b08848b8e9c64f73637cb8e38a4d673ba5c33b79b36f",
+        "metadata/doi.json": "9b7bef70d8d52ec35a5133d76bc69da6fd7d305e93e8c452b3dba19c7cf4c360",
+        "metadata/payload.json": "d31ddfab5046cf6782d1df8596b8e3ed2689852e8dd398587264d39533c0c504",
+        "metadata/source.json": "6a048700e181629f96847f17745462b4b34ee12125741099c66af2e344d643ed"
+      },
+      "id": "r5b320da0dd1c3956",
+      "record": {
+        "arxiv": "2211.02576v3",
+        "doi": "10.1016/j.aim.2025.110755",
+        "id": "r5b320da0dd1c3956",
+        "key": "BS26"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "419ded4e5a96f84cbf6de84d77733b418fd0204156b6598cc461272a0515f865",
+        "metadata/doi-response.bib": "a7227921cabc96ce27f6889e830e8d92b2982bdf6ecff0daf816ebbcf52d5a48",
+        "metadata/doi.json": "d7f373fe2846ca90444bc26b91fec5d64766ca4e67155e399caf4345b8b6d0d6",
+        "metadata/payload.json": "52d9f46fc13ebb4f19849a6500089c1970d1620ed05839a8418c4032d318e5e3",
+        "metadata/source.json": "2652e528d238814cae41ef4d5a4f0457e3d28bc33a9268de8c5fbe41e8e106f4"
+      },
+      "id": "r1c569afc99fef49d",
+      "record": {
+        "arxiv": "1503.05622v3",
+        "doi": "10.1016/j.jcta.2016.08.003",
+        "id": "r1c569afc99fef49d",
+        "key": "Kar17"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "02864fa239f5217ec394d3e046a7c70b9bf168acb5789cb2e1673c2bf2bf4225",
+        "metadata/doi-response.bib": "8da24c487699bf5a8dd8915217fc04d3c8c9a8535e90ebf84a2ff021572015ac",
+        "metadata/doi.json": "ac35821b321edfc6b177e3062b7376e799420d1283ddf8714f5ee82b008b4d1f",
+        "metadata/payload.json": "12265f5262d93ac926afa1e6c75c041575ee70408cbba2defe07ca35a8a5ffdd",
+        "metadata/source.json": "83d7a32176c3b75b6cd7923111791b7a957a74d5b02ff69d5e3bdb02586e3b37"
+      },
+      "id": "r6b6879742b72f9ea",
+      "record": {
+        "arxiv": "0710.5202v1",
+        "doi": "10.1016/j.jpaa.2008.04.010",
+        "id": "r6b6879742b72f9ea",
+        "key": "MZ08"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "975cda9f0205d39f69fc74708d9126e61b177580c1292b0d46edc04079cbaa16",
+        "metadata/doi.json": "87bc88df8e9ef9fe00398c9b740ded6773d14fa8c96c0455f094cec346d3f6bf",
+        "metadata/payload.json": "f3e0c9e180a0f5c64e0a09495affc2101c140dba11a335085c36adac6f106716",
+        "metadata/source.json": "ed6ad5fbe0391666895cc3aa2b8a7a20d84c717df5ce12646e87a0c7913dbce3"
+      },
+      "id": "r3a6e6be3a212bdac",
+      "record": {
+        "arxiv": "1101.3064v2",
+        "doi": "10.1016/j.jpaa.2012.02.039",
+        "id": "r3a6e6be3a212bdac",
+        "key": "BMW12"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "5daf887069e31f221d743ee9132ff5db805ebe99accc78452117a85aa0ed75eb",
+        "metadata/doi-response.bib": "5a9c84e63d5bfb30eb3bbed2575fe4ce42b0f408f393296cacdebfe3b942703b",
+        "metadata/doi.json": "d3882874ebecc4a4a7d1a44c6309c9efcae97401b054455a15cad1d47ac7beb4",
+        "metadata/payload.json": "67b9cb46a85f77b9f7e5c4f0ba21921196053fd3324533678da5b6158e9bfcf3",
+        "metadata/source.json": "4171dc180884c1dc62a902264f11e421c45458f73e0a791011e5dbba21510c93"
+      },
+      "id": "r6b11dbd8feacc9c7",
+      "record": {
+        "arxiv": "2501.01363v1",
+        "doi": "10.1016/j.jpaa.2026.108234",
+        "id": "r6b11dbd8feacc9c7",
+        "key": "Jur26"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "56c576e7317c289e213b230f08702b72f343085a85e772ebb2fee8fecd3a1d67",
+        "metadata/doi.json": "77fa48a2f492888106a54dd2125b6f9111a77807a3814a295bd65e084eb7dcf4",
+        "metadata/payload.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "ra59c936e5f31928a",
+      "record": {
+        "doi": "10.1016/s0022-4049(02)00135-4",
+        "id": "ra59c936e5f31928a",
+        "key": "Joy02"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "8196f9f5c61ad6c69ab9672e2784a6123c978f9c658199ca678b01d7b28a8845",
+        "metadata/doi.json": "a10ab752f7b38d2524e02b0d4892447ed5273ba45d3e0e8d5842f1f37192a504",
+        "metadata/payload.json": "e882fa57cb71decd43c586ef900866ef09b53edf18a9e8038d912a446eb2e674",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "re0dc7b31386cadbf",
+      "record": {
+        "doi": "10.1017/9781316584446",
+        "id": "re0dc7b31386cadbf",
+        "key": "Fri20"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "04f55ab7695260b9859162b7244fad91117fb5fcb1bfcc63f06a313eebf760e0",
+        "metadata/doi.json": "87ae952f3658c41a009e9517411dda97d81a373cfec6e014003ae2291897b509",
+        "metadata/payload.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "r91df6e2a4771d6ac",
+      "record": {
+        "doi": "10.1017/cbo9780511525919",
+        "id": "r91df6e2a4771d6ac",
+        "key": "Dri98"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "9bde9233def7a27770b837c3e0d81ec7eaa9590878b2193971efd88c3bac102d",
+        "metadata/doi.json": "16f01b65d2a86704349ddbacc65f4dd7781fa54a3706b5857c07600ecd1e11c0",
+        "metadata/payload.json": "c30d7c2a21a0eee8083b3a7390c5a85e9e7625d63b50cfe654059bdb5b43b6b0",
+        "metadata/source.json": "28cf50a290b7bc879f0e451b1a6109a82dd8b8d06590f3ceb5f3de1782bbabf0"
+      },
+      "id": "r4a8eaddc6dca0ef8",
+      "record": {
+        "arxiv": "1001.4071v1",
+        "doi": "10.1017/cbo9780511978111",
+        "id": "r4a8eaddc6dca0ef8",
+        "key": "Sim11"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "70d0499eddc3107339a1b8c11eb9f9af6ab2c661350c9143318178b5ea21a07d",
+        "metadata/doi.json": "a2b943aa97707834c437c6cb2f6d994a5a76c87681e55089551fafd2b202a4dd",
+        "metadata/payload.json": "d230b481d0c5ca168c2b7ae8d6c43e290bfcd65bef1aef45d1431e1e452dc06b",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "r8a71a96226cc088b",
+      "record": {
+        "doi": "10.1017/s0017089516000458",
+        "id": "r8a71a96226cc088b",
+        "key": "Rap17"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "910176a6c2ac28cfb90194a283e4cc361c623ea7626520f1f2477a7675740d4f",
+        "metadata/doi.json": "25860a74049b67b7880a6e5d4f492a88d4650a3d69ba890a9911255f9987b9c3",
+        "metadata/payload.json": "3c9fe84142ccc4295edad618843d0fe98786f74675a3033020adcdd510b389a5",
+        "metadata/source.json": "afc866375fc9a4895b9074c22c44fe62d70b7aab234244902a8dd9710ca8150d"
+      },
+      "id": "r03ab61be0e86e4b0",
+      "record": {
+        "arxiv": "alg-geom/9512006v2",
+        "doi": "10.1023/a:1007747915317",
+        "id": "r03ab61be0e86e4b0",
+        "key": "Tam99"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "7e1778625161c3eca0384cf7d0965e5ffaddd37929f51fcaedb1d30673b3e301",
+        "metadata/doi.json": "f478df4fd39fefbd2802dd433f3b5d13acb50962717050fd8929d52bb67611dc",
+        "metadata/payload.json": "8beb6ca7cfd8381b51eeb44a3c7606efa81f9c2fdd3729bfa05e188192e51cad",
+        "metadata/source.json": "fbd7382b6d64c482115dc71acc9ba021812fc6ab18334b8ac92df7726ad3df06"
+      },
+      "id": "r3f9e821f05383c6d",
+      "record": {
+        "arxiv": "q-alg/9503002v2",
+        "doi": "10.1063/1.531236",
+        "id": "r3f9e821f05383c6d",
+        "key": "BD95"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "75974889af11c0cca0ad15af94859a704188f1e7bbcce6eb4f9dedefe8f77ff4",
+        "metadata/doi.json": "797b494cc2892d303e77f1e1abde1bbd8e90dada40c5464e1cded506674b944d",
+        "metadata/payload.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "r2b1e6a1007786a8e",
+      "record": {
+        "doi": "10.1073/pnas.50.5.869",
+        "id": "r2b1e6a1007786a8e",
+        "key": "Law63"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "e6ae7978026c779ca36aa1ab328ed639212bd085f2af721ec6373c9225498f94",
+        "metadata/doi-response.bib": "5b5144ce7dd7e76b349e93aeb42f895d4473210df69f0a2779f86852ff582bf5",
+        "metadata/doi.json": "e2e9a06f24194f4b17266fa14e875e36077a9592c76b3f30fa77b25e52a0ea9b",
+        "metadata/payload.json": "b7389205ba76ee3d258bf952a50ab363de495a76a77536295849ff193e402bb2",
+        "metadata/source.json": "b0e0a74b5a49fd6917e291ff420880e930cee836f8f46e5ba287f36d4ff6b21b"
+      },
+      "id": "ra7f744e32e6ee9cc",
+      "record": {
+        "arxiv": "math/0607820v2",
+        "doi": "10.1090/conm/431/08278",
+        "id": "ra7f744e32e6ee9cc",
+        "key": "JT07"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "91c883266278e6d82295cbd6a6ce3ee8b9fc3c385f1765c17034fa909d8df6c2",
+        "metadata/doi-response.bib": "d34c8bfab5e091e6948ab8c95c22dcc74202122abf5570d566b240eb00dbd6fc",
+        "metadata/doi.json": "ef56ebfa7c44a562557cb69911e3ba03df853a5399e4029ea438c8645619f7ea",
+        "metadata/payload.json": "484990d7557a4e34424c9ae4c3b34e3b1176843206833705537c4747f40491a8",
+        "metadata/source.json": "38bcd93d578ed29867c171f22c2634c3b306dcfefefa8dc5a5213fb5b3780f87"
+      },
+      "id": "r5aa108fe3662e33e",
+      "record": {
+        "arxiv": "1801.08973v1",
+        "doi": "10.1090/conm/718/14489",
+        "id": "r5aa108fe3662e33e",
+        "key": "AF18"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "3090b3339ddaafb78e700c5cf1578342c95454c0c9f7c5c2cb56020b2c30b47d",
+        "metadata/doi-response.bib": "354b1e16de75bc6c881b5eb1056a1c682fd40af6a46d3128150e7b31b8418685",
+        "metadata/doi.json": "6e66b2009b37d43322dd76c001a35c882fd23ec3a96055a62e813f7b0dc7d344",
+        "metadata/payload.json": "e9d2ec9c4d4031f657142c15eea55359ac74c363ad31346e27112f820ce0b799",
+        "metadata/source.json": "54034f3019a1c4673988545b25ec1134eb11c80af622a74b34b2e92d0bc7109b"
+      },
+      "id": "r561557de9bea710f",
+      "record": {
+        "arxiv": "1403.2334v4",
+        "doi": "10.1090/jams/884",
+        "id": "r561557de9bea710f",
+        "key": "GRW17"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "36d9e6fd4a45b9ec6d04d7cdcf1cdb8048dc570527a47aef424aac98e4d0fc86",
+        "metadata/doi-response.bib": "804f135c5361ac8784bd42f0f529f611014a7e62b0f658ce231e84285832b231",
+        "metadata/doi.json": "5fd16ef510575fcc73a9fd03051dd58b4a286a643b036faee414871b237fad23",
+        "metadata/payload.json": "99da872d3c425cd0068f044792b9cb2dc61b570c6593bd655bddd6d322bc043e",
+        "metadata/source.json": "8e9ab5602894f643123d58050fa06e9ec47e73d6adee14e34db792fbf24c6111"
+      },
+      "id": "rf22d6c7a568e63d9",
+      "record": {
+        "arxiv": "1112.0040v6",
+        "doi": "10.1090/jams/972",
+        "id": "rf22d6c7a568e63d9",
+        "key": "BSP21"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "6474081c4053417f7dfbe9557f156d1dfa2bb55a876b6b3800167c0cc9eac7f2",
+        "metadata/doi.json": "01aa9503c9494845d56785665bb3dcb6035f7e5ef8c98647d65de369586968c8",
+        "metadata/payload.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "rea9e46104a627c73",
+      "record": {
+        "doi": "10.1090/memo/0558",
+        "id": "rea9e46104a627c73",
+        "key": "GPS95"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "d08506c594b14bf71858e76a5f2b19e00504473dffd256dfc3323290b9a49d32",
+        "metadata/doi-response.bib": "80a83c6063eaa6ee8123500690da4014dc05e6aa653d0c87a7f80d8dcc09441b",
+        "metadata/doi.json": "df89ef0f63fadc7df0a9b76135c57e8d921cf43f5f3a3a31752e009306bf851e",
+        "metadata/payload.json": "480314a4908e98d3faf57b812d3cdbc440e06f7d898901e5a2a813270ed6a3c9",
+        "metadata/source.json": "9c9d135dfa98958d29e33c3759c467748fcc4b2cedc42cb56174b059af00b71d"
+      },
+      "id": "r1b86288238ede305",
+      "record": {
+        "arxiv": "1604.08480v2",
+        "doi": "10.1090/proc/13695",
+        "id": "r1b86288238ede305",
+        "key": "Hau17"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "80607986a6a05c33c4bc23fd5e7818eb3af2e425cf48514d8e7ac4a73a26cd19",
+        "metadata/doi-response.bib": "b94b5d0d2c60b9ceeab449e6dd6856623d8d1ad78e70eebbb9c6e7937d089cac",
+        "metadata/doi.json": "062fe73b86ef220c2ef7880c57aae652f59d6c8603471d6fd045c0b5e49c1e54",
+        "metadata/payload.json": "c2ff762bfffa6b84df3d995de09ff616e12ab06a445915a6948780bca57000f5",
+        "metadata/source.json": "b4888c74b72f5debb84e152d809814fe3f315becab9463cf9a3168d985510c49"
+      },
+      "id": "ra7061137925728c2",
+      "record": {
+        "arxiv": "1901.08264v2",
+        "doi": "10.1090/proc/15197",
+        "id": "ra7061137925728c2",
+        "key": "Hau21"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "c7737d31850e5524cbcd6415f2a21eda4bfb3b30725e1e7349ded25ec26a3763",
+        "metadata/doi-response.bib": "c5d33ab767236ffe10c1a4d9ec5ce838b5390f0fa15ff5a94fc6877258cfd319",
+        "metadata/doi.json": "ee09b20ff1e1e79b7ba50423aa512675cc3d6b5468906ad53d000811340eb7f3",
+        "metadata/payload.json": "74cb6de654a8056b728a74e9592fcb4aed399e7232cc23598ea582385dcf3939",
+        "metadata/source.json": "36ce5ed79b9d751468c9124707e875aa8861e844c86580030304a30ad98dca84"
+      },
+      "id": "r1f4f44540887556c",
+      "record": {
+        "arxiv": "math/9811037v3",
+        "doi": "10.1090/s0002-9947-00-02653-2",
+        "id": "r1f4f44540887556c",
+        "key": "Rez00"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "c3d91052e3306cc02becb09713f00481c4f9dbd1d18956d13850df53d19a0230",
+        "metadata/doi.json": "5c2fdef8e62b722376414b970998217694681589e91fb40a39d6d4b188903bfc",
+        "metadata/payload.json": "9e1478d0e185edf47841ea66a6bb3f42eed6044bd18c84599ad014eb1cb2b7df",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "r99cfd1858d7db38a",
+      "record": {
+        "doi": "10.1090/s0002-9947-1969-0253329-1",
+        "id": "r99cfd1858d7db38a",
+        "key": "Aki69"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "53d6f1f0ec49fb35ebbaf99797e3e5135b41fa42764b1faae0ad64d936a357b1",
+        "metadata/doi.json": "1cdc73cfd4274306013eec64e3ce7c5d99b3d3ec87694ea04d38567eeb6d3621",
+        "metadata/payload.json": "2da704143d5b9c25999f7cc4e06be9326b8d73fa9207430b9c040749975fa3d6",
+        "metadata/source.json": "d6210c1789bafe520f2ec919f3aaaa122c6d1c15343a43829d2811d05bd63d06"
+      },
+      "id": "r5f1e70c97d4195eb",
+      "record": {
+        "arxiv": "2106.03660v4",
+        "doi": "10.1090/tran/8783",
+        "id": "r5f1e70c97d4195eb",
+        "key": "HORR22"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "b9f91d4fe30383cc64a0e2c1b951546d19cd00be7c2118aa676088bdadc52b32",
+        "metadata/doi-response.bib": "bd367515c32656f9c6f51b52bc792f99e7decddd778ca25d452e1e144318b3df",
+        "metadata/doi.json": "0223b98e0c2228b4389ad8a8c55b9dca85091681c6839e416a37e42573fa1863",
+        "metadata/payload.json": "348f368f46183ccaf96af18e8f65bd97fd814b7f5286b39d02d75a0f4261999f",
+        "metadata/source.json": "c14346fd437125b915e4978b224d03265711f8cdef45a97ba6d54fef70c31a9e"
+      },
+      "id": "rdecb79344180041e",
+      "record": {
+        "arxiv": "2210.11191v2",
+        "doi": "10.1090/tran/9577",
+        "id": "rdecb79344180041e",
+        "key": "HK26"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "b3cba5ca9041eba44adcd3e367216962a5de828a381cda6062413c36a2230577",
+        "metadata/doi.json": "5539b687d8c571ae36fdbae0076b163d0effb6136dd9dc96ae7a0c785cdb3107",
+        "metadata/payload.json": "60b494de877acad2fb0fe1427b03510ed6db21e1836acc21426938d98e55a887",
+        "metadata/source.json": "e24545d81b658d4b73ceceac45233b521ee878512779a3b4ba73a7e2a2ed8e26"
+      },
+      "id": "rfc44c88cf6d4c1b4",
+      "record": {
+        "arxiv": "1902.03831v1",
+        "doi": "10.1109/lics.2019.8785895",
+        "id": "rfc44c88cf6d4c1b4",
+        "key": "RV19"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "cee3567d9525a539c6044bc63c3c1b365727a5050af67d45060e637484d1391a",
+        "metadata/doi.json": "26b684133421a5dd200cfed3b2a22522a400760a4967165dfbaa06c6d3cf4206",
+        "metadata/payload.json": "3a998d59dcc901af1b5e0bff8096ce0ffd206aa4de7eaf64b9c79b652216cfc5",
+        "metadata/source.json": "b0e706313ef6d4911109cfc01198328ce40dbb8d825c8d8a16599d41c1305ab3"
+      },
+      "id": "rbb6a0362c7285ee7",
+      "record": {
+        "arxiv": "1206.5522v4",
+        "doi": "10.1112/jtopol/jtv028",
+        "id": "rbb6a0362c7285ee7",
+        "key": "AF15"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "e974140b63c9191cfff65f66d4223857287b7600b11ee0df4c939f925206080e",
+        "metadata/doi.json": "c7b19135c0006c2dc587a399e94212333e864d434f49443421456e0e9735ca51",
+        "metadata/payload.json": "aee31b9f9e37dbed5f0e2e733c74b4dca5697cc17c9f754611484317c08171c7",
+        "metadata/source.json": "04e18d6ef86a3bc36a56f3c365d91afb51da9f20fe6e2a011386df07046ecf6f"
+      },
+      "id": "r0d8c57827ce64934",
+      "record": {
+        "arxiv": "1406.4182v3",
+        "doi": "10.1112/topo.12167",
+        "id": "r0d8c57827ce64934",
+        "key": "BR20"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "af31c87b8dfb605b2aaee509295dd811c85500cd4be8fb98d9e981a5f0f2e850",
+        "metadata/doi.json": "4dd9c234601e9711cd7cb93cfb005635d820ff51f601f10dae9f038ad8d8fbf7",
+        "metadata/payload.json": "efd9a5bdc3473b63e7862e849852708f74ec8a9f3493e8a9051d88cf6ce5be5f",
+        "metadata/source.json": "198ace714412850986270501d08340c34f0ac6859cf4c03860ae0bff1302c5ae"
+      },
+      "id": "r3ed35389277c4f1d",
+      "record": {
+        "arxiv": "2205.08952v1",
+        "doi": "10.1145/3531130.3533352",
+        "id": "r3ed35389277c4f1d",
+        "key": "HRV22"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "1e8a05eb78847a389b4935be0c58f7c1f578339baa0d834190338cdb383a6376",
+        "metadata/doi-response.bib": "0dfd9819dbab5cfff135e2e73c75ddab2f43d13b90183b415ae2913f494596fc",
+        "metadata/doi.json": "a8a0154efc48e02a6d1f61265b321220bf8296fdb571b412a3ac41c311cf4220",
+        "metadata/payload.json": "947b5d5df08799c86758e425b66142da783a51811fdff1cad11097b425f1c9e3",
+        "metadata/source.json": "3dddfb7ac47fdcf3922dd938b27c90b47b262a3702a66a42c53afd2aa6e8d7c2"
+      },
+      "id": "r0a17e2dbfe6bd0aa",
+      "record": {
+        "arxiv": "math/0608040v4",
+        "doi": "10.1515/9781400830558",
+        "id": "r0a17e2dbfe6bd0aa",
+        "key": "Lur09"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "2bd38a660d3815deb7bdb4855336b603b94483eec5e522075f88a88abc024d82",
+        "metadata/doi.json": "8bbe0b8b5b56fbab14e72c6f4376200579d275301d4ae28f701e23f9e534c1b3",
+        "metadata/payload.json": "fed0a737644a08c71097f4c06f14d17458b8f65e08f111e5b34af6123a5b2ab2",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "r6a65bf6afae73ae9",
+      "record": {
+        "doi": "10.1515/9781400881505",
+        "id": "r6a65bf6afae73ae9",
+        "key": "KS77"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "1668722d6d549fde3c63adf9a58672de826185ca11004ef663d28a63dabd07ea",
+        "metadata/doi-response.bib": "6daee70ce7cc61666ce0420c1934ada580f3614ce9352f52ac4f2e7a0ed4933a",
+        "metadata/doi.json": "0eb19a7d640dad3714963869ce388a98335f1acf2d5e44f7e5e82b91b1d3b6a7",
+        "metadata/payload.json": "29c715f51aa0c318a5060d520dc426de06c7573ed6ab3119bd13a83069331721",
+        "metadata/source.json": "0fc24dafc2a0186ece777dd04dd071602f68e124c8c4af6a6a0a1522c54ad9f9"
+      },
+      "id": "r0b41feefafb13b2d",
+      "record": {
+        "arxiv": "1711.00744v2",
+        "doi": "10.21136/hs.2019.06",
+        "id": "r0b41feefafb13b2d",
+        "key": "Hen19"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "85352de8e5633b52c26eda6d86c6111e6a36227685dba5e67b10c1638800639e",
+        "metadata/doi-response.bib": "bc1591283a702b696424743f07639e21a919b5fd870850b9a88345579c779742",
+        "metadata/doi.json": "3dfe44475be235ef6883a8267e6a9e8962260ea77cde59d6d4cb9588fe7010b9",
+        "metadata/payload.json": "837b9aeecf0976f18715e94c3326f375337378f9d92902c470819d9b8428a9d9",
+        "metadata/source.json": "b1e0b00f6d044e4301b6e45951531bc5243fd054bf84b65b1e0f98d11881adc5"
+      },
+      "id": "r4045e7bc2765f57d",
+      "record": {
+        "arxiv": "1812.05332v2",
+        "doi": "10.21136/hs.2020.11",
+        "id": "r4045e7bc2765f57d",
+        "key": "Gue20"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "55f3d6a0f834c406e450c072713f8b4b83edbe7a0cecb769e6586ee2e9fcda8d",
+        "metadata/doi.json": "4d7b2908510082cb42fc9fc11029b8de758f83295b3f57dda20da54d324eb892",
+        "metadata/payload.json": "5878b6abf1e5e521adfcb8472a68c79fc2ce62a451e5c162dc434fbf0fc0318e",
+        "metadata/source.json": "5c1b45751e2aa94f5262dbd20b8eb37bff0bffae8dcbdad8a4e4c3734c71de63"
+      },
+      "id": "r2c3da134a71ea2ba",
+      "record": {
+        "arxiv": "1903.00282v3",
+        "doi": "10.21136/hs.2022.01",
+        "id": "r2c3da134a71ea2ba",
+        "key": "For22"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "e109523c43b89836af430c8057250db8cd6517b4681c87f62f1239a7d5bf40ad",
+        "metadata/doi.json": "2a52d08c5e0d7f1a8bf4bf21790e1f1bd334f45cb53233318432a50d01c82daa",
+        "metadata/payload.json": "a46deee0cfeffe602794372fdabfb90f65b10122f8220065deb670bab543c900",
+        "metadata/source.json": "15dc515ea3105ca538304d8bccd569a301a8b080f8b20d8292c1efd13dee085e"
+      },
+      "id": "ref053de7fdef036f",
+      "record": {
+        "arxiv": "0910.0814v1",
+        "doi": "10.2140/agt.2011.11.225",
+        "id": "ref053de7fdef036f",
+        "key": "DS11"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "ac5b0427f8ef93c89d05745c5ae11f541f5b24e31f8115ad0da7b8cb031fb738",
+        "metadata/doi-response.bib": "8660ae9f48b98eaa996f2571cda47af7f3d9cdd9f54a67450d3b0cd531cca192",
+        "metadata/doi.json": "2964ab26ff2fa0dea5770a55c414526befbffbbf362735bc5702a625025056d1",
+        "metadata/payload.json": "6427739b3512dc0364a8aefd4c57c74fa6a6438439cb4b0a5ed404af3bb8738d",
+        "metadata/source.json": "8877fdfdcc16fa24520ad9e32fc645b8f994f6d499ea6d45050a1f1e8e813798"
+      },
+      "id": "r5ea2bf479b0e46ab",
+      "record": {
+        "arxiv": "1312.3881v3",
+        "doi": "10.2140/agt.2015.15.1931",
+        "id": "r5ea2bf479b0e46ab",
+        "key": "Hau15"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "e61c7e3666c742a65d55244c9ead14ace584edb94528143761e986d0858952da",
+        "metadata/doi-response.bib": "6c1544a15674a7eff674b354f6a6e5ed3a79edd436bc35a74ff0cb2d2b822d10",
+        "metadata/doi.json": "35729f978cf42adada15fd804f2195fddee9fd7c898501e395ab8368227c1818",
+        "metadata/payload.json": "9c6fe80bf2e47add9f4340f5bcc42a74904928c34fef6221c407e8f2c8c25592",
+        "metadata/source.json": "e1c0fac85cf9efc9205de7add05c3a77e2ce4cd749ddbe2d30838819909dc483"
+      },
+      "id": "rd2d0ec9a39029f0f",
+      "record": {
+        "arxiv": "1912.10544v3",
+        "doi": "10.2140/agt.2024.24.4891",
+        "id": "rd2d0ec9a39029f0f",
+        "key": "BEBdBP24"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "61ea2c3d588beb6bc37d642f85882ee1bbe89949e17a4ce5a62be24d6cc7294d",
+        "metadata/doi-response.bib": "c93a4298c282b78b42e7b5ca942de214264154a1ee52f73cd67c2c636ee2c6ae",
+        "metadata/doi.json": "612186c1b05e0f3c98c47d29e2ca97b3b4e2ab23b39fd453554188544cae0272",
+        "metadata/payload.json": "c824201348d90b95bbd85053d9b8653e96dac4ca68e78183a54888d57edbdac0",
+        "metadata/source.json": "9a4770d7d9139e7f2de7b6c322448b68fb9b0ae71ebf0f2549551a9dba31cd6d"
+      },
+      "id": "rbd84520507828007",
+      "record": {
+        "arxiv": "1608.06236v4",
+        "doi": "10.2140/agt.2025.25.2527",
+        "id": "rbd84520507828007",
+        "key": "GL25a"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "ba031c0bac796140e661d398efa07da06e85e544b9e1e284e35eecbfb0ec8fc9",
+        "metadata/doi-response.bib": "d05fa2ceb6557a7c77e6ef0bd3448aa020c05dc0f17456ecc265daec95cc98fc",
+        "metadata/doi.json": "8c753262ef6a248b8cc169ffc59cce2de19dc6054819f6236323fdee4ab6850e",
+        "metadata/payload.json": "ddc773ab59992e76fd320c8b5ade7f668096d305eb04491103a260da32f1025e",
+        "metadata/source.json": "21717a294e6998a78f61b51cc01a729e9c1bc7fa91ebf7e68eec5e954b661387"
+      },
+      "id": "re4bbc6586fd03718",
+      "record": {
+        "arxiv": "2208.07183v2",
+        "doi": "10.2140/agt.2025.25.5319",
+        "id": "re4bbc6586fd03718",
+        "key": "BHS25"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "9ff19f1c6000e4b8bbcbd4443d2ad40c62f04b2096b99a5297bc312f4480e702",
+        "metadata/doi-response.bib": "ea73196d98cced8f9c86a5a66653b68a58224a169495c768f98bdef1d20f5e36",
+        "metadata/doi.json": "3bcaa280c6291936623de07bcd59398ab1186438819912992c636d109569f5b4",
+        "metadata/payload.json": "a65482f36d2437c2b3f886af66cc66b27ef09880a3e986ea640aeb8be55961b9",
+        "metadata/source.json": "574ab1b553a0e93a4d76eadcc3963ef8cf7b4182d4b58285493c9093ebdb3832"
+      },
+      "id": "ra77591cb31afda8d",
+      "record": {
+        "arxiv": "2301.08650v3",
+        "doi": "10.2140/agt.2025.25.5439",
+        "id": "ra77591cb31afda8d",
+        "key": "BS25"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "ead3ef0c8f8af4aad1f606276c884b79f53ff538d3480287dfe978791e353655",
+        "metadata/doi-response.bib": "9146bbacec658405fd1bb71cb77a28e71fad3e179597819fc52a96c6308098d1",
+        "metadata/doi.json": "20cc66beb1055700d4d502ab3c237eb098896e79b81cd691082f0b2c2f5554a1",
+        "metadata/payload.json": "399a63521b6b011a8ad443167e435dbc92ac9adabad5bdb3dee9d54795a8c971",
+        "metadata/source.json": "5c7878631e333fb83358a00a4c7887e51adf428de61973856cfabca6e5134fc5"
+      },
+      "id": "r62522e1b776b6b9d",
+      "record": {
+        "arxiv": "0901.3602v3",
+        "doi": "10.2140/gt.2010.14.521",
+        "id": "r62522e1b776b6b9d",
+        "key": "Rez10"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "e4eebbac82a436b5252ab4635fdab66e885541b620a0fcc8dbe5b817385a93ae",
+        "metadata/doi.json": "1cf12046904312fb30f8d97d02fbab5ed604fe7c3df55df3722b17b4c8ec2ce5",
+        "metadata/payload.json": "fc0e1d8ebe1d39d7cc6b7b9e2709a0144bd52052250d8c234059caf0899332bc",
+        "metadata/source.json": "2986bcfd3da85613e8286f48a20d165a64c3f82223523c1c04317c092dc27dda"
+      },
+      "id": "rc1662ec3e0ae4727",
+      "record": {
+        "arxiv": "1204.2013v2",
+        "doi": "10.2140/gt.2013.17.2163",
+        "id": "rc1662ec3e0ae4727",
+        "key": "BR13"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "45524dd3a4570e6e2b7b9595971e397170755dd0b9ad12ffba7a7b5cb6e4ddb0",
+        "metadata/doi.json": "fb7a426352d23f834692f6deaebc044896ab5cf1dd280f916f4473d51d3f7f97",
+        "metadata/payload.json": "00603923e7a51417c3fc95ebcff2ff71d8d632f4d5898dee87a2e20b59eec69c",
+        "metadata/source.json": "0c864068787976df5b48b9cb49e0a087dbf07ce7b3673a5584743ca606aef81d"
+      },
+      "id": "r785d5dc6fbe35985",
+      "record": {
+        "arxiv": "2005.07603v3",
+        "doi": "10.2140/gt.2025.29.1115",
+        "id": "r785d5dc6fbe35985",
+        "key": "CKM25"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "a4687133c489bcc7a95df0736468fb66b398754fc130821fefa58638a24a6227",
+        "metadata/doi.json": "25476e995891a90c8e5d66dfbee033b04b23f1680bb3fed6f23a54d554d846bf",
+        "metadata/payload.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "re7294304c47c869e",
+      "record": {
+        "doi": "10.23943/princeton/9780691121574.001.0001",
+        "id": "re7294304c47c869e",
+        "key": "FJ11"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "d7e960069856a12da72ba0b75386e975be7fddfbf4136fea82c61dce5b64add1",
+        "metadata/doi-response.bib": "11b560516a58a453ba91cf449f7ffef22c05adb45c44b089bb40bce1114bec56",
+        "metadata/doi.json": "de35befca7bae367a2266e7fd7abc6a8c662dbddf5ff0291de4ef756e4ab33b4",
+        "metadata/payload.json": "bcfa53a2a70a4b955a0bea74f2448227fe7a7a886f5ac71f2c09b2b4accf71f2",
+        "metadata/source.json": "005c1db9903f2216808b651d29051adad52cbf513a0c286c834badbffe7416be"
+      },
+      "id": "r8a91ecab0f4bfdb9",
+      "record": {
+        "arxiv": "1607.00668v4",
+        "doi": "10.24033/msmf.473",
+        "id": "r8a91ecab0f4bfdb9",
+        "key": "AM20"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "e24a27ee6cf08ddef5d51077847eba2999e6bd50724598ef90dc030aa01cd9fc",
+        "metadata/doi-response.bib": "b3694e6546f7da6a1cbdb80719513175f073d6a64024c74c1cea9d72d0b520bc",
+        "metadata/doi.json": "b12e61ee5c494c7ae80d3a8dd900e5bb67976250ed320c941e823bf94bbcca00",
+        "metadata/payload.json": "64bb64a46e3ebab2c5f08ff32c5c370ad2e5b32d8fc6c3b40cae201a60214ef5",
+        "metadata/source.json": "22c8183e878ddc26510bc6e5a96d1196e4bb121462ec35295fd0c1a778186bd5"
+      },
+      "id": "r05fd5844fb41ccab",
+      "record": {
+        "arxiv": "1501.02161v3",
+        "doi": "10.4171/dm/593",
+        "id": "r05fd5844fb41ccab",
+        "key": "HGN17"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "a41504a0918c1e984624b9d4777d96bc46a98dc37e97a80516723638e9570a39",
+        "metadata/doi-response.bib": "72f6a06131b342e849cdd2d556c3f018bfcfba6df9a2e2f2450d49a0ed1a8ee2",
+        "metadata/doi.json": "89de3d40df612da048d4f7dbf770eadf31ca70a6d5b79d5d9c17888d68c46d4d",
+        "metadata/payload.json": "319f23756ca5f4aaf2ff2fa16ee86c3ab896e2988ada96df0ee47a772ab4b9fb",
+        "metadata/source.json": "6fbea9968c5893ced017e8a6c3c6e7d63776848b685600177b974090d7c525cf"
+      },
+      "id": "r6b632930fc1622bc",
+      "record": {
+        "arxiv": "1502.01713v4",
+        "doi": "10.4171/jems/856",
+        "id": "r6b632930fc1622bc",
+        "key": "AFR18b"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "e767cedabee77e5d4a91d8c45064de493ab4f0df8bcff6a2768b4a7061945733",
+        "metadata/doi.json": "5ca55ef459775f476ebc2f5477eff288d110453db707825e98607fdd0816a7c1",
+        "metadata/payload.json": "2534a6a0ba86a281c5400ebda58ee089c62ba94d69f3d215f642bcd70b5f31b9",
+        "metadata/source.json": "8d59ab18452d4d95e1f8ec83cdf2889091e68c424fc27de16d0ca929ce750c7b"
+      },
+      "id": "r9547b4da72abfba4",
+      "record": {
+        "arxiv": "0804.4165v2",
+        "doi": "10.4171/jncg/54",
+        "id": "r9547b4da72abfba4",
+        "key": "Bat10"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "aa7fb7f6f7d99e1e6cb6b4e9fc58277fa1e39a7b12e6da60c5551415c12b9ee2",
+        "metadata/doi-response.bib": "c9b4d580f3a6fca80f47fe85e6d20aebf401826d74549014b8fa16536cd27bfa",
+        "metadata/doi.json": "7114bf15afb2688461dbee997f24d6641b642926c80e51763058196fe42d2a0a",
+        "metadata/payload.json": "f8bb787860941a72303f84c8fbe2f29636624543ed5407fdd8e145e562a1295f",
+        "metadata/source.json": "a9c77c7cdf60fef5663d15c7a38b5669b3dbe952d4ad2671b75db48f5cf4a589"
+      },
+      "id": "r6803bb609ba4239c",
+      "record": {
+        "arxiv": "0905.0465v1",
+        "doi": "10.4310/cdm.2008.v2008.n1.a3",
+        "id": "r6803bb609ba4239c",
+        "key": "Lur08"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "422d22b3a7eb4e134826710aaf1e9db15afd527e1f8c9c88498353e14622386e",
+        "metadata/doi.json": "b29d3422c818a2cbe0f00284e9b56d6f55ab9be34a1a9fcd3cd8d4f1116511b5",
+        "metadata/payload.json": "1fa0902e008e59219193157e966bf35996caf3f55049dcaa9eb7fe58fbeea685",
+        "metadata/source.json": "688b4e345e63089283f6d2277cd3b974f83d18df6a1f8a6399c0f575b318a3cb"
+      },
+      "id": "r21a7148f66a79e5e",
+      "record": {
+        "arxiv": "math/0403237v2",
+        "doi": "10.4310/hha.2004.v6.n1.a12",
+        "id": "r21a7148f66a79e5e",
+        "key": "Ste04"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "2aaeacde3c050845447593cf9f9437424d77fc9791d2dacf5b7867b88150c877",
+        "metadata/doi.json": "693e4dd6985aaa3ad0cd05581dc31e07d7525e58e2bc3c70040f42c8187ff840",
+        "metadata/payload.json": "a74fb1f6210f522f19ad05dd48e3b2110fc5f5e7a1e41c83317e02db49c9277e",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "r34418ff2afda4e86",
+      "record": {
+        "doi": "10.4310/hha.2005.v7.n1.a10",
+        "id": "r34418ff2afda4e86",
+        "key": "Wei05"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "01726c0b32d9b29273b094b075340f8a9bd5f53d10dfb26866ab062ec7fc7a29",
+        "metadata/doi-response.bib": "1cb4643383b1476657b1c2f8223bca47f7fb3b42bc620da7aaed0819c307fd76",
+        "metadata/doi.json": "527d7a2466ab1b126370f63886a23039cc5da298d099525962adc70fd10b7dbe",
+        "metadata/payload.json": "82b5374e4836ded5649b245c6b9d6dfc2347ddeb7721698d0fd0e7855aa95c46",
+        "metadata/source.json": "c2137c99fb7c83034c95701d720322b0ef70e83abdfdf762d13827016f1d4f57"
+      },
+      "id": "r0e4e537f29b79bec",
+      "record": {
+        "arxiv": "2112.14700v1",
+        "doi": "10.48550/arxiv.2112.14700",
+        "id": "r0e4e537f29b79bec",
+        "key": "DD21"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "fe64f192d6326195ec3c2cfc86d3f9377c020180dd7ec8dbeb739b05ca3519ed",
+        "metadata/doi-response.bib": "711658df78c5b6479ef6d80d291cdf49a827b7ffd9d6da768d7246e9a2f64c9f",
+        "metadata/doi.json": "24be4f9eac4e7c78b43f324a1c53cf3691c9a18b7cf326ba9fd674a8af600898",
+        "metadata/payload.json": "186ef9166aa9b71084b8c2d35e7b7bb4191c971ff063d842c2ad0d96d813d081",
+        "metadata/source.json": "332eaa85a55a522882e19e7ed3fa3b4e7d69574f219a00129d9dedaa87b6905b"
+      },
+      "id": "r39be1df311bc5714",
+      "record": {
+        "arxiv": "2208.13758v1",
+        "doi": "10.48550/arxiv.2208.13758",
+        "id": "r39be1df311bc5714",
+        "key": "DD22"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "0d4d183f8af9b63de5692681760e79612f91078906e426ebaf04bf6ff02c5328",
+        "metadata/doi-response.bib": "c3b96c7f05cdca86bc0808b916abb279c77765b68757f767f53be2de2bd76a57",
+        "metadata/doi.json": "35d44099db34e490e124ebca0a20212a78961ff06c1435bcb265560400b26978",
+        "metadata/payload.json": "e9f9f85e00c70289422a3a88b753cd19cd791861775b647e4936594b3965c99e",
+        "metadata/source.json": "6139a05686cfe3a087f4334267edecbf84ea165b8c8562220ab477a7aac3a3b4"
+      },
+      "id": "re6567fd34f9515b5",
+      "record": {
+        "arxiv": "2209.09376v1",
+        "doi": "10.48550/arxiv.2209.09376",
+        "id": "re6567fd34f9515b5",
+        "key": "Cam22"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "f4e7b520ea624e38a3d22cfa93830b8833216e2380c584e4c8459c4996543c6d",
+        "metadata/doi-response.bib": "27e87b8f3dfec553dfed2b6a5ddf00c10d66ad36d488ef71c73d92fd6d1eae1e",
+        "metadata/doi.json": "b3a3079a486c2dbe7dee711a19d17126491b2cfc4bb247ab934e10aafaf921a5",
+        "metadata/payload.json": "229c1b368ed28529422b90891074b98514e51783ac85111e3aadb638d59a0d7c",
+        "metadata/source.json": "f6c7d415ecd9932f2906890f199709461b05e08353c9dec3b5550f228b76eb91"
+      },
+      "id": "r196c50956b4f7427",
+      "record": {
+        "arxiv": "2301.11424v2",
+        "doi": "10.48550/arxiv.2301.11424",
+        "id": "r196c50956b4f7427",
+        "key": "HL23"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "ca9f069d002be18a8d9c47723fd85d7b27a7143cce829d1eb8e84e6d2c810af3",
+        "metadata/doi-response.bib": "b4978faaecbe046fde5855c8dfddec2a4a1181523470568b6eab2ff57b6d08de",
+        "metadata/doi.json": "4dba85b2007efe30eec1f1c3cf62d8adfc9d5bb3625a46ea591ef9d5d8fe3c5a",
+        "metadata/payload.json": "43e96064b40d89b0d98161470f1a87ef4b40aaeae27713789266a256f99dc93e",
+        "metadata/source.json": "abda7f098473f4ee1d943bb933efa2efc0159023764a915005babda9c6585593"
+      },
+      "id": "r132264b284804067",
+      "record": {
+        "arxiv": "2304.05965v1",
+        "doi": "10.48550/arxiv.2304.05965",
+        "id": "r132264b284804067",
+        "key": "CM23"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "c3f40ab9ad2a5abfd2daa87e24f88e58160654c171513d72f4b2aa21194e6925",
+        "metadata/doi.json": "01016288a574ff9c7205250f076b3053e7cc70847e89cef4d20225763b2d5f8c",
+        "metadata/payload.json": "943eb473fbce467d2970599137f8c84a465419e506de6d567e0f88144e0648b9",
+        "metadata/source.json": "4f7a2fb97b57f9feb263061ede54f964925ee8219727b2ef165e9e6c84a3d3cb"
+      },
+      "id": "r0ae31bcda1b5f912",
+      "record": {
+        "arxiv": "2305.06288v1",
+        "doi": "10.48550/arxiv.2305.06288",
+        "id": "r0ae31bcda1b5f912",
+        "key": "Hei23"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "66d41460dd911ed389d8f242304b091dbb68d252a46cf8db9d9462d13b59c355",
+        "metadata/doi-response.bib": "f55a2667b3e69f2bca1e3660dff157f4f4bee97ce8dff71312b32e58ce84351b",
+        "metadata/doi.json": "74b1f860675cb05ec58dfab05cb677f05acb799bda0b267d450bd93a02642da8",
+        "metadata/payload.json": "94cbd73022462b32b4acde37ce64b4452f26a647c9a5c3368ad8c5d69dd14b6c",
+        "metadata/source.json": "545f3cacd91855d189ccb9f4778ca5f240917f151029cb1c49b4979252f94a1a"
+      },
+      "id": "rba59cd1a2c825c55",
+      "record": {
+        "arxiv": "2311.00200v1",
+        "doi": "10.48550/arxiv.2311.00200",
+        "id": "rba59cd1a2c825c55",
+        "key": "Cam23c"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "0a06ddd0876e2b9e02702c090fb11b17379ea7a38b091c94ce5d098ebfc8853c",
+        "metadata/doi-response.bib": "40c6cc9db9a06d3d203165013417e324873fec1ccb52f2c9106fa5c7a74e359c",
+        "metadata/doi.json": "7655948a3c34d37305b4b29341810bb72eedcd64c6f6b66248f9a336961b1111",
+        "metadata/payload.json": "fecccd90419ec8b2e461eb8d6e049d2cecfe648f934c732ea212754ecd40f026",
+        "metadata/source.json": "77d9c1d93cfd9f8391360c6b33c6079571ec4b6e36745e545e7ec8df9b25d391"
+      },
+      "id": "rdd5b6479c1a60001",
+      "record": {
+        "arxiv": "2311.00205v1",
+        "doi": "10.48550/arxiv.2311.00205",
+        "id": "rdd5b6479c1a60001",
+        "key": "Cam23b"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "45135b87ff544f1a5766edfa9ae900de88099ed57a203a04c91df28cdddec9da",
+        "metadata/doi-response.bib": "b9a012566e93c23602e6abb6e3017dc2ab2075849f5c98f07c101ec3c42ba84c",
+        "metadata/doi.json": "a40f2f413e2c61e13f34945332efee496edbd020e81d35b97ff05b842915c95e",
+        "metadata/payload.json": "ce3f9bdb3477b91a88248c650f363593ab8e988646b3d3d411d20d4d4306c401",
+        "metadata/source.json": "083070b4217fc59a1a98f7cad84d341e951d3de96ef438f30f94c83256266ae2"
+      },
+      "id": "r881e9a6139cfa019",
+      "record": {
+        "arxiv": "2401.02956v2",
+        "doi": "10.48550/arxiv.2401.02956",
+        "id": "r881e9a6139cfa019",
+        "key": "LMGR+24"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "8cd0abd56a3962e480088d7a1e4b60c9fd01ec35785cd2968c05e3df7d42e5bf",
+        "metadata/doi-response.bib": "dfa8f13d08c11816b4dc0cdc5a0da35b949ee22b0443f8930630311c63340d19",
+        "metadata/doi.json": "651c460d8cf0d97ea72f5166a30a5b507cb11daf1c86924657e5ff5e53d8011e",
+        "metadata/payload.json": "ef56619fb0c67eb4eb89fbd87ed822c26ea63d3e25fbe45d8bef52dd8784736f",
+        "metadata/source.json": "c238b798aa49ab6f302ab57a873937f716297d9f9ad26cb7c111ab7e4bc886e5"
+      },
+      "id": "re1db800c32263a69",
+      "record": {
+        "arxiv": "2404.07273v2",
+        "doi": "10.48550/arxiv.2404.07273",
+        "id": "re1db800c32263a69",
+        "key": "Had24"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "3ddea5c8f57c39e3d6d0ef5df321c647496bff20114bbc6a2e394f5cc309e7f6",
+        "metadata/doi-response.bib": "928fc8d60c89a5de7c54f99eeff0f013a7c13d6ddf18b2048cd8db32dc0c2a0e",
+        "metadata/doi.json": "2fa75db5313cc8534061ab4b6216f91e1b17010141887385a582adf83d0cd15a",
+        "metadata/payload.json": "5e41a5a6cfc2ea03e98f1fb392d9db65d533dc3adb7ab17f409680dc7ba8dbed",
+        "metadata/source.json": "4d855ca9a336abcff845256d1e3ffb314970146bd3fb05c096dc836995a62cc2"
+      },
+      "id": "r861509c7e1370f4a",
+      "record": {
+        "arxiv": "2406.05425v2",
+        "doi": "10.48550/arxiv.2406.05425",
+        "id": "r861509c7e1370f4a",
+        "key": "Lou24"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "1efc08a01fdada227f2371309c04b175fb4d307f3dec6356bdb4653e7aa9e809",
+        "metadata/doi-response.bib": "d7aaa6d3817ba6a8922edaa3dbddb3b9044094de78c568720a76f688fdb162d1",
+        "metadata/doi.json": "a6b4805202b3f330a88c03c0c2574ce33931cd62a52ef19a30902805de63152d",
+        "metadata/payload.json": "b553c5c24f02af1fbb0a1fbb88b47e5526d02185d0b59ce2c4144f4657480eed",
+        "metadata/source.json": "b0005457db90adf469b55a00b3e9bcc0e7664fd045ebc812d1bce1e56b2ea1f0"
+      },
+      "id": "r561a25e5e720989f",
+      "record": {
+        "arxiv": "2503.19242v2",
+        "doi": "10.48550/arxiv.2503.19242",
+        "id": "r561a25e5e720989f",
+        "key": "Lou25"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "73853682aa53c66aea766d1635d6ce4aa36d0abf74800e62d12dc196e9f385ab",
+        "metadata/doi.json": "e21c9c4d325564a8f5559acf003858daf1559d970a06a51394a699361c8248e9",
+        "metadata/payload.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "metadata/source.json": "7acd340162b9624d6243d560116dff3e27428566fc6d576700c9bfeb745c23f1"
+      },
+      "id": "r77134b2aacb6d70f",
+      "record": {
+        "arxiv": "2505.14952v1",
+        "doi": "10.48550/arxiv.2505.14952",
+        "id": "r77134b2aacb6d70f",
+        "key": "ABP25"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "5cbca2898c89d1909eb1793be1499ebe11966489c279fc9618f1441a242cc7fe",
+        "metadata/doi-response.bib": "02bcf287be2ea037756205b985e9f47017eef56234107751c96da62b65efa086",
+        "metadata/doi.json": "b8f63dab9efb203f7c21967e8210a8824106811d331769a52dd1d6d49aeab4ab",
+        "metadata/payload.json": "1e5df0bdfad350d295b0c38b2f8de4a9a059fbeed41c09d18284d9e5f62825ea",
+        "metadata/source.json": "9f9485600ef373a7ce44e871e3da46b1ede3c20b9855e7b55b465edfd3667fc9"
+      },
+      "id": "re87b8f4a5c82843b",
+      "record": {
+        "arxiv": "2603.22242v2",
+        "doi": "10.48550/arxiv.2603.22242",
+        "id": "re87b8f4a5c82843b",
+        "key": "Cha26"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "a4988b1522bce19c9e897d9fafd2be1de3cc81f7c9fc124eae8ef5971c45d048",
+        "metadata/doi.json": "5e464ea7264782ffe99afe27cd55b5777f3dc9073fb97cc067bc1467284d00fe",
+        "metadata/payload.json": "f204bc078667543c0ac474be68bf8a7d984c0574c33e2a4d3b9fdabaa46e7bd3",
+        "metadata/source.json": "96766721f85d96dfaca740cf2fbd9f2368179a82ea5565c8103654533485c939"
+      },
+      "id": "rbdf9c762c1d39822",
+      "record": {
+        "arxiv": "math/0410412v2",
+        "doi": "10.48550/arxiv.math/0410412",
+        "id": "rbdf9c762c1d39822",
+        "key": "Ver04"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "e0c4ee321242b8d6b255e53fbc7b75bd20d59d2e4f7b4a0425e12b5b3b08c426",
+        "metadata/doi.json": "312a7986b35ce77bcc35c44d7ee519d62a171c9161605cbaeb638aad824e3dfc",
+        "metadata/payload.json": "6e862f447eb55529f27f8c33346b74b268c6e6a2229955000eb11cec93246fe4",
+        "metadata/source.json": "c418ebba76139d6f593b27a98ec8d1d1db0345a2cad7f7edf42913f304407c35"
+      },
+      "id": "rf64d0f21e4ac52d8",
+      "record": {
+        "arxiv": "math/9810059v1",
+        "doi": "10.48550/arxiv.math/9810059",
+        "id": "rf64d0f21e4ac52d8",
+        "key": "Sim98"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "4f24f6de720d0640326af6707e020790ad9a55160f3798716bd33eff99a2096a",
+        "metadata/doi-response.bib": "19dc28723598600bf80dab664dde3f8599793fafb47ab1340ebc5664191578c7",
+        "metadata/doi.json": "5320c8c024278ac4dac4a1a8fc874db676432ff4ca70347bd312f120c0a55c75",
+        "metadata/payload.json": "b525a3450fb12103f31f5fecfac9e9506b7da72f97ca655b271a2d9149e0b83f",
+        "metadata/source.json": "ca63aa20a5270cd7e540573f4c622cd84809773be671295e5927002062037a35"
+      },
+      "id": "re947ce7e6ba403ea",
+      "record": {
+        "arxiv": "1812.10586v2",
+        "doi": "10.5287/ora-0zxkkv6ym",
+        "id": "re947ce7e6ba403ea",
+        "key": "Dor18"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "80240485685f131817410fb47eb0b2d38eba9f7de82ae3f1a4a233c6055eaedc",
+        "metadata/doi-response.bib": "06ff7f3ca099615860dbffb9d19727fafbd89b0fea94dbd5a437263943b246de",
+        "metadata/doi.json": "3938b989138115348c40f10d3d6e81ff8de3c698217aebde93d69c2e5eec60a6",
+        "metadata/payload.json": "e0058dc655b873e48948b0cd48988ddbbe7582733ea042dcf8f6e232dcd82c4a",
+        "metadata/source.json": "711ba5f4040822f9a440279e28849cdbada3d527480d0fd511a4d43bb0e5e4eb"
+      },
+      "id": "rda054cd973f82afe",
+      "record": {
+        "arxiv": "2411.04870v1",
+        "doi": "10.5287/ora-erxqapyn4",
+        "id": "rda054cd973f82afe",
+        "key": "Hei24"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "687734c3c5f6487d344784a2ff6dbc51512b527634f6360259c48c6c23596aa9",
+        "metadata/doi.json": "639a2e15487aa382acb62facec4a196bde02d0d6680ca4ba37416471a335fcf1",
+        "metadata/payload.json": "a9e1cd470183f2cfc9b51683d9680de698eac223d733e032c9fc073532495bc0",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "r715d2ec414fc88b9",
+      "record": {
+        "doi": "10.5445/ir/1000084637",
+        "id": "r715d2ec414fc88b9",
+        "key": "Col18"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "6a9cbe1c7a09666b0a2b5cd796f988234732069d4df0f58069cb0849b17d84ee",
+        "metadata/doi.json": "7905fa372addeb65b854b93f7d914e43ca06f7434d47ad1e8c876aca84e9d5aa",
+        "metadata/payload.json": "10c3a9792460f5279bf6780d0b0a673e5bb17dc3ba30c1a97497c3e21da89917",
+        "metadata/source.json": "ed549e639580b884db6d15bf69a8d7bda35716addd3fbfcd75f6d60697d2bac0"
+      },
+      "id": "r9577a4a2bdb30993",
+      "record": {
+        "arxiv": "math/0107188v1",
+        "doi": "10.70930/tac/683ufulm",
+        "id": "r9577a4a2bdb30993",
+        "key": "Lei02"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "7d294960ba8a9afc29b7b6224537762d29228a6c972b4d442b2ef8d12040a4c2",
+        "metadata/doi.json": "ca09b49820c3d5857435a9107468f1432f621e786f9946242ed16d313178fc45",
+        "metadata/payload.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "r129260a053184e29",
+      "record": {
+        "doi": "10.70930/tac/9l84qqh9",
+        "id": "r129260a053184e29",
+        "key": "Web07"
+      }
+    },
+    {
+      "files": {
+        "cited.tex": "e3fbb6c85feaba72c52cde0bb7d6f708ee28b145fc63ea26baa22068d0facd24",
+        "metadata/doi-response.bib": "2a81b72ee42d721ecc8ca587089f08946e7f7126d7bfbf79c9a3e0205b98083a",
+        "metadata/doi.json": "8766793cd10c272554cbbfd8082d7353cedbdb136fcff9ebb04555a7cd58f6a0",
+        "metadata/payload.json": "1cd717b15d234c10686aa8c1741d5fdf2b27d8a91e04276295caa2e1bcbbcb5e",
+        "metadata/source.json": "5afd476d40a6350ed904b83ff86c633e6c9e46071c05d92f4544e6f14b95f658"
+      },
+      "id": "r575eb87935b5899f",
+      "record": {
+        "arxiv": "1909.13564v2",
+        "doi": "10.70930/tac/9m63jzkf",
+        "id": "r575eb87935b5899f",
+        "key": "AL20"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "d0fc7dfcb50ddd081f3c2980d9a56b2ccc4e09fcac6438af219d3dcf2356df2f",
+        "metadata/doi.json": "c5d69dbdb2046665d414ee7fcca7cb5a1b122a0796ef33e850fc43c260ed602d",
+        "metadata/payload.json": "ebc848fcad9e5ca3b71688e78fec2d729b5cdc37e3570221521e0bea202aa935",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "r77e0b9408955e6a0",
+      "record": {
+        "doi": "10.70930/tac/wwsvkzot",
+        "id": "r77e0b9408955e6a0",
+        "key": "Jar04"
+      }
+    },
+    {
+      "files": {
+        "metadata/doi-response.bib": "e7f4986b0aa9e64c2dcfe8fe0ade5e8f9c96f45d785faa8f928b503d3d84239e",
+        "metadata/doi.json": "91a15ea7876dc0ff19a94dc95fd0c1125ea67cce90372e33ee1ae04b8a4cce71",
+        "metadata/payload.json": "e8f3ec6e87c68a491ef1667198501e470589ff2cc5f5b8e7e37229ed6b36cab2",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "r187a8f7f811bb3c5",
+      "record": {
+        "doi": "10.7146/math.scand.a-10517",
+        "id": "r187a8f7f811bb3c5",
+        "key": "FN62"
+      }
+    },
+    {
+      "files": {
+        "metadata/non-doi.bib": "60cb1dda51144eeeb88366a2fdacc66ad05f77cf76e1bed1a04460da5f3834b4",
+        "metadata/non-doi.json": "14d036308094c4593ee79a53f7dbcccf9d8ec51dd6f2c987334ba46c755d1c66",
+        "metadata/payload.json": "145c9768e9e8451b01c7773664c18738276c6238d4dd1d4c953781ca77d381f3",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "rbeb8e54f5a3d1427",
+      "record": {
+        "edition": "Numdam scan (21 PDF pages)",
+        "id": "rbeb8e54f5a3d1427",
+        "key": "Gro61",
+        "non_doi": "grothendieck-bourbaki-212"
+      }
+    },
+    {
+      "files": {
+        "metadata/non-doi.bib": "99563bfc8c136a8da9de47337f307c3c17d0fca2a4de48cb6f310db22ca9c589",
+        "metadata/non-doi.json": "d3ca55603334a4811a508e93bd4900374ade16c58524d25cd1aed24efd9e8513",
+        "metadata/payload.json": "d4fb29216cd412b9f0f30611d4f7078dcc03a62465f3a49f1e838f4fd83bafed",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "r02eab66b9fe7cf92",
+      "record": {
+        "edition": "Cambridge University Press 2002 (author continuously corrected PDF retrieved 2026-11-01, 560 PDF pages)",
+        "id": "r02eab66b9fe7cf92",
+        "key": "Hat02",
+        "non_doi": "hatcher-at-2002"
+      }
+    },
+    {
+      "files": {
+        "metadata/non-doi.bib": "c82b0c1381d8c80b246acae9421a79bf0190eb8ed648812901418fdb80799f86",
+        "metadata/non-doi.json": "eee20f6ba0ca2bbd94cf57beb08574f35689d81e2075db7d56e2af4a685610ab",
+        "metadata/source.json": "0ed7eb9c27ac625f5bf9f12be130802467e4ad9eb4934cd6db54059a1bffc316",
+        "tags.json": "dddf13e26dc9e0520cac6cdd5938e4ae493cd8c22845ea02aaf1d1f130f3c45c"
+      },
+      "id": "r46b8b2d6ba729bc1",
+      "record": {
+        "edition": "Online resource (snapshot 2026-06-25, 8189 tags; kerodon.pdf sha256 fcb5147c4ea62895bfd97b1ce9bef190d8eae03eab251dc7680d1c73b3ebcbf4)",
+        "id": "r46b8b2d6ba729bc1",
+        "key": "Lur18",
+        "non_doi": "kerodon"
+      }
+    },
+    {
+      "files": {
+        "metadata/non-doi.bib": "ce2f509214b3eb01111749ce077e9a8d5b79d890a9aa34ca25aa3fd7d2f781a1",
+        "metadata/non-doi.json": "44d9b156713780d6c90c28ab9bc1d7b0151c79cc38cae652141dafd97afe106c",
+        "metadata/payload.json": "08dfaa7dd6592fd53ff78bd3c8b1ba876b29eae760323f3bbd3fcf904a594562",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "r315336a75e7ed15d",
+      "record": {
+        "edition": "18 September 2017 (1553 PDF pages)",
+        "id": "r315336a75e7ed15d",
+        "key": "Lur17",
+        "non_doi": "lurie-ha-2017-09-18"
+      }
+    },
+    {
+      "files": {
+        "metadata/non-doi.bib": "269ad429ff12505941e6adeee7e9751040ac25452e603459d8cd6c4dd6889015",
+        "metadata/non-doi.json": "c81bde8d00ca8ebd02c9f9a4d6b1a76677bb111fdb3c0b8ef986daf8828c3ac2",
+        "metadata/payload.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "metadata/source.json": "ccb3f685128d0b73cfdbaf1d053f7982f35f6d44f8f505b05ecb0b0d78723041"
+      },
+      "id": "r19d23c0415c534fd",
+      "record": {
+        "edition": "Numdam scan (30 PDF pages)",
+        "id": "r19d23c0415c534fd",
+        "key": "Str91",
+        "non_doi": "street-parity-complexes-1991"
+      }
+    }
+  ],
+  "schema_version": 1
+}

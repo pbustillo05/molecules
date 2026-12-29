@@ -1,0 +1,5 @@
+# Paths whose verbatim text SemanTeX must not scan (quoted prompts, replies of other models).
+#
+# One repo-relative path or fnmatch glob per line; a directory entry covers everything
+# below it. Paths with an `archived` component are skipped as well, independently of
+# this list. Read by scripts/semantex_cache.py (is_excluded_source).

@@ -1,0 +1,9 @@
+{
+  "metadata/source.archive": {
+    "sha256": "a02ac4ad48de27157c6a45c5c75bbd2f3c5b10dc10a826a6673d2d09ca18c322"
+  },
+  "patterns1_arxiv3.tex": {
+    "lines": 6388,
+    "sha256": "90642cbbb713b871b93a5c6d5d237ae581b70b28ddb6a15cdbaeb3454e5c0d3a"
+  }
+}

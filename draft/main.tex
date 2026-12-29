@@ -1,0 +1,87 @@
+\documentclass[11pt,openany]{book}
+\usepackage{subfiles}
+\usepackage{manuscript}
+\title{The Moduli of Pasting Diagrams for \texorpdfstring{$(\infty,n)$}{(infinity,n)}-Categories}
+\author{Pablo Bustillo Vazquez\texorpdfstring{%
+  \thanks{PhD candidate in Mathematics, Northwestern University. Email: \protect\href{mailto:pbustillo@u.northwestern.edu}{\protect\nolinkurl{pbustillo@u.northwestern.edu}}}%
+  \kern0.44em\raisebox{0.05ex}{\Large$\curvearrowright$}\kern0.42em\neuralneticon}{ (acting on AI)}}
+\date{}
+\begin{document}
+\SemanTeXContext{ctx:dbc2e72f71964d4f91de7aff434210f4}
+
+\frontmatter
+\maketitle
+
+\begin{abstract}
+    We develop the theory of computads and free $(\infty,n)$-categories, and of the shapes of their cells.
+    Every $n$-cell of a free $(\infty,n)$-category factors, uniquely up to contractible choice, as an active functor from the $n$-globe to a free $(\infty,n)$-category, its \emph{molecule}, followed by a labelling of generators.
+    Molecules form an $\infty$-category $\Mol_n$ with three equivalent definitions: as these shapes of cells, as the cells of the free $(\infty,n)$-category on the terminal computad, and as the closure of atoms and identities under composition.
+    Adjoining the occurrences of subdiagrams enlarges $\Mol_n$ to $\Mol_n^+$.
+    We prove that $\Mol_n$ and $\Mol_n^+$ are equivalent to $\infty$-categories of \emph{pasting diagrams}: piecewise-linear stratifications of $\mathbb{R}^n$ adapted to the coordinate flag, in which the generating $k$-cells are the strata of codimension $k$.
+    Consequently, $(\infty,n)$-categories are the presheaves of spaces on pasting diagrams that satisfy excision along transverse cuts and univalence.
+    We prove that a computad with discrete generators generates a gaunt $(\infty,n)$-category if and only if every molecule labelled in it has a contractible automorphism space, and that such computads are the homotopy polygraphs.
+    We compute Segalification by iterating a necklace construction along active maps, and show that one step suffices on a molecule if and only if the strata of codimension $1$ to $n-2$ of its pasting diagrams are contractible.
+    We compute univalent completion as a colimit over the presentations of a molecule as a localization of larger molecules.
+    Finally, the product of pasting diagrams, sheared by a flag-positive linear map, realizes the Gray tensor product.
+\end{abstract}
+
+\begingroup
+\setlength{\parskip}{0pt}
+\setcounter{tocdepth}{1}
+\linespread{0.97}\selectfont
+\makeatletter
+\pretocmd{\l@part}{\needspace{6\baselineskip}}{}{}
+\pretocmd{\l@chapter}{\if@nobreak\else\needspace{3\baselineskip}\fi}{}{}
+\makeatother
+\tableofcontents
+\endgroup
+\subfile{sections/introduction}
+\subfile{sections/notation}
+\mainmatter
+
+\part{Computads, Atoms, and Molecules}
+\subfile{sections/cells}
+\subfile{sections/computads}
+\subfile{sections/molecules-and-atoms}
+\subfile{sections/operations-on-molecules}
+\subfile{sections/nerve-theorem}
+\subfile{sections/pasting-computads}
+\subfile{sections/occurrences}
+\subfile{sections/active-necklaces}
+\subfile{sections/recognition-by-supports}
+\subfile{sections/univalent-completion}
+
+\part{PL Stratified Spaces}
+\subfile{sections/conical-spaces}
+\subfile{sections/ehresmann}
+
+\part{The Moduli Theorems}
+\subfile{sections/pasting-families}
+\subfile{sections/arrays-and-generation}
+\subfile{sections/compact-moduli}
+\subfile{sections/compact-dictionary}
+\subfile{sections/nested-boxes}
+\subfile{sections/escape-families}
+\subfile{sections/escape-moduli}
+\subfile{sections/exit-paths-and-nerve}
+\subfile{sections/strata-applications}
+\subfile{sections/spatial-coarsening}
+\subfile{sections/escape-dictionary}
+
+\part{Gray Tensor Products}
+\subfile{sections/geometric-gray}
+\subfile{sections/gray-nerve}
+
+\appendix
+\subfile{sections/literature-anchors}
+
+\backmatter
+\phantomsection\addcontentsline{toc}{chapter}{\bibname}
+\begingroup
+\raggedright
+\linespread{0.95}\selectfont
+\emergencystretch=1.5em
+\bibliographystyle{alpha}
+\bibliography{references/references}
+\endgroup
+\end{document}

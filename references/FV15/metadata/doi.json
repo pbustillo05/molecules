@@ -1,0 +1,7 @@
+{
+  "doi": "10.1016/j.aim.2014.10.020",
+  "requested_url": "https://doi.org/10.1016/j.aim.2014.10.020",
+  "resolved_url": "https://api.crossref.org/v1/works/10.1016%2Fj.aim.2014.10.020/transform",
+  "content_type": "application/x-bibtex",
+  "sha256": "7f799146e74e1e50c44eabda5b5cf6ec01b694795bd2818afbd6cd0b63305454"
+}

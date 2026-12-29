@@ -1,0 +1,7 @@
+{
+  "doi": "10.21136/hs.2020.11",
+  "requested_url": "https://doi.org/10.21136/HS.2020.11",
+  "resolved_url": "https://api.crossref.org/v1/works/10.21136%2FHS.2020.11/transform",
+  "content_type": "application/x-bibtex",
+  "sha256": "bc1591283a702b696424743f07639e21a919b5fd870850b9a88345579c779742"
+}

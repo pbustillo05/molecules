@@ -1,0 +1,517 @@
+\documentclass[../../../draft/main.tex]{subfiles}
+\usepackage{longtable}
+\hypersetup{pdftitle={Audit of Framed combinatorial topology}}
+\begin{document}
+\SemanTeXContext{ctx:90c5a4cfa68d4224ad263bb6bca88ab2}
+\section*{Audit of \emph{Framed combinatorial topology}}
+
+by Christoph Dorn and Christopher L. Douglas
+
+This is an audit of \cite{DD21}, unit by unit. We read \href{https://arxiv.org/abs/2112.14700v1}{arXiv:2112.14700v1}; numbers are those of this version.
+The checking was done by AI models. No person has verified it. Units that are likely true were mostly read only once.
+The verdicts are explained in \texttt{references/AUDITS.md}.
+
+\textbf{Count.} Of 926 units, 25 have the verdict disproved, 19 inconsistent, 2 argument broken, 115 caveat, 6 not settled, 8 open question, 751 likely true.
+A second AI session examined 203 units, marked in the column \texttt{refereed} of the table \texttt{verdicts.csv} next to this file; among them are all non-trivial verdicts listed below. Some entries were changed afterwards, and a further AI session checked most of these changes.
+The 751 units that are likely true are listed only in that table. So are 31 caveats that concern misprints. A statement with the verdict \emph{argument broken} is not refuted in the form in which it is judged.
+
+\begin{longtable}{>{\raggedright}p{0.30\textwidth}>{\raggedright}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.45\textwidth}}
+\hline
+\textbf{Result} & \textbf{Verdict} & \textbf{Reason}\\
+\hline\noalign{\smallskip}
+\endhead
+\multicolumn{3}{l}{\emph{Introduction}}\\*
+Introduction, Theorem 2 (Classification of framed regular cells) & disproved & For framed cellular maps as printed in Definition 1.239, the equivalence fails on morphisms for $n=3$: such a map can send a section cell to a spacer cell. Isomorphism classes of objects do correspond. See Theorem 3.1. See \mention{cex:ddf-square-to-globe}.\\
+Introduction, Theorem 3 (Classification of framed regular cell complexes) & disproved & The correspondence fails on objects for $n=2$: two non-isomorphic regular block sets have the same framed complex. This does not involve framed cellular maps. With those of Definition 1.239 it also fails on morphisms for $n=3$. The two categories are also not equivalent by any other functor: framed regular cell complexes have equalizers, and regular block sets do not. See Theorem 3.3. See \mention{cex:ddf-square-to-globe}, \mention{cex:ddf-two-globes}.\\
+Introduction, Theorem 5 (Equivalence of meshes and trusses) & caveat & Printed without the classes of maps: singular maps of closed meshes and trusses, regular maps of open ones. Theorem 4.69 states them.\\
+Introduction, Corollary 6 (Equivalence of mesh cells and framed regular cells) & disproved & Rests on Theorem 3.1 (truss blocks classify framed regular cells) and fails with it on morphisms for $n=3$, with framed cellular maps as printed in Definition 1.239. Isomorphism classes of objects do correspond. See \mention{cex:ddf-square-to-globe}.\\
+Introduction, Corollary 8 (Dualization of meshes) & caveat & Printed without the classes of maps: singular maps of closed meshes, regular maps of open ones. Corollary 4.72 states them.\\
+Introduction, Theorem 11 (Classification of flat framed stratifications) & caveat & Read with framed maps that preserve the order of points agreeing in the earlier coordinates, and with framed inverses, see 4.56. The proof, given for Theorem 5.4, has a gap that can be closed as described there.\\
+Introduction, Theorem 12 (Flat framed Hauptvermutung) & argument broken & The proof, given for Corollary 5.6, uses linear mesh coarsenings (Construction 4.125) and refining meshes of triangulations (Observation 5.62). Both can fail to exist. Definition 5.57 allows supports that are not locally compact, and piecewise linear maps between such supports are not defined. If the affine pieces have to be locally finite on the whole support, the statement fails. If this is asked only on each stratum, or if the supports are locally compact, the example does not refute it. See \mention{cex:ddf-linear-realization}, \mention{cex:ddf-arc-through-top}, \mention{cex:ddf-tetrahedron-pyramid}.\\
+Introduction, Theorem 13 (Decidability of framed stratified homeomorphism) & caveat & Read with piecewise linear presentations of the input, as in Corollary 5.10, and with framed maps as for Theorem 5.4. The proof, given for Corollary 5.10, has a gap that can be closed as described there. See \mention{cex:ddf-arc-through-top}.\\
+Introduction, Conjecture 14 (Framed homeomorphism implies diffeomorphism) & open question & \\
+Introduction, Conjecture 15 (Framed stratifications are dense in smooth embeddings) & open question & \\
+\multicolumn{3}{l}{\emph{Chapter 1}}\\*
+Terminology 1.17 (Affine cokernels of maps into ordered simplices) & inconsistent & The text says that a face $[m]\hookrightarrow[n]$ is split by a unique degeneracy. The face $\{0,2\}$ of $[2]$ is split by two, so the affine cokernel depends on a choice. Affine faces are not used after Chapter 1. The text after Terminology 1.19 shows the reading that is meant: an affine face is a subset of the spine vectors. With this reading we found no problem in the units that refer to this one, except Remark 1.38, Observation 1.58 and Definition 1.61, where the order of $S$ has to be added. See \mention{cex:ddf-two-sections}.\\
+Terminology 1.18 (Affine faces of simplices) & inconsistent & Uses the affine cokernel of a face, which depends on a choice (Terminology 1.17). See \mention{cex:ddf-two-sections}.\\
+Terminology 1.19 (Affine images of maps to ordered simplices) & inconsistent & Uses the affine cokernel of a face, which depends on a choice (Terminology 1.17). See \mention{cex:ddf-two-sections}.\\
+Terminology 1.20 (Splittings of simplicial degeneracies) & inconsistent & Uses the affine cokernel of a face, which depends on a choice (Terminology 1.17). See \mention{cex:ddf-two-sections}.\\
+Terminology 1.21 (Affine simplicial maps) & inconsistent & Uses affine faces, which are defined by affine cokernels and depend on a choice (Terminology 1.17). See \mention{cex:ddf-two-sections}.\\
+Terminology 1.26 (The standard oriented components of euclidean space) & caveat & The index runs backwards. The later uses, such as Definition 1.27 (framed realization), need $\epsilon_i^+=0^{i-1}\times\mathbf R_{>0}\times\mathbf R^{n-i}$, with first nonzero coordinate $i$.\\
+Remark 1.38 (Embedded frames via simplicial subspaces) & inconsistent & Uses affine faces, which are defined by affine cokernels and depend on a choice (Terminology 1.17). See \mention{cex:ddf-two-sections}.\\
+Definition 1.46 (Framed realization of a embedded partially framed simplex) & caveat & The word ``embedding'' stands for ``map'', as in Definition 1.33 (the partial case): a linear embedding cannot send the unframed vectors to $0$. The realization goes to $\mathbf R^n$, also where $\mathbf R^m$ or $\mathbf R^k$ is printed.\\
+Observation 1.58 (Frame restrictions are well-defined on simplicial subspaces) & disproved & Two faces that represent the same affine face can have different restricted labels: with the affine cokernel $\{1\to2\}$, the faces $\{0,1\}$ and $\{0,2\}$ of $[2]$ are an example. See \mention{cex:ddf-two-sections}.\\
+Definition 1.61 (Framed degeneracies) & inconsistent & The condition uses the restriction of a frame to an affine face. By Observation 1.58 this depends on the face that represents it, so a degeneracy can satisfy the printed condition without being a framed map. Depends on Terminology 1.17. See \mention{cex:ddf-two-sections}.\\
+Definition 1.71 (Subframed map) & caveat & Printed as a condition on labels. Remark 1.70 also asks that a vector whose label is preserved keeps its direction. Without this the exchange of the two vertices of $[1]$ is admitted. See \mention{cex:ddf-subframed-swap}.\\
+Definition 1.89 ((Embedded) indframe on standard simplex) & inconsistent & Defined as a sequence of affine faces, which depend on a choice (Terminology 1.17). See \mention{cex:ddf-two-sections}.\\
+Definition 1.90 ((Embedded) indframed on simplex) & inconsistent & Defined as a sequence of affine faces, which depend on a choice (Terminology 1.17). See \mention{cex:ddf-two-sections}.\\
+Observation 1.91 (Equivalence of indframes and proframes) & inconsistent & A statement on indframes, which are sequences of affine faces (Terminology 1.17). Depends on Definition 1.89. See \mention{cex:ddf-two-sections}.\\
+Remark 1.105 (Subproframed maps) & caveat & Says that no further condition on the vectors is needed. The condition that is missing is the one of Definition 1.71 (subframed maps): a vector whose label is preserved keeps its direction. Without it the exchange of the two vertices of $[1]$ is admitted, since it commutes with the tower. See \mention{cex:ddf-subframed-swap}.\\
+Remark 1.161 (Integrating simplex boundary framings) & disproved & Fails for $m=2$ and $m=3$. The boundary of a triangle with the label $1$ on all edges is integrable, but a framing of the triangle has two different labels on its spine. For $m=3$ there is an integrable framing with the labels $2,1,2$ on the spine. For $m\ge4$ the statement holds. See \mention{cex:ddf-boundary-triangle}, \mention{cex:ddf-boundary-tetrahedron}.\\
+Definition 1.182 (Flat proframings) & caveat & The fibres have to be finite, as in Terminology 1.183 (linear complexes), which follows. The proframing of $\mathbf Z$ over a point is flat as printed and has no framed bounded realization. See \mention{cex:ddf-infinite-line}.\\
+Observation 1.184 (Fiber complexes in flat proframings are linear) & caveat & The linear complexes of Terminology 1.183 are finite, so the fibres in Definition 1.182 (flat proframings) have to be finite as well. See \mention{cex:ddf-infinite-line}.\\
+Definition 1.191 (Regular cell complexes) & caveat & Asks that the closure of each cell is a closed ball. Injective attaching maps are needed: in a disk with a slit all closures are balls, but the attaching map of the $2$-cell is not injective. See \mention{cex:ddf-slit-disk}.\\
+Remark 1.195 (The homotopical triviality of cell attachments) & caveat & The cited results concern finite complexes. For locally finite ones a short argument is needed, and without local finiteness the topology at a vertex needs care.\\
+Remark 1.215 (The equivalence of regular cell complexes and cellular posets) & caveat & Read with finite complexes, for which Definition B.61 (the entrance path functor) is stated. For a discrete infinite complex and a target with two points the mapping space is an infinite product, which is not discrete. For finite complexes the statement follows by radial deformation of the maps, cell by cell. The text gives no proof.\\
+Example 1.255 (Flat cellulation of the Hopf circle) & caveat & The circle has to lie in the interior of the cube. The figure was not checked.\\
+Construction 1.259 (Framed entrance path posets) & caveat & The direction of the two arrows of a kernel edge is not specified. They go from the lower section to the edge and from the edge to the upper section, as in $\{0\}\to\{0,1\}\to\{1\}$.\\
+Theorem 1.274 (Equivalence of flat framed and flat proframed regular cell complexes) & caveat & The correspondence is an equivalence, as in its proof, not an isomorphism: the intermediate posets are determined only up to isomorphism. Read with finite fibres, see the definition of flat proframings.\\
+\multicolumn{3}{l}{\emph{Chapter 2}}\\*
+Definition 2.6 (General 1-trusses) & caveat & The dimension map has to have discrete preimages, as the height maps before it have. Otherwise related elements can have the same dimension. A circular fence need not be a poset: it can have two objects and two parallel arrows. So the dimension is a functor on the category, not a map of posets.\\
+Definition 2.9 (1-Trusses) & caveat & Condition (3) prints one relation twice where its reverse is meant, and the dimension has to differ on related elements. The introduction states both correctly.\\
+Observation 2.25 (Maps that are balanced) & disproved & Fails for maps to a point: $(0\,1\,0)\to(0)$ is a singular map of closed trusses and is not balanced, and $(1\,0\,1)\to(1)$ is a regular map of open trusses and is not balanced. See \mention{cex:ddf-interval-collapse}.\\
+Definition 2.33 (Underlying relations of boolean profunctors) & caveat & The assignment preserves composition but not identities: the identity of the poset $0<1$ goes to the relation $\{(0,0),(0,1),(1,1)\}$. It is injective on each hom set, and this is what the text uses.\\
+Remark 2.34 (Boolean profunctors are `functorial relations') & caveat & The assignment is injective on hom sets but does not preserve identities, see Definition 2.33.\\
+Corollary 2.53 (Dependence of full matching and functionality) & disproved & The relation of the one element of $(0)$ to both elements of $(1\,0)$ is functional on singular objects but not cofunctional on regular ones. The statement holds for a closed codomain or an open domain; the later uses have closed fibres. See \mention{cex:ddf-half-open-fibre}.\\
+Definition 2.83 (Dual 1-truss bundle concordances) & caveat & The dual concordance runs in the opposite direction, $u^\dagger\colon q^\dagger\Rightarrow p^\dagger$.\\
+Observation 2.84 (Dualization functors on 1-truss bundles) & caveat & The dual bundle lies over the opposite base poset, which the statement does not say.\\
+Observation 2.165 (Dualization functors on 1-truss bundles) & caveat & The dual bundle lies over the opposite base poset, which the statement does not say.\\
+Construction 2.193 (Generating arrows) & disproved & Over the base $(1\,0)$ take the fibres $(1)$ and $(0)$. The arrow between them is not in the printed set, and no other arrows generate it. For open and for closed bundles the statement holds if the arrows of the base are composites of coverings, for example over a finite base. See \mention{cex:ddf-mixed-fibres}.\\
+Remark 2.199 & caveat & The word ``invertible'' is missing before ``concordance''.\\
+Observation 2.209 & caveat & The dual bundle lies over the opposite base poset, which the statement does not say.\\
+Observation 2.213 (Characterizing faces and embeddings) & caveat & The subtruss has to be closed, respectively open, itself. The middle element $(1)$ of $(0\,1\,0)$ is a subtruss of a closed truss and not a closed face.\\
+Lemma 2.224 & caveat & The general principle in the footnote needs that the map along which one descends is surjective. The bundle projections, to which it is applied, are surjective.\\
+Remark 2.232 (All subtruss blocks are face blocks) & caveat & The truss has to be closed. The truss $(1)$ has one element and no face block.\\
+Construction 2.237 (Block nerve of trusses) & caveat & The hom sets have to consist of singular maps, as in the category of blocks; the printed ones contain all maps. See \mention{cex:ddf-printed-nerve}.\\
+Remark 2.238 (Building trusses from their blocks) & caveat & Full faithfulness of the block nerve holds with singular maps in its definition, see Construction 2.237. With all maps, as printed there, the nerve is not full. See \mention{cex:ddf-printed-nerve}.\\
+Proposition 2.240 (Block nerves are regular block sets) & caveat & Holds with singular maps in the block nerve, see Construction 2.237. With all maps, as printed there, a non-degenerate block need not be a monomorphism. See \mention{cex:ddf-printed-nerve}.\\
+\multicolumn{3}{l}{\emph{Chapter 3}}\\*
+Theorem 3.1 (Truss blocks classify framed regular cells) & disproved & For framed cellular maps as printed in Definition 1.239. For $n=3$ such a map can send a section cell to a spacer cell, against Construction 3.31. Isomorphism classes of objects correspond. Nothing is claimed for maps that also preserve section cells. See \mention{cex:ddf-square-to-globe}.\\
+Theorem 3.2 (Trusses classify flat framed regular cell complexes) & disproved & Contains Theorem 3.1 (single cells) as a full subcategory and fails with it on morphisms for $n=3$, with framed cellular maps as printed in Definition 1.239. Isomorphism classes of objects do correspond. See \mention{cex:ddf-square-to-globe}.\\
+Theorem 3.3 (Truss block sets classify framed regular cell complexes) & disproved & Fails on objects for $n=2$: two non-isomorphic regular block sets have the same framed complex. This does not involve framed cellular maps. With those of Definition 1.239 the functor is also not full for $n=3$. The two categories are also not equivalent by any other functor: framed regular cell complexes have equalizers, and regular block sets do not. In the proof, the presheaf of a complex has to consist of all framed cellular maps from cells, not only of inclusions. See \mention{cex:ddf-square-to-globe}, \mention{cex:ddf-two-globes}.\\
+Proposition 3.28 & caveat & With thinness as printed in Terminology 3.29, a closed edge meets all conditions and is not a sphere. A least and a greatest element have to be adjoined in that condition, as is usual for this criterion. See \mention{cex:ddf-thin-edge}.\\
+Terminology 3.29 (Purity, shellability, and thinness) & caveat & The condition on chains $x<y<z$ has to be asked after a least and a greatest element are adjoined. Otherwise Proposition 3.28 (the criterion for spheres) fails for a closed edge. See \mention{cex:ddf-thin-edge}.\\
+Construction 3.30 (Truss translation of flat proframed regular cell complexes) & caveat & Read with finite fibres, as for flat proframings (Definition 1.182). The cited corollary is false in general but holds for closed fibres, the case used.\\
+Construction 3.31 (Truss translation of proframed maps) & disproved & Says that proframed cellular maps send section cells to section cells. Definition 1.249 constrains final frame vectors only, and for $n=3$ a section cell can go to a spacer cell. See \mention{cex:ddf-square-to-globe}.\\
+Terminology 3.32 (Truss translation functors) & inconsistent & On morphisms the functor is defined by Construction 3.31, whose result need not be a singular truss map. On objects it is well defined. See \mention{cex:ddf-square-to-globe}.\\
+\multicolumn{3}{l}{\emph{Chapter 4}}\\*
+Remark 4.6 (The space of framings of a 1-manifold) & disproved & The embeddings of a closed interval in $S^1$ have the homotopy type of $S^1\times\mathbf Z/2$, not of $\mathbf Z/2$. For flat framings of a contractible $1$-manifold the statement holds, and those are the framings used later. See \mention{cex:ddf-framings-of-interval}.\\
+Definition 4.7 (General 1-meshes) & caveat & ``Contractible 1-manifold'' excludes the point, which the text after the definition and all later units use as a 1-mesh.\\
+Section 4.1, after Terminology 4.16 (``any submesh inclusion is necessarily balanced'') (Submeshes are balanced) & caveat & Holds for constructible substratifications. With Terminology 4.16 as printed, a point in an open interval is a submesh, and this inclusion is not singular. See \mention{cex:ddf-point-submesh}.\\
+Terminology 4.17 (Mesh degeneracies and coarsenings of 1-meshes) & caveat & Equality of the endpoint types has to be required, as for trusses. Otherwise a mesh degeneracy can map an open interval onto a closed one. See \mention{cex:ddf-changed-endpoints}.\\
+Observation 4.28 (Trivialization over base strata) & caveat & The base strata have to be locally connected, as cells are. Over a closed sine curve with one stratum, a $1$-mesh bundle with point fibres can have two strata, and then it is not trivial. See \mention{cex:ddf-sine-curve}.\\
+Terminology 4.29 (Regular and singular strata) & caveat & Uses the trivialization of Observation 4.28, which needs locally connected base strata.\\
+Observation 4.34 (Boundary-constructibility lifts along constructible bundles) & caveat & Needs locally connected base strata, as Observation 4.28 does. See \mention{cex:ddf-sine-curve-bundles}.\\
+Construction 4.36 (Fiberwise compactifications of 1-mesh bundle) & caveat & Needs locally connected base strata, as Observation 4.28 does. Otherwise the images of the bounds can be unions of several strata. See \mention{cex:ddf-sine-curve-bundles}.\\
+Construction 4.39 (Pullbacks of 1-mesh bundles) & caveat & Needs locally connected base strata, as Observation 4.28 does. Otherwise the pullback can have infinitely many strata. See \mention{cex:ddf-sine-curve-bundles}.\\
+Proposition 4.43 (Open regular cell 1-mesh bundles) & caveat & In the proof, the distance to the trivial locus is not defined if this locus is empty. One takes a constant width there.\\
+Remark 4.44 (General regular cell 1-mesh bundles) & not settled & The text says that the preceding statement ``still holds'' and gives no proof. It restricts to open regular cells, which cover ``all cases of interest''.\\
+Lemma 4.45 (Quotient-cylindrical cells) & caveat & The quotient collapses each fibre over the trivial locus separately, and the result is a disk of dimension $m+1$. For an empty trivial locus one takes a constant width. The index $n$ of the sphere should be $m$.\\
+Remark 4.53 & not settled & That general meshes are regular cell is stated with the words ``We omit a proof'', and we did not decide it. Conicality needs the usual coarser topology at the cone point. See \mention{cex:ddf-vertex-of-triangle}.\\
+Terminology 4.56 (Framed maps) & caveat & The printed condition admits reflections and the turn of a segment. The maps used later also preserve the order of points with the same first $i$ coordinates, and framed homeomorphisms have framed inverses. See \mention{cex:ddf-reflection}, \mention{cex:ddf-turned-segment}.\\
+Terminology 4.59 (Mesh degeneracies and coarsenings) & caveat & Rests on Terminology 4.17 and needs, in each fibre, equality of the endpoint types. See \mention{cex:ddf-changed-endpoints}.\\
+Theorem 4.69 (Weak equivalence of meshes and trusses) & inconsistent & The classifying mesh functor of 4.119 does not preserve identities of open trusses, so it is not a functor there. No other functor from open $1$-trusses to open $1$-meshes is a weak equivalence. The entrance path functors and the case of closed trusses are not affected, so the weak equivalence of the categories is not refuted. See \mention{cex:ddf-identity-collapse}, \mention{cex:ddf-equal-sections}.\\
+Corollary 4.70 (Equivalence of closed meshes and flat framed cell complexes) & disproved & A composite with Theorem 3.2 (flat framed complexes), which fails on morphisms for $n=3$ with framed cellular maps as printed in Definition 1.239. Isomorphism classes of objects do correspond. See \mention{cex:ddf-square-to-globe}.\\
+Corollary 4.71 (Classifying subdivision of flat framed cells) & caveat & Announces Corollary 4.137. The construction of mesh coarsenings used in its proof, 4.123, can fail, and it can be replaced as described there. Framed subdivisions are read as mesh coarsenings, as in Terminology 4.135; see also Definition 4.131. See \mention{cex:ddf-linear-realization}.\\
+Corollary 4.72 (Dualization of meshes) & inconsistent & Dualization to open meshes is a composite with the classifying mesh functor of 4.119, which does not preserve identities of open trusses. No other functor from closed to open $1$-meshes is a weak equivalence. The categories can still be weakly equivalent through the entrance path functors, as Corollary 8 of the introduction says, and this is not refuted. See \mention{cex:ddf-identity-collapse}, \mention{cex:ddf-equal-sections}.\\
+Observation 4.73 (Restriction 1-mesh bundles to closures of strata) & caveat & Needs locally connected base strata, as Observation 4.28 does. Otherwise a stratum can project onto a proper part of the base stratum $s$ that contains its image. The printed $s=p(t)$ is read in this sense. See \mention{cex:ddf-sine-curve-bundles}.\\
+Construction 4.74 (Entrance path 1-truss bundles) & caveat & Uses the trivialization of Observation 4.28, which needs locally connected base strata. See \mention{cex:ddf-sine-curve-bundles}.\\
+Proposition 4.80 & caveat & The result cited in the proof is stated for locally compact spaces, and a general mesh need not be locally compact. The argument needed here does not use local compactness.\\
+Proposition 4.82 & caveat & For mesh degeneracies as printed in Terminology 4.17, the entrance path truss map need not be a truss degeneracy. It is one if the endpoint types agree. Coarsenings are not affected. See \mention{cex:ddf-changed-endpoints}.\\
+Remark 4.84 (More conservativity) & caveat & For degeneracies the endpoint types have to agree, see Terminology 4.17. The text omits the extension to general meshes. It can be done stratum by stratum: compactify the fibres, and extend the isomorphisms from the boundary of a base stratum. This is possible because the increasing homeomorphisms of an interval form a convex set.\\
+Construction 4.90 (Critical regions) & caveat & The quotient that thickens the interval contour has to be taken fibrewise. As printed, it identifies all points over the boundary part with each other.\\
+Construction 4.92 & caveat & In the affine combination, the source and target intervals have to be identified with a fixed interval first. As printed, the value can lie outside the target fibre. See \mention{cex:ddf-interval-widths}.\\
+Remark 4.98 (Families of bundles from pullbacks along families of maps) & caveat & The space $Z$ has to be connected, as in Definition 4.94. For $Z=S^0$ the total family has two copies of each base stratum. Then one argues on each component.\\
+Remark 4.101 (More weak faithfulness) & caveat & For degeneracies the endpoint types have to agree, see Proposition 4.82. The case of general meshes is announced without proof. See \mention{cex:ddf-changed-endpoints}.\\
+Proposition 4.102 (Lifting fillers in closed 1-mesh bundles) & caveat & The printed proof joins two homotopies, so its filler lies over a reparametrization of $\eta$ and not over $\eta$. It also uses a connected family, and $S^0$ is not connected.\\
+Definition 4.110 (Cubical compactification) & inconsistent & The explicit compactification of the open $2$-truss with one element has nine elements, but a closed truss with five elements meets the hypotheses of the universal property and has no surjection onto it. For some bundles no object has the property. See \mention{cex:ddf-globular-compactification}, \mention{cex:ddf-two-surjections}.\\
+Construction 4.113 (Cubical compactifications of 1-truss bundles) & disproved & The explicit bundle is well defined, but does not satisfy the universal property of Definition 4.110: over the poset $0\to1$ the required surjection need not be unique. See \mention{cex:ddf-two-surjections}.\\
+Construction 4.114 & inconsistent & The explicit construction is well defined, but it is not the object that the universal property in Definition 4.110 characterizes. See \mention{cex:ddf-globular-compactification}.\\
+Definition 4.119 (Geometric realization of maps of closed trusses) & inconsistent & The text says that the assignment on maps is functorial. For open trusses it does not preserve identities: the identity of the open truss with one element goes to a constant map. Closed trusses are not affected. See \mention{cex:ddf-identity-collapse}.\\
+Notation 4.120 (Classifying mesh functor) & inconsistent & Named as a functor on all trusses, but the assignment of Definition 4.119 does not preserve identities of open trusses. See \mention{cex:ddf-identity-collapse}.\\
+Observation 4.122 (Classifying mesh maps of degeneracies and coarsenings) & disproved & The first part fails: the classifying mesh map of a degeneracy can map an interval stratum onto another without being a homeomorphism. The second part, that coarsenings need not go to mesh coarsenings, is right. See \mention{cex:ddf-square-to-triangle}.\\
+Construction 4.123 (Classifying mesh coarsenings of closed truss coarsenings) & disproved & For some coarsenings no choice of the images of vertices gives a coarsening that is linear on each simplex. Maps that are linear only after a subdivision are not excluded. See \mention{cex:ddf-linear-realization}.\\
+Construction 4.125 (Classifying mesh coarsenings of truss coarsenings) & disproved & Contains the case of closed trusses, Construction 4.123, where a mesh coarsening that is linear on each simplex need not exist. The homotopy to the classifying mesh map, which the text after the construction derives from Remark 4.101, needs an argument in the space of all mesh maps, because that map need not be a coarsening. See \mention{cex:ddf-linear-realization}.\\
+Terminology 4.126 (Cell meshes) & inconsistent & On morphisms the functor uses the truss translation of Construction 3.31, which need not give a singular truss map. On objects it is well defined. See \mention{cex:ddf-square-to-globe}.\\
+Corollary 4.129 (Equivalence of flat framed cells and mesh cells) & disproved & Rests on Theorem 3.1 (truss blocks classify framed regular cells) and fails with it on morphisms for $n=3$, with framed cellular maps as printed in Definition 1.239. Isomorphism classes of objects do correspond. See \mention{cex:ddf-square-to-globe}.\\
+Definition 4.131 (Framed subdivisions of framed regular cells) & caveat & The restriction to each cell has to be a framed embedding that keeps labels and directions, as in framed realizations. As printed, a cell with label $2$ can be subdivided by cells with label $1$. See \mention{cex:ddf-edge-turned-vertical}.\\
+Corollary 4.137 (Framed subdivisions are up to homotopy truss coarsenings) & caveat & The proof needs nonempty preimages, that is, a mesh coarsening for every truss coarsening. The construction of one with linear maps, 4.123, can fail. Instead, one keeps the spaces of the mesh and merges strata: each singular element of the coarser truss has one preimage in each fibre, and by constructibility these points form continuous sections. By Proposition 4.83 the result is isomorphic to the given coarser mesh. See \mention{cex:ddf-linear-realization}.\\
+Remark 4.138 (Framed subdivisions can be made piecewise linear) & caveat & The linear mesh coarsenings of Construction 4.125 need not exist, but piecewise linear ones do. One merges strata as described for Corollary 4.137. The isomorphism with the given coarser mesh can be built level by level: triangulate the base such that all bounds are linear on simplices, and over each simplex extend from the boundary of the region between two bounds by a cone. See \mention{cex:ddf-linear-realization}.\\
+\multicolumn{3}{l}{\emph{Chapter 5}}\\*
+Theorem 5.4 (Normalized stratified trusses classify flat framed stratifications) & caveat & Read with framed maps that preserve the order of points agreeing in the earlier coordinates, and with framed inverses, see 4.56. The proof does not show that the truss of a coarsest refining mesh is normalized. For this, each truss coarsening has to come from a mesh coarsening. This holds. One keeps the spaces of the mesh and merges strata: each singular element of the coarser truss has one preimage in each fibre, and by constructibility these points form continuous sections.\\
+Corollary 5.6 (Flat framed Hauptvermutung) & argument broken & The proof uses mesh coarsenings that are linear on simplices (Construction 4.125) and refining meshes of triangulations (Observation 5.62). Both can fail to exist. Definition 5.57 allows supports that are not locally compact, and piecewise linear maps between such supports are not defined. If the affine pieces have to be locally finite on the whole support, the statement fails. If this is asked only on each stratum, or if the supports are locally compact, the example does not refute it. See \mention{cex:ddf-linear-realization}, \mention{cex:ddf-arc-through-top}, \mention{cex:ddf-tetrahedron-pyramid}.\\
+Proposition 5.7 (Piecewise linear stratifications are flat framed) & disproved & For the bounded piecewise linear stratification $Z=([-1,1]\times\{-1,1\})\cup(\{-1\}\times[-1,1])\cup([-1,0)\times\{0\})$ in the plane, every $2$-mesh support $Z^+\supset Z$ contains $[-1,1]^2$, and adding $Z^+\setminus Z$ (or its connected components) as ambient strata creates a cycle of entrance paths, so it is not a stratification. The text admits supports that are not compact; compact ones do not give this cycle. See \mention{cex:ddf-half-open-segment}.\\
+Remark 5.8 (Framed, framed piecewise linear, and piecewise linear categories) & disproved & The claim of surjectivity omits the ambient stratum of Proposition 5.7, and two points on a line are a counterexample. With the ambient stratum it restates Proposition 5.7, which fails for a non-compact bounded piecewise linear stratification in the plane. See \mention{cex:ddf-two-points}, \mention{cex:ddf-half-open-segment}.\\
+Corollary 5.10 (Decidability of framed stratified homeomorphism) & caveat & Read with framed maps as for Theorem 5.4. The proof needs a refining mesh of a piecewise linear presentation, and the construction in Observation 5.62 can fail when the support is not closed. The gap can be closed: there is a finite mesh of a cube around the support such that the strata of the coarsest refining mesh are unions of its strata, so a finite search is enough. See \mention{cex:ddf-arc-through-top}.\\
+Remark 5.14 (Joins as pushouts) & caveat & That passing to entrance preorders preserves the pushout needs finite stratifications, which the text assumes elsewhere.\\
+Lemma 5.24 (Joined strata are bounded by continuous sections) & caveat & In the proof, a stratum outside the ones already chosen need not exist at each step. Instead, the discontinuity passes along the whole class of strata that are connected by intersections, until it reaches a stratum of full dimension, where the bound is continuous. In the first step of the proof, the restriction to $v$ is the intersection with $v\times\mathbf R$. See \mention{cex:ddf-joined-sections}.\\
+Terminology 5.28 (Framed stratified homeomorphism and mesh isomorphism) & caveat & Uses framed maps as printed in Terminology 4.56. As there, they have to preserve order and to have framed inverses. See \mention{cex:ddf-reflection}, \mention{cex:ddf-turned-segment}.\\
+Section 5.2, after Terminology 5.36 (``any decomposition of $T_n$ into connected subposets'') (Decompositions of trusses give stratified trusses) & caveat & The entrance relation of the decomposition must have no cycle. A decomposition of an open $2$-truss into two connected subposets can have one, and then it is only a prestratification. See \mention{cex:ddf-cyclic-decomposition}.\\
+Section 5.2, after Example 5.39 (``every coarsening can be written both as \dots'') (Factorizations of coarsenings) & disproved & The first factorization, a truss coarsening followed by a label coarsening, fails for $(1\,0\,1)\to(1)$ when the source has three strata: a label preserving coarsening cannot merge strata. The second factorization is not refuted. See \mention{cex:ddf-three-element-truss}.\\
+Observation 5.51 (Translations of notions of coarsenings) & caveat & The assertion is about classifying meshes and not, as printed, about entrance path trusses. The printed classifying mesh maps (Definition 4.119) can collapse strata, so they are not mesh coarsenings. The text says that this case ``needs additional care''; the linear replacement that it cites, Construction 4.125, can fail. A coarsening that is not linear on simplices exists. One keeps the spaces of the mesh and merges strata: each singular element of the coarser truss has one preimage in each fibre, and by constructibility these points form continuous sections. The result is isomorphic to the given coarser mesh, see Proposition 4.83 and Remark 4.84. See \mention{cex:ddf-identity-collapse}, \mention{cex:ddf-linear-realization}.\\
+Definition 5.52 (Stratified classifying mesh coarsening of stratified trusses coarsening) & caveat & Defined by the linear classifying mesh coarsenings of Construction 4.125, which need not exist. A mesh coarsening that is not linear on simplices can be chosen instead, see Observation 5.51. This is a choice for each coarsening, not a functor. See \mention{cex:ddf-linear-realization}.\\
+Corollary 5.53 (Normalization vs coarsest mesh refinements) & caveat & Printed without proof. That the truss of a coarsest mesh is normalized needs a mesh coarsening for each truss coarsening, as described for Theorem 5.4. Coarsenings are meant to be proper: $x\mapsto x^2$ on $(0,1)$ is a coarsening of the mesh with one stratum and not the identity.\\
+Section 5.2, after Terminology 5.58 (``every piecewise linear stratification $(Z,f)$ can be trivially extended'') (Ambient extension of piecewise linear stratifications) & disproved & The complement of the support in a large cube need not be connected, as for a closed annulus. For a non-compact bounded piecewise linear stratification in the plane, every $2$-mesh support $Z^+$ containing it forces a cycle of entrance paths when $Z^+\setminus Z$ (or its connected components) are added as ambient strata, so the extension is not a stratification. See \mention{cex:ddf-half-open-segment}.\\
+Observation 5.60 (Refining meshes of simplicial complexes) & caveat & The ambient stratum stands for the components of the complement, which need not be connected. The construction uses that the complex is compact.\\
+Observation 5.62 (Refining meshes of mesh-supported piecewise linear stratification) & disproved & When the support is not closed, the restriction of the tower need not consist of constructible bundles. An arc in a rectangle that runs to the missing side has no refining mesh. See \mention{cex:ddf-arc-through-top}.\\
+Observation 5.64 (Linear refining meshes) & inconsistent & The part on piecewise linear stratifications uses the ambient extension described in Section 5.2 after Terminology 5.58, which need not be a stratification. The part on simplicial complexes is not affected. See \mention{cex:ddf-half-open-segment}.\\
+Remark 5.67 (Equivalence of all triangulations) & caveat & The proof of Corollary 5.6 has gaps, but this case does not need it. The two triangulations cut the support into polyhedral pieces, and a common subdivision shows that the identity is piecewise linear. This compares the structures on $Z$: the ambient complexes can have different supports, since $Z$ is a union of open simplices.\\
+Proposition 5.69 (Truss coarsenings are confluent) & caveat & The proof realizes truss coarsenings by the linear maps of Construction 4.125, which can fail. Instead, both coarsenings are realized on the spaces of one mesh by merging strata, as described for Theorem 5.4. Then the proof goes through. See \mention{cex:ddf-linear-realization}.\\
+Remark 5.73 (Geometric higher category theory) & not settled & An outlook, without precise statements.\\
+Section 5.3, ``Transversality and manifold diagrams'' (Manifold diagrams) & not settled & The text defers the discussion of conicality, which is part of the definition, to later work.\\
+Section 5.3, ``Tangles, perturbative stability, and singularity theory'' (Open and closed tame tangles) & not settled & The equivalence of open and closed tame tangles by compactification is stated without proof.\\
+Problem 5.74 (Classifying elementary singularities) & open question & \\
+Problem 5.75 (Recognizing tangle trusses) & open question & \\
+Problem 5.76 (Classification of elementary homotopies) & open question & \\
+Problem 5.77 & open question & \\
+Conjecture 5.78 (Framed stratified homeomorphisms implies diffeomorphism) & open question & Both embeddings are printed with source $M$, while the conclusion compares $M$ with an $M'$ that is not introduced.\\
+Conjecture 5.79 (Smooth embedded manifolds are generically tame tangles) & open question & \\
+\multicolumn{3}{l}{\emph{Appendix A}}\\*
+Terminology A.13 (Orthoequivalence) & caveat & The word ``oriented'' is missing before ``indframe''; the general notion in Terminology A.29 has it.\\
+Notation A.35 (Space of affine vectors) & caveat & The word ``embeddings'' stands for ``maps'': otherwise zero vectors are missing, and the assignment is not a functor on affine maps.\\
+\multicolumn{3}{l}{\emph{Appendix B}}\\*
+Terminology B.20 (Locally finite prestratifications) & caveat & ``Contains only finitely many strata'' stands for ``meets only finitely many strata'', as Lemma B.22 uses it.\\
+Terminology B.21 (Covering relation) & caveat & The last sentence needs a locally finite poset. In $\mathbf Q$ no element covers another, so the closure of the covering relation is not the order.\\
+Lemma B.22 (Locally finite characteristic functions are continuous) & caveat & In the proof, $Q_r$ should contain all strata below $r$ that meet the neighbourhood, not only $r$ and those that it covers. As printed, the preimage of $Q_r$ need not contain a neighbourhood of $r$, for example for a point in a line in the plane. With this correction the lemma follows. See \mention{cex:ddf-flag}.\\
+Remark B.27 (A quotient of posets is a map that is surjective on objects and on covers) & caveat & Lemma B.26 gives, for each covering in the target, a comparable pair above it in the source, not a covering pair. For example, the map $\mathbf Q\to\{0<1\}$ that sends the negative numbers to $0$ and the others to $1$ is a quotient map, but $\mathbf Q$ has no coverings. For finite posets the statement holds.\\
+Remark B.40 & disproved & As printed, $X_\top=X$ and $X_s\subset X_t$ for $t\leq s$ give $X_t=X$ for all $t$. With the order reversed, the map to $\mathcal S$ is still not well defined when members with incomparable indices meet. See \mention{cex:ddf-filtration}.\\
+Observation B.63 & caveat & In the last identification the space $Z$ has to be connected.\\
+Observation B.65 (The base stratification is determined by the total stratification) & caveat & The strata have to be locally connected. A closed sine curve with one stratum and with two strata is the base of the same stratified bundle. See \mention{cex:ddf-sine-curve}.\\
+Terminology B.70 (Cones of stratifications) & caveat & The cone is printed as a union glued along $X\times\{1\}$, without a topology. With the quotient topology, B.74, B.77 and 4.53 fail for links that are not compact; the usual coarser topology at the cone point avoids this. See \mention{cex:ddf-vertex-of-triangle}.\\
+Remark B.74 (Constructible substratifications inherit conicality) & caveat & With the quotient topology on the open cone of Terminology B.70 this fails when the link is not compact. With the usual coarser topology at the cone point it holds. See \mention{cex:ddf-vertex-of-triangle}.\\
+Appendix B, opening of ``Cellular stratifications'' (Regular cell complexes and closed balls) & caveat & The text calls two conditions equivalent: that attaching maps are homeomorphisms onto their images, and that closures of cells are balls. The second is weaker, as at Definition 1.191 (regular cell complexes). See \mention{cex:ddf-slit-disk}.\\
+Observation B.77 (Regular cell stratifications are conical) & caveat & Follows from Remark B.74 and shares its exception: with the quotient topology on the open cone it fails at the vertex of an open triangle. With the usual coarser topology it holds for locally finite complexes. See \mention{cex:ddf-vertex-of-triangle}.\\
+Remark B.79 & not settled & Quoted from the literature; its source was not compared.\\
+\hline
+\end{longtable}
+
+\subsection*{Counterexamples}
+Each counterexample was found in one AI session and checked in another, in most cases by the same model.
+
+\begin{counterexample}[{A square that maps onto a globe}]
+\label[{A framed cellular map of 3-framed regular cells that sends a section cell to a spacer cell, so framed regular cells and truss blocks are not equivalent categories.}]{cex:ddf-square-to-globe}
+A $1$-truss is written here as the list of the dimensions of its elements in frame order, for example $(0\,1\,0)$; dimension $0$ is singular and dimension $1$ is regular. A vector has label $i$ if its first nonzero coordinate is the $i$-th.
+
+Take $n=3$. The cell $X$ is the square with elements $(a,b)$, $a,b\in\{-1,0,1\}$, realized at $(a,b,0)$. The cell $Y$ is the globe with elements $y=(0,0,0)$, $e_\pm=(0,0,\pm1)$, $v_\pm=(0,\pm1,0)$, where each edge $e_\pm$ has the vertices $v_-,v_+$. Give both the framings of these realizations. The images $[-1,1]^2\times0$ and $0\times\{|x_2|+|x_3|\le1\}$ and those of all faces are framed bounded, so $X$ and $Y$ are $3$-framed regular cells. The labels are $1,2$ in $X$ and $2,3$ in $Y$.
+
+\emph{The map.} Let $F(0,0)=y$, $F(\pm1,0)=e_\pm$ and $F(a,\pm1)=v_\pm$. It sends the closure of each cell onto the closure of a cell. The final frame vectors of $(0,0)$ run $(0,-1)\to(0,0)\to(0,1)$ with label $2$ and go to $v_-\to y\to v_+$ with label $2$. Those of $(\pm1,0)$ have label $2$ and go to $v_-\to e_\pm\to v_+$ with label $2$. Those of $(0,\pm1)$ have label $1$ and go to a point. So $F$ is a framed cellular map as printed in Definition 1.239. It descends to the projections, so it is also a proframed cellular map as printed.
+
+\emph{It is not a singular truss map.} In the truss of $X$ all fibres of the third level are $(0)$, so $(0,0)$ is singular there. In the truss of $Y$ the element $y$ is the middle of a fibre $(0\,1\,0)$, so it is regular. Hence proframed maps need not send section cells to section cells, and the functor from truss blocks to framed regular cells is not full. The same map shows that the functor from closed trusses to flat framed regular cell complexes is not full.
+
+\emph{There is no other equivalence of cells.} Let $C$ be the category of $3$-framed regular cells and $B\subset C$ the subcategory of singular truss maps, with the same objects. The point is terminal in both, and maps from it are the vertices. Let $I_k$ be the interval with label $k$. Its endomorphisms are the identity and two constants. A cell $W$ of dimension at least $2$ with two vertices has at least four endomorphisms: the identity, two constants, and the composite $W\to I_i\to W$, where $i$ is the least label, given by collapsing the higher levels and returning by the lowest section. So an equivalence permutes $I_1,I_2,I_3$. Nonconstant maps $I_k\to W$ are the edges of $W$ with label $k$.
+
+For $a\neq b$ let $P(a,b)$ say that there is a map $G\colon X'\to Y'$, bijective on edges of label $b$, where $Y'$ has two vertices and two edges, both of label $b$, and $X'$ has four vertices, two edges of label $a$, two of label $b$, and no others. The number of pairs with $P$ is preserved by an equivalence. In $C$ it is at least four: for $i<j$ the square with labels $i,j$ maps to the globe with labels $i,j$ by collapsing the edges of label $j$, which gives $P(j,i)$, and $F$ gives $P(1,2)$.
+
+In $B$ it is at most three, because $P(a,b)$ implies $b<a$. The two vertices of $Y'$ lie over the two ends of its first nontrivial level, so $b$ is the least label of $Y'$. If $b=3$, then $Y'=I_3$ has one edge, a contradiction. If $b=1$, then $a>1$. Let $b=2$ and suppose $a=1$. Then $Y'=Y$, and the first level of $X'$ is $(0\,1\,0)$. Over its two ends lie chains of edges of label $2$, with four vertices and two edges in all. (Two edges that form a globe over one end would give only three vertices.) If both edges lie over one end, then they share a vertex that is the end of one and the start of the other, and $G$ would send it to $v_+$ and to $v_-$. Otherwise one edge lies over each end, and the second level of $X'$ is $(0\,1\,0)$ over each of the three elements, since $X'$ has an initial element. Let $s$ be the lowest element of the third level over its $2$-cell. It is singular and its closure contains both edges of label $2$. So $G(s)$ is singular and its closure contains $e_-$ and $e_+$. The only such element of $Y$ is $y$, which is regular. This is a contradiction.
+
+So $P$ holds for at least four pairs in $C$ and for at most three in $B$, and the two categories are not equivalent.
+\end{counterexample}
+
+\begin{counterexample}[{Two globes that agree on a square}]
+\label[{A regular 2-truss block set that has the same framed regular cell complex as a non-isomorphic regular block set.}]{cex:ddf-two-globes}
+Take $n=2$. Let $Q$ be the block with base $(0\,1\,0)$ and all fibres $(0\,1\,0)$, and $G$ the block with base $(0\,1\,0)$ and fibres $(0)$, $(0\,1\,0)$, $(0)$. As cells, $Q$ is a square and $G$ is a globe with two edges and two vertices. Let $s\colon Q\to G$ be the singular map over the identity of the base that collapses the two outer fibres.
+
+\emph{The map $s$ has no section.} A section $t$ would send the first vertex of $G$ to a vertex of $Q$ that lies on $t$ of the lower edge and on $t$ of the upper edge. Those must be the lower and the upper edge of $Q$, which are disjoint.
+
+\emph{The block set $W$.} Let $J\subset G$ be the image of $s$ in presheaves: $J(B)$ consists of the maps $B\to G$ that factor through $s$. It contains the two edges and the two vertices of $G$, since they lift to $Q$, and it contains $s$. It does not contain $\mathrm{id}_G$, since $s$ has no section. Put $W=G\sqcup_JG$, with $g_1,g_2\in W(G)$ the two copies of $\mathrm{id}_G$. Every map from a block to $G$ is a degeneracy followed by a face. So the non-degenerate blocks of $W$ are $g_1$, $g_2$, two edges and two vertices. The maps $g_i\colon G\to W$ are monomorphisms, because a pushout of sets along an injection is injective, and the faces of $G$ are monomorphisms. So $W$ is regular.
+
+\emph{The block set $W'$.} Let $\partial G\subset G$ consist of the maps whose image lies in one of the two edges, and $W'=G\sqcup_{\partial G}G$, with $g'_1,g'_2$ defined as above. It is regular by the same argument, with the corresponding non-degenerate blocks.
+
+\emph{Comparison.} The text assigns to a regular block set the poset of its non-degenerate blocks, with the framings of the blocks. For $W$ and for $W'$ this is the same $2$-framed regular cell complex, the $2$-sphere made of two globes with common boundary. But $W$ and $W'$ are not isomorphic. An isomorphism would send $\{g_1,g_2\}$ to $\{g'_1,g'_2\}$, because $G$ has no automorphism except the identity. In $W$ we have $s^*g_1=s^*g_2$, because $s\in J(Q)$. In $W'$ we have $s^*g'_1\ne s^*g'_2$, because the image of $s$ is not contained in an edge. So the construction is not injective on isomorphism classes, and it is not an equivalence. The example uses only blocks and singular truss maps, not framed cellular maps.
+
+\emph{No other functor is an equivalence.} The maps $g_1,g_2\colon G\to W$ agree exactly on $J$. An equalizer of them among regular block sets would be isomorphic to $J$, because blocks are regular block sets and maps from them determine a block set. But $J$ is not regular. An endomorphism $e$ of $Q$ with $se=s$ is the identity, so $s\in J(Q)$ is non-degenerate in $J$, and $s$ is not a monomorphism, because it identifies two vertices. So regular block sets do not have all equalizers. Framed regular cell complexes have them, the empty complex included: take the cells such that the two maps agree on their whole closure. This suffices because framed cellular maps send the closure of a cell onto the closure of a cell.
+
+For $n>2$ add trivial levels. For $n\le1$ every surjection of blocks has a section, and the example does not occur.
+\end{counterexample}
+
+\begin{counterexample}[{Two faces that split one degeneracy}]
+\label[{Two faces of the 2-simplex with the same affine cokernel but different restricted frames.}]{cex:ddf-two-sections}
+The face $\{0,2\}$ of $[2]$ is split by two degeneracies $[2]\to[1]$, those with affine kernels $\{0\to1\}$ and $\{1\to2\}$. So the degeneracy that splits a face is not unique, and the affine cokernel of a face depends on a choice.
+
+The degeneracy with kernel $\{1\to2\}$ splits both $\{0,1\}$ and $\{0,2\}$. Give $[2]$ the frame with label $2$ on $0\to1$ and $1$ on $1\to2$. The restriction to $\{0,1\}$ has label $2$, and the restriction to $\{0,2\}$ has label $\min(2,1)=1$. If the cokernel of $\{0,2\}$ is instead taken to be $\{0\to1\}$, then $\{0,2\}$ and $\{1,2\}$ have the same cokernel, and the frame with labels $1$ on $0\to1$ and $2$ on $1\to2$ restricts to them with labels $1$ and $2$.
+
+So the restriction of a frame to an affine face is not well defined. In the first frame the degeneracy $[2]\to[1]$ with kernel $\{1\to2\}$ satisfies the printed condition for a framed degeneracy onto $[1]$ with label $2$ if the affine face is represented by $\{0,1\}$. It is not a framed map, because it sends the vector $0\to2$ of label $1$ to a nonzero vector of label $2$.
+\end{counterexample}
+
+\begin{counterexample}[{Turning an edge around}]
+\label[{A simplicial map that preserves labels, as the definition of subframed maps asks, but not directions, as the linear algebraic description asks.}]{cex:ddf-subframed-swap}
+Let $n=1$ and let $S=T=[1]$ with label $1$. Let $F$ exchange the two vertices. The vector $0\to1$ goes to the vector $1\to0$, whose label is again $1$, because the label of a vector is the least label of the spine vectors akin to it. So $F$ preserves labels and is a subframed map by the condition on labels that the definition prints. Let $r=q$ be the framed realization with $r(0)=0$ and $r(1)=1$. Then $\vec r(\vec v)=1$ lies in $\epsilon_1^+=\mathbf R_{>0}$, and $\vec q\vec F(\vec v)=-1$ does not lie in its closure. So $F$ is not subframed by the description that precedes the definition. The tower of $S$ is $[1]\to[0]$, and $F$ commutes with it after orders are forgotten, so $F$ is also a subproframed map as printed.
+\end{counterexample}
+
+\begin{counterexample}[{The boundary of a triangle with one label}]
+\label[{An integrable framing of the boundary of the 2-simplex that is not the restriction of a framing of the 2-simplex.}]{cex:ddf-boundary-triangle}
+Order the vertices $0<1<2$ of the boundary $K$ of the $2$-simplex and give all three edges the label $1$. This is a $1$-framing. The tower $K=K_1\to K_0=[0]$ is a $1$-proframing, since on each edge it is the degeneracy $[1]\to[0]$, and its gradient gives every edge the label $1$. So the framing is integrable. It is not a restriction, because the two spine vectors of the $2$-simplex would need different labels in $\{1\}$. Adding identities on top of the tower gives the same example for every $n$: a framing of the $2$-simplex has different labels on $0\to1$ and $1\to2$.
+\end{counterexample}
+
+\begin{counterexample}[{The boundary of a tetrahedron}]
+\label[{An integrable framing of the boundary of the 3-simplex that is not the restriction of a framing of the 3-simplex.}]{cex:ddf-boundary-tetrahedron}
+Order the vertices $0<1<2<3$ of the boundary of the $3$-simplex. Give the edges $0\to1$ and $2\to3$ the label $2$ and the other four edges the label $1$. In each of the four triangles the two spine vectors have the labels $1$ and $2$, and the third vector has the label $1$. So this is a $3$-framing. Let $p\colon[3]\to[1]$ send $0,1$ to $0$ and $2,3$ to $1$. The tower that is the identity from level $3$ to level $2$, then $p$, then $[1]\to[0]$, is a $3$-proframing, and its gradient is this framing. So the framing is integrable. It is not a restriction, because in a framing of the $3$-simplex the three spine vectors have different labels, and here they have the labels $2,1,2$.
+
+For $m\ge4$ two spine edges of the $m$-simplex always lie in a common proper face, so there the labels of the spine are different.
+\end{counterexample}
+
+\begin{counterexample}[{Infinite fibres}]
+\label[{Infinite proframed simplicial complexes that satisfy the printed conditions for flatness but have no bounded, respectively no, realization.}]{cex:ddf-infinite-line}
+Let $K$ be the ordered simplicial complex with vertices $\mathbf Z$ and edges $i\to i+1$, with the $1$-proframing $K\to[0]$. Its only fibre category is the total order $\mathbf Z$. So the proframing is flat as printed. The gradient framing has no framed bounded realization, because a framed bounded subspace is compact and $|K|$ is not. The fibre complex is not one of the finite linear complexes that the text calls linear.
+
+Let $L$ have the vertices $v$ and $w_i$, $i\in\mathbf Z$, and the triangles $v\to w_i\to w_{i+1}$ with their faces, and let $L\to[1]\to[0]$ send $v$ to $0$ and $w_i$ to $1$. The fibre categories are a point over $0$ and $\mathbf Z$ over $1$ and over $0\to1$. Transition functors preserve least and greatest elements, because there are none in $\mathbf Z$. So this $2$-proframing is flat as printed. No map $r\colon|L|\to\mathbf R^2$ that is linear on simplices is an embedding. Choose $x_i\ne v$ on the edge from $v$ to $w_i$ with $|r(x_i)-r(v)|<1/(1+|i|)$. The set of all $x_i$ is closed in $|L|$ and does not contain $v$, but $r(x_i)$ converges to $r(v)$.
+
+For finite complexes these examples do not occur.
+\end{counterexample}
+
+\begin{counterexample}[{A disk with a slit}]
+\label[{A cell complex in which the closure of every cell is a closed ball, but the attaching map of the 2-cell is not injective.}]{cex:ddf-slit-disk}
+Divide the closed unit disk into the vertices $o=(0,0)$, $a=(1,0)$ and $b=(-1,0)$, the open segment between $o$ and $a$, the two open half-circles between $a$ and $b$, and the rest, which is an open $2$-cell. The closures of the cells are points, closed arcs and the closed disk, so all are closed balls. The attaching map of the $2$-cell runs along the segment twice, in opposite directions. So it is not injective, and the two descriptions of regular cell complexes are not equivalent.
+\end{counterexample}
+
+\begin{counterexample}[{A closed interval collapsed to a point}]
+\label[{A singular map of closed 1-trusses that is not regular.}]{cex:ddf-interval-collapse}
+The map $(0\,1\,0)\to(0)$ is a map of closed $1$-trusses. It sends singular elements to singular elements, so it is singular. It sends the regular element to a singular element, so it is not regular and not balanced. Dually $(1\,0\,1)\to(1)$ is a regular map of open $1$-trusses that is not singular.
+\end{counterexample}
+
+\begin{counterexample}[{A point and a half-open interval}]
+\label[{A bimonotone profunctor of 1-trusses that fully matches objects and is functional on singular objects, but is not a 1-truss bordism.}]{cex:ddf-half-open-fibre}
+Let $T=(0)$ with element $a$ and $S=(1\,0)$ with regular element $c$ and singular element $b$, so $c\to b$ in the face order. Let $R$ relate $a$ to $b$ and to $c$. It is a Boolean profunctor, it is bimonotone because $T$ has one element, and it matches all objects. It is functional on singular objects, because $b$ is the only singular object of $S$. It is not cofunctional on regular objects, because $c$ is regular and $T$ has no regular object. So $R$ is not a $1$-truss bordism.
+
+This does not concern closed trusses. If $S$ is closed, $a$ is singular and $R(a,c)$ holds for a regular $c$, then $R(a,c\pm1)$ holds for both singular neighbours of $c$, against functionality.
+\end{counterexample}
+
+\begin{counterexample}[{An arrow from a regular to a singular object}]
+\label[{A 2-truss with mixed fibres in which an arrow is not a composite of the printed generating arrows.}]{cex:ddf-mixed-fibres}
+Let $T_1=(1\,0)$ with elements $r\to s$. Let $T_2\to T_1$ have the fibre $(1)$ over $r$ and $(0)$ over $s$, with elements $a$ and $c$ and the relation $a\to c$. The relation is a $1$-truss bordism, because there is no singular object over $r$ and no regular object over $s$. The arrow $a\to c$ is the only non-identity arrow of $T_2$. It is not in a fibre, and it joins a regular to a singular object. So the set of generating arrows is empty, and $a\to c$ is not a composite of generating arrows.
+\end{counterexample}
+
+\begin{counterexample}[{A block nerve with all maps}]
+\label[{With all truss maps in place of singular ones, the block nerve is not fully faithful and has a non-degenerate block that is not a monomorphism.}]{cex:ddf-printed-nerve}
+Let $P=(0)$ and $I=(0\,1\,0)$, and let $N(T)$ be the block set of all truss maps from blocks to $T$.
+
+\emph{Not full.} Every block has exactly one map to $P$, and it is singular. So $N(P)$ is represented by $P$, and the maps $N(P)\to N(I)$ are the three truss maps $P\to I$. Only two of them are singular.
+
+\emph{Not regular.} Let $n=2$. Let $Q$ be the block with base $I$ and all fibres $I$, and $V$ the block with base $P$ and fibre $I$. Write the elements of $Q$ as $(a,b)$, with $a$ in the base. Let $F\colon Q\to V$ send $(a,b)$ to $b$ if $a$ is one of the two endpoints, and to the middle element if $a$ is the middle element. This preserves the frame order in the fibres and the face order, since the middle element is related to all elements of $I$. Suppose that $F$ is a composite $Q\to C\to V$ whose first map $d$ is a degeneracy and not an isomorphism. The two outer fibres of $Q$ are mapped bijectively, so $d$ is injective on them. If $d$ does not collapse the base, then the only fibre in which it can identify elements is the middle one. This is impossible, because the fibre of $C$ there maps to two different singular elements over each end. If $d$ collapses the base, then the singular element $(a,b)$ with $a$ in the middle and $b$ the lower endpoint goes to a singular element of a fibre, and the face relation to the lower elements over the two ends forces it to have the same image as they have. But $F$ sends it to the middle element and them to the lower one. So $F$ is non-degenerate. It is not a monomorphism, because it takes the same value on the vertices $(a,b)$ and $(a',b)$ for the two endpoints $a\ne a'$.
+
+With singular maps in the nerve, as in the category of blocks, neither example occurs.
+\end{counterexample}
+
+\begin{counterexample}[{A closed edge is pure, shellable and thin}]
+\label[{A poset that is pure, shellable and thin in the printed sense, but whose realization is an interval and not a sphere.}]{cex:ddf-thin-edge}
+Let $X=\{e,a,b\}$ with $e<a$ and $e<b$. The maximal chains are $e<a$ and $e<b$, so $X$ is pure of dimension $1$. In this order they are a shelling, because they meet in the vertex $e$, which is pure of dimension $0$. There is no chain of length $2$, so the printed condition for thinness holds. The realization of $X$ is an interval. So the printed criterion for spheres fails for $m=1$. For $m=0$ it fails for three points without relations.
+
+The usual criterion adjoins a least element $\hat0$ and a greatest element $\hat1$ in the condition on chains. Then the example is excluded, because $\hat0<e<a$ has no second middle element, and three points are excluded by the chains $\hat0<x<\hat1$. The example is not the boundary of a truss block, and it does not concern the cellularity of closed trusses.
+\end{counterexample}
+
+\begin{counterexample}[{Framings of an interval}]
+\label[{The space of 1-framings of a closed interval has the homotopy type of two circles.}]{cex:ddf-framings-of-interval}
+A $1$-framing of $[0,1]$ is an embedding in $S^1$. Lift it to an embedding $\gamma$ in $\mathbf R$, unique up to an integer translation, with $|\gamma(1)-\gamma(0)|<1$. Such a $\gamma$ is given by $\gamma(0)$, the sign and the size of $\gamma(1)-\gamma(0)$, and an increasing homeomorphism of $[0,1]$. The sizes and the homeomorphisms form convex sets. So the space of $1$-framings is homotopy equivalent to $S^1\times\{+,-\}$, not to a set with two points.
+\end{counterexample}
+
+\begin{counterexample}[{A point in an open interval}]
+\label[{A submesh inclusion of 1-meshes that is not singular, hence not balanced.}]{cex:ddf-point-submesh}
+Let $N$ be the open interval $(0,1)$ with one stratum and $M=\{\frac12\}$, both framed by the inclusion in $\mathbf R$. The inclusion $M\to N$ is a substratification and the framing of $M$ is the restriction of that of $N$. So it is a submesh in the printed sense. It sends a point stratum into an interval stratum, so it is not singular, and hence not balanced.
+\end{counterexample}
+
+\begin{counterexample}[{The closed sine curve as a base stratum}]
+\label[{A space with two stratifications that are both compatible with the same total space, over which a 1-mesh bundle is not trivial.}]{cex:ddf-sine-curve}
+Let $X=V\cup S$ with $V=\{0\}\times[-1,1]$ and $S=\{(x,\sin(1/x)):0<x\le1\}$. Let $g$ be the stratification of $X$ with one stratum, and $g'$ the stratification with the strata $V$ and $S$. There is only the entrance path $S\to V$, so $g'$ is a stratification.
+
+The identity map of $X$ is a stratified bundle $(X,g')\to(X,g')$. It is also a stratified bundle $(X,g')\to(X,g)$. Let $x\in X$ and let $U$ be a small round neighbourhood of $x$ in $X$. The strata of the restriction of $g'$ to $U$ are the components of $U\cap V$ and of $U\cap S$. The strata of $U$ with its trivial stratification are the components of $U$. A connected subset of $U$ meets only one of $V$ and $S$ if the neighbourhood is small, so these are the same sets. So the restriction is the product of $U$ with a point. The underlying map is surjective, and $g\ne g'$. So the total stratification does not determine the base.
+
+With $M=X\times\{0\}$ the second bundle is a $1$-mesh bundle with point fibres over a base with one stratum. Its total stratification has two strata, and that of the trivial bundle has one. So its restriction to the base stratum is not isomorphic to a trivial bundle.
+\end{counterexample}
+
+\begin{counterexample}[{Bundles over closed sine curves}]
+\label[{Bundles over a closed sine curve with one stratum for which boundary-constructibility, compactification, pullback and the entrance path truss behave differently than over cells.}]{cex:ddf-sine-curve-bundles}
+Let $S=\{(x,\sin(1/x)):0<x\le1\}$, $V=\{0\}\times[-1,1]$ and $B=S\cup V$ with one stratum. As in Example \mention{cex:ddf-sine-curve}, a stratification of the total space may separate $S$ from $V$, because the components of a small neighbourhood in $B$ do so. Such a neighbourhood can have infinitely many components. If these restrictions were required to be finite, the examples would be excluded.
+
+\emph{Boundary-constructibility.} Replace $V$ by $V'=\{0\}\times[-2,2]$, and let $B'=S\cup V'$ with one stratum. Stratify $B'\times[0,1]$ by $B'\times0$, $B'\times1$, $S\times(0,1)$ and $V'\times(0,1)$. This is a constructible $1$-mesh bundle. The closure of $S\times(0,1)$ meets $V'\times(0,1)$ but does not contain it.
+
+\emph{Compactification.} Stratify $B\times[0,1)$ by $S\times0$, $V\times0$ and $B\times(0,1)$. The image of the lower bound over the stratum $B$ is $B\times0$. It is not a stratum, but a union of two strata. So the images of strata and of bounds do not form a decomposition.
+
+\emph{Pullback.} Let $E$ be the union of $V\times0$ and of the curves $\{(x,\sin(1/x),dx):0<x\le1\}$ for $d=0$ and $d=1,\frac12,\frac13,\dots$ It is connected; give it one stratum. The bundle $B\times(0,1)\to B$ with the total strata $S\times(0,1)$ and $V\times(0,1)$ pulls back along the projection $E\to B$ to a stratification of $E\times(0,1)$ with infinitely many strata.
+
+\emph{Entrance path truss.} Stratify $B\times(0,1)$ by $S\times(0,1)$ and $V\times(0,1)$. Every fibre has one stratum, but the fibre of the map of entrance path posets over the one stratum $B$ has two elements. The closure of $V\times(0,1)$ projects to $V$, not to the closure of the stratum $B$ that contains $V$.
+
+Over base strata that are locally connected, as cells are, the restriction of a bundle to a stratum is trivial, and these examples do not occur.
+\end{counterexample}
+
+\begin{counterexample}[{Collapsing two open ends}]
+\label[{A mesh degeneracy in the printed sense whose entrance path truss map changes the endpoint types, so it is not a truss degeneracy.}]{cex:ddf-changed-endpoints}
+Stratify $(0,1)$ by the points $\frac13,\frac23$ and the three open intervals, and $[0,1]$ by its endpoints and its interior. The map $F(x)=\max(0,\min(1,3x-1))$ is continuous, nondecreasing and surjective. It sends point strata to point strata, it collapses the two outer intervals to the endpoints, and it maps the middle interval homeomorphically onto the interior. So it is a mesh degeneracy in the printed sense. Its entrance path truss map $(1\,0\,1\,0\,1)\to(0\,1\,0)$ goes from an open to a closed truss. The definition of truss degeneracies requires equal endpoint types, so this is not one.
+\end{counterexample}
+
+\begin{counterexample}[{Intervals of varying width}]
+\label[{A case in which the printed affine combination of fibre maps leaves the target fibre.}]{cex:ddf-interval-widths}
+Let the base be $[0,1]$, with its endpoints and its interior as strata. Take the bundles with the fibres $[0,1]$ and $[0,1+x^2]$ over $x$, both with the endpoints as the only point strata. Their entrance path truss bundles agree. Choose the critical region near $0$ such that the point with parameter $t$ is $x=(1-t)/2$, so $x_0=\frac12$ and $x_1=0$. The map over $x_0$ is $y\mapsto\frac54y$, and the map over $x_1$ is the identity. For $t=\frac12$, that is over $x=\frac14$, the printed combination is $y\mapsto\frac98y$. It sends the interior point $\frac{35}{36}$ to $\frac{35}{32}$, but the target fibre is $[0,\frac{17}{16}]$.
+
+If each source and target interval is first identified with $[0,1]$ by the increasing affine map, then the combination of two increasing homeomorphisms of $[0,1]$ is again one, and the construction works.
+\end{counterexample}
+
+\begin{counterexample}[{An open triangle with one vertex}]
+\label[{A 2-mesh and regular cell stratification that has no tubular neighbourhood at a point stratum if the open cone has the quotient topology.}]{cex:ddf-vertex-of-triangle}
+Let $v=(0,0)$, $D=\{(b,y):0<y<b<1\}$ and $M=\{v\}\cup D\subset\mathbf R^2$ with the strata $\{v\}$ and $D$. The projection to the first coordinate makes $M$ a $2$-mesh: the base is $[0,1)$ with the strata $\{0\}$ and $(0,1)$, the fibres are a point and the intervals $(0,b)$, and the bounds $0$ and $b$ are continuous. Constructibility concerns only the singular stratum $\{v\}$, where it holds. The strata are the vertex and the open $2$-cell of a closed triangle, so $M$ is a constructible substratification of a regular cell complex, which is conical.
+
+Suppose that $v$ has a tubular neighbourhood $U\cong B\times L^{\top}$, where $B$ is connected and $L^\top=L\times(0,1]\cup_{L\times1}\top$ is the open cone with the quotient topology. The set $B\times\top$ is connected and lies in one stratum of the product, that of $v$, so $B$ is a point. So $U\cong L^\top$, and $L$ is homeomorphic to a subset $L\times\{\frac12\}$ of $D$. So $L$ is metrizable.
+
+If $L$ is compact, then the points of the cone with parameter in $[\frac12,1]$ form a compact neighbourhood of $v$ in $M$. But every neighbourhood of $v$ in $M$ contains sequences that converge in the plane to points $(b,0)$ with $b>0$, so $v$ has no compact neighbourhood.
+
+If $L$ is not compact, it contains an infinite closed discrete set $\{l_1,l_2,\dots\}$. Let $U_1,U_2,\dots$ be neighbourhoods of the cone point, and choose $t_m\in(1-\frac1m,1)$ with $(l_m,t_m)\in U_m$. The set $\{(l_m,t_m)\}$ is closed in $L\times(0,1]$, so its complement in the cone is a neighbourhood of the cone point, and it contains no $U_m$. So the cone point has no countable basis of neighbourhoods, while $v$ has one in $M$.
+
+This uses the quotient topology of the gluing by which Terminology B.70 prints the cone. It does not concern cones with the usual coarser topology at the cone point.
+\end{counterexample}
+
+\begin{counterexample}[{Reflections}]
+\label[{Reflections are framed maps in the printed sense, and they do not preserve coarsest meshes; the group of framed homeomorphisms of the line is not contractible.}]{cex:ddf-reflection}
+For $n=1$ the printed definition of a framed map imposes no condition, because there is no $i$ with $0<i<1$. Stratify $[0,1)$ by $\{0\}$ and $(0,1)$, and $(0,1]$ by $(0,1)$ and $\{1\}$. The map $t\mapsto1-t$ is a framed stratified homeomorphism. The coarsest refining meshes are the stratifications themselves, with trusses $(0\,1)$ and $(1\,0)$ in frame order. These are not isomorphic, and the map is not a map of $1$-meshes, because it is decreasing.
+
+In the same way all homeomorphisms of $\mathbf R$ are framed. They form a group with two path components, the increasing and the decreasing ones. So this group is not contractible.
+\end{counterexample}
+
+\begin{counterexample}[{Turning a segment}]
+\label[{A homeomorphism of flat framed stratifications that is framed in the printed sense, while its inverse is not.}]{cex:ddf-turned-segment}
+In $\mathbf R^2$ let $Z=(-1,1)\times\{0\}$ and $W=\{0\}\times(-1,1)$, each with one stratum. Both are flat framed: the towers have the fibres $(1)$, $(0)$ and $(0)$, $(1)$. The homeomorphism $F(t,0)=(0,t)$ descends to the constant map $(-1,1)\to\{0\}$, so it is framed in the printed sense. Its inverse does not descend to a map $\{0\}\to(-1,1)$. The two normalized trusses are not isomorphic.
+
+The same map, on closed segments, sends a framed $1$-cell with label $1$ homeomorphically onto one with label $2$. So the printed definition of framed subdivisions allows a map that is not a mesh coarsening.
+\end{counterexample}
+
+\begin{counterexample}[{Compactifying an open square}]
+\label[{A closed 2-truss with a dense inclusion and retraction that admits no surjection onto the cubical compactification.}]{cex:ddf-globular-compactification}
+Let $T$ be the open $2$-truss with one element. The explicit construction gives its cubical compactification: base $(0\,1\,0)$, all fibres $(0\,1\,0)$, nine elements. Let $S$ have base $(0\,1\,0)$ and fibres $(0)$, $(0\,1\,0)$, $(0)$, so five elements. The inclusion of $T$ as the least element is dense at each level, and the map $S\to T$ is a surjection that retracts it. The printed universal property asks for a surjection from the five elements of $S$ onto nine elements.
+\end{counterexample}
+
+\begin{counterexample}[{Two surjections onto a compactified bundle}]
+\label[{An open 1-truss bundle over the poset 0 to 1 for which no closed bundle has the universal property of cubical compactifications.}]{cex:ddf-two-surjections}
+Let $T$ be the open $1$-truss bundle over $[1]=(0\to1)$ with one regular element in each fibre. The retraction to $T$ is always the unique map over $[1]$. Suppose that a closed bundle $C$ contains $T$ as a dense subbundle. The upward closure of the element of $T$ over $0$ meets the fibre over $0$ only in this element and its neighbours, so this fibre is $(0\,1\,0)$, with elements $a_0,a_1,a_2$ in frame order. Let $c_0,\dots,c_{2m}$ be the fibre over $1$, where $T$ has the element $c_j$, with $j$ odd.
+
+Let $S$ have the same fibre over $0$, and over $1$ the fibre $c_0,\dots,c_{2m},r,s$ with two more elements at the top, $r$ regular and $s$ singular. The bordism sends $a_0$ to $c_0$ and $a_2$ to $s$, and relates $a_1$ to everything. So $T\subset S$ is dense. There are two surjections $H\colon S\to C$ over $[1]$ that are the identity on the fibre over $0$ and on $c_0,\dots,c_{2m-1}$:
+\[ c_{2m},r,s\ \mapsto\ c_{2m},c_{2m},c_{2m}\qquad\text{and}\qquad c_{2m},r,s\ \mapsto\ c_{2m-1},c_{2m-1},c_{2m}. \]
+Both preserve the frame order. Both preserve the face order: in the fibre the relations $c_{2m-1}\to c_{2m}$, $r\to c_{2m}$, $r\to s$ are respected; $a_2$ is related only to $s$, which goes to $c_{2m}$; and $a_1$ is related to all elements over $1$. Both are the identity on $T$, because $j\le2m-1$. So the surjection required by the universal property is not unique. The cubical compactification of the explicit construction is the case $m=1$.
+\end{counterexample}
+
+\begin{counterexample}[{The classifying map of an identity}]
+\label[{The classifying mesh map of the identity of the open 1-truss with one element is constant.}]{cex:ddf-identity-collapse}
+Let $T$ be the open $1$-truss with one element. Its classifying mesh is an open interval and the classifying stratification of its poset is a point. The classifying mesh map of $\mathrm{id}_T$ is defined as a composite through this point. So it is a constant map of an interval, not the identity, and the assignment on maps does not preserve identities.
+
+The same holds for the coarsening $(1\,0\,1)\to(1)$ of open $1$-trusses: its classifying mesh map factors through the point that realizes the one-element poset, so it is constant and is not a mesh coarsening.
+\end{counterexample}
+
+\begin{counterexample}[{Two sections of one increasing map}]
+\label[{No functor from open 1-trusses with regular maps to open 1-meshes with regular maps is a weak equivalence, and none from closed 1-meshes with singular maps to open ones.}]{cex:ddf-equal-sections}
+\emph{Sections.} Let $q\colon J\to K$ be a continuous nondecreasing map of open intervals with continuous sections $s$ and $t$. If $x<y$, then $q(s(x))<q(t(y))$, so $s(x)<t(y)$. For $y\to x$ this gives $s(x)\le t(x)$. By symmetry $s=t$.
+
+\emph{Trusses.} Let $A=(1)$ and $B=(1\,0\,1)$. The maps $u,v\colon A\to B$ onto the first and the last element are regular, and the map $p\colon B\to A$ is regular, with $pu=pv=\mathrm{id}$. A functor from open $1$-trusses with regular maps to open $1$-meshes sends $u$ and $v$ to sections of the image of $p$. These are equal. But $u\ne v$, and the maps $A\to B$ form a discrete space. So the functor is not injective on components of mapping spaces, and it is not a weak equivalence.
+
+\emph{Meshes.} Let $P$ be a point and $I=[0,1]$ with the strata $0$, $1$ and $(0,1)$. The two inclusions $P\to I$ of the endpoints are singular, lie in different components of the mapping space, and are sections of the singular map $I\to P$. So no functor from closed to open $1$-meshes is a weak equivalence.
+
+This concerns functors in this direction only. It does not concern the entrance path truss functor, and two categories can be weakly equivalent through a chain of functors in different directions.
+\end{counterexample}
+
+\begin{counterexample}[{Collapsing one side of a square}]
+\label[{A degeneracy of closed 2-trusses whose classifying mesh map is not a mesh degeneracy.}]{cex:ddf-square-to-triangle}
+Let $T$ be the closed $2$-truss with base $(0\,1\,0)$ and all fibres $(0\,1\,0)$. Let $S$ have the same base and the fibres $(0)$, $(0\,1\,0)$, $(0\,1\,0)$. The map $F\colon T\to S$ that collapses the first fibre is a degeneracy. Write $(m,j)$ and $(l,j)$, $j=0,1,2$, for the elements of $T$ over the middle and the first element of the base, and $l'$ for the element of $S$ over the first.
+
+Consider the point $p=\frac12m+\frac12l$ of the base. The fibre of the realization of $T$ over $p$ is a segment on which the points
+\[
+\tfrac12(m,0)+\tfrac12(l,0),\quad \tfrac12(m,1)+\tfrac12(l,0),\quad \tfrac12(m,1)+\tfrac12(l,1),\quad \tfrac12(m,1)+\tfrac12(l,2),\quad \tfrac12(m,2)+\tfrac12(l,2)
+\]
+follow each other. Its open part is one stratum, that of $(m,1)$. The classifying mesh map is linear on simplices, so it sends the second, third and fourth point to the single point $\frac12(m,1)+\frac12l'$, which lies in the open interval stratum of the fibre of $S$. So an interval stratum is mapped onto an interval stratum, but not homeomorphically. The definition of a mesh degeneracy requires a homeomorphism or a collapse to a point stratum.
+\end{counterexample}
+
+\begin{counterexample}[{Linear coarsenings over a square cut in two}]
+\label[{A coarsening of closed 3-trusses that no mesh coarsening of classifying meshes realizes linearly on simplices.}]{cex:ddf-linear-realization}
+Let $S$ be the closed $3$-truss with base $S_1=(0\,1\,0)$, all fibres of $S_2\to S_1$ equal to $(0\,1\,0)$, and with fibres of $S_3\to S_2$ equal to $(0\,1\,0\,1\,0)$ over the four corners and $(0\,1\,0)$ over the other five elements. (The bordisms are determined on singular elements by preservation of endpoints.) Let $T_1=(0\,1\,0\,1\,0)$, let $T_1\to S_1$ send the three middle elements to $1$, and let $T_2$ and $T_3$ be the pullbacks of $S_2$ and $S_3$. Then $F\colon T\to S$ is a coarsening.
+
+\emph{The upper boundary.} The text realizes the fibre over a vertex at heights $0,1,2,\dots$ and extends linearly over simplices. In coordinates in which the realization of $S_2$ is $[-1,1]^2$, the greatest height over $(x,y)$ is $h=2+2\min(|x|,|y|)$: it is $4$ at the corners and $2$ at the centre and at the midpoints of the sides. So $h$ is not affine near any point of the two open diagonals.
+
+\emph{A linear coarsening does not exist.} Suppose that a mesh coarsening $G$ with entrance path truss $F$ is linear on each simplex. Then $G_2$ is a homeomorphism from the realization of $T_2$ to the square, linear on each simplex. The map $G_3$ sends the upper boundary over a simplex $\sigma$ of $T_2$ linearly to the upper boundary over $G_2(\sigma)$. So $h$ is affine on $G_2(\sigma)$, and the interior of a triangle $G_2(\sigma)$ contains no point of an open diagonal. So the two diagonals lie in the image of the $1$-skeleton. They cross at the centre, so the centre is the image of a vertex, and each half-diagonal is a chain of images of edges from the centre to a corner.
+
+The vertices of $T_2$ that go to the open square are $b_1,w,b_2$, the regular elements of the fibres over the second, third and fourth element of $T_1$. The only one joined by an edge to a corner over the right end of $T_1$ is $b_2$. So both right half-diagonals contain $G_2(b_2)$, and they meet only in the centre. So $G_2(b_2)$ is the centre. In the same way $G_2(b_1)$ is the centre. This contradicts injectivity.
+
+This concerns linearity on the simplices of the given realization only. Realizations that are piecewise linear after a subdivision are not excluded.
+\end{counterexample}
+
+\begin{counterexample}[{A horizontal edge on a vertical edge}]
+\label[{Framed subdivisions in the printed sense of a 1-cell with label 2 by 1-cells with label 1, one of them by a complex that is not flat.}]{cex:ddf-edge-turned-vertical}
+Let $n=2$ and let $X$ be the framed $1$-cell with label $2$. Its cell mesh is a segment over a point. Let $C$ be the framed $1$-cell with label $1$. Its cell mesh is a segment over a segment with point fibres. A homeomorphism $f$ of the segment of $C$ onto a subsegment of that of $X$, in either direction, descends to the map from a segment to a point, and it is increasing on the fibres, which are points. So $f$ is the top component of a map of $2$-meshes whenever it is stratified.
+
+\emph{One edge.} A homeomorphism $\mathrm{CStr}\,C\to\mathrm{CStr}\,X$ is therefore a framed subdivision in the sense of Definition 4.131. It is not a $2$-mesh coarsening, because its first component is a map from a segment to a point and not a homeomorphism. Nor does the mesh of $C$ refine that of $X$, and there is no truss coarsening from the truss of $C$ to that of $X$, for the same reason.
+
+\emph{Two edges.} Let $Y$ be the complex with vertices $v_0,v_1,v_2$ and two edges $v_0v_1$ and $v_2v_1$, both with label $1$ and both directed towards $v_1$. Its realization is a segment with the interior vertex $v_1$. The homeomorphism onto the segment of $X$ is a coarsening, and on each closed cell it is the top component of a mesh map. So it is a framed subdivision. But $Y$ is not flat. In a framed realization $r$ in $\mathbf R^2$ the first coordinate of $r(v_1)$ is greater than those of $r(v_0)$ and $r(v_2)$. So there is $c$ such that the line $\{x_1=c\}$ meets the interiors of both image segments. A framed bounded subspace meets this line in a closed interval. The image of $r$ meets it in two points, which are different because $r$ is injective. So the image is not framed bounded.
+\end{counterexample}
+
+\begin{counterexample}[{A bounded piecewise linear stratification with an unavoidable cycle}]
+\label[{A bounded piecewise linear stratification that cannot be extended to a stratification on any 2-mesh support by adding ambient strata.}]{cex:ddf-half-open-segment}
+In $\mathbf R^2$ let
+\[
+Z = ([-1,1]\times\{-1,1\}) \cup (\{-1\}\times[-1,1]) \cup ([-1,0)\times\{0\})
+\]
+with one stratum. It is bounded and connected, since each of the four segments meets $\{-1\}\times[-1,1]$. Consider the finite triangulation of $[-1,1]^2$ with vertices
+\[
+v_1=(-1,-1),\quad v_2=(1,-1),\quad v_3=(-1,0),\quad v_4=(0,0),\quad v_5=(-1,1),\quad v_6=(1,1)
+\]
+and triangles $v_1v_2v_4$, $v_1v_3v_4$, $v_3v_4v_5$, $v_4v_5v_6$, $v_2v_4v_6$. Then $Z$ is the union of the five vertices other than $v_4$ and the five open edges $v_1v_2$, $v_1v_3$, $v_3v_5$, $v_5v_6$, $v_3v_4$, so $Z$ is a bounded piecewise linear stratification.
+
+Let $Z^+\subset\mathbf R^2$ be the underlying space of any $2$-mesh containing $Z$ (in particular, any open square $(-r,r)^2\supset Z$, which must satisfy $r>1$). By construction of the flat $2$-framing of a $2$-mesh, the projection $\pi_2\colon\mathbf R^2\to\mathbf R$, $(x,y)\mapsto x$, restricts to a $1$-mesh bundle $Z^+\to\pi_2(Z^+)$, whose fibres are connected subsets of $\{x\}\times\mathbf R$. For every $x\in[-1,1]$, both $(x,-1)$ and $(x,1)$ lie in $Z\subset Z^+$, so connectedness of the fibre over $x$ forces $\{x\}\times[-1,1]\subset Z^+$. Hence $[-1,1]^2\subset Z^+$. (In particular $Z^+\neq Z$, so $Z$ is not itself a flat framed stratification.)
+
+Set
+\[
+U = ((-1,1)\times(-1,1)) \setminus ([-1,0)\times\{0\}) \subset [-1,1]^2\setminus Z \subset Z^+\setminus Z.
+\]
+The set $U$ is connected, as the union of the three convex sets $(-1,1)\times(0,1)$, $(-1,1)\times(-1,0)$, and $[0,1)\times(-1,1)$, where the third meets both of the others. Hence $U$ lies in a single connected component $W_0$ of $Z^+\setminus Z$. Taking closures in $Z^+$, the point $(0,0)\in U\subset W_0$ is the limit of $(-1/k,0)\in Z$ ($k\ge1$), so $(0,0)\in\overline Z\cap W_0$, which gives a formal entrance path $Z\to W_0$ (Definition B.6). Likewise $(-\tfrac12,0)\in Z$ is the limit of $(-\tfrac12,1/k)\in U\subset W_0$ ($k\ge2$), so $(-\tfrac12,0)\in\overline{W_0}\cap Z$, which gives a formal entrance path $W_0\to Z$. Since $Z$ and $W_0$ are disjoint, $Z\to W_0\to Z$ is a cycle in the formal entrance path relation.
+
+Thus extending $Z$ to $Z^+$ by adding $Z^+\setminus Z$ as one ambient stratum, or even by adding the connected components of $Z^+\setminus Z$ as ambient strata, never yields a stratification (and hence never yields a flat framed stratification). For compact $Z$ this cycle cannot occur, since $Z$ is closed in $Z^+$ and $\overline Z$ cannot meet $Z^+\setminus Z$; however, if $Z$ is a closed annulus in $\mathbf R^2$, then $(-r,r)^2\setminus Z$ has two connected components for every $r$ with $Z\subset(-r,r)^2$, so a single ambient stratum does not exist.
+\end{counterexample}
+
+\begin{counterexample}[{Two points on a line}]
+\label[{A piecewise linear stratification that is not homeomorphic to a flat framed one.}]{cex:ddf-two-points}
+Let $Z=\{0,1\}\subset\mathbf R$ with two strata. It is a piecewise linear stratification. The space of a flat framed stratification is the total space of an $n$-mesh. This is connected, by induction on $n$: a $1$-mesh bundle over a connected base has connected nonempty fibres and admits a section between its continuous bounds or, where these coincide, equal to them. So $Z$ is not homeomorphic to the space of a flat framed stratification.
+
+If an ambient stratum is added, as in Proposition 5.7, this example does not occur, but \mention{cex:ddf-half-open-segment} does.
+\end{counterexample}
+
+\begin{counterexample}[{A cycle in a decomposition of a truss}]
+\label[{A decomposition of the total poset of an open 2-truss into two connected subposets that is not a stratification.}]{cex:ddf-cyclic-decomposition}
+Let $T$ be the open $2$-truss with base $(1\,0\,1\,0\,1)$ and all fibres $(1\,0\,1\,0\,1)$. Its elements are the pairs $(i,j)$ with $1\le i,j\le5$, and odd indices are regular. There is an arrow $(i,j)\to(i',j')$ if in each coordinate the indices are equal, or the first is odd and the second is a neighbour of it. Let $S=\{(2,3),(3,3)\}$ and let $A$ be the set of the other $23$ elements. $S$ is connected because $(3,3)\to(2,3)$. $A$ is connected: the $16$ elements on the border form a closed chain of comparable neighbours, and each of the seven others is joined to it inside $A$. The arrow $(1,3)\to(2,3)$ goes from $A$ to $S$, and $(3,3)\to(4,3)$ goes from $S$ to $A$. So the entrance relation has a cycle, and the decomposition is only a prestratification.
+\end{counterexample}
+
+\begin{counterexample}[{Merging the strata of a three-element truss}]
+\label[{A coarsening of stratified 1-trusses that is not a label preserving truss coarsening followed by a label coarsening.}]{cex:ddf-three-element-truss}
+Let $T=(1\,0\,1)$ with each element a stratum of its own, and $S=(1)$ with one stratum. The map $T\to S$ is a truss coarsening and the map of strata is a connected quotient, so this is a coarsening of stratified trusses. Suppose that it is a label preserving truss coarsening $T\to U$ followed by a label coarsening $U\to S$. The second map is the identity on trusses, so $U$ has one element. The first preserves labels, so $U$ has three strata. This is impossible, because each stratum contains an element.
+\end{counterexample}
+
+\begin{counterexample}[{Two sections that together cross a square}]
+\label[{An example in which the sequence of strata used in the proof that joined strata have continuous bounds cannot be continued.}]{cex:ddf-joined-sections}
+Let $f$ and $g$ be the following $2$-meshes on $(-1,1)^2$. The base of $f$ is cut at $0$, and $f$ has the singular section $y=0$ over the whole base. The base of $g$ is cut at $\frac12$, and $g$ has the singular section $y=0$ over $(-1,\frac12]$ only. Over $(\frac12,1)$ the fibres of $g$ have one stratum, which meets the three strata of $f$ over $(0,1)$. The strata of $g$ over $(-1,\frac12)$ meet those of $f$ over $(-1,0)$ and $(0,1)$. So the join has one stratum, the whole square.
+
+Now let the two meshes be the lower levels of two $3$-meshes. Take the strata $u_0=(0,1)\times0$ of $f$ and $u_1=(-1,\frac12)\times0$ of $g$, which intersect. Their union is $(-1,1)\times0$, and this is a union of strata of $f$. So every stratum of $f$ that meets $u_0\cup u_1$ is contained in it, although both have dimension less than $2$. The proof of Lemma 5.24 takes such a union to be impossible.
+
+The step can be replaced. The strata in the class of the join are connected with each other by a chain of intersections, and the discontinuity passes from each stratum to those that it meets. So it reaches a stratum of full dimension. There the bound is continuous, which is a contradiction.
+\end{counterexample}
+
+\begin{counterexample}[{An arc that runs to the missing side}]
+\label[{A mesh-supported piecewise linear stratification of a rectangle that is not flat framed.}]{cex:ddf-arc-through-top}
+Let $Z=(-1,1)\times(0,1)$ and $A=\{(b,1-b):0<b<1\}$. The strata are $A$ and the two components of $Z\setminus A$. Each is a union of open simplices of a finite complex, and $Z$ supports an open $2$-mesh. So $(Z,f)$ is a mesh-supported piecewise linear stratification.
+
+Suppose that a $2$-mesh $M$ with support $Z$ refines $f$. Its base $(-1,1)$ has finitely many strata, so some $(0,\varepsilon)$ lies in one stratum $r$. For $b\in(0,\varepsilon)$ the points of the fibre near $(b,1-b)$ above and below lie in different strata of $f$, so $(b,1-b)$ is a point stratum of the fibre. So the arc over $(0,\varepsilon)$ lies in one singular stratum $t$ over $r$. Let $r'$ be the stratum that contains $0$. Then $r'=r$ or $r\to r'$, so $0$ lies in the union of the strata that can be entered from $r$. By constructibility, $p$ restricts to a homeomorphism from the union of the strata that can be entered from $t$ to this union. Its inverse is continuous and has the value $(b,1-b)$ at $b\in(0,\varepsilon)$. So its value at $0$ is the limit $(0,1)$, which does not lie in $Z$. This is a contradiction, so $(Z,f)$ is not a flat framed stratification.
+
+The same happens for the trivial stratification of $Z$ if the mesh is required to refine a triangulation that has $A$ as an open edge.
+\end{counterexample}
+
+\begin{counterexample}[{A tetrahedron and a pyramid}]
+\label[{Two piecewise linear flat framed stratifications with a framed homeomorphism, but without one whose affine pieces are locally finite on the support.}]{cex:ddf-tetrahedron-pyramid}
+\emph{In space.} Let $o=0\in\mathbf R^3$ and
+\[
+Z=\{o\}\cup\{(t,x,y):0<t<1,\ 0<x<t,\ 0<y<t\},\qquad W=\{o\}\cup\{(t,x,y):0<y<x<t<1\},
+\]
+each with the strata $\{o\}$ and its complement. Both are unions of open simplices of a finite complex. Both are $3$-meshes, since the fibres over $t>0$ are open intervals with continuous bounds and the only singular stratum is $o$. The map $(t,x,y)\mapsto(t,x,xy/t)$ with $o\mapsto o$ is a framed stratified homeomorphism $Z\to W$.
+
+Let $G\colon Z\to W$ be a framed stratified homeomorphism whose inverse is also framed, and suppose that it is affine on convex pieces that are locally finite on $Z$. It has the form $(a(t),b(t,x),c(t,x,y))$. A neighbourhood of $o$ meets only finitely many pieces, and it contains the whole slice of $Z$ over each small $t>0$. On vertical segments in these pieces the slope of $c$ takes finitely many values, none of them zero, so it is at least some $\delta>0$ in absolute value. Fix a small $t$. The vertical fibre of $Z$ over $(t,x)$ has length $t$, so its image has length at least $\delta t$. But this image is the fibre of $W$ over $(a(t),b(t,x))$, whose length is $b(t,x)$, and this takes values arbitrarily close to $0$. This is a contradiction.
+
+A framed homeomorphism with infinitely many affine pieces that accumulate only at $o$ exists. It is piecewise linear on each stratum. In the slice $t=1$, cut the square and the triangle by lines $x=x_i$, where $x_i$ runs to $0$ and to $1$, map each strip onto the strip with the same $x$ by two affine triangles, and take the cone with vertex $o$. The space $Z$ is not locally compact at $o$, and there the usual notion of a piecewise linear map, between polyhedra, does not apply.
+
+\emph{In the plane.} Infinitely many pieces can also be needed without such a point. Stratify $(0,1)^2$ by the segment $y=\frac x2$ and its two sides, and also by the segment $y=\frac12$ and its two sides. A framed stratified homeomorphism from the first to the second, with framed inverse, maps intervals of length $\frac x2$ onto intervals of length $\frac12$, so its slopes are not bounded for $x\to0$. A locally finite piecewise linear one exists. The proof of Corollary 5.6 gives maps that are linear on the open simplices of a finite complex.
+\end{counterexample}
+
+\begin{counterexample}[{A point in a line in a plane}]
+\label[{A finite stratification for which the preimage of a stratum and the strata related to it by a covering is not a neighbourhood.}]{cex:ddf-flag}
+Stratify $\mathbf R^2$ by the origin $o$, the two open half-lines $l_\pm$ of the first axis, and the two open half-planes $h_\pm$. The entrance paths go from $h_\pm$ to $l_\pm$ and $o$, and from $l_\pm$ to $o$. The arrow from $h_+$ to $o$ is a composite through $l_+$, so it is not a covering. The set $Q_o$ of the proof consists of $o$ and the elements related to it by a covering, that is $o,l_+,l_-$. Its preimage is the first axis, which contains no neighbourhood of $o$. The proof says that it contains one. The set of all strata below $o$ that meet a neighbourhood of $o$ also contains $h_+$ and $h_-$, and with this set the proof works. So the lemma is not affected.
+\end{counterexample}
+
+\begin{counterexample}[{Filtrations indexed by a poset}]
+\label[{The printed conditions on filtrations indexed by a poset with a maximal element force every member to be the whole space.}]{cex:ddf-filtration}
+In the printed definition $X_\top=X$, and $X_s\subset X_t$ whenever $t\le s$. Take $s=\top$. Then $X=X_\top\subset X_t$ for every $t$, so all members are equal to $X$. So for $t<\top$ the set $X_t\setminus\bigcup_{s>t}X_s$ is empty, and the induced map to the poset is constant.
+
+The converse construction in the same remark gives $X_s=f^{-1}(\{r:r\ge s\})$. For the added element $\top$ this is the empty set and not $X$.
+
+If the order is reversed, so that $X_s\subset X_t$ for $s\le t$ and a point of $X_t\setminus\bigcup_{s<t}X_s$ goes to $t$, the map is still not well defined for a poset that is not a chain. Let $X$ be a point and $\mathcal S=\{a,b,\top\}$ with $a$ and $b$ not related, and let $X_a=X_b=X_\top=X$. The rule sends the point to $a$ and to $b$.
+\end{counterexample}
+
+\end{document}

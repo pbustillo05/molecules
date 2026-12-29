@@ -1,0 +1,378 @@
+number,place,kind,title,verdict,because,counterexample,note,refereed
+1,,definition,,likely true,,,Framed maps are read as order-preserving.,yes
+2,,definition,,likely true,,,,no
+3,,theorem,,caveat,,,Announces the two classification theorems.,yes
+4,,observation,Manifold diagrams dualize to cell diagrams,disproved,Observation 2.4.5,cex:ddm-sustained-crossing,Some manifold $3$-diagrams have no dual cell diagram: for two wires that cross for an interval of time the dual truss is not normalized. See Observation 2.4.5.,yes
+5,,theorem,,disproved,Proposition 3.3.7,cex:ddm-turning-fold,"Part (3), that there are four stable singularities of $2$-tangles in dimension $4$, fails: there is a further class, see Proposition 3.3.7. Part (2) rests on Proposition 3.3.2. Part (1) is not affected.",yes
+6,,hypothesis,Combinatorialization of smooth structures,not settled,,,"A hypothesis, stated as such; Section 3.4 gives precise conjectures.",yes
+7,,remark,Combinatorialization of smooth 4-structures,argument broken,Observation 3.4.17,,"Announces Observation 3.4.17, whose argument rests on the flat framed Hauptvermutung of DD21 (Corollary 5.6 in arXiv:2112.14700v1; cited in this paper as Corollary 5.7 or 5.0.7 from the July 2022 version).",yes
+,"Introduction, ``Tangles and singularities'' (``any tame tangle can be perturbed'')",text claim,Tangles built from stable singularities,not settled,,,That every tame tangle can be perturbed into one built only from stable singularities is stated without proof.,yes
+,Introduction,text claim,Outlook: isotopy and coherences,likely true,,,Informal.,no
+,"Introduction, ``A combinatorial language for smooth structures''",text claim,Outlook: PL and smooth structures,argument broken,Theorem 2.1.17,,"Concerns the words ""carry unique PL and smooth structures"". The uniqueness is taken from Theorem 2.1.17, which rests on the framed Hauptvermutung.",yes
+1.1.1,,convention,Posets as categories,likely true,,,,no
+1.1.2,,recollection,Stratifications and entrance path posets,likely true,,,,no
+1.1.3,,convention,Finiteness,likely true,,,,yes
+1.1.4,,convention,Manifold strata,caveat,,cex:ddm-tripod-poset,"The classifying stratifications of some posets have strata that are not manifolds, for example an open tripod. Meshes satisfy the convention, but it also excludes coarsenings of meshes that the text admits. In the product of two copies of $(-1,1)$ marked at $0$, let the centre and the four half-axes form one stratum. This corresponds to a connected part of the nine-element truss, but the stratum is a cross and not a manifold. In Example 2.1.4 a branching line is a single stratum. The convention should be required only of meshes and of base stratifications.",yes
+1.1.5,,convention,Abbreviations,likely true,,,,no
+1.1.6,,recollection,Trivial and product stratifications,caveat,,,"The trivial stratification exists only for nonempty connected spaces, because strata are connected. Two discrete points have two strata.",yes
+1.1.7,,recollection,Stratified maps,likely true,,,"Several letters interchanged (Entr f, Entr g; (Y,f), (Y,g))",no
+1.1.8,,recollection,Stratified bundles,likely true,,,,no
+1.1.9,,recollection,Classifying stratifications,likely true,,,Some posets give strata that are not manifolds; see 1.1.4.,no
+1.1.10,,recollection,"Cellular posets, regular cell complexes",caveat,,,"For a maximal element $x$ the poset $P^{>x}$ is empty, so the empty sphere has to be admitted besides the spheres $S^k$ with $k\in\mathbb N$.",yes
+1.1.11,,remark,Dual stratifications,likely true,,,,no
+1.1.12,,recollection,Cone stratifications,likely true,,,"The cone on the empty space is read as a point, as in Terminology 3.1.3.",yes
+1.1.13,,recollection,Conical stratifications,likely true,,,,no
+1.1.14,,remark,,likely true,,,Quoted.,no
+1.1.15,,convention,Entrance paths,likely true,,,,no
+1.1.16,,remark,Posets are conical,likely true,,,Quoted from DD21.,yes
+1.1.17,,recollection,0-Truncated stratifications,caveat,,,"The text after the recollection says that constructible substratifications inherit the property of being $0$-truncated. This needs the usual coarser topology at the cone point. With the quotient topology of Recollection 1.1.12 it fails for the vertex $\{(0,0)\}$ together with $\{0<y<b<1\}$, which is a constructible part of a closed triangle and is not conical at the vertex. Only meshes that are neither open nor closed are concerned.",yes
+1.1.18,,recollection,Regular stratifications,likely true,,,,no
+1.1.19,,convention,Base stratifications,likely true,,,,no
+1.1.20,,remark,Cellulable stratifications,likely true,,,,no
+1.1.21,,remark,,likely true,,,,no
+1.2.1,,definition,1-Meshes,likely true,,,,no
+1.2.2,,terminology,Closed and open 1-meshes,likely true,,,,no
+1.2.3,,example,1-Meshes,likely true,,,,no
+1.2.4,,terminology,Coordinates and bounds,likely true,,,,no
+1.2.5,,definition,1-Mesh maps,likely true,,,,no
+1.2.6,,notation,,likely true,,,,no
+1.2.7,,notation,Fiber dimension,likely true,,,,no
+1.2.8,,definition,1-Mesh bundles,likely true,,,,no
+1.2.9,,terminology,Closed and open 1-mesh bundles,likely true,,,,no
+1.2.10,,example,1-Mesh bundles,likely true,,,,no
+1.2.11,,remark,,likely true,,,,no
+1.2.12,,remark,Coordinatizations as structure,likely true,,,,no
+1.2.13,,notation,,likely true,,,,no
+1.2.14,,definition,1-Trusses from 1-meshes,likely true,,,,no
+1.2.15,,notation,Fundamental 1-trusses,likely true,,,,no
+1.2.16,,notation,Classifying 1-meshes,likely true,,,,no
+1.2.17,,alternative definition,"1-Trusses, combinatorially",inconsistent,,cex:ddm-full-truss,"With the word ""full"" the truss $(1\,0\,1)$ is excluded, because its two elements of dimension $1$ are not related. Without it a poset that is not a truss is admitted. Definition 1.2.14 (trusses from meshes) is not affected.",yes
+1.2.18,,example,1-Trusses,likely true,,,,no
+1.2.19,,notation,Dimension-i objects,likely true,,,,no
+1.2.20,,definition,Maps of 1-trusses,likely true,,,,no
+1.2.21,,notation,Category of 1-trusses,likely true,,,,no
+1.2.22,,remark,Fundamental 1-truss functor,likely true,,,,no
+1.2.23,,remark,Classifying 1-mesh functor,caveat,,,"On unrestricted mesh maps the construction is a functor of topological categories only if the sets of truss maps carry the specialization topology of DD21. The maps from a point to $[0,1]$, stratified by endpoints and interior, form the connected space $[0,1]$, and they induce three different truss maps. The equivalences 1.4.2 and 1.4.8 concern cellular maps of closed meshes and cocellular maps of open meshes and are not affected.",yes
+1.2.24,,definition,1-Truss bundles from 1-mesh bundles,likely true,,,,no
+1.2.25,,notation,Fundamental 1-truss bundles,likely true,,,,no
+1.2.26,,notation,Classifying 1-mesh bundles,likely true,,,,no
+1.2.27,,example,1-Truss bundles,likely true,,,,no
+1.2.28,,remark,Boolean profunctors,likely true,,,,no
+1.2.29,,remark,Boolean profunctors from posets maps,likely true,,,,no
+1.2.30,,definition,Category of 1-truss bordisms,inconsistent,,cex:ddm-identity-bordism,"Condition (B) fails for the identity of $(1\,0\,1)$. Separately, the empty relation from an open to a closed point satisfies (A) and (B) but comes from no mesh bundle. Remark 1.2.34 describes the category from bundles, without these conditions.",yes
+1.2.31,,alternative definition,"1-Truss bundles, combinatorially",inconsistent,Definition 1.2.30,cex:ddm-identity-bordism,"Uses the bordisms of Definition 1.2.30, so the claimed equivalence with Definition 1.2.24 (bundles from mesh bundles) fails. Definition 1.2.24 is not affected.",yes
+1.2.32,,observation,,likely true,,,Taken with the category described in 1.2.34.,yes
+1.2.33,,construction,Classification of 1-truss bundles,likely true,,,Taken with the category described in 1.2.34.,yes
+1.2.34,,remark,,likely true,,,"Defines the category from bundles, without conditions (A) and (B).",yes
+1.2.35,,lemma,Classification of 1-mesh bundles,likely true,,,,yes
+1.2.36,,note,Classification of 1-constructible mesh bundles,likely true,,,,no
+1.2.37,,definition,Dualization of trusses,likely true,,,,no
+1.2.38,,terminology,Cellular and cocellular 1-truss maps,likely true,,,,no
+1.2.39,,terminology,Duality for 1-meshes and maps,likely true,,,,no
+1.2.40,,example,Dualization of mesh maps,likely true,,,,no
+1.2.41,,definition,Duality on truss bundles,likely true,,,,yes
+1.2.42,,terminology,Duality for 1-mesh bundles,likely true,,,,no
+1.2.43,,example,Dualization of mesh bundles,likely true,,,,no
+1.2.44,,note,The dual worlds of cells and cocells,caveat,,cex:ddm-face-cylinder,"The cellular map has to be surjective and the meshes compact. The cylinder of the inclusion of an endpoint in a closed interval is not a $1$-mesh bundle. For the surjective cellular map $[0,1)\to*$ the cylinder with the quotient topology has no countable neighbourhood basis at the image point, so it does not embed in $[0,1]\times\mathbb R$. For noncompact meshes a coarser topology on the cylinder is needed.",yes
+1.2.45,,definition,Labeled 1-trusses and 1-truss bundles,likely true,,,,no
+1.2.46,,construction,Labeled 1-truss bordisms,likely true,,,Quoted from DD21.,no
+1.2.47,,remark,Label forgetting functor,likely true,,,,no
+1.2.48,,observation,Classifying labeled 1-truss bundles,likely true,,,,yes
+1.2.49,,observation,Labeled bordisms functor,likely true,,,,no
+1.2.50,,remark,Stratified posets,likely true,,,,no
+1.2.51,,remark,Poset labelings of stratifications,caveat,,,"In (2) the preimages must have finitely many connected components, and these must be manifolds, because of Conventions 1.1.3 and 1.1.4. The map $\mathbb R\to[1]$ that is $1$ exactly on $\mathbb Z$ is continuous for the topology of lower sets, and its component splitting has infinitely many strata. For (1) see also Convention 1.1.4.",yes
+1.2.52,,definition,Stratified 1-trusses,likely true,,,,no
+1.2.53,,remark,Stratified trusses from poset labeled trusses,likely true,,,,no
+1.2.54,,definition,Stratified 1-meshes,likely true,,,,no
+1.2.55,,remark,Relating stratified 1-meshes and 1-trusses,likely true,,,,no
+1.2.56,,notation,Stratified fundamental 1-trusses,likely true,,,,no
+1.2.57,,notation,Stratified classifying 1-meshes,likely true,,,,no
+1.2.58,,example,Stratified 1-meshes and stratified 1-trusses,likely true,,,,no
+1.3.1,,definition,n-Meshes,likely true,,,,no
+1.3.2,,definition,n-Trusses,likely true,,,,no
+1.3.3,,notation,Fundamental n-trusses,likely true,,,,no
+1.3.4,,example,2-Meshes and 2-trusses,likely true,,,,no
+1.3.5,,remark,Cell dimensions in n-trusses,likely true,,,,no
+1.3.6,,definition,n-Mesh bundles,likely true,,,,no
+1.3.7,,definition,n-Truss bundles,likely true,,,,no
+1.3.8,,notation,Fundamental n-truss bundles,likely true,,,,no
+1.3.9,,notation,Classifying n-mesh bundles,likely true,,,Restricted openly to closed and open bundles,no
+1.3.10,,terminology,Closed and open bundles,likely true,,,,no
+1.3.11,,example,n-Mesh bundles,likely true,,,,no
+1.3.12,,notation,Total stratifications and posets,likely true,,,,no
+1.3.13,,definition,Mesh bundle maps,likely true,,,,no
+1.3.14,,definition,Truss bundle maps,likely true,,,,no
+1.3.15,,convention,Fixing the base,likely true,,,,no
+1.3.16,,notation,Mesh and truss categories,likely true,,,,no
+1.3.17,,remark,Fundamental truss bundle functor,caveat,,,"As for Remark 1.2.23, on unrestricted mesh maps the sets of truss maps have to carry the specialization topology of DD21. The equivalences 1.4.2 and 1.4.8 concern cellular maps of closed meshes and cocellular maps of open meshes and are not affected.",yes
+1.3.18,,observation,Essential gauntness of truss bundles,likely true,,,,yes
+1.3.19,,terminology,Cellular and co-cellular n-truss bundle maps,likely true,,,,no
+1.3.20,,definition,n-Truss bordisms,likely true,,,,no
+1.3.21,,observation,Classification of n-truss bundles,likely true,,,,yes
+1.3.22,,lemma,Classification of n-mesh bundles,caveat,,,"The functors have to take values in closed, respectively open, trusses. The category $\mathfrak T^n$ also contains mixed trusses: for $n=1$ over a point, the truss $(0\,1)$ of $[0,1)$ comes from no closed or open mesh. The equivalences 1.4.2 and 1.4.8 state the restriction.",yes
+1.3.23,,remark,The 1-constructible case,likely true,,,,no
+1.3.24,,definition,Labeled truss bundles,likely true,,,,no
+1.3.25,,observation,Classification of labeled n-truss bundles,likely true,,,,yes
+1.3.26,,definition,Stratified n-truss bundles,caveat,,cex:ddm-trivial-stratification,"In (2) the two maps are interchanged: the projection $q_{>0}$ factors through $f$, as the sentence after the definition says. The composite that defines $q_{>0}$ is also printed in reverse order.",yes
+1.3.27,,remark,Trivial stratifications,caveat,,cex:ddm-trivial-stratification,"Holds over a base with one point. Over $[1]$ the single stratum meets two fibres, which the sentence after Definition 1.3.26 (stratified truss bundles) excludes.",yes
+1.3.28,,definition,Stratified maps,likely true,,,,no
+1.3.29,,terminology,Stratified isomorphism,likely true,,,,no
+1.3.30,,observation,Essential gauntness of stratified truss bundles,likely true,,,,yes
+1.3.31,,terminology,Stratified subtrusses,likely true,,,,no
+1.3.32,,remark,Stratified truss bundle pullback,caveat,,cex:ddm-trivial-stratification,"The components have to be taken for the pair that consists of the projection to the base of the pullback and the pulled-back labelling. For the one-point truss over a point and the map $[1]\to*$, the pulled-back labelling is constant on the connected poset $[1]$. So the printed construction gives one stratum that meets two fibres, which the sentence after Definition 1.3.26 excludes. Pullback along the inclusion of a subposet is not affected.",yes
+1.3.33,,definition,Stratified n-mesh bundles,caveat,,cex:ddm-trivial-stratification,"Each stratum of the coarsening has to lie over one stratum of the base, as in Definition 1.3.26 (2) for trusses. Otherwise the identity bundle of $(-1,1)$, with base stratified by $0$ and its complement and total space with one stratum, is a stratified mesh bundle without a stratified fundamental truss bundle. The condition is empty over a point.",yes
+1.3.34,,remark,Relating stratified n-truss and n-mesh bundles,likely true,,,,no
+1.3.35,,notation,Stratified fundamental n-truss bundles,likely true,,,,no
+1.3.36,,notation,Stratified classifying n-mesh bundles,likely true,,,,no
+1.3.37,,definition,Stratified mesh bundle maps,likely true,,,,no
+1.3.38,,remark,Fundamental stratified truss bundle maps,likely true,,,,no
+1.3.39,,definition,Mesh bundle coarsenings,caveat,,,"The map has to be a coarsening on every fibre of every level, as in DD21. With $J=[0,1]$ stratified by its endpoints and its interior, take the towers $H=(J\xrightarrow{\mathrm{id}}J\to*)$ and $V=(J\to*\to*)$. The map $H\to V$ that is the identity on the top spaces satisfies the printed condition. Its first component collapses an interval to a point, so the induced map of trusses is not a coarsening in the sense of 1.3.42. With the fibrewise condition 1.3.41--1.3.43 and 1.4.19 are not affected.",yes
+1.3.40,,example,Mesh coarsenings,likely true,,,,no
+1.3.41,,definition,Truss bundle coarsenings,likely true,,,,no
+1.3.42,,alternative definition,"Truss bundle coarsenings, combinatorially",likely true,,,,yes
+1.3.43,,remark,Relation of mesh and truss coarsenings,likely true,,,Stated without proof; strata of the given mesh are merged.,yes
+1.3.44,,terminology,n-Framed space,caveat,,cex:ddm-reflected-wire,The printed condition for framed maps admits reflections and maps that exchange points of a fibre. The maps used later also preserve the order of points with the same first $i$ coordinates.,yes
+1.3.45,,remark,,caveat,,,"By the printed axis labels $(n,n-1,\dots,1)$ the coordinate with number $n-k+1$, not $n-k$, is the $k$th categorical direction.",yes
+1.3.46,,example,Flat framed space,likely true,,,,no
+1.3.47,,terminology,Flat framed bundles,likely true,,,,no
+1.3.48,,terminology,Framed stratified notions,likely true,,,,no
+1.3.49,,observation,Canonical framing structure of meshes and mesh bundles,likely true,,,,yes
+1.3.50,,observation,Mesh maps are framed,likely true,,,,yes
+1.3.51,,observation,Coordinatizing open n-meshes,likely true,,,,yes
+1.3.52,,note,On the notion of framing,likely true,,,,no
+1.4.1,,notation,Cellular and cocellular subcategories,likely true,,,,no
+1.4.2,,theorem,,likely true,,,"The statement names only the fundamental truss functor, not a classifying functor.",yes
+1.4.3,,remark,The classifying mesh functor,likely true,,,A classifying functor is chosen as an inverse of the fundamental truss functor.,yes
+1.4.4,,corollary,Equivalence of stratified meshes and trusses,likely true,,,,yes
+1.4.5,,definition,Truss dualization functor,likely true,,,,no
+1.4.6,,corollary,,likely true,,,Uses a chosen inverse equivalence.,yes
+1.4.7,,example,Dualization of n-meshes,likely true,,,,no
+1.4.8,,theorem,,likely true,,,,yes
+1.4.9,,corollary,Equivalence of stratified mesh and truss bundles,likely true,,,,no
+1.4.10,,note,,likely true,,,,no
+1.4.11,,terminology,Mesh refinements,caveat,,,"The identity from the mesh to the given framed space has to respect the framings in both directions, as in DD21, where the refining mesh is a subtower of the standard Euclidean tower. With the printed condition, the segment $\{0\}\times(-1,1)\subset\mathbb R^2$ is refined both by the tower with fibres $(0)$, $(1)$ and by the tower with fibres $(1)$, $(0)$, because the constant map $(-1,1)\to\{0\}$ is a map of first projections. Theorems 1.4.16 and 1.4.24 are meant, and hold, for the two-sided condition. For the full open or closed cube the two conditions agree.",yes
+1.4.12,,definition,Tame stratifications,likely true,,,,no
+1.4.13,,remark,,likely true,,,,no
+1.4.14,,notation,Working with subspaces,likely true,,,,no
+1.4.15,,definition,Tame framed stratified maps,likely true,,,,no
+1.4.16,,theorem,,likely true,,,Quoted from DD21.,yes
+1.4.17,,definition,Normal forms,likely true,,,,no
+1.4.18,,observation,Relation of normal forms to coarsest refining meshes,likely true,,,,yes
+1.4.19,,corollary,Normalization,likely true,,,,yes
+1.4.20,,terminology,Truss coarsenings for labeled trusses,likely true,,,,no
+1.4.21,,terminology,Normalized labeled trusses,likely true,,,,no
+1.4.22,,observation,Existence of normal forms for labeled trusses,likely true,,,Quoted from the thesis of the first author.,yes
+1.4.23,,remark,Normal forms are computable,caveat,,,"For labels in a category $\mathsf C$ the equality of morphisms of $\mathsf C$ has to be decidable. Label $(1\,0\,1)$ in a finitely presented group with undecidable word problem by a word $w$ and the identity. Then the normal form is $(1)$ exactly if $w$ represents the identity. Stratified trusses, with labels in finite posets, are not affected. The faster algorithm in the footnote was not checked.",yes
+1.4.24,,theorem,,likely true,,,Rests on the combinatorialization and coarsest refining mesh theorems of DD21 (Theorems 5.0.4 and 5.1.17 in the July 2022 version cited here; Theorems 5.4 and 5.27 in arXiv:2112.14700v1).,yes
+1.4.25,,notation,Combinatorialization of tame stratifications,likely true,,,,no
+1.4.26,,example,Combinatorializing tame stratifications,likely true,,,,no
+1.4.27,,terminology,Tame stratified bundles,likely true,,,,no
+1.4.28,,terminology,Normalized stratified truss bundles,likely true,,,,no
+1.4.29,,theorem,,likely true,,,Quoted from DD21.,yes
+1.4.30,,corollary,Normalization for bundles,likely true,,,,yes
+1.4.31,,theorem,,likely true,,,The proof repeats the argument for a single stratification.,yes
+1.4.32,,terminology,Combinatorialization of tame stratified bundles,likely true,,,,no
+2.1.1,,notation,Cubes,likely true,,,,no
+2.1.2,,terminology,Cubical links and cones,disproved,,cex:ddm-steep-line,"Concerns the parenthesis that a tame closed cone has a tame open cone. It fails for the cone on the points $(\frac12,1)$ and $(-\frac12,-1)$ of the square. The definition of tame links is not affected.",yes
+2.1.3,,definition,Framed conical stratifications,likely true,,,,yes
+2.1.4,,example,Framed conicality condition,likely true,,,,no
+2.1.5,,definition,Manifold n-diagrams,likely true,,,,yes
+2.1.6,,remark,Strata are manifolds endowed with local euclideanization,likely true,,,,yes
+2.1.7,,example,Manifold diagrams,likely true,,,,no
+2.1.8,,example,Non-tame diagram,likely true,,,,no
+2.1.9,,remark,Weakening the tame framed conicality condition,likely true,,,Printed without proof.,yes
+2.1.10,,terminology,Corner neighborhoods,likely true,,,,no
+2.1.11,,definition,Compact framed conical stratifications,caveat,,,"The first words should read ""A stratification"". Tameness is a separate requirement in Definition 2.1.12, and the discussion around Conjecture 2.1.13 uses compact framed conical stratifications that are not tame.",yes
+2.1.12,,definition,Compact manifold diagrams,likely true,,,,no
+2.1.13,,conjecture,Tame diagrams approximate all diagrams,open question,,,,yes
+2.1.14,,remark,Canonical choices of links,likely true,,,,yes
+2.1.15,,terminology,,likely true,,,,no
+2.1.16,,terminology,Framed PL structures,likely true,,,,no
+2.1.17,,theorem,,argument broken,Corollary 5.6 of DD21,cex:ddf-linear-realization; cex:ddf-arc-through-top,"Quoted from the flat framed Hauptvermutung of DD21 (Corollary 5.6 in arXiv:2112.14700v1; cited here as Corollary 5.7 from the July 2022 version), whose proof uses two steps that can fail. See cex:ddf-linear-realization and cex:ddf-arc-through-top (in the audit of DD21).",yes
+2.1.18,,remark,PL manifold structures,likely true,,,,no
+2.1.19,,observation,Manifold diagrams have unique PL structures,argument broken,Theorem 2.1.17,,The uniqueness is taken from Theorem 2.1.17. The part on strata is not affected.,yes
+2.1.20,,theorem,PL implies tame,disproved,,cex:ddm-steep-line,Fails for the open cube when $n=2$: the line $y=2x$ in the open square is piecewise linear and has no refining mesh. No problem was found for the closed cube.,yes
+2.1.21,,observation,Framed conical PL stratifications are manifold diagrams,disproved,Theorem 2.1.20,cex:ddm-steep-line,"The last sentence, which drops tameness, fails for the line $y=2x$ in the open square. The statement with tameness, and the closed cube, are not affected.",yes
+2.1.22,,remark,PL implies tame for maps,disproved,Theorem 2.1.20,cex:ddm-escaping-preimage; cex:ddm-steep-line,"The clause on the open cube fails. The identity map is not tame when the stratification is not tame, as for the line $y=2x$ in the open square (cex:ddm-steep-line). Tameness of both stratifications and the word ""framed"", which is missing, do not repair the clause: a framed linear map between two tame stratifications of the open $3$-cube need not be tame (cex:ddm-escaping-preimage). The closed cube is not affected.",yes
+2.1.23,,remark,Smooth structures on manifold diagram strata,likely true,,,"The smooth structure comes from the local homeomorphisms to the open cube, without uniqueness of PL structures.",yes
+2.2.1,,definition,Truss neighborhoods,likely true,,,,no
+2.2.2,,definition,Stratified truss neighborhoods,likely true,,,,no
+2.2.3,,example,Stratified truss neighborhoods,likely true,,,,no
+2.2.4,,definition,Cone trusses,caveat,,,"The cone point has to be the greatest element, not only a maximal one.",yes
+2.2.5,,definition,Stratified cone trusses,likely true,,,,no
+2.2.6,,example,Cone trusses,likely true,,,,no
+2.2.7,,definition,Truss products,likely true,,,,no
+2.2.8,,terminology,The open cube truss,likely true,,,,no
+2.2.9,,definition,Combinatorially conical stratified trusses,likely true,,,,no
+2.2.10,,definition,Combinatorial manifold diagrams,likely true,,,,no
+2.2.11,,example,Combinatorial manifold 2-diagram,likely true,,,,no
+2.2.12,,example,Combinatorial manifold 3-diagram,likely true,,,"Only the text was checked, not the figure.",yes
+2.2.13,,example,Failure of combinatorial conicality condition,likely true,,,,no
+2.2.14,,terminology,Corner trusses,caveat,,,"For $\sigma=\pm$ the subtruss with the two elements $0$ and $\sigma$ is meant. The whole truss $(0\,1\,0)$ also contains both, so the printed uniqueness fails.",yes
+2.2.15,,definition,Compact combinatorially conical stratified trusses,caveat,,,"The word ""compact"" is missing in the last sentence of the definition.",yes
+2.2.16,,definition,Compact combinatorial manifold diagrams,likely true,,,,no
+2.2.17,,example,Compact combinatorial manifold diagrams,likely true,,,,no
+2.2.18,,terminology,Retractable compactifications,caveat,,,"The condition from the paragraph before, that $r$ and $i$ induce inverse isomorphisms on the posets of strata, is missing. Without it, $(0\,1\,0)$ with three strata is a retractable compactification of $(1)$. It has no labelling in the one-element poset of strata of $(1)$ that induces its three strata, so the universal property in 2.2.19 is not meaningful for it.",yes
+2.2.19,,definition,Cubical compactifications of trusses,caveat,,,Existence is quoted from the companion book. The universal property needs the condition that is missing in 2.2.18.,yes
+2.2.20,,example,Retractable and cubical compactifications,likely true,,,,no
+2.2.21,,remark,Interiors of closed stratified trusses,inconsistent,,cex:ddm-no-maximal-interior,"The interior is defined as the maximal open subtruss. A closed truss can contain two different maximal ones, so the interior need not exist.",yes
+2.2.22,,remark,Compactification in the construction of classifying meshes,likely true,,,,yes
+2.2.23,,remark,Compactification for truss bundles,inconsistent,Remark 2.2.21,cex:ddm-no-maximal-interior,"Concerns the interiors of closed truss bundles, which need not exist, as in Remark 2.2.21. The part on compactifications is not affected.",yes
+2.2.24,,observation,Relating of open and compact combinatorial diagrams via compactification,inconsistent,Remark 2.2.21,cex:ddm-interior-not-tame; cex:ddm-boundary-crossing,"The interior in (1), the maximal open subtruss of Remark 2.2.21, need not exist, even for a combinatorial manifold diagram: for two disjoint sheets in $[-1,1]^4$ there are two different maximal open subtrusses (cex:ddm-interior-not-tame). Where the interior exists it need not be normalized, and has to be replaced by its normal form (cex:ddm-boundary-crossing). The correspondence for interior-compactifying diagrams is not refuted. The observation is stated without proof.",yes
+2.3.1,,lemma,Combinatorialization preserves products and cones,disproved,Terminology 2.1.2,cex:ddm-steep-line,"Part 2 fails: the link with the point strata $(\frac12,1)$ and $(-\frac12,-1)$ in the boundary of the square is tame, but its open cone is not and has no normalized truss. Part 1 is not affected.",yes
+2.3.2,,observation,Combinatorialization reflects products and cones,caveat,,,"In the statement on products, $\mathbb I^n\times h$ should read $\mathbb I^k\times h$. The same slip occurs in the exponent of the open cube truss at the end of the proof of Theorem 2.3.3.",yes
+2.3.3,,theorem,Combinatorialization of manifold diagrams,caveat,,,"The map $i$ in the proof need not be a subtruss: for the identity of $(-1,1)$, with an additional point in the source mesh, it is $(1\,0\,1)\to(1)$. The proof only needs the factorization of $c\circ i$ into a coarsening and a subtruss. This exists because $i$ is cocellular, as the components of the map of meshes are injective. The same applies to Theorems 2.3.8 and 3.1.25. The proof uses the lemma on cones only where the open cone is tame. One step of that lemma is only sketched.",yes
+2.3.4,,remark,A higher categorical classification,caveat,,cex:ddm-weak-inverse,"The remark is informal and printed without proof. It fails for the printed model, in which weakly invertible framed stratified maps are the equivalences: $(-1,1)$ with the point $0$ marked and $(-1,1)$ with one stratum are equivalent there, and their normalized trusses $(1\,0\,1)$ and $(1)$ are different. With framed stratified homeomorphisms in place of weakly invertible maps this example does not apply. Theorem 2.3.3 is not affected.",yes
+2.3.5,,terminology,Fundamental and classifying diagrams,likely true,,,,no
+2.3.6,,example,Combinatorializing manifold 2-diagrams,likely true,,,,no
+2.3.7,,example,Combinatorializing a manifold 3-diagram,likely true,,,,no
+2.3.8,,theorem,Combinatorialization of compact manifold diagrams,caveat,,,The proof is by analogy with the open case. The map $i$ need not be a subtruss; the factorization described at Theorem 2.3.3 is what the proof needs.,yes
+2.3.9,,example,Combinatorialization of a compact manifold diagrams,likely true,,,,no
+2.3.10,,observation,Relation of open and compact manifold diagrams,disproved,,cex:ddm-interior-not-tame,"The first assertion fails: the interior of a compact manifold diagram need not be tame, so it need not be an open manifold diagram. The compactification of an open diagram is not affected.",yes
+2.3.11,,example,Interior-compactifying diagrams,likely true,,,,no
+2.3.12,,construction,Canonical links,caveat,,,"$\bar{\mathbb I}^n$ and its boundary should read $\bar{\mathbb I}^{n-k}$ and its boundary, since $C_x$ has $n-k$ levels.",yes
+2.3.13,,remark,All links are stratified homeomorphic,not settled,,,"Two steps are asserted with ""one can show"" and ""one can produce"". No proof is given, and no counterexample was found.",yes
+2.3.14,,remark,Manifold diagram bundles,likely true,,,,no
+2.4.1,,definition,Duality for stratified trusses,likely true,,,,no
+2.4.2,,definition,Duality for tame stratifications,likely true,,,,no
+2.4.3,,definition,Cell diagrams,likely true,,,Some manifold diagrams have no dual; see 2.4.5.,no
+2.4.4,,example,Cell diagrams,likely true,,,,no
+2.4.5,,observation,Duality between manifold and cell diagrams,disproved,,cex:ddm-sustained-crossing,"The dual truss of a manifold $3$-diagram need not be normalized, for example for two wires that cross for an interval of time. Then no tame stratification has it as its normalized truss.",yes
+,"Section 2.4, after Observation 2.4.5 (``normalization is compatible with dualization'')",text claim,Normalization and dualization,disproved,,cex:ddm-point-in-square,"The equality $\mathrm{NF}((T,g)^\dagger)=\mathrm{NF}(T,g)^\dagger$ fails for the open $1$-truss $(1\,0\,1)$ with one stratum: it normalizes to $(1)$, while its dual $(0\,1\,0)$ is already normalized.",yes
+2.4.6,,terminology,Stratified truss closures,likely true,,,,no
+2.4.7,,terminology,Stratified facet truss,caveat,,,"""Minimal element"" stands for ""least element"".",yes
+2.4.8,,terminology,The truss point,likely true,,,,no
+2.4.9,,definition,Combinatorially facetal stratified trusses,inconsistent,"Section 2.4, after Observation 2.4.5 (``normalization is compatible with dualization'')",cex:ddm-point-in-square,"Introduced as the dual of combinatorial conicality. It is not, because it uses the normal form of the closure of $x$, and normalization does not commute with dualization (passage after Observation 2.4.5). The printed condition excludes every closed truss with an interval at a level before the last, whatever its stratification. Let $j<n$ be the first level with an interval, and let $x$ lie over it with an endpoint chosen at every later level. The closure of $x$ is $(0\,1\,0)$ at level $j$ and a point at all other levels, and it is normalized. The dimensions of its least element are $(0^{j-1},1,0^{n-j})$, while those of the least element in a product of a truss point and a facet are $(0^k,1^{n-k})$.",yes
+2.4.10,,definition,Combinatorial cell diagrams,inconsistent,Definition 2.4.9,cex:ddm-point-in-square,"Uses Definition 2.4.9 (combinatorially facetal trusses) and excludes the dual of the combinatorial manifold diagram of one point in the square. It excludes every closed truss with an interval at a level before the last, whatever its stratification; see Definition 2.4.9.",yes
+2.4.11,,remark,A self-contained definition of cell diagrams,likely true,,,,no
+2.4.12,,observation,Duality of combinatorial manifold and cell diagrams,disproved,"Section 2.4, after Observation 2.4.5 (``normalization is compatible with dualization'')",cex:ddm-point-in-square,The dual of the combinatorial manifold diagram of one point in the square is not combinatorially facetal as printed in Definition 2.4.9. The converse is not refuted.,yes
+2.4.13,,observation,Correspondence of cell diagram and combinatorial cell diagrams,disproved,"Section 2.4, after Observation 2.4.5 (``normalization is compatible with dualization'')",cex:ddm-point-in-square,The normalized truss of the cell diagram that is dual to one point in the square is not a combinatorial cell diagram as printed in Definition 2.4.10. The converse is not refuted.,yes
+2.4.14,,terminology,"Non-degenerate and degenerate cells, and cell shapes",caveat,,,"The closure $T^{\geq x}$ of $x$ is meant, not its neighbourhood $T^{\leq x}$.",yes
+2.4.15,,remark,Relating cell diagrams to classical pasting diagrams,likely true,,,Informal.,no
+2.4.16,,terminology,Framed cell shapes,likely true,,,,no
+,"Section 2.4, after Terminology 2.4.16 (``every cell \dots\ normalizes to a framed cell shape'')",text claim,Cells normalize to cell shapes,disproved,Definition 2.4.9,cex:ddm-point-in-square,"In the disk whose strata are the open $2$-cell and the boundary circle, the closure of a boundary edge is normalized and is not a framed cell shape.",yes
+3.1.1,,remark,Embeddings as stratifications,caveat,,,"The strata have to be finitely many manifolds. This is not automatic for a closed embedding, as $\mathbb Z\subset\mathbb R$ and a tripod in the plane show.",yes
+3.1.2,,definition,Tame embeddings,likely true,,,,no
+3.1.3,,terminology,Cones of embeddings,likely true,,,,no
+3.1.4,,definition,Framed transversality,likely true,,,In the first clause n-k should read n-m.,yes
+3.1.5,,notation,Transversal dimension,likely true,,,,no
+3.1.6,,terminology,Regular and singular points,likely true,,,,no
+3.1.7,,example,Transversality and non-transversality,likely true,,,,no
+3.1.8,,definition,Tame tangles,likely true,,,,yes
+3.1.9,,example,Tame tangles,likely true,,,,no
+3.1.10,,example,Tame tangles,likely true,,,,no
+3.1.11,,remark,Tangles with defects,likely true,,,,no
+3.1.12,,remark,Compact tame tangles,likely true,,,,no
+3.1.13,,terminology,Tangles,likely true,,,,no
+3.1.14,,remark,Tangles with nice corners,likely true,,,,no
+3.1.15,,conjecture,Tame tangles approximate transversal tangles,open question,,,,yes
+3.1.16,,remark,Poset embeddings as stratifications,likely true,,,,no
+3.1.17,,terminology,Poset spheres,likely true,,,,no
+3.1.18,,definition,Combinatorial transversality,caveat,,cex:ddm-minimal-elements,"The condition is asked at all $x\in T_n$. It can hold only at elements of $Q$, to which Notation 3.1.20 (transversal dimension) restricts it.",yes
+3.1.19,,remark,Comparison of combinatorial and tame framed transversality,likely true,,,"""in general need"" lacks a ""not""",no
+3.1.20,,notation,"Transversal dimension, combinatorially",likely true,,,,no
+3.1.21,,example,Combinatorial transversality,caveat,,,"The tangle has dimension $1$, so its regular points are $1$-transversal, not $2$-transversal.",yes
+3.1.22,,definition,Tangle trusses,likely true,,,"Transversality is read for elements of Q, as in Notation 3.1.20.",yes
+3.1.23,,example,Tangle truss,likely true,,,,no
+3.1.24,,terminology,Tangle truss manifolds,likely true,,,,no
+3.1.25,,theorem,Combinatorializing tame tangles,caveat,,,"The printed proof is a sketch. In its last parenthesis the inclusion should read $T^{\le x}\hookrightarrow T^{\le y}$. In $(1\,0\,1)$ the lower set of an outer element has one element and that of the middle element has three. The map $i$ need not be a subtruss; see Theorem 2.3.3.",yes
+3.1.26,,example,Combinatorializing tame tangles,likely true,,,,no
+3.1.27,,remark,Compact tangle trusses,likely true,,,,no
+3.1.28,,remark,Compactifying tangle trusses and tame tangles,likely true,,,,no
+3.1.29,,definition,Transversal stratification of tangles,likely true,,,,no
+3.1.30,,example,Transversal stratification of tangles,likely true,,,,no
+3.1.31,,definition,Combinatorial transversality stratification,likely true,,,,no
+3.1.32,,theorem,Tangles refine to manifold diagrams,likely true,,,Three steps are left to the reader; they hold.,yes
+3.1.33,,observation,Coarsest refining manifold diagram,caveat,,,"The refinement has to be strict or framed. For the curve $|x|+|y|=\frac12$ in the open square, let $g$ be its transversal stratification, with the left and right corners as points. The rotation by $90^\circ$ is a refinement of the curve by $g$ in the sense of Recollection 1.1.7, and it takes the upper arc across a marked corner, so it does not factor. The statement holds for strict refinements.",yes
+3.1.34,,observation,Tangles canonically yield cell diagrams,disproved,Observation 2.4.5,cex:ddm-sustained-crossing,"The dual truss exists. By Definition 2.4.2 the dual is a tame stratification with this normalized truss, and for two wires that cross for an interval of time there is none.",yes
+3.1.35,,construction,Canonical cell structures of tangles,likely true,,,,yes
+3.1.36,,construction,Canonical dual cell structures of tangles,argument broken,,cex:ddm-fibre-not-disk,"The footnote derives that $Q^{<x}$ is a sphere from the assertion that the fibres of $Q^{\le x}\to T_k^{\le x_k}$ are disks. This assertion can fail, because components of the tangle far from $x$ cut the neighbourhood of $x$. We do not know a counterexample to the conclusion.",yes
+3.1.37,,example,Cell and dual cell structures of tame tangles,likely true,,,,no
+3.1.38,,remark,Non-existence of classical dual cell structures,argument broken,Construction 3.1.36,,"That $Q^{\mathrm{op}}$ is cellular is taken from Construction 3.1.36, whose proof has a gap. Construction 3.1.35, the cell structure, is not affected.",yes
+3.1.39,,terminology,Weak PL manifolds,likely true,,,,no
+3.1.40,,observation,Tame tangle manifolds are weak PL manifolds,caveat,,,"For compact tangles the links of boundary simplices are balls and not spheres. The endpoint of the diameter $[-1,1]\times\{0\}$ of the square has a single point as link. The definition in 3.1.39 needs this exception. The wording of 3.1.41 and 3.1.43 has the same omission.",yes
+3.1.41,,conjecture,Tame tangle manifolds are PL manifolds,open question,,,,yes
+3.1.42,,remark,,likely true,,,,yes
+3.1.43,,observation,,likely true,,,Uses links of dimension at most 3 in the triangulation given by the normalized truss.,yes
+3.1.44,,observation,PL tangles are generically tame tangles,likely true,,,,yes
+3.1.45,,observation,Tame PL tangles carry the canonical PL structures,argument broken,Theorem 2.1.17,,"Every step uses the flat framed Hauptvermutung, through Theorem 2.1.17 or directly via DD21 (Corollary 5.6 in arXiv:2112.14700v1; cited here as Corollary 5.0.7 from the July 2022 version).",yes
+3.1.46,,observation,All PL structures appear as tame PL tangles,caveat,,,"Holds for closed manifolds, which the two cited observations treat. As printed it includes $W=\mathbb Z$, whose infinitely many components are excluded because all stratifications are finite.",yes
+3.1.47,,remark,Unrecognizability of tame tangles,likely true,,,,no
+3.2.1,,remark,Stratified bundles from bundled embeddings,caveat,,cex:ddm-disconnected-strata,"The words ""connected components of"" are missing before ""the intersections"": when three strands merge into one, an intersection has three components, and strata are connected. The projection to $B$ also has to be locally trivial over each stratum of $B$. For $W=\{t=y^2\}\subset(-1,1)\times(-1,1)$ over the interval with one stratum, the fibres have $0$, $1$ and $2$ points. Definition 3.2.2 has this condition as a hypothesis.",yes
+3.2.2,,definition,Tame tangle bundle,likely true,,,,no
+3.2.3,,notation,Stratified truss bundles from bundled embeddings,caveat,,cex:ddm-disconnected-strata,"As in Remark 3.2.1, the words ""connected components of"" are missing before ""the intersections"".",yes
+3.2.4,,definition,Stratified bundles of tangle trusses,inconsistent,,cex:ddm-cusp-family; cex:ddm-saddle-unfolds,"Fibres have to be tangle trusses, which are normalized (Definition 3.1.22). The sentence after the definition and Example 3.2.14 use fibres that are not normalized. Without normalization the saddle is not stable, against Proposition 3.3.2. The definition is meaningful as printed; the text around it uses a wider notion.",yes
+,"Section 3.2, after Definition 3.2.4 (``Given a stratified bundle of tame $m$-tangles'')",text claim,Fundamental tangle truss bundles,disproved,Definition 3.2.4,cex:ddm-cusp-family; cex:ddm-parting-sheets,"Says that $\mathrm{NFTrs}\,p$ is a bundle of tangle trusses. For a cusp in a family of wires, its fibre over the special point is not normalized, so it is not a tangle truss.",yes
+3.2.5,,example,Tame tangle bundles,inconsistent,Definition 3.2.4,cex:ddm-cusp-family,Depends on whether the fibres in Definition 3.2.4 have to be normalized.,yes
+3.2.6,,example,Tame tangle bundles,likely true,,,"""third"" should read ""second""",no
+3.2.7,,terminology,Tangle disks,likely true,,,,no
+3.2.8,,definition,Fiber bundles of tangle trusses,inconsistent,Definition 3.2.4,cex:ddm-cusp-family,"Depends on whether the fibres in Definition 3.2.4 have to be normalized. In addition, the disk test has to be applied to trusses that need not be normalized. For the wire $z=-\frac12$ and the disjoint fold $t=4|z-\frac12|$ in the open square, the constant family has normalized fibres. The neighbourhood of the point of the wire over $t=0$ does not meet the fold and keeps the point stratum $t=0$. So it is not normalized and not a tangle disk in the printed sense, and the constant family would not be a fibre bundle.",yes
+3.2.9,,definition,Fiber bundles of tame tangles,inconsistent,"Definition 3.2.4; Section 3.2, after Definition 3.2.4 (``Given a stratified bundle of tame $m$-tangles'')",cex:ddm-cusp-family,Depends on whether the fibres in Definition 3.2.4 have to be normalized.,yes
+,"Section 3.2, after Definition 3.2.9 (``restrict to topological fiber bundles'')",text claim,Tangle fibre bundles are fibre bundles,not settled,,,The text calls this the core observation about the two preceding definitions and omits the proof.,yes
+3.2.10,,terminology,Stratified bundles by default,likely true,,,,no
+3.2.11,,notation,Truncations,likely true,,,,no
+3.2.12,,terminology,Fiber bundle trusses,inconsistent,Definition 3.2.8,cex:ddm-cusp-family,"Depends on whether the fibres in Definition 3.2.4 have to be normalized. Also, ""$(n-k)$-fiber bundle"" should read ""$k$-fiber bundle"", as in Definition 3.2.13 and Remark 3.2.23.",yes
+3.2.13,,definition,Paths of tangle trusses,inconsistent,Definition 3.2.8,cex:ddm-cusp-family; cex:ddm-parting-sheets,Depends on whether the fibres in Definition 3.2.4 have to be normalized.,yes
+3.2.14,,example,Paths of tame tangles,inconsistent,Definition 3.2.13,cex:ddm-cusp-family,Depends on whether the fibres in Definition 3.2.4 have to be normalized.,yes
+3.2.15,,construction,Sides and gluings along categorical directions,likely true,,,Two index slips.,yes
+3.2.16,,example,Gluings of stratified trusses,likely true,,,,no
+3.2.17,,remark,Topological gluings,likely true,,,,no
+3.2.18,,remark,Gluings up to normalization,caveat,,,The remark assumes a smallest common refinement of two normalized boundaries. It need not exist; see the example at 3.2.23.,yes
+3.2.19,,construction,Domains and codomains,likely true,,,,no
+3.2.20,,notation,Function type notation,likely true,,,,no
+3.2.21,,terminology,Start and end points of paths,likely true,,,,no
+3.2.22,,observation,Paths compose,likely true,,,Holds for either choice of fibres in Definition 3.2.4.,yes
+3.2.23,,remark,The higher groupoid of tangles,inconsistent,Terminology 3.2.12,,"Depends on whether the fibres in Definition 3.2.4 have to be normalized. Independently, composition in a direction other than the first is not determined. With coordinates $(t,x,y,z)$ take in both $2$-paths the sheet $y=0$, $z=-\frac12$ and a second sheet $y=h$, $z=\frac12$, with $h=\frac18(|t|+|x|)$ in the first path and $h=\frac18(\min(|t-\frac12|,|t+\frac12|)+|x|)$ in the second. The projections meet at one point in the first and at two in the second, so the $t$-levels have one and two point strata, while the common side is constant. To glue in the $x$-direction the first path needs one more point stratum in the $t$-direction, before or after the given one. The two choices give composites with $(2,1)$ and $(1,2)$ meeting points over the two point strata, and these are different normalized trusses. Remark 3.2.18 assumes a smallest common refinement, which does not exist here. The composition of $1$-paths in 3.2.22 is not affected.",yes
+3.2.24,,definition,Tangle coherences,inconsistent,Definition 3.2.13,cex:ddm-parting-sheets,Depends on whether the fibres in Definition 3.2.4 have to be normalized.,yes
+,"Section 3.2, after Definition 3.2.24 (``any tame $(m+1)$-tangle without singular points'')",text claim,Tangles without singular points,disproved,Definition 3.2.4,cex:ddm-parting-sheets,"Two sheets that part in projection form a tame $2$-tangle without singular points. A fibre of its fundamental truss is not normalized, so it is not a path in the sense of Definition 3.2.13.",yes
+3.2.25,,remark,Summary of bundle and path notions,likely true,,,Informal summary.,yes
+3.2.26,,definition,Tangle singularities,likely true,,,,no
+3.2.27,,example,Basic tangles singularities,likely true,,,,yes
+3.2.28,,remark,Normal singularities,likely true,,,"Said for all elements of the truss, meant for elements of Q.",no
+3.2.29,,definition,Perturbations,inconsistent,Definition 3.2.4,cex:ddm-small-sphere; cex:ddm-saddle-unfolds,"The relation between $y$ and $x$ is not printed, an evident omission. In addition, the notion depends on whether the fibres in Definition 3.2.4 have to be normalized.",yes
+3.2.30,,notation,Perturbations,likely true,,,,no
+3.2.31,,example,Perturbations,likely true,,,,no
+3.2.32,,remark,Fiber bundle perturbations,likely true,,,"The implication (that the fibre transition condition yields an element over $1$ below every element over $0$, since an $m$-disk is nonempty) holds for either choice of fibres in Definition 3.2.4.",yes
+3.2.33,,observation,Perturbations compose,likely true,,,Holds for either choice of fibres in Definition 3.2.4.,yes
+3.2.34,,example,Perturbations and composites of perturbations,likely true,,,,no
+3.2.35,,definition,Stability,inconsistent,Definition 3.2.29,cex:ddm-saddle-unfolds,Depends on whether the fibres in Definition 3.2.4 have to be normalized.,yes
+,"Section 3.2, after Definition 3.2.35",text claim,Basic singularities are stable,likely true,,,,yes
+3.2.36,,definition,,inconsistent,Definition 3.2.13; Definition 3.2.35,cex:ddm-cusp-family,Depends on whether the fibres in Definition 3.2.4 have to be normalized.,yes
+,"Section 3.2, after Definition 3.2.36 (``the path need not pass only through stable singularities'')",text claim,Perturbations and paths,inconsistent,Definition 3.2.36,cex:ddm-cusp-family,Depends on whether the fibres in Definition 3.2.4 have to be normalized.,yes
+3.2.37,,definition,Inductive stability,inconsistent,Definition 3.2.35,cex:ddm-saddle-unfolds,Depends on whether the fibres in Definition 3.2.4 have to be normalized.,yes
+,"Section 3.2, after Definition 3.2.37 (``both are stable singularities'')",text claim,Two saddles,inconsistent,Definition 3.2.35,cex:ddm-saddle-unfolds,Depends on whether the fibres in Definition 3.2.4 have to be normalized.,yes
+3.2.38,,remark,Stable coherences,likely true,,,Informal; complexity of coherences is not defined.,yes
+,"Section 3.3, first sentence",text claim,Scope of the classification,disproved,Proposition 3.3.7,cex:ddm-turning-fold,"Announces a definitive classification for $m<3$ and $n\leq4$. For $m=2$ and $n=4$ it misses a class, see Proposition 3.3.7.",yes
+3.3.1,,remark,Reflections,likely true,,,Index slip as in 1.3.45.,no
+3.3.2,,proposition,,inconsistent,Definition 3.2.35; Definition 3.2.36,cex:ddm-saddle-unfolds; cex:ddm-quadrilateral-source,"The statement needs normalized fibres in Definition 3.2.4; otherwise the saddle is not stable. The printed proof does not treat singularities with a closed source, such as the cone on a quadrilateral. The statement is not refuted.",yes
+3.3.3,,remark,Naming and counting stable 2-tangle singularities,inconsistent,Proposition 3.3.2,,The count of eight classes rests on Proposition 3.3.2. The names are not affected.,yes
+3.3.4,,remark,,likely true,,,,no
+3.3.5,,notation,Identities,likely true,,,,no
+3.3.6,,proposition,Stable 1-tangle singularities in dimension 3,likely true,,,Holds for either choice of fibres in Definition 3.2.4.,yes
+3.3.7,,proposition,Stable 2-tangle singularities in dimension 4,disproved,,cex:ddm-turning-fold; cex:ddm-braid-perturbs,"A fold whose two sides exchange places gives a further stable class. In addition, the listed braid singularity, drawn with a straight crossing line, has $13$ elements and can be perturbed to a tangle in which every element has at most $9$ elements below it, so this representative is not stable. We do not decide whether another representative is. The text gives a proof outline.",yes
+3.3.8,,remark,Fiber-bundle-perturbation stable singularities,not settled,,,No proof is given. For a slice knot the cone may have a fibre bundle perturbation to a disk with simpler singularities; neither a proof nor a counterexample was found.,yes
+3.3.9,,remark,Stability for 3-tangle singularities in 4-space,not settled,,,"Announced as a claim, without proof.",yes
+,"Section 3.4, the list of simple singularities (``the ADE classification of Arnold'')",text claim,Simple singularities and codimension,caveat,,,"The list of germs $x_1^{k+1}$ starts at $k=2$ and so omits $A_1$. In the count of seven elementary singularities the bound on the codimension should be $4$. Over the reals signs are needed: $-x^4$ is simple and is not right-equivalent to $x^4$, which is nonnegative after every change of the variable. The dimension count that follows the list is valid for germs with vanishing $3$-jet, on whose quartic parts $\mathrm{GL}(\mathbb R^2)$ acts: $5>4$. On all $k$-jets the group is that of $k$-jets of diffeomorphisms, and the jets with nonzero differential form an open orbit.",yes
+3.4.1,,remark,Unfoldings,caveat,,,"Pullback is meant up to equivalence of unfoldings, that is, up to a family of coordinate changes. No unfolding with finitely many parameters gives all $x^2+vx^j$, $j\ge3$, by a literal change of parameters. The normal space is the one for coordinate changes that may move the origin, modulo constants.",yes
+3.4.2,,heuristic,,likely true,,,A recipe labelled as a heuristic.,yes
+3.4.3,,example,"Translating extrema, saddles, cusps",inconsistent,Definition 3.2.35,cex:ddm-saddle-unfolds,"The translations are correct. That the results are stable depends on the fibres admitted in Definition 3.2.4, through Definition 3.2.35 (stability).",yes
+3.4.4,,terminology,Binary relators,likely true,,,,no
+3.4.5,,example,Binary relators,likely true,,,,no
+3.4.6,,heuristic,Tangle singularities from binary algebraic relators,not settled,,,"A heuristic, stated as such; the list of nine classes is not proved.",yes
+3.4.7,,observation,Relators interact,likely true,,,"In the figure of the nine classes the last two representatives are the reverse of each other, as the text says.",yes
+3.4.8,,terminology,,caveat,,,"The second symbol should have the direction $2$ instead of $3$, as in Observation 3.4.7.",yes
+3.4.9,,remark,Non-classical tangle singularities,likely true,,,,yes
+3.4.10,,notation,Projecting 2-tangles,caveat,,,"One full picture at the start does not suffice when a component is born later: its height relative to the other components has to be given. To the sheet $z=0$ add the sphere $|t|+|u|+|x|+|z-c|=\frac14$ with $c=\frac12$ or $c=-\frac12$. The pictures for $t<-\frac14$ agree, and so do the projections of the nonregular points at all times.",yes
+3.4.11,,example,,not settled,,,A description of a singularity by a figure. No proof is printed.,yes
+3.4.12,,example,,caveat,,,"In the unfolding the term $x_2x_1^2$ should be $x_1x_2^2$, as in the germ. Also, the coordinates $x_1$ and $x_2$ have to be exchanged. In the printed order the graph contains the segment $u=0$, $x_1=0$, on which the germ vanishes for all $x_2$. This segment lies in one fibre of the projection that forgets the last coordinate, which framed transversality excludes. After the exchange the last coordinate enters by a cubic with leading coefficient $1$, so this obstruction disappears. We have not checked that the result is tame.",yes
+3.4.13,,remark,,not settled,,,A comparison of two pictures. No proof is printed.,yes
+3.4.14,,note,Drawing exotic PL 4-spheres,likely true,,,,no
+3.4.15,,note,Invertibility and dualizability,likely true,,,Interpretation through the tangle hypothesis.,yes
+3.4.16,,note,The case p > 1,likely true,,,,no
+3.4.17,,observation,,disproved,Observation 3.1.45,cex:ddm-circle-diamond,"One clause fails, that the framed stratified homeomorphism can be chosen to be piecewise differentiable, with the usual condition that the differentials on simplices are injective. The conclusion that the two smooth structures agree is not refuted, but its proof uses this clause and Observation 3.1.45, which rests on the framed Hauptvermutung.",yes
+3.4.18,,conjecture,Smooth embeddings are generically tame tangles,open question,,,,yes
+,"Section 3.4, after Conjecture 3.4.18 (``it should be possible to replace'')",text claim,Openness of tame smooth tangles,disproved,,cex:ddm-flat-fold,"A remark in the text, not a numbered statement: it expects that ""it should be possible to replace"" the word ""dense"" by ""open and dense"". A circle with an infinitely flat fold is a limit of embeddings that are not tame, also in the Whitney topology.",yes
+3.4.19,,conjecture,Framed homeomorphism of tame smooth tangles implies diffeomorphism,open question,,,,yes
+3.4.20,,conjecture,Smooth framed isotopy of tame smooth tangles implies diffeomorphism,open question,,,,yes
+,"Section 3.4, after Conjecture 3.4.20",text claim,Non-smoothable singularities,likely true,,,Conditional on two conjectures.,no
+3.4.21,,conjecture,Classifications of stable tangle singularities is tractable,open question,,,,yes

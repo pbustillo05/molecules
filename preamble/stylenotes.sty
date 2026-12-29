@@ -1,0 +1,30 @@
+\NeedsTeXFormat{LaTeX2e}[2020-10-01]
+\ProvidesPackage{stylenotes}[2026/12/06 Hidden style-review annotations]
+% Style-review annotations written directly in the manuscript source.
+%
+%   \stylenote[sev=<major|minor|nit|ask>, scope=<line|para|unit|section|chapter>]
+%     {<rule IDs, comma-separated>}{<diagnosis>}{<prescription>}
+%
+% By default every note expands to nothing (and swallows the end-of-line
+% space after it), so annotated sources build to the same PDF.
+% \stylenotesshow (e.g. in the preamble of a review build) typesets the notes
+% inline in red instead.
+\RequirePackage{xcolor}
+\newif\ifstylenotes@show
+\DeclareOption{show}{\stylenotes@showtrue}
+\ProcessOptions\relax
+\newcommand{\stylenotesshow}{\stylenotes@showtrue}
+\newcommand{\stylenoteshide}{\stylenotes@showfalse}
+\newcommand{\stylenotes@render}[4]{%
+  \leavevmode
+  {\color{red!70!black}\footnotesize\upshape\ttfamily\hyphenchar\font=-1
+    [\textbf{\detokenize{#2}}\if\relax\detokenize{#1}\relax\else\ (\detokenize{#1})\fi:
+    \detokenize{#3}\ \textit{Fix:}\ \detokenize{#4}]}%
+}
+\NewDocumentCommand{\stylenote}{O{} m +m +m}{%
+  \ifstylenotes@show
+    \stylenotes@render{#1}{#2}{#3}{#4}%
+  \fi
+  \ignorespaces
+}
+\endinput

@@ -1,0 +1,21 @@
+{
+  "metadata/source.archive": {
+    "sha256": "bdd68e948efb1c900a218ac0b75a5e7da432a89468f7931149f8ff7f8474d690"
+  },
+  "sections/applications.tex": {
+    "lines": 351,
+    "sha256": "a9dfb75f761c40baa477a588646742eda275bb3862ca4982490fb888aa606d2b"
+  },
+  "sections/general.tex": {
+    "lines": 110,
+    "sha256": "775fd57750b78083ca28e9c39c7732cbf76756db12896abf2a97a9abc0752ba9"
+  },
+  "sections/introduction.tex": {
+    "lines": 205,
+    "sha256": "163fe2c7853d7f293eccd7a02bd78ee020b01916ef48cba2ecd6381be7bc9328"
+  },
+  "sections/segal.tex": {
+    "lines": 386,
+    "sha256": "3081c236d37f01cba99f009184d6336bd771c45cf5e6e94e58bb323b207b0a07"
+  }
+}

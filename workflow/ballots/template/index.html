@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ballot</title>
+<meta name="claude:search" content="A decision ballot: each card states the current situation and either asks a question or offers options with their consequences and a recommendation. The reader answers card by card and the answers are saved. A plain referee-style decision sheet with colour-coded stakes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
+<style>
+/* VOICE: a referee's decision sheet, calm and exact. Generic ballot template: content comes from ballot.json beside this file.
+   IDEA: a marked-up proof sheet; each card is one marginal query awaiting the author's ruling.
+   PICTURE: the stack of cards itself, ranked from most contested to harmless, with a stakes rail.
+   COLOUR and TYPE: white sheet, ink, one blue accent; stakes in red/amber/green. Newsreader titles, Plex body, Plex Mono for TeX.
+   LAYOUT: one reading column; sticky progress and filters; cards with options as full-width choice rows. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f5f6f8,#12161d);--surface:light-dark(#fff,#1a2029);--ink:light-dark(#1b2230,#e6e9ef);--muted:light-dark(#5d6779,#9aa4b5);--line:light-dark(#dde1e8,#2c3442);
+  --accent:light-dark(#2b4fa3,#8fb0f5);--accent-soft:light-dark(#e6ecf8,#233150);--math:light-dark(#3a2f6b,#cbbef5);--math-bg:light-dark(#efedf7,#2a2540);
+  --hot:light-dark(#b3261e,#f19089);--hot-bg:light-dark(#fbe5e3,#451d1a);--mid:light-dark(#9a6200,#f0c063);--mid-bg:light-dark(#fbf0d9,#3d2f12);
+  --low:light-dark(#1f7a4d,#6fd39f);--low-bg:light-dark(#e3f3ea,#183a2a);
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--display:"Newsreader",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 var(--body);overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:880px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+header.top{padding:max(2rem,env(safe-area-inset-top,0px)) 0 1rem}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(1.9rem,4vw,2.4rem);line-height:1.08;margin:0 0 .5rem;text-wrap:balance}
+.lede{color:var(--muted);max-width:66ch;margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin-top:.8rem;font-size:13px;color:var(--muted)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{max-width:880px;margin:0 auto;padding:.55rem max(16px,env(safe-area-inset-right,0px)) .55rem max(16px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center}
+.progress{font-variant-numeric:tabular-nums;font-weight:500;min-width:8ch}
+.meter{flex:1 1 120px;height:6px;background:var(--line);border-radius:3px;overflow:hidden;min-width:80px}
+.meter>i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.filters{display:flex;flex-wrap:wrap;gap:.35rem}
+.chip{font:inherit;font-size:13px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:.3rem .7rem;border-radius:999px;cursor:pointer;min-height:32px}
+.chip[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+:is(.chip,button,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.status{font-size:13px;color:var(--muted);margin-left:auto}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem;margin-top:1rem}
+.panel h2,details.panel summary{font-family:var(--display);font-size:1.3rem;margin:0;font-weight:600}
+details.panel summary{cursor:pointer}
+details.panel ul{margin:.6rem 0 0;padding-left:1.1rem}details.panel li{margin:.35rem 0}
+.hint{margin:.2rem 0 .7rem;color:var(--muted);font-size:14px}
+textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.55rem .7rem;resize:vertical;min-height:3rem}
+h2.grp{font-family:var(--display);font-size:1.55rem;margin:2.2rem 0 .2rem;font-weight:600}
+p.grp-hint{margin:0 0 .4rem;color:var(--muted);font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:10px;padding:.95rem 1.05rem;margin-top:.7rem}
+.card[data-s=contested]{border-left-color:var(--hot)}.card[data-s=mixed]{border-left-color:var(--mid)}.card[data-s=low]{border-left-color:var(--low)}
+.card[data-done=true]{opacity:.82}
+.head{display:flex;flex-wrap:wrap;gap:.3rem .6rem;align-items:baseline}
+.cid{font-family:var(--mono);font-weight:500;color:var(--accent);font-size:14px}
+.ctitle{font-weight:600;margin:0;flex:1 1 20ch}
+.tag{font-size:12px;padding:.05rem .5rem;border-radius:999px;white-space:nowrap}
+.tag.contested{background:var(--hot-bg);color:var(--hot)}.tag.mixed{background:var(--mid-bg);color:var(--mid)}.tag.low{background:var(--low-bg);color:var(--low)}
+.kind{font-size:12px;color:var(--muted)}
+.lbl{font-size:12px;font-weight:600;color:var(--muted);margin:.6rem 0 .1rem;text-transform:none}
+.now{margin:0;overflow-wrap:anywhere}
+.why{margin:.45rem 0 0;font-size:14.5px;overflow-wrap:anywhere}
+.touches{font-size:13px;color:var(--muted);margin-top:.35rem;overflow-wrap:anywhere}
+code.m{font-family:var(--mono);font-size:12.5px;color:var(--math);background:var(--math-bg);padding:0 .25em;border-radius:4px}
+code.c{font-family:var(--mono);font-size:12.5px}
+.opts{display:grid;gap:.4rem;margin-top:.7rem}
+.opt{font:inherit;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:.1rem .6rem;align-items:start;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:.5rem .7rem;cursor:pointer;min-height:44px}
+.opt:hover{border-color:var(--accent)}
+.opt .dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--muted);margin-top:.2rem}
+.opt[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+.opt[aria-pressed=true] .dot{border-color:var(--accent);background:radial-gradient(var(--accent) 45%,transparent 50%)}
+.opt .ol{font-weight:500}.opt .oe{grid-column:2;font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}
+.rec{font-size:11.5px;font-weight:600;color:var(--accent);margin-left:.4rem;white-space:nowrap}
+.ex{margin-top:.5rem;display:grid;gap:.3rem}
+.ex div{font-size:13.5px;padding:.4rem .6rem;border-radius:6px;overflow-wrap:anywhere}
+.ex .bad{background:var(--hot-bg)}.ex .good{background:var(--low-bg)}.ex b{font-weight:600;margin-right:.35em}
+.note{margin-top:.55rem}
+.saved{font-size:12px;color:var(--muted);margin-top:.2rem;min-height:1em}
+.btn{font:inherit;font-size:14px;font-weight:500;border:1px solid var(--accent);background:var(--accent);color:var(--surface);padding:.45rem .95rem;border-radius:8px;cursor:pointer;min-height:40px}
+.bulkrow{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.4rem}
+.card.bulk .opts{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.card.bulk .opt .oe{display:none}
+.empty{color:var(--muted);padding:2rem 0;text-align:center}
+footer{color:var(--muted);font-size:13px;padding:2.5rem 0 3rem}
+@media(max-width:560px){.status{margin-left:0;width:100%}.card{padding:.85rem .8rem}}
+@media(prefers-reduced-motion:reduce){.meter>i{transition:none}}
+.card.q textarea.note{min-height:5.5rem}
+.lede p,.now p{margin:.4rem 0}.now ul,.lede ul{margin:.3rem 0;padding-left:1.2rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1 id="title">Ballot</h1>
+    <div class="lede" id="lede"></div>
+    <div class="legend" id="legend"><span><span class="tag contested">contested</span> consequential or hard to reverse</span><span><span class="tag mixed">mixed</span> a real choice</span><span><span class="tag low">low stakes</span> safe default</span></div>
+  </header>
+</div>
+
+<div class="bar"><div class="bar-in">
+  <span class="progress" id="progress">0 / 0</span>
+  <span class="meter" aria-hidden="true"><i id="meter"></i></span>
+  <div class="filters" role="group" aria-label="Filter cards">
+    <button class="chip" data-f="all" aria-pressed="true">All</button>
+    <button class="chip" data-f="open" aria-pressed="false">Unanswered</button>
+  </div>
+  <span class="status" id="status">Connecting…</span>
+</div></div>
+
+<div class="wrap">
+  <div id="panels"></div>
+  <section class="panel" aria-labelledby="gen-h">
+    <h2 id="gen-h">General notes</h2>
+    <p class="hint">Anything about the ballot as a whole.</p>
+    <textarea id="general" rows="3"></textarea>
+    <div class="saved" id="general-saved"></div>
+  </section>
+  <main id="cards"><p class="empty">Loading the cards…</p></main>
+  <footer id="footer">Your answers are saved in the page's database.</footer>
+</div>
+
+<script>
+{
+const state = {meta:{}, items:[], groups:[], resp:{}, filter:"all", db:null};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = s => esc(s).replace(/\*\*([^*]+)\*\*|`([^`]+)`|\$([^$]+)\$/g, (m,b,c,x) => b !== undefined ? '<b>'+b+'</b>' : c !== undefined ? '<code class="c">'+c+'</code>' : '<code class="m">'+x+'</code>');
+const paras = s => String(s||"").split(/\n\s*\n/).map(p => {
+  const ls = p.split("\n"), out = []; let ul = [];
+  const flush = () => { if(ul.length){ out.push('<ul>'+ul.map(x => '<li>'+fmt(x)+'</li>').join("")+'</ul>'); ul = []; } };
+  for(const l of ls){ const m = l.match(/^\s*(?:- |\d+\. )(.*)$/); if(m) ul.push(m[1]); else { flush(); if(l.trim()) out.push('<p>'+fmt(l)+'</p>'); } }
+  flush(); return out.join("");
+}).join("");
+const setStatus = t => { $("status").textContent = t; };
+const queues = {};
+function save(path, body, done){
+  const q = queues[path] || (queues[path] = {busy:false,next:null});
+  q.next = {body,done}; if(!q.busy) pump(path);
+}
+async function pump(path){
+  const q = queues[path]; if(!q.next){ q.busy=false; return; }
+  q.busy = true; const {body,done} = q.next; q.next = null;
+  try{ await state.db.doc(path).set(body); done && done(null); }
+  catch(e){ done && done(e); setStatus("Not saved: "+(e.message||e.code)); }
+  pump(path);
+}
+const isQ = i => !(i.options||[]).length;
+const done = i => { const r = state.resp[i.id]||{}; return isQ(i) ? !!(r.note||"").trim() : !!r.verdict; };
+function progress(){
+  const n = state.items.length, a = state.items.filter(done).length;
+  $("progress").textContent = a+" / "+n; $("meter").style.width = n ? (100*a/n)+"%" : "0";
+}
+const visible = i => state.filter==="all" || (state.filter==="open" ? !done(i) : i.group===state.filter);
+function cardHtml(i){
+  const r = state.resp[i.id]||{};
+  const opts = (i.options||[]).map(o =>
+    '<button class="opt" data-k="'+esc(o.k)+'" aria-pressed="'+(r.verdict===o.k)+'"><span class="dot"></span><span class="ol">'+fmt(o.label)+(o.k===i.rec?'<span class="rec">recommended</span>':'')+'</span>'+(o.effect?'<span class="oe">'+fmt(o.effect)+'</span>':'')+'</button>').join("");
+  return '<article class="card'+(isQ(i)?' q':'')+'" data-id="'+esc(i.id)+'" data-s="'+esc(i.stakes||"")+'" data-done="'+done(i)+'">'+
+    '<div class="head"><span class="cid">'+esc(i.id)+'</span><p class="ctitle">'+fmt(i.title)+'</p>'+
+    (i.stakes?'<span class="tag '+esc(i.stakes)+'">'+esc(i.stakes==="low"?"low stakes":i.stakes)+'</span>':'')+'</div>'+
+    (i.now?'<div class="lbl">'+esc(i.nowLabel||"Context")+'</div><div class="now">'+paras(i.now)+'</div>':'')+
+    (i.why?'<p class="why"><b>Why I recommend it.</b> '+fmt(i.why)+'</p>':'')+
+    (opts?'<div class="opts" role="group" aria-label="Decision for '+esc(i.id)+'">'+opts+'</div>':'')+
+    '<textarea class="note" id="note-'+esc(i.id)+'" rows="'+(isQ(i)?4:2)+'" placeholder="'+esc(i.placeholder||(isQ(i)?"Your answer":"Note (optional)"))+'">'+esc(r.note||"")+'</textarea>'+
+    '<div class="saved" id="saved-'+esc(i.id)+'"></div></article>';
+}
+function render(){
+  const host = $("cards");
+  if(!state.items.length){ host.innerHTML = '<p class="empty">No cards loaded yet.</p>'; return; }
+  const groups = state.groups.length ? state.groups : [{key:"",title:"",hint:""}];
+  let html = "";
+  for(const g of groups){
+    const its = state.items.filter(i => !g.key || i.group===g.key).filter(visible);
+    if(!its.length) continue;
+    if(g.title) html += '<h2 class="grp">'+esc(g.title)+'</h2>'+(g.hint?'<p class="grp-hint">'+fmt(g.hint)+'</p>':'');
+    html += its.map(cardHtml).join("");
+  }
+  host.innerHTML = html || '<p class="empty">Nothing left under this filter.</p>';
+}
+function saveResp(id, patch){
+  if(!state.db){ setStatus("Read-only: sign in to claude.ai to vote"); return; }
+  const cur = Object.assign({verdict:"",note:""}, state.resp[id]||{}, patch, {updatedAt:new Date().toISOString()});
+  state.resp[id] = cur;
+  const el = $("saved-"+id); if(el) el.textContent = "Saving…";
+  save("responses/"+id, cur, err => { const s = $("saved-"+id); if(s) s.textContent = err ? "Not saved: "+(err.message||err.code) : "Saved"; });
+  progress();
+}
+function paint(card){
+  const id = card.dataset.id, r = state.resp[id]||{}, i = state.items.find(x => x.id===id);
+  if(i) card.dataset.done = String(done(i));
+  card.querySelectorAll(".opt").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k===r.verdict)));
+}
+const timers = {};
+$("cards").addEventListener("click", ev => {
+  const b = ev.target.closest(".opt"); if(!b) return;
+  const card = b.closest(".card"), id = card.dataset.id;
+  const prev = (state.resp[id]||{}).verdict, next = prev===b.dataset.k ? "" : b.dataset.k;
+  saveResp(id, {verdict:next}); paint(card);
+});
+$("cards").addEventListener("input", ev => {
+  const t = ev.target; if(!t.classList.contains("note")) return;
+  const card = t.closest(".card"), id = card.dataset.id;
+  const s = $("saved-"+id); if(s) s.textContent = "Typing…";
+  clearTimeout(timers[id]);
+  timers[id] = setTimeout(() => { timers[id]=null; saveResp(id,{note:t.value}); paint(card); }, 800);
+});
+function bindChips(){
+  document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+    state.filter = c.dataset.f;
+    document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x===c)));
+    render();
+  }));
+}
+let gTimer = null;
+$("general").addEventListener("input", () => {
+  $("general-saved").textContent = "Typing…"; clearTimeout(gTimer);
+  gTimer = setTimeout(() => {
+    const body = {note:$("general").value, updatedAt:new Date().toISOString()};
+    state.resp._general = body;
+    save("responses/_general", body, e => { $("general-saved").textContent = e ? "Not saved" : "Saved"; });
+  }, 800);
+});
+async function start(){
+  try{
+    const res = await fetch("ballot.json");
+    const b = await res.json();
+    state.meta = b; state.groups = b.groups||[];
+    state.items = (b.cards||[]).map((c,k) => Object.assign({order:k}, c)).sort((a,b) => a.order-b.order);
+    document.title = b.title||"Ballot"; $("title").textContent = b.title||"Ballot";
+    $("lede").innerHTML = paras(b.lede);
+    if(!state.items.some(i => i.stakes)) $("legend").hidden = true;
+    if(b.footer) $("footer").innerHTML = fmt(b.footer)+" Your answers are saved in the page's database.";
+    $("panels").innerHTML = (b.panels||[]).map(p => '<details class="panel"><summary>'+esc(p.summary)+'</summary><ul>'+(p.items||[]).map(x => '<li>'+fmt(x)+'</li>').join("")+'</ul></details>').join("");
+    const f = document.querySelector(".filters");
+    f.insertAdjacentHTML("beforeend", state.groups.filter(g => g.chip).map(g => '<button class="chip" data-f="'+esc(g.key)+'" aria-pressed="false">'+esc(g.chip)+'</button>').join(""));
+    bindChips(); render(); progress();
+  }catch(e){ $("cards").innerHTML = '<p class="empty">The cards could not be loaded.</p>'; return; }
+  const slow = setTimeout(() => setStatus("Still connecting…"), 10000);
+  const db = window.claude && window.claude.use ? await window.claude.use("db") : null;
+  clearTimeout(slow);
+  if(!db){ setStatus("Read-only: sign in to claude.ai to vote"); return; }
+  state.db = db;
+  setStatus("Live");
+  db.collection("responses").onSnapshot(snap => {
+    const first = !Object.keys(state.resp).length;
+    for(const d of snap.docs){ if(d.metadata && d.metadata.hasPendingWrites) continue; state.resp[d.id] = d.data(); }
+    const g = state.resp._general;
+    if(g && document.activeElement!==$("general")) $("general").value = g.note||"";
+    if(first) render();
+    else document.querySelectorAll(".card").forEach(card => {
+      paint(card);
+      const id = card.dataset.id, ta = $("note-"+id), r = state.resp[id]||{};
+      if(ta && document.activeElement!==ta && !timers[id] && ta.value!==(r.note||"")) ta.value = r.note||"";
+    });
+    progress();
+  }, e => setStatus("Answers unavailable: "+e.code));
+}
+start();
+}
+</script>
+</body>
+</html>

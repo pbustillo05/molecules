@@ -1,0 +1,76 @@
+\documentclass[../../../draft/main.tex]{subfiles}
+\usepackage{longtable}
+\begin{document}
+\SemanTeXContext{ctx:0e8d5408f813455e8ce1e707220d581e}
+\section*{Audit of \emph{On the equivalence between $\Theta_n$-spaces and iterated Segal spaces}}
+
+by Rune Haugseng
+
+This is an audit of \cite{Hau17}. We read \href{https://arxiv.org/abs/1604.08480v2}{arXiv:1604.08480v2} (31 October 2020), described there as the accepted version. We could not read the published article (\href{https://doi.org/10.1090/proc/13695}{Proc.\ Amer.\ Math.\ Soc.\ 146}). Page numbers are those of v2.
+The checking was done by AI models. No person has verified it.
+The verdicts are explained in \texttt{references/AUDITS.md}.
+
+\textbf{Summary.} The comparison theorem and its corollary are not refuted; the printed proof has a gap in degree zero, and it uses a description of a left adjoint that fails.
+
+\textbf{Not checked.} Sections 2 and 3, which are used as inputs.
+
+\begin{longtable}{>{\raggedright}p{0.32\textwidth}>{\raggedright}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}}
+\hline
+\textbf{Result} & \textbf{Verdict} & \textbf{Reason}\\
+\hline\noalign{\smallskip}
+\endhead
+Proposition 4.4(i) & argument broken & Constant presheaves on the category of cells\\
+Proposition 4.4(iii) & disproved & Both formulas\\
+Theorem 4.1 & argument broken & Degree zero; uses Proposition 4.4(iii)\\
+Corollary 4.2 & argument broken & Rests on Theorem 4.1\\
+\hline
+\end{longtable}
+
+\subsection*{Findings}
+
+\subsubsection*{Proof of Proposition 4.4(i): constant presheaves}
+\textbf{As printed.} The proof identifies the fibre over $U$ of the inert Segal objects with the slice over the constant presheaf $U\times U$, ``since this takes values in the constant presheaves'', and describes the left adjoint fibrewise by $F_n$.
+
+\textbf{Verdict:} argument broken.
+
+\textbf{Failing step.} The identification needs that the functor from spaces to constant presheaves on the inert part of $\Theta_n$ is fully faithful. It is not for $n\ge1$, because the category of cells is not weakly contractible; for $n=1$ its nerve is a circle. The description of the left adjoint fails for the presheaf in \mention{cex:hau17-inert}.
+
+\textbf{Unaffected.} The statement (i) itself, that a left adjoint exists, is not refuted.
+
+\subsubsection*{Proposition 4.4(iii)}
+\textbf{As printed.} Proposition 4.4(iii) asserts $T_{1,n}X([0],C_0)\simeq X([0],C_0)$ for the monad on the inert product, and that $T_{1,n}X([1],C_k)$ is the coproduct over $j\ge0$ of the $j$-fold fibre powers of $F_n\tilde X(C_k)$ over $X([0],C_0)$, where $\tilde X=X([1],-)$.
+
+\textbf{Verdict:} disproved.
+
+\textbf{Counterexample.} See \mention{cex:hau17-inert}.
+
+\subsubsection*{Proof of Theorem 4.1: degree zero}
+\textbf{As printed.} Theorem 4.1: restriction along $\tau_{1,n}$ is an equivalence $\mathcal{P}_{\mathrm{rSeg}}(\Theta_{n+1})\simeq\mathcal{P}_{\mathrm{rSeg}}(\Delta\times\Theta_n)$. The proof says: ``The category $(\mathbb{G}_1^{\mathrm{op}}\times\mathbb{G}_n^{\mathrm{op}})_{/C_k}$ has a terminal object for every $k=0,\dots,n+1$'', and concludes that $\beta^*$ is fully faithful (pp.~13--14).
+
+\textbf{Verdict:} argument broken.
+
+\textbf{Failing step.} At $k=0$ there is no terminal object, and $\beta^*$ is not fully faithful, also on reduced presheaves; see \mention{cex:hau17-circle}. The proof also uses Proposition 4.4(iii).
+
+\textbf{Unaffected.} Neither Theorem 4.1 nor Corollary 4.2, which is deduced from it, is refuted, and the argument at $k>0$ is not touched by the counterexample. Our manuscript needed Theorem 4.1 and Corollary 4.2 for spaces only; its argument is \mention{src:nerve-hau17-theta-iterated}.
+
+\subsection*{Counterexamples}
+
+\begin{counterexample}[{Degree zero for $n=1$}]
+\label[{For $n=1$ and presheaves of spaces, the left Kan extension of the constant presheaf at a point has the circle as its value in degree zero.}]{cex:hau17-circle}
+For $n=1$ and spaces, the indexing category at $k=0$ is $(\bullet\to\bullet\leftarrow\bullet)\times\mathbb{G}_1^{\mathrm{op}}$. The second factor has two objects and two parallel arrows, so its nerve is a circle. Hence $(\beta_!\beta^**)(C_0)\simeq S^1$. Full faithfulness also fails on reduced presheaves: let $A(V)$ have value $V$ at $C_0$ and be empty elsewhere. Then $\Map(A(*),A(S^1))=S^1$, while after restriction the mapping space is $\Map(S^1,S^1)$.
+\end{counterexample}
+
+\begin{counterexample}[{An inert presheaf with constant zero row}]
+\label[{For $n=1$, the monad on the inert product sends a presheaf whose value at $([0],C_0)$ is a point to one whose values are all a circle.}]{cex:hau17-inert}
+For $n=1$ let $X$ be the right Kan extension from the cells of the restriction of $A(*)$ above. Maps from $X$ to the restriction of a reduced Segal object $Z$ form $\Map(S^1,Z([0],C_0))$. So the left adjoint is constant at $S^1$, and $T_{1,1}X([0],C_0)\simeq S^1$ while $X([0],C_0)=*$. Also $T_{1,1}X([1],C_k)\simeq S^1$. Since $X([1],-)$ is empty, the printed coproduct has only the summand $j=0$, which is $X([0],C_0)=*$.
+\end{counterexample}
+
+\subsection*{Misprints}
+\begin{itemize}
+\item p.~11, Corollary 4.2: the functor $\tau_{k,n}^*$ is printed with source and target exchanged.
+\item p.~11, Theorem 4.1 uses $n$ twice with different meanings in the definition of $\tau_{1,n}$.
+\item Proof of Theorem 4.1: in the bijection $(\mathrm{ob}\,\Theta_k)_i\cong(\mathrm{ob}\,\Theta_{k-1})^{\times(i-1)}$ the exponent should be $i$.
+\item p.~14: $\mathbb{G}_1\times\mathbb{G}_{n+1}$ should be $\mathbb{G}_1\times\mathbb{G}_n$, twice.
+\end{itemize}
+
+\end{document}

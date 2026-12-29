@@ -1,0 +1,17 @@
+{
+  "corrections": [
+    {
+      "authority": "Provider metadata may be corrected where it is wrong, with recorded evidence.",
+      "evidence": [
+        "references/HL23/main.tex (exact bytes of the pinned arXiv 2301.11424v2 source): \\author block names 'Simon Henry' and 'Félix Loubaton' as two authors, each with a separate funding footnote.",
+        "https://arxiv.org/abs/2301.11424v2 (checked 2026-12-11): author line 'Simon Henry Felix Loubaton' without separator, the origin of the DataCite error; submitter Félix Loubaton."
+      ],
+      "field": "author",
+      "provider": "Loubaton, Simon Henry Felix",
+      "reason": "The DataCite record merges two authors into one name. The arXiv abstract-page author line for 2301.11424 reads 'Simon Henry Felix Loubaton' with no separator (a submitter metadata error that DataCite copied); the paper itself is by Simon Henry and Félix Loubaton.",
+      "recorded": "2026-12-11",
+      "value": "Henry, Simon and Loubaton, Félix"
+    }
+  ],
+  "schema_version": 1
+}

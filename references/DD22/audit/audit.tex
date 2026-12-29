@@ -1,0 +1,430 @@
+\documentclass[../../../draft/main.tex]{subfiles}
+\usepackage{longtable}
+\hypersetup{pdftitle={Audit of Manifold diagrams and tame tangles}}
+\begin{document}
+\SemanTeXContext{ctx:dd0919f9ab8b42b1a6ae707e109868d4}
+\section*{Audit of \emph{Manifold diagrams and tame tangles}}
+
+by Christoph Dorn and Christopher L. Douglas
+
+This is an audit of \cite{DD22}, unit by unit. We read \href{https://arxiv.org/abs/2208.13758v1}{arXiv:2208.13758v1}; numbers are those of this version.
+The checking was done by AI models. No person has verified it. Units that are likely true were mostly read only once.
+The verdicts are explained in \texttt{references/AUDITS.md}.
+
+\textbf{Count.} Of 377 units, 20 have the verdict disproved, 26 inconsistent, 7 argument broken, 47 caveat, 9 not settled, 7 open question, 261 likely true.
+Of the 26 inconsistent units, 10 are listed only because they use Definition 3.2.4. They were not judged independently of it, and are listed below the table.
+A second AI session examined 177 units, marked in the column \texttt{refereed} of the table \texttt{verdicts.csv} next to this file; among them are all non-trivial verdicts listed below. Some entries were changed afterwards, and a further AI session checked most of these changes.
+The 261 units that are likely true are listed only in that table. So are 7 caveats that concern misprints. A statement with the verdict \emph{argument broken} is not refuted in the form in which it is judged.
+
+\begin{longtable}{>{\raggedright}p{0.30\textwidth}>{\raggedright}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.45\textwidth}}
+\hline
+\textbf{Result} & \textbf{Verdict} & \textbf{Reason}\\
+\hline\noalign{\smallskip}
+\endhead
+\multicolumn{3}{l}{\emph{Introduction}}\\*
+Theorem 3 & caveat & Announces the two classification theorems.\\
+Observation 4 (Manifold diagrams dualize to cell diagrams) & disproved & Some manifold $3$-diagrams have no dual cell diagram: for two wires that cross for an interval of time the dual truss is not normalized. See Observation 2.4.5. See \mention{cex:ddm-sustained-crossing}.\\
+Theorem 5 & disproved & Part (3), that there are four stable singularities of $2$-tangles in dimension $4$, fails: there is a further class, see Proposition 3.3.7. Part (2) rests on Proposition 3.3.2. Part (1) is not affected. See \mention{cex:ddm-turning-fold}.\\
+Hypothesis 6 (Combinatorialization of smooth structures) & not settled & A hypothesis, stated as such; Section 3.4 gives precise conjectures.\\
+Remark 7 (Combinatorialization of smooth 4-structures) & argument broken & Announces Observation 3.4.17, whose argument rests on the flat framed Hauptvermutung of \cite{DD21} (Corollary 5.6 in arXiv:2112.14700v1; cited in this paper as Corollary 5.7 or 5.0.7 from the July 2022 version).\\
+Introduction, ``Tangles and singularities'' (``any tame tangle can be perturbed'') (Tangles built from stable singularities) & not settled & That every tame tangle can be perturbed into one built only from stable singularities is stated without proof.\\
+Introduction, ``A combinatorial language for smooth structures'' (Outlook: PL and smooth structures) & argument broken & Concerns the words ``carry unique PL and smooth structures''. The uniqueness is taken from Theorem 2.1.17, which rests on the framed Hauptvermutung.\\
+\multicolumn{3}{l}{\emph{Section 1}}\\*
+Convention 1.1.4 (Manifold strata) & caveat & The classifying stratifications of some posets have strata that are not manifolds, for example an open tripod. Meshes satisfy the convention, but it also excludes coarsenings of meshes that the text admits. In the product of two copies of $(-1,1)$ marked at $0$, let the centre and the four half-axes form one stratum. This corresponds to a connected part of the nine-element truss, but the stratum is a cross and not a manifold. In Example 2.1.4 a branching line is a single stratum. The convention should be required only of meshes and of base stratifications. See \mention{cex:ddm-tripod-poset}.\\
+Recollection 1.1.6 (Trivial and product stratifications) & caveat & The trivial stratification exists only for nonempty connected spaces, because strata are connected. Two discrete points have two strata.\\
+Recollection 1.1.17 (0-Truncated stratifications) & caveat & The text after the recollection says that constructible substratifications inherit the property of being $0$-truncated. This needs the usual coarser topology at the cone point. With the quotient topology of Recollection 1.1.12 it fails for the vertex $\{(0,0)\}$ together with $\{0<y<b<1\}$, which is a constructible part of a closed triangle and is not conical at the vertex. Only meshes that are neither open nor closed are concerned.\\
+Alternative definition 1.2.17 (1-Trusses, combinatorially) & inconsistent & With the word ``full'' the truss $(1\,0\,1)$ is excluded, because its two elements of dimension $1$ are not related. Without it a poset that is not a truss is admitted. Definition 1.2.14 (trusses from meshes) is not affected. See \mention{cex:ddm-full-truss}.\\
+Remark 1.2.23 (Classifying 1-mesh functor) & caveat & On unrestricted mesh maps the construction is a functor of topological categories only if the sets of truss maps carry the specialization topology of \cite{DD21}. The maps from a point to $[0,1]$, stratified by endpoints and interior, form the connected space $[0,1]$, and they induce three different truss maps. The equivalences 1.4.2 and 1.4.8 concern cellular maps of closed meshes and cocellular maps of open meshes and are not affected.\\
+Definition 1.2.30 (Category of 1-truss bordisms) & inconsistent & Condition (B) fails for the identity of $(1\,0\,1)$. Separately, the empty relation from an open to a closed point satisfies (A) and (B) but comes from no mesh bundle. Remark 1.2.34 describes the category from bundles, without these conditions. See \mention{cex:ddm-identity-bordism}.\\
+Alternative definition 1.2.31 (1-Truss bundles, combinatorially) & inconsistent & Uses the bordisms of Definition 1.2.30, so the claimed equivalence with Definition 1.2.24 (bundles from mesh bundles) fails. Definition 1.2.24 is not affected. See \mention{cex:ddm-identity-bordism}.\\
+Note 1.2.44 (The dual worlds of cells and cocells) & caveat & The cellular map has to be surjective and the meshes compact. The cylinder of the inclusion of an endpoint in a closed interval is not a $1$-mesh bundle. For the surjective cellular map $[0,1)\to*$ the cylinder with the quotient topology has no countable neighbourhood basis at the image point, so it does not embed in $[0,1]\times\mathbb R$. For noncompact meshes a coarser topology on the cylinder is needed. See \mention{cex:ddm-face-cylinder}.\\
+Remark 1.2.51 (Poset labelings of stratifications) & caveat & In (2) the preimages must have finitely many connected components, and these must be manifolds, because of Conventions 1.1.3 and 1.1.4. The map $\mathbb R\to[1]$ that is $1$ exactly on $\mathbb Z$ is continuous for the topology of lower sets, and its component splitting has infinitely many strata. For (1) see also Convention 1.1.4.\\
+Remark 1.3.17 (Fundamental truss bundle functor) & caveat & As for Remark 1.2.23, on unrestricted mesh maps the sets of truss maps have to carry the specialization topology of \cite{DD21}. The equivalences 1.4.2 and 1.4.8 concern cellular maps of closed meshes and cocellular maps of open meshes and are not affected.\\
+Lemma 1.3.22 (Classification of n-mesh bundles) & caveat & The functors have to take values in closed, respectively open, trusses. The category $\mathfrak T^n$ also contains mixed trusses: for $n=1$ over a point, the truss $(0\,1)$ of $[0,1)$ comes from no closed or open mesh. The equivalences 1.4.2 and 1.4.8 state the restriction.\\
+Definition 1.3.26 (Stratified n-truss bundles) & caveat & In (2) the two maps are interchanged: the projection $q_{>0}$ factors through $f$, as the sentence after the definition says. The composite that defines $q_{>0}$ is also printed in reverse order. See \mention{cex:ddm-trivial-stratification}.\\
+Remark 1.3.27 (Trivial stratifications) & caveat & Holds over a base with one point. Over $[1]$ the single stratum meets two fibres, which the sentence after Definition 1.3.26 (stratified truss bundles) excludes. See \mention{cex:ddm-trivial-stratification}.\\
+Remark 1.3.32 (Stratified truss bundle pullback) & caveat & The components have to be taken for the pair that consists of the projection to the base of the pullback and the pulled-back labelling. For the one-point truss over a point and the map $[1]\to*$, the pulled-back labelling is constant on the connected poset $[1]$. So the printed construction gives one stratum that meets two fibres, which the sentence after Definition 1.3.26 excludes. Pullback along the inclusion of a subposet is not affected. See \mention{cex:ddm-trivial-stratification}.\\
+Definition 1.3.33 (Stratified n-mesh bundles) & caveat & Each stratum of the coarsening has to lie over one stratum of the base, as in Definition 1.3.26 (2) for trusses. Otherwise the identity bundle of $(-1,1)$, with base stratified by $0$ and its complement and total space with one stratum, is a stratified mesh bundle without a stratified fundamental truss bundle. The condition is empty over a point. See \mention{cex:ddm-trivial-stratification}.\\
+Definition 1.3.39 (Mesh bundle coarsenings) & caveat & The map has to be a coarsening on every fibre of every level, as in \cite{DD21}. With $J=[0,1]$ stratified by its endpoints and its interior, take the towers $H=(J\xrightarrow{\mathrm{id}}J\to*)$ and $V=(J\to*\to*)$. The map $H\to V$ that is the identity on the top spaces satisfies the printed condition. Its first component collapses an interval to a point, so the induced map of trusses is not a coarsening in the sense of 1.3.42. With the fibrewise condition 1.3.41--1.3.43 and 1.4.19 are not affected.\\
+Terminology 1.3.44 (n-Framed space) & caveat & The printed condition for framed maps admits reflections and maps that exchange points of a fibre. The maps used later also preserve the order of points with the same first $i$ coordinates. See \mention{cex:ddm-reflected-wire}.\\
+Terminology 1.4.11 (Mesh refinements) & caveat & The identity from the mesh to the given framed space has to respect the framings in both directions, as in \cite{DD21}, where the refining mesh is a subtower of the standard Euclidean tower. With the printed condition, the segment $\{0\}\times(-1,1)\subset\mathbb R^2$ is refined both by the tower with fibres $(0)$, $(1)$ and by the tower with fibres $(1)$, $(0)$, because the constant map $(-1,1)\to\{0\}$ is a map of first projections. Theorems 1.4.16 and 1.4.24 are meant, and hold, for the two-sided condition. For the full open or closed cube the two conditions agree.\\
+Remark 1.4.23 (Normal forms are computable) & caveat & For labels in a category $\mathsf C$ the equality of morphisms of $\mathsf C$ has to be decidable. Label $(1\,0\,1)$ in a finitely presented group with undecidable word problem by a word $w$ and the identity. Then the normal form is $(1)$ exactly if $w$ represents the identity. Stratified trusses, with labels in finite posets, are not affected. The faster algorithm in the footnote was not checked.\\
+\multicolumn{3}{l}{\emph{Section 2}}\\*
+Terminology 2.1.2 (Cubical links and cones) & disproved & Concerns the parenthesis that a tame closed cone has a tame open cone. It fails for the cone on the points $(\frac12,1)$ and $(-\frac12,-1)$ of the square. The definition of tame links is not affected. See \mention{cex:ddm-steep-line}.\\
+Definition 2.1.11 (Compact framed conical stratifications) & caveat & The first words should read ``A stratification''. Tameness is a separate requirement in Definition 2.1.12, and the discussion around Conjecture 2.1.13 uses compact framed conical stratifications that are not tame.\\
+Conjecture 2.1.13 (Tame diagrams approximate all diagrams) & open question & \\
+Theorem 2.1.17 & argument broken & Quoted from the flat framed Hauptvermutung of \cite{DD21} (Corollary 5.6 in arXiv:2112.14700v1; cited here as Corollary 5.7 from the July 2022 version), whose proof uses two steps that can fail. See \mention{cex:ddf-linear-realization} and \mention{cex:ddf-arc-through-top} (in the audit of \cite{DD21}).\\
+Observation 2.1.19 (Manifold diagrams have unique PL structures) & argument broken & The uniqueness is taken from Theorem 2.1.17. The part on strata is not affected.\\
+Theorem 2.1.20 (PL implies tame) & disproved & Fails for the open cube when $n=2$: the line $y=2x$ in the open square is piecewise linear and has no refining mesh. No problem was found for the closed cube. See \mention{cex:ddm-steep-line}.\\
+Observation 2.1.21 (Framed conical PL stratifications are manifold diagrams) & disproved & The last sentence, which drops tameness, fails for the line $y=2x$ in the open square. The statement with tameness, and the closed cube, are not affected. See \mention{cex:ddm-steep-line}.\\
+Remark 2.1.22 (PL implies tame for maps) & disproved & The clause on the open cube fails. The identity map is not tame when the stratification is not tame, as for the line $y=2x$ in the open square (\mention{cex:ddm-steep-line}). Tameness of both stratifications and the word ``framed'', which is missing, do not repair the clause: a framed linear map between two tame stratifications of the open $3$-cube need not be tame (\mention{cex:ddm-escaping-preimage}). The closed cube is not affected.\\
+Definition 2.2.4 (Cone trusses) & caveat & The cone point has to be the greatest element, not only a maximal one.\\
+Terminology 2.2.14 (Corner trusses) & caveat & For $\sigma=\pm$ the subtruss with the two elements $0$ and $\sigma$ is meant. The whole truss $(0\,1\,0)$ also contains both, so the printed uniqueness fails.\\
+Terminology 2.2.18 (Retractable compactifications) & caveat & The condition from the paragraph before, that $r$ and $i$ induce inverse isomorphisms on the posets of strata, is missing. Without it, $(0\,1\,0)$ with three strata is a retractable compactification of $(1)$. It has no labelling in the one-element poset of strata of $(1)$ that induces its three strata, so the universal property in 2.2.19 is not meaningful for it.\\
+Definition 2.2.19 (Cubical compactifications of trusses) & caveat & Existence is quoted from the companion book. The universal property needs the condition that is missing in 2.2.18.\\
+Remark 2.2.21 (Interiors of closed stratified trusses) & inconsistent & The interior is defined as the maximal open subtruss. A closed truss can contain two different maximal ones, so the interior need not exist. See \mention{cex:ddm-no-maximal-interior}.\\
+Remark 2.2.23 (Compactification for truss bundles) & inconsistent & Concerns the interiors of closed truss bundles, which need not exist, as in Remark 2.2.21. The part on compactifications is not affected. See \mention{cex:ddm-no-maximal-interior}.\\
+Observation 2.2.24 (Relating of open and compact combinatorial diagrams via compactification) & inconsistent & The interior in (1), the maximal open subtruss of Remark 2.2.21, need not exist, even for a combinatorial manifold diagram: for two disjoint sheets in $[-1,1]^4$ there are two different maximal open subtrusses (\mention{cex:ddm-interior-not-tame}). Where the interior exists it need not be normalized, and has to be replaced by its normal form (\mention{cex:ddm-boundary-crossing}). The correspondence for interior-compactifying diagrams is not refuted. The observation is stated without proof.\\
+Lemma 2.3.1 (Combinatorialization preserves products and cones) & disproved & Part 2 fails: the link with the point strata $(\frac12,1)$ and $(-\frac12,-1)$ in the boundary of the square is tame, but its open cone is not and has no normalized truss. Part 1 is not affected. See \mention{cex:ddm-steep-line}.\\
+Theorem 2.3.3 (Combinatorialization of manifold diagrams) & caveat & The map $i$ in the proof need not be a subtruss: for the identity of $(-1,1)$, with an additional point in the source mesh, it is $(1\,0\,1)\to(1)$. The proof only needs the factorization of $c\circ i$ into a coarsening and a subtruss. This exists because $i$ is cocellular, as the components of the map of meshes are injective. The same applies to Theorems 2.3.8 and 3.1.25. The proof uses the lemma on cones only where the open cone is tame. One step of that lemma is only sketched.\\
+Remark 2.3.4 (A higher categorical classification) & caveat & The remark is informal and printed without proof. It fails for the printed model, in which weakly invertible framed stratified maps are the equivalences: $(-1,1)$ with the point $0$ marked and $(-1,1)$ with one stratum are equivalent there, and their normalized trusses $(1\,0\,1)$ and $(1)$ are different. With framed stratified homeomorphisms in place of weakly invertible maps this example does not apply. Theorem 2.3.3 is not affected. See \mention{cex:ddm-weak-inverse}.\\
+Theorem 2.3.8 (Combinatorialization of compact manifold diagrams) & caveat & The proof is by analogy with the open case. The map $i$ need not be a subtruss; the factorization described at Theorem 2.3.3 is what the proof needs.\\
+Observation 2.3.10 (Relation of open and compact manifold diagrams) & disproved & The first assertion fails: the interior of a compact manifold diagram need not be tame, so it need not be an open manifold diagram. The compactification of an open diagram is not affected. See \mention{cex:ddm-interior-not-tame}.\\
+Remark 2.3.13 (All links are stratified homeomorphic) & not settled & Two steps are asserted with ``one can show'' and ``one can produce''. No proof is given, and no counterexample was found.\\
+Observation 2.4.5 (Duality between manifold and cell diagrams) & disproved & The dual truss of a manifold $3$-diagram need not be normalized, for example for two wires that cross for an interval of time. Then no tame stratification has it as its normalized truss. See \mention{cex:ddm-sustained-crossing}.\\
+Section 2.4, after Observation 2.4.5 (``normalization is compatible with dualization'') (Normalization and dualization) & disproved & The equality $\mathrm{NF}((T,g)^\dagger)=\mathrm{NF}(T,g)^\dagger$ fails for the open $1$-truss $(1\,0\,1)$ with one stratum: it normalizes to $(1)$, while its dual $(0\,1\,0)$ is already normalized. See \mention{cex:ddm-point-in-square}.\\
+Terminology 2.4.7 (Stratified facet truss) & caveat & ``Minimal element'' stands for ``least element''.\\
+Definition 2.4.9 (Combinatorially facetal stratified trusses) & inconsistent & Introduced as the dual of combinatorial conicality. It is not, because it uses the normal form of the closure of $x$, and normalization does not commute with dualization (passage after Observation 2.4.5). The printed condition excludes every closed truss with an interval at a level before the last, whatever its stratification. Let $j<n$ be the first level with an interval, and let $x$ lie over it with an endpoint chosen at every later level. The closure of $x$ is $(0\,1\,0)$ at level $j$ and a point at all other levels, and it is normalized. The dimensions of its least element are $(0^{j-1},1,0^{n-j})$, while those of the least element in a product of a truss point and a facet are $(0^k,1^{n-k})$. See \mention{cex:ddm-point-in-square}.\\
+Definition 2.4.10 (Combinatorial cell diagrams) & inconsistent & Uses Definition 2.4.9 (combinatorially facetal trusses) and excludes the dual of the combinatorial manifold diagram of one point in the square. It excludes every closed truss with an interval at a level before the last, whatever its stratification; see Definition 2.4.9. See \mention{cex:ddm-point-in-square}.\\
+Observation 2.4.12 (Duality of combinatorial manifold and cell diagrams) & disproved & The dual of the combinatorial manifold diagram of one point in the square is not combinatorially facetal as printed in Definition 2.4.9. The converse is not refuted. See \mention{cex:ddm-point-in-square}.\\
+Observation 2.4.13 (Correspondence of cell diagram and combinatorial cell diagrams) & disproved & The normalized truss of the cell diagram that is dual to one point in the square is not a combinatorial cell diagram as printed in Definition 2.4.10. The converse is not refuted. See \mention{cex:ddm-point-in-square}.\\
+Terminology 2.4.14 (Non-degenerate and degenerate cells, and cell shapes) & caveat & The closure $T^{\geq x}$ of $x$ is meant, not its neighbourhood $T^{\leq x}$.\\
+Section 2.4, after Terminology 2.4.16 (``every cell \dots\ normalizes to a framed cell shape'') (Cells normalize to cell shapes) & disproved & In the disk whose strata are the open $2$-cell and the boundary circle, the closure of a boundary edge is normalized and is not a framed cell shape. See \mention{cex:ddm-point-in-square}.\\
+\multicolumn{3}{l}{\emph{Section 3}}\\*
+Remark 3.1.1 (Embeddings as stratifications) & caveat & The strata have to be finitely many manifolds. This is not automatic for a closed embedding, as $\mathbb Z\subset\mathbb R$ and a tripod in the plane show.\\
+Conjecture 3.1.15 (Tame tangles approximate transversal tangles) & open question & \\
+Definition 3.1.18 (Combinatorial transversality) & caveat & The condition is asked at all $x\in T_n$. It can hold only at elements of $Q$, to which Notation 3.1.20 (transversal dimension) restricts it. See \mention{cex:ddm-minimal-elements}.\\
+Theorem 3.1.25 (Combinatorializing tame tangles) & caveat & The printed proof is a sketch. In its last parenthesis the inclusion should read $T^{\le x}\hookrightarrow T^{\le y}$. In $(1\,0\,1)$ the lower set of an outer element has one element and that of the middle element has three. The map $i$ need not be a subtruss; see Theorem 2.3.3.\\
+Observation 3.1.33 (Coarsest refining manifold diagram) & caveat & The refinement has to be strict or framed. For the curve $|x|+|y|=\frac12$ in the open square, let $g$ be its transversal stratification, with the left and right corners as points. The rotation by $90^\circ$ is a refinement of the curve by $g$ in the sense of Recollection 1.1.7, and it takes the upper arc across a marked corner, so it does not factor. The statement holds for strict refinements.\\
+Observation 3.1.34 (Tangles canonically yield cell diagrams) & disproved & The dual truss exists. By Definition 2.4.2 the dual is a tame stratification with this normalized truss, and for two wires that cross for an interval of time there is none. See \mention{cex:ddm-sustained-crossing}.\\
+Construction 3.1.36 (Canonical dual cell structures of tangles) & argument broken & The footnote derives that $Q^{<x}$ is a sphere from the assertion that the fibres of $Q^{\le x}\to T_k^{\le x_k}$ are disks. This assertion can fail, because components of the tangle far from $x$ cut the neighbourhood of $x$. We do not know a counterexample to the conclusion. See \mention{cex:ddm-fibre-not-disk}.\\
+Remark 3.1.38 (Non-existence of classical dual cell structures) & argument broken & That $Q^{\mathrm{op}}$ is cellular is taken from Construction 3.1.36, whose proof has a gap. Construction 3.1.35, the cell structure, is not affected.\\
+Observation 3.1.40 (Tame tangle manifolds are weak PL manifolds) & caveat & For compact tangles the links of boundary simplices are balls and not spheres. The endpoint of the diameter $[-1,1]\times\{0\}$ of the square has a single point as link. The definition in 3.1.39 needs this exception. The wording of 3.1.41 and 3.1.43 has the same omission.\\
+Conjecture 3.1.41 (Tame tangle manifolds are PL manifolds) & open question & \\
+Observation 3.1.45 (Tame PL tangles carry the canonical PL structures) & argument broken & Every step uses the flat framed Hauptvermutung, through Theorem 2.1.17 or directly via \cite{DD21} (Corollary 5.6 in arXiv:2112.14700v1; cited here as Corollary 5.0.7 from the July 2022 version).\\
+Observation 3.1.46 (All PL structures appear as tame PL tangles) & caveat & Holds for closed manifolds, which the two cited observations treat. As printed it includes $W=\mathbb Z$, whose infinitely many components are excluded because all stratifications are finite.\\
+Remark 3.2.1 (Stratified bundles from bundled embeddings) & caveat & The words ``connected components of'' are missing before ``the intersections'': when three strands merge into one, an intersection has three components, and strata are connected. The projection to $B$ also has to be locally trivial over each stratum of $B$. For $W=\{t=y^2\}\subset(-1,1)\times(-1,1)$ over the interval with one stratum, the fibres have $0$, $1$ and $2$ points. Definition 3.2.2 has this condition as a hypothesis. See \mention{cex:ddm-disconnected-strata}.\\
+Notation 3.2.3 (Stratified truss bundles from bundled embeddings) & caveat & As in Remark 3.2.1, the words ``connected components of'' are missing before ``the intersections''. See \mention{cex:ddm-disconnected-strata}.\\
+Definition 3.2.4 (Stratified bundles of tangle trusses) & inconsistent & Fibres have to be tangle trusses, which are normalized (Definition 3.1.22). The sentence after the definition and Example 3.2.14 use fibres that are not normalized. Without normalization the saddle is not stable, against Proposition 3.3.2. The definition is meaningful as printed; the text around it uses a wider notion. See \mention{cex:ddm-cusp-family}, \mention{cex:ddm-saddle-unfolds}. A further 10 units depend on it alone; they are listed below the table.\\
+Section 3.2, after Definition 3.2.4 (``Given a stratified bundle of tame $m$-tangles'') (Fundamental tangle truss bundles) & disproved & Says that $\mathrm{NFTrs}\,p$ is a bundle of tangle trusses. For a cusp in a family of wires, its fibre over the special point is not normalized, so it is not a tangle truss. See \mention{cex:ddm-cusp-family}, \mention{cex:ddm-parting-sheets}.\\
+Definition 3.2.8 (Fiber bundles of tangle trusses) & inconsistent & Depends on whether the fibres in Definition 3.2.4 have to be normalized. In addition, the disk test has to be applied to trusses that need not be normalized. For the wire $z=-\frac12$ and the disjoint fold $t=4|z-\frac12|$ in the open square, the constant family has normalized fibres. The neighbourhood of the point of the wire over $t=0$ does not meet the fold and keeps the point stratum $t=0$. So it is not normalized and not a tangle disk in the printed sense, and the constant family would not be a fibre bundle. See \mention{cex:ddm-cusp-family}.\\
+Section 3.2, after Definition 3.2.9 (``restrict to topological fiber bundles'') (Tangle fibre bundles are fibre bundles) & not settled & The text calls this the core observation about the two preceding definitions and omits the proof.\\
+Terminology 3.2.12 (Fiber bundle trusses) & inconsistent & Depends on whether the fibres in Definition 3.2.4 have to be normalized. Also, ``$(n-k)$-fiber bundle'' should read ``$k$-fiber bundle'', as in Definition 3.2.13 and Remark 3.2.23. Depends on Definition 3.2.8. See \mention{cex:ddm-cusp-family}.\\
+Remark 3.2.18 (Gluings up to normalization) & caveat & The remark assumes a smallest common refinement of two normalized boundaries. It need not exist; see the example at 3.2.23.\\
+Remark 3.2.23 (The higher groupoid of tangles) & inconsistent & Depends on whether the fibres in Definition 3.2.4 have to be normalized. Independently, composition in a direction other than the first is not determined. With coordinates $(t,x,y,z)$ take in both $2$-paths the sheet $y=0$, $z=-\frac12$ and a second sheet $y=h$, $z=\frac12$, with $h=\frac18(|t|+|x|)$ in the first path and $h=\frac18(\min(|t-\frac12|,|t+\frac12|)+|x|)$ in the second. The projections meet at one point in the first and at two in the second, so the $t$-levels have one and two point strata, while the common side is constant. To glue in the $x$-direction the first path needs one more point stratum in the $t$-direction, before or after the given one. The two choices give composites with $(2,1)$ and $(1,2)$ meeting points over the two point strata, and these are different normalized trusses. Remark 3.2.18 assumes a smallest common refinement, which does not exist here. The composition of $1$-paths in 3.2.22 is not affected. Depends on Terminology 3.2.12.\\
+Section 3.2, after Definition 3.2.24 (``any tame $(m+1)$-tangle without singular points'') (Tangles without singular points) & disproved & Two sheets that part in projection form a tame $2$-tangle without singular points. A fibre of its fundamental truss is not normalized, so it is not a path in the sense of Definition 3.2.13. See \mention{cex:ddm-parting-sheets}.\\
+Definition 3.2.29 (Perturbations) & inconsistent & The relation between $y$ and $x$ is not printed, an evident omission. In addition, the notion depends on whether the fibres in Definition 3.2.4 have to be normalized. See \mention{cex:ddm-small-sphere}, \mention{cex:ddm-saddle-unfolds}.\\
+Section 3.3, first sentence (Scope of the classification) & disproved & Announces a definitive classification for $m<3$ and $n\leq4$. For $m=2$ and $n=4$ it misses a class, see Proposition 3.3.7. See \mention{cex:ddm-turning-fold}.\\
+Proposition 3.3.2 & inconsistent & The statement needs normalized fibres in Definition 3.2.4; otherwise the saddle is not stable. The printed proof does not treat singularities with a closed source, such as the cone on a quadrilateral. The statement is not refuted. Depends on Definition 3.2.35, Definition 3.2.36. See \mention{cex:ddm-saddle-unfolds}, \mention{cex:ddm-quadrilateral-source}.\\
+Remark 3.3.3 (Naming and counting stable 2-tangle singularities) & inconsistent & The count of eight classes rests on Proposition 3.3.2. The names are not affected.\\
+Proposition 3.3.7 (Stable 2-tangle singularities in dimension 4) & disproved & A fold whose two sides exchange places gives a further stable class. In addition, the listed braid singularity, drawn with a straight crossing line, has $13$ elements and can be perturbed to a tangle in which every element has at most $9$ elements below it, so this representative is not stable. We do not decide whether another representative is. The text gives a proof outline. See \mention{cex:ddm-turning-fold}, \mention{cex:ddm-braid-perturbs}.\\
+Remark 3.3.8 (Fiber-bundle-perturbation stable singularities) & not settled & No proof is given. For a slice knot the cone may have a fibre bundle perturbation to a disk with simpler singularities; neither a proof nor a counterexample was found.\\
+Remark 3.3.9 (Stability for 3-tangle singularities in 4-space) & not settled & Announced as a claim, without proof.\\
+Section 3.4, the list of simple singularities (``the ADE classification of Arnold'') (Simple singularities and codimension) & caveat & The list of germs $x_1^{k+1}$ starts at $k=2$ and so omits $A_1$. In the count of seven elementary singularities the bound on the codimension should be $4$. Over the reals signs are needed: $-x^4$ is simple and is not right-equivalent to $x^4$, which is nonnegative after every change of the variable. The dimension count that follows the list is valid for germs with vanishing $3$-jet, on whose quartic parts $\mathrm{GL}(\mathbb R^2)$ acts: $5>4$. On all $k$-jets the group is that of $k$-jets of diffeomorphisms, and the jets with nonzero differential form an open orbit.\\
+Remark 3.4.1 (Unfoldings) & caveat & Pullback is meant up to equivalence of unfoldings, that is, up to a family of coordinate changes. No unfolding with finitely many parameters gives all $x^2+vx^j$, $j\ge3$, by a literal change of parameters. The normal space is the one for coordinate changes that may move the origin, modulo constants.\\
+Example 3.4.3 (Translating extrema, saddles, cusps) & inconsistent & The translations are correct. That the results are stable depends on the fibres admitted in Definition 3.2.4, through Definition 3.2.35 (stability). See \mention{cex:ddm-saddle-unfolds}.\\
+Heuristic 3.4.6 (Tangle singularities from binary algebraic relators) & not settled & A heuristic, stated as such; the list of nine classes is not proved.\\
+Notation 3.4.10 (Projecting 2-tangles) & caveat & One full picture at the start does not suffice when a component is born later: its height relative to the other components has to be given. To the sheet $z=0$ add the sphere $|t|+|u|+|x|+|z-c|=\frac14$ with $c=\frac12$ or $c=-\frac12$. The pictures for $t<-\frac14$ agree, and so do the projections of the nonregular points at all times.\\
+Example 3.4.11 & not settled & A description of a singularity by a figure. No proof is printed.\\
+Example 3.4.12 & caveat & In the unfolding the term $x_2x_1^2$ should be $x_1x_2^2$, as in the germ. Also, the coordinates $x_1$ and $x_2$ have to be exchanged. In the printed order the graph contains the segment $u=0$, $x_1=0$, on which the germ vanishes for all $x_2$. This segment lies in one fibre of the projection that forgets the last coordinate, which framed transversality excludes. After the exchange the last coordinate enters by a cubic with leading coefficient $1$, so this obstruction disappears. We have not checked that the result is tame.\\
+Remark 3.4.13 & not settled & A comparison of two pictures. No proof is printed.\\
+Observation 3.4.17 & disproved & One clause fails, that the framed stratified homeomorphism can be chosen to be piecewise differentiable, with the usual condition that the differentials on simplices are injective. The conclusion that the two smooth structures agree is not refuted, but its proof uses this clause and Observation 3.1.45, which rests on the framed Hauptvermutung. See \mention{cex:ddm-circle-diamond}.\\
+Conjecture 3.4.18 (Smooth embeddings are generically tame tangles) & open question & \\
+Section 3.4, after Conjecture 3.4.18 (``it should be possible to replace'') (Openness of tame smooth tangles) & disproved & A remark in the text, not a numbered statement: it expects that ``it should be possible to replace'' the word ``dense'' by ``open and dense''. A circle with an infinitely flat fold is a limit of embeddings that are not tame, also in the Whitney topology. See \mention{cex:ddm-flat-fold}.\\
+Conjecture 3.4.19 (Framed homeomorphism of tame smooth tangles implies diffeomorphism) & open question & \\
+Conjecture 3.4.20 (Smooth framed isotopy of tame smooth tangles implies diffeomorphism) & open question & \\
+Conjecture 3.4.21 (Classifications of stable tangle singularities is tractable) & open question & \\
+\hline
+\end{longtable}
+
+\subsection*{Findings}
+
+\subsubsection*{Definition 3.2.4 (Stratified bundles of tangle trusses)}
+Fibres have to be tangle trusses, which are normalized (Definition 3.1.22). The sentence after the definition and Example 3.2.14 use fibres that are not normalized. Without normalization the saddle is not stable, against Proposition 3.3.2. The definition is meaningful as printed; the text around it uses a wider notion. See \mention{cex:ddm-cusp-family}, \mention{cex:ddm-saddle-unfolds}.
+The statements of the following 10 units use this definition, directly or through other units.
+They are inconsistent for this reason only, and were not judged independently of it:
+Example~3.2.5, Definition~3.2.9, Definition~3.2.13, Example~3.2.14, Definition~3.2.24, Definition~3.2.35, Definition~3.2.36, Section 3.2, after Definition 3.2.36 (``the path need not pass only through stable singularities''), Definition~3.2.37, Section 3.2, after Definition 3.2.37 (``both are stable singularities'').
+
+\subsection*{Counterexamples}
+Coordinates of the cube $(-1,1)^n$ are listed in the order in which the paper projects: a point is projected to its first $i$ coordinates.
+A 1-truss is written as the list of the dimensions of its elements in frame order, for example $(1\;0\;1)$. A \emph{point stratum} has dimension $0$ in the fibre.
+
+Each counterexample was found in one AI session and checked in another, in most cases by the same model.
+
+\begin{counterexample}[{A stratum that is not a manifold}]
+\label[{The classifying stratification of a poset with four elements has an open tripod as a stratum.}]{cex:ddm-tripod-poset}
+Let $P=\{x,a,b,c\}$ with $x<a$, $x<b$, $x<c$ and no other strict relations. The space $|P|$ is the cone on the three points $a,b,c$. The characteristic map sends $|P|\setminus\{a,b,c\}$ to $x$. This stratum is an open tripod, which is not a manifold at $x$. So the convention that all strata are manifolds excludes the classifying stratification of $P$.
+\end{counterexample}
+
+\begin{counterexample}[{The word ``full''}]
+\label[{The dimension functor of the 1-truss of a line with one point is not full, and without fullness the printed conditions admit a poset that is not a 1-truss.}]{cex:ddm-full-truss}
+Let the line have the strata $a=(-\infty,0)$, $b=\{0\}$, $c=(0,\infty)$. Its $1$-truss has the relations $a<b>c$, the dimensions $1,0,1$ and the frame order $a,b,c$. The combinatorial definition asks for a full functor $\dim$ to $[1]^{\mathrm{op}}$. Since $\dim a=\dim c$, fullness requires $a\le c$ and $c\le a$, which is false. So this $1$-truss is excluded.
+
+Without the word ``full'' the following poset satisfies the printed conditions. Take $p_1,p_2,p_3,p_4$ in this frame order, with dimensions $1,0,1,0$ and the relations $p_1<p_2>p_3<p_4$ and $p_1<p_4$. The functor $\dim$ is conservative, and neighbours in the frame order are comparable. But $p_1<p_4$ does not hold in the entrance path poset of a $1$-mesh, because the closure of an interval contains only its own endpoints.
+\end{counterexample}
+
+\begin{counterexample}[{The identity bordism}]
+\label[{The printed conditions for 1-truss bordisms reject the identity of the truss of a line with one point, and admit a relation that does not come from a mesh bundle.}]{cex:ddm-identity-bordism}
+Let $T=\{a,b,c\}$ be the $1$-truss with $a<b>c$, dimensions $1,0,1$ and frame order $a,b,c$. The identity profunctor is $R(t,s)=\top$ if and only if $t\le s$, so $R(a,a)=R(a,b)=\top$. Condition (B) for $(t,s)=(a,b)$ and $(t',s')=(a,a)$ asks that exactly one of ``$a$ before $a$'' and ``$a$ before $b$'' holds, and for the two pairs in the other order that exactly one of ``$a$ before $a$'' and ``$b$ before $a$'' holds. If ``before'' is strict, neither holds in the second case. If ``before'' includes equality, both hold in the first case. So the identity is not a $1$-truss bordism in the printed sense, and the product bundle over $[1]$ with fibre $T$ is rejected by the combinatorial definition of $1$-truss bundles. If (B) is asked only for two different pairs, and in one of their two orders, the identity is admitted. The example in the next paragraph does not depend on this.
+
+Conversely, let $T$ have one element, of dimension $1$, let $S$ have one element, of dimension $0$, and let $R$ be the empty relation. Condition (A) holds because $T_{(0)}$ and $S_{(1)}$ are empty, and condition (B) holds vacuously. In a $1$-mesh bundle over a stratum $u$ and a point $v$ in its closure, with an open interval as fibre over $u$ and a point as fibre over $v$, the bounding sections are continuous. So the point over $v$ lies in the closure of the part over $u$, and the relation of the bundle is not empty.
+\end{counterexample}
+
+\begin{counterexample}[{The cylinder of a face map}]
+\label[{The mapping cylinder of the inclusion of an endpoint into a closed interval is not a 1-mesh bundle.}]{cex:ddm-face-cylinder}
+Let $F\colon\{0\}\to[0,1]$ be the inclusion, where $[0,1]$ has its endpoints and its interior as strata. $F$ is a cellular map of $1$-meshes. Its mapping cylinder is $M=[0,1]\times\{1\}\cup\{0\}\times[0,1]$, projected to the second coordinate $B=[0,1]$. The fibre over $1$ is $[0,1]$, and the fibre over every $t<1$ is a point. For any coordinatization $\gamma\colon M\hookrightarrow B\times\mathbf R$, the lower and upper bounding sections satisfy $\gamma_-(t)=\gamma_+(t)$ for all $t<1$, so continuity forces $\gamma_-(1)=\gamma_+(1)$, contradicting that $\gamma$ embeds the interval $[0,1]$ into the fibre over $1$. So the cylinder is not a $1$-mesh bundle.
+\end{counterexample}
+
+\begin{counterexample}[{One stratum over an arrow}]
+\label[{The map to a point does not stratify a truss bundle over a poset with two related elements in the sense of the printed definition.}]{cex:ddm-trivial-stratification}
+Let $q\colon T\to[1]$ be the product bundle whose fibre has one element, and let $f\colon T\to\ast$ be the map to a point. Condition (2) of the definition of stratified truss bundles names a map $h\colon\mathrm{Entr}(f)\to[1]$, and it is said to guarantee that the strata lie in the fibres of $q$, that is, $h\circ f=q$. Here $h\circ f$ is constant and $q$ is not. The single stratum meets both fibres. So $(q,f)$ is not a stratified truss bundle.
+\end{counterexample}
+
+\begin{counterexample}[{Reflecting a wire}]
+\label[{Two manifold 2-diagrams exchanged by a reflection that is a framed map in the printed sense, with different normalized trusses.}]{cex:ddm-reflected-wire}
+In $(-1,1)^2$, with coordinates $(t,y)$, let $f$ have the strata $\{(0,0)\}$, $\{(t,0):0<t<1\}$ and the complement of their union. Let $g$ be the image of $f$ under $r(t,y)=(-t,y)$. The map $r$ satisfies the printed condition for framed maps, with $F_1(t)=-t$ and $F_2=r$. So it is a framed stratified homeomorphism from $f$ to $g$ in the printed sense. The coarsest mesh of $f$ has base $(1\,0\,1)$, with fibre $(1)$ over the first interval and $(1\,0\,1)$ over the point and the second interval. For $g$ the fibre $(1)$ lies over the second interval. An isomorphism of trusses preserves the frame order, so the two normalized trusses are not isomorphic.
+\end{counterexample}
+
+\begin{counterexample}[{A line that leaves the open square through its horizontal faces}]
+\label[{A cone on two boundary points of the square whose closed cone is tame and whose open cone is not tame.}]{cex:ddm-steep-line}
+In the closed square $[-1,1]^2$, with coordinates $(x,y)$, let $l$ be the stratification of the boundary with the point strata $(\frac12,1)$ and $(-\frac12,-1)$ and the two remaining open arcs. The cone on $l$ consists of the origin, two segments of the line $y=2x$, and two regions.
+
+\emph{The closed cone is tame.} Take the points $-1,-\frac12,0,\frac12,1$ as strata of the $x$-interval. In the fibre $[-1,1]$ over $x$ take the points $\pm1$ and, for $|x|\le\frac12$, the point $2x$. These points vary continuously, and at $x=\pm\frac12$ the point $2x$ reaches $\pm1$. This is a $2$-mesh that refines the closed cone. So $l$ is a tame link.
+
+\emph{The open cone is not tame.} Suppose that a $2$-mesh $M_2\to M_1$ refines the cone on the open square. For $x<\frac12$ close to $\frac12$ the fibre over $x$ meets the line in the single point $2x$, so this point is a stratum of the fibre. If $\frac12$ is a point stratum of $M_1$, let $J$ be the adjacent interval on the left. The part of the line over $J$ is a stratum of fibre dimension $0$. Constructibility requires a point over $\frac12$ in its closure, but the closure in the open square has none, because $2x\to1$. If $\frac12$ lies in an open interval $J$ of $M_1$, the bundle is trivial over $J$, so the stratum of the line over $J$ is the graph of a continuous function $J\to(-1,1)$. Its value at $\frac12$ would be $1$. Both cases are impossible.
+
+\emph{Consequences.} A tame closed cone does not imply a tame open cone. The open cone has no refining mesh, so it has no normalized truss, although $l$ is a tame link. The open cone is a PL stratification, because the closed square has a finite linear triangulation in which the two segments are edges. So a PL stratification of the open square need not be tame. The open cone is framed conical at every point: it is a cone at the origin, the maps $(s,v)\mapsto(x_0+\varepsilon s,\,2(x_0+\varepsilon s)+\varepsilon v)$ are framed product charts along the line, and the other strata are open. So a framed conical PL stratification of the open square need not be a manifold diagram. The identity map of the open cone is simplicial for a finite triangulation, and it is not a tame map, because its source is not tame.
+\end{counterexample}
+
+\begin{counterexample}[{A framed linear map that is not tame}]
+\label[{A framed linear map between two tame stratifications of the open 3-cube that is not a map of meshes, because the preimage of a projected wire leaves the cube through a face.}]{cex:ddm-escaping-preimage}
+Let $I=(-1,1)$ with coordinates $(x,y,z)$ on $I^3$. Give the source $I^3$ the trivial stratification, and give the target $I^3$ the strata $W=\{(x,x,\frac34)\}$ and its complement. Both stratifications are tame: for the target take the point stratum $y=x$ in the $y$-fibres and the point stratum $z=\frac34$ over it.
+
+The linear map $F(x,y,z)=(x,\frac y2,\frac z2)$ is framed. It misses $W$, because $\frac z2<\frac12$, so it is a stratified map. It extends to a simplicial map of finite triangulations of the closed cubes.
+
+\emph{$F$ is not tame.} In every mesh that refines the target, the projection $\{y=x\}$ of $W$ is a union of strata of the square. If $F$ were a map of meshes, then the preimage $\{y=2x\}$ would be a union of strata of the source square. This is impossible by \mention{cex:ddm-steep-line}, since the line $y=2x$ leaves the open square through its horizontal faces.
+
+So the clause on the open cube fails also when both stratifications are tame and the map is framed. The closed cube is not affected.
+\end{counterexample}
+
+\begin{counterexample}[{A closed truss without a largest open subtruss}]
+\label[{A closed 2-truss that contains two different maximal open subtrusses.}]{cex:ddm-no-maximal-interior}
+Let the base be the closed $1$-truss $a,l,m,r,b$ (in frame order) with dimensions $0,1,0,1,0$. Let the fibre over $l$ be $-,u,z,v,+$ with dimensions $0,1,0,1,0$, and let the other four fibres be $-,w,+$ with dimensions $0,1,0$. For the arrows $l\to a$ and $l\to m$ take the bordism that sends $-$ to $-$ and both $z$ and $+$ to $+$. On elements of dimension $1$ it relates $u$ to $w$. For the arrows from $r$ take the identity. This is a closed $2$-truss. It describes a square in which a curve over the first interval reaches the upper face over both ends of the interval. Give it the trivial stratification.
+
+It contains the open subtruss $U$ with base $l,m,r$ and fibres $\{u\},\{w\},\{w\}$, and the open subtruss $V$ with base $l$ and fibre $u,z,v$. An open subtruss that contains $U$ and $V$ has $m$ in its base and $z$ in its fibre over $l$. Then its fibre over $m$ contains the element $+$ to which $z$ is related. But $+$ is the last element of the fibre over $m$ and has dimension $0$, and the endpoints of the fibres of an open truss have dimension $1$. So no open subtruss contains both, and there is no largest one.
+\end{counterexample}
+
+\begin{counterexample}[{Two sheets that meet in projection only on the boundary}]
+\label[{A compact manifold 4-diagram whose fundamental truss has an interior that is not in normal form.}]{cex:ddm-boundary-crossing}
+In $[-1,1]^4$, with coordinates $(t,s,y,z)$, let
+\[
+ \Sigma_1=\{y=\tfrac18(|t|+1-s),\ z=\tfrac12\},\qquad \Sigma_2=\{y=0,\ z=-\tfrac12\},
+\]
+and let $f$ have the strata $\Sigma_1$, $\Sigma_2$ and their complement. Both sheets are graphs over the closed $(t,s)$-square and are disjoint. So $f$ is a PL, hence tame, stratification of the closed cube, and translation along the sheets gives the charts of a compact manifold diagram.
+
+The projections of the sheets to $(t,s,y)$ coincide only at $(t,s)=(0,1)$. In a mesh that refines $f$, the projected sheets are unions of strata of fibre dimension $0$. Near $(0,1)$ they are disjoint except over this point. So $(0,1)$ is a point stratum of the $(t,s)$-square, and $0$ is a point stratum of the $t$-interval. So the fundamental truss of $f$ has the base $(0\,1\,0\,1\,0)$, with middle element $t=0$, and its interior has the base $(1\,0\,1)$. For $s<1$ the two sheets are disjoint in the $y$-direction, in the same order for all $t$. So the fibres and labels of the interior over the three elements of $(1\,0\,1)$ agree, and these elements can be merged. The interior is not normalized, so it is not a combinatorial manifold diagram.
+\end{counterexample}
+
+\begin{counterexample}[{Two sheets whose projected intersection leaves through a face}]
+\label[{A compact manifold 4-diagram whose fundamental truss has two different maximal open subtrusses and whose restriction to the open cube is not tame.}]{cex:ddm-interior-not-tame}
+In $[-1,1]^4$, with coordinates $(t,s,y,z)$, let
+\[
+ A=\{y=\tfrac14(s-1-\tfrac t2),\ z=\tfrac12\},\qquad B=\{y=0,\ z=-\tfrac12\},
+\]
+and let $f$ have the strata $A$, $B$ and their complement.
+
+\emph{It is a compact manifold diagram.} Both sheets are PL graphs over the closed $(t,s)$-square, they are disjoint, and they avoid the $y$- and $z$-faces, because $|y|\le\frac58$. So $f$ is a PL, hence tame, stratification of the closed cube, and translation along the sheets gives the charts.
+
+\emph{The projected intersection.} The projections of $A$ and $B$ to $(t,s,y)$ coincide exactly over $s=1+\frac t2$ with $t\le0$. So in the coarsest mesh the $s$-fibre over $-1<t<0$ has the point stratum $s=1+\frac t2$. For $t\to0$ it reaches the face $s=1$, and over $t>0$ there is no such point. So $t=0$ is a point stratum.
+
+\emph{The truss has no interior.} One maximal open subtruss contains $t=0$, and over $t<0$ only the part $s<1+\frac t2$. Another contains only $-1<t<0$, with the point stratum $s=1+\frac t2$. No open subtruss contains both $t=0$ and this point stratum. Indeed, the point stratum is related to the boundary element $s=1$ over $t=0$, which would then belong to the subtruss, but the fibres of an open truss have no first or last element of dimension $0$. So the maximal open subtruss does not exist, as in \mention{cex:ddm-no-maximal-interior}, here for the truss of a compact manifold diagram.
+
+\emph{The restriction to the open cube is not tame.} In a mesh that refines the restriction of $f$ to $(-1,1)^4$, the set where the projections of the sheets to $(t,s,y)$ coincide is a union of strata. It lies over $s=1+\frac t2$, $-1<t<0$. Over each such $t$ this is one point of the $s$-interval, and over $t>0$ there is none, so $t=0$ is a point stratum. For $t\to0$ the points leave the open interval through $s=1$, which contradicts constructibility, as in \mention{cex:ddm-steep-line}. So the restriction is not an open manifold diagram.
+\end{counterexample}
+
+\begin{counterexample}[{A marked interval and a map with a weak inverse}]
+\label[{A marked interval and an interval with one stratum are equivalent through framed stratified maps with weak inverses, while their normalized trusses are different.}]{cex:ddm-weak-inverse}
+Let $X$ be $(-1,1)$ with the point $0$ marked, and let $Y$ be the same interval with one stratum. The identity $X\to Y$ and the constant map $0\colon Y\to X$ are framed stratified maps. Both composites are homotopic to the identity through the maps $x\mapsto sx$, $0\le s\le1$. For every $s$, also for $s=0$, this is a framed stratified map from $X$ to $X$ and from $Y$ to $Y$. So the identity $X\to Y$ has a weak inverse, and $X$ and $Y$ are equivalent in the topological category of manifold diagrams and framed stratified maps.
+
+The normalized trusses are $(1\,0\,1)$ for $X$ and $(1)$ for $Y$, and they are different. So the $\infty$-groupoid modelled in this way is not equivalent to the set of combinatorial manifold diagrams. A framed stratified homeomorphism from $X$ to $Y$ does not exist, so the example does not apply if the maps are framed stratified homeomorphisms.
+\end{counterexample}
+
+\begin{counterexample}[{A crossing that lasts for an interval of time}]
+\label[{A manifold 3-diagram of two wires whose dual truss is not in normal form, so that the diagram has no dual cell diagram.}]{cex:ddm-sustained-crossing}
+In $(-1,1)^3$, with coordinates $(t,y,z)$, let
+\[
+ g(t)=\begin{cases} t+\tfrac14 & t\le-\tfrac14\\ 0& |t|\le\tfrac14\\ t-\tfrac14& t\ge\tfrac14\end{cases},\qquad
+ W_1=\{(t,g(t),\tfrac12)\},\quad W_2=\{(t,-g(t),-\tfrac12)\},
+\]
+and let $f$ be the stratification with strata $W_1$, $W_2$ and their complement.
+
+\emph{It is a manifold diagram.} The formulas define a tame stratification of the closed cube, and its mesh restricts to the open cube, because $|g|<1$. Translation along a wire gives framed product charts at its points, and there is nothing to check elsewhere.
+
+\emph{Its normalized truss.} The projections of the wires to the $(t,y)$-square coincide exactly for $|t|\le\frac14$. So the base of the coarsest mesh is $(1\,0\,1\,0\,1)$, with point strata $\pm\frac14$. Over the three middle elements the $y$-fibres are $(1\,0\,1)$, the $z$-fibre over the middle point is $(1\,0\,1\,0\,1)$, and the labels agree. Let $(T,l)$ be this truss.
+
+\emph{The dual is not normalized.} In $T^\dagger$ the base is $(0\,1\,0\,1\,0)$, and the fibres and labels over its three middle elements agree. Send these three elements to one element of dimension $1$, identify the fibres over them, and keep the rest. This map is surjective, sends elements of dimension $1$ to elements of dimension $1$ in every fibre, preserves the dimensions of the endpoints of all fibres, and respects the labels. So it is a truss coarsening, and it is not an isomorphism.
+
+\emph{Consequences.} The truss $\mathrm{NFTrs}(h)$ of a tame stratification $h$ is always normalized. So no tame stratification $h$ satisfies $\mathrm{NFTrs}(h)=(\mathrm{NFTrs} f)^\dagger$, and the manifold diagram $f$ has no dual. So dualization is not a bijection between classes of manifold $3$-diagrams and classes of cell $3$-diagrams. The set $W_1\cup W_2$ is also a tame $1$-tangle without singular points, whose transversal stratification is $f$.
+
+\emph{The same with the normal form of the dual.} Suppose that a dual of $f$ is instead a stratification $h$ with $\mathrm{NFTrs}(h)=\mathrm{NF}((\mathrm{NFTrs} f)^\dagger)$. Let $f'$ be obtained by putting $g(t)=\frac34t$. Its truss has base $(1\,0\,1)$, and the coarsening above goes from $T^\dagger$ to the dual of the truss of $f'$. So $f$ and $f'$ have the same dual in this sense. Their normalized trusses have different bases, so they are not framed stratified homeomorphic.
+\end{counterexample}
+
+\begin{counterexample}[{One point in the open square}]
+\label[{The dual of the combinatorial manifold diagram of a point in the square is not combinatorially facetal, and normalization does not commute with dualization.}]{cex:ddm-point-in-square}
+Let $f$ be the manifold $2$-diagram in $(-1,1)^2$ with strata $\{0\}$ and its complement. Its normalized truss $(T,l)$ has base $(1\,0\,1)$ and fibres $(1)$, $(1\,0\,1)$, $(1)$. So the dual $(T^\dagger,l^\dagger)$ has base $(0\,1\,0)$ and fibres $(0)$, $(0\,1\,0)$, $(0)$. Its strata are the least element, of dimension $2$, and the set of the other four elements.
+
+\emph{The dual is normalized.} A truss coarsening is surjective, sends elements of dimension $1$ in a fibre to elements of dimension $1$, and preserves the dimensions of the endpoints of fibres. So a coarsening of $(0\,1\,0)$ is an isomorphism. This applies to the base and to the middle fibre. So $T^\dagger$ is the normalized truss of a tame stratification, a disk whose open $2$-cell and boundary circle are the strata. It is a cell $2$-diagram, because it is dual to $f$.
+
+\emph{The dual is not combinatorially facetal.} Let $x$ be the first element of the middle fibre. Its closure $(T^\dagger)^{\ge x}$ has base $(0\,1\,0)$ and fibres $(0)$, with one stratum. It is normalized, as above. If it were a product of the closed truss point in $k$ coordinates with a closed facet $(2-k)$-truss, then its least element $x$ would have dimension $2-k$, and the first $k$ levels would be single points. The base has three elements, so $k=0$. But $x$ has dimension $1$, not $2$. The closure of $x$ is also not a framed cell shape: its dual has base $(1\,0\,1)$, fibres $(1)$ and one stratum, which is not normalized.
+
+\emph{Consequences.} The dual of this combinatorial manifold diagram is not a combinatorial cell diagram in the printed sense, and the normalized truss of this cell diagram is not one either.
+
+\emph{The printed equality.} The text states $\mathrm{NF}((T,g)^\dagger)=(\mathrm{NF}(T,g))^\dagger$ for stratified trusses. The open $1$-truss $(1\,0\,1)$ with one stratum normalizes to $(1)$, with dual $(0)$, while its dual $(0\,1\,0)$ with one stratum is already normalized.
+\end{counterexample}
+
+\begin{counterexample}[{Elements outside the tangle}]
+\label[{Read literally, no stratified truss is combinatorially transversal, because the condition is asked also outside the tangle.}]{cex:ddm-minimal-elements}
+Let $(T,f\colon Q\hookrightarrow T_n)$ be a stratified open $n$-truss and let $x\in T_n$ be a minimal element. Then $T^{\le x}=\{x\}$, and all coordinates of $x$ have dimension $1$. So the normal form of the neighbourhood of $x$ is the open $n$-cube truss, with one element. The definition asks for $k\le m<n$ and an open cone $(n-k)$-truss $C$ such that this normal form is a product with $C$. The cone point of $C$ has dimension $0$, and the only element of the normal form has no coordinate of dimension $0$. So the condition fails at $x$. Every non-empty finite poset has a minimal element.
+\end{counterexample}
+
+\begin{counterexample}[{A neighbourhood that is cut by components far away}]
+\label[{A tame 3-tangle in the open 5-cube with a 1-transversal point whose neighbourhood in the tangle truss projects to the first level with a fibre that is not a disk.}]{cex:ddm-fibre-not-disk}
+In the open $5$-cube with coordinates $(t,a,b,y,z)$ let $W$ be the union of the disjoint $3$-manifolds
+\[
+ W_1=\{4|y|=a+|b|,\ z=0\},\quad W_2=\{y=\tfrac7{10},\ z=\tfrac12\},\quad W_3=\{y=\tfrac7{10}+\tfrac{a-t}{20},\ z=\tfrac34\}.
+\]
+The set $W_1$ is the product of the $t$-interval with a saddle, and $W_2$ and $W_3$ are graphs. So $W$ is a tame tangle. Let $(T,Q)$ be its tangle truss, and let $x\in Q$ be the element of the origin, which is $1$-transversal in $W_1$. So $k=1$.
+
+\emph{The first level.} The projections of $W_2$ and $W_3$ to $(t,a,b,y)$ meet exactly over $a=t$, so $a=t$ is a point stratum of the $a$-fibres. The saddle makes $a=0$ a point stratum. The two agree at $t=0$, so $t=0$ is a point stratum of the $t$-interval.
+
+\emph{The fibre over $t>0$.} Consider the fibre of $Q^{\le x}\to T_1^{\le x_1}$ over the interval $t>0$. For each sign of $y$ the part of $W_1$ over $a>0$ has three elements, over $0<a<t$, $a=t$ and $a>t$, since there is no point stratum in the $b$-direction there. Within the fibre the element over $a>t$ is comparable only with the element over $a=t$. So the edge between them lies in no triangle. The fibre has $17$ elements, and exactly four of its edges lie in no triangle. The other part contains triangles, for example from a sheet over $a<0$ to the fold $b=-a$ and to the point $a=b=0$. So the fibre is not a disk.
+
+\emph{Consequence.} The footnote in Construction~3.1.36 derives that $Q^{<x}$ is a sphere from the assertion that these fibres are disks. In this example $Q^{\le x}$ has $55$ elements, and $Q^{<x}$ is a closed surface with Euler characteristic $2$. So the example refutes the intermediate assertion and not the conclusion.
+\end{counterexample}
+
+\begin{counterexample}[{Three strands that merge}]
+\label[{For three strands that merge into one, the printed strata of the bundle are not connected.}]{cex:ddm-disconnected-strata}
+Let $B=[0,1)$ with the strata $\{0\}$ and $(0,1)$, and let
+\[ W=\{(s,y)\in B\times(-1,1):\ y\in\{-\tfrac s2,0,\tfrac s2\}\}. \]
+The set $W$ is connected. The printed strata are the intersections of the connected components of $W$ and of its complement with the preimages of the strata of $B$. The intersection of $W$ with the preimage of $(0,1)$ consists of three disjoint arcs. Strata are connected by definition, so these sets are not the strata of a stratification. The same happens for the corresponding truss bundle.
+\end{counterexample}
+
+\begin{counterexample}[{A cusp in a family of wires}]
+\label[{A tame bundle of 1-tangles whose fundamental truss bundle has a fibre that is not normalized.}]{cex:ddm-cusp-family}
+Let $B=[0,1)$ with the strata $\{0\}$ and $(0,1)$. In $B\times(-1,1)^2$, with coordinates $(s,x,z)$, let
+\[ W=\{x=8z^3-2sz\}. \]
+Each fibre $W_s$ is a wire that approaches the boundary of the square only at $x=\pm1$. In $W_0$ the wire is the graph $z=\frac12x^{1/3}$ over the $x$-axis. For $s>0$ it has two folds, at $z=\pm\sqrt{s/12}$, with $x=\mp\frac43 s\sqrt{s/12}$. So $W$ is a tame bundle of tame $1$-tangles.
+
+A mesh bundle that refines $W$ has over $s>0$ the $x$-coordinates of the two folds as point strata. These two sections converge to $x=0$ when $s\to0$. By constructibility $x=0$ is a point stratum over $s=0$, in every such mesh bundle and in particular in the coarsest one. So the fibre over $0$ of the fundamental truss bundle has base $(1\,0\,1)$, with the fibre $(1\,0\,1)$ over each of its three elements. The middle element can be removed: the normalized truss of $W_0$ has base $(1)$.
+
+\emph{Consequence.} An $m$-tangle truss is normalized by definition, and the fibres of a stratified bundle of $m$-tangle trusses are $m$-tangle trusses by definition. So the fundamental truss bundle of $W$ is not a stratified bundle of $m$-tangle trusses, contrary to the sentence after that definition. The projection $W\to B$ is a trivial bundle of lines, and it is not a fibre bundle of tame tangles in the printed sense either.
+\end{counterexample}
+
+\begin{counterexample}[{Two sheets that part in projection}]
+\label[{A tame 2-tangle without singular points in the open 4-cube that is not a path of 1-tangles in the printed sense.}]{cex:ddm-parting-sheets}
+In $(-1,1)^4$, with coordinates $(t,x,y,z)$, let
+\[ W_1=\{y=\tfrac12\max(0,\,t-|x|),\ z=\tfrac12\},\qquad W_2=\{y=0,\ z=-\tfrac12\}. \]
+Both sheets are graphs of continuous functions over the $(t,x)$-square. So translation along them gives framed product charts, and all points of $W=W_1\cup W_2$ are regular. The formulas define a PL stratification of the closed cube, and the sheets stay away from the faces in the $y$- and $z$-directions. So $W$ is a tame $2$-tangle without singular points. A refining mesh has the point strata $t=0$; $x=\pm t$ over $t>0$ and $x=0$ over $t=0$; $y=0$ everywhere and $y=\frac12(t-|x|)$ where $|x|<t$; and the points of $W$ in the $z$-direction.
+
+Consider $W$ over the $t$-interval. For $t>0$ the $y$-coordinates of the two sheets agree for $|x|\ge t$ and differ for $|x|<t$. So $x=\pm t$ are point strata over $t>0$ in every refining mesh, and for $t\le0$ there is no such point. So $t=0$ is a point stratum. The sections $x=\pm t$ converge to $x=0$, so $x=0$ is a point stratum over $t=0$. But over $t=0$ the tangle consists of the two wires $y=0$, $z=\pm\frac12$, and its normalized truss has only one element in the $x$-direction. So this fibre of the fundamental truss of $W$ is not normalized.
+
+\emph{Consequence.} A path of $1$-tangles is by definition a $2$-tangle whose fundamental truss is a bundle over its first level with $1$-tangle trusses as fibres, and tangle trusses are normalized. So $W$ is not a path in the printed sense. The paper states that every tame $(m+1)$-tangle without singular points is one.
+\end{counterexample}
+
+\begin{counterexample}[{A small sphere}]
+\label[{If no relation between the two elements is required in the definition of perturbations, a small sphere perturbs every 2-tangle singularity in the open 3-cube.}]{cex:ddm-small-sphere}
+Let $W_0\subset(-1,1)^3$ be a $2$-tangle singularity, and for $s>0$ let $W_s$ be the sphere of radius $s/2$ around the origin. The spheres converge to the cone point of $W_0$, all of whose coordinates have dimension $0$ in the truss of $W_0$. So the sets $\{s\}\times W_s$ form a tame tangle bundle whose fibres have normalized trusses. The printed condition only asks that for each $x\in Q_0$ there exists an element $y\in Q_1$. It holds because the sphere is not empty.
+
+The elements of the truss of the sphere below a pole for the first coordinate are the pole, two sheets and two folds, which makes $5$. For all other elements the number is at most $3$. So every $2$-tangle singularity with more than $5$ elements would be unstable. The saddle and the cusp have $13$ elements each.
+\end{counterexample}
+
+\begin{counterexample}[{Unfolding a saddle}]
+\label[{A tame tangle bundle that surjects onto a saddle and has no singular points in its generic fibre, so that the stability of the saddle depends on the normalization of the special fibre.}]{cex:ddm-saddle-unfolds}
+Use coordinates $(t,x,z)$ on $(-1,1)^3$. Let $W_0=\{4z^2=x^2+\tfrac14 t\}$, a saddle. Put $g(t,x)=\tfrac12\sqrt{x^2+\tfrac14 t}$ where $x^2+\tfrac14 t\ge0$, and $c(t)=\tfrac12\sqrt{\max(-t,0)}$. On $[-1,1]^2$ we have $0\le c(t)\le\tfrac12$ and $0\le g(t,x)\le\tfrac{\sqrt5}4<\tfrac58$. For $t<0$, $W_0$ has two folds, at $x=\pm c(t)\in(-\tfrac12,\tfrac12)$, and for $t>0$ it consists of two disjoint sheets $z=\pm g(t,x)$ in $(-1,1)^3$. For $0<s\le\tfrac18$ let $W_s$ be the set of points in $(-1,1)^3$ with
+\[ |x|\ge c(t)+s,\qquad z=\pm\bigl(g(t,x)+s(2+h)\bigr),\qquad |h|=\tfrac12\bigl(|x|-c(t)-s\bigr). \]
+For every $t\in[-1,1]$ and $0<s\le\tfrac18$ we have $0<s\le c(t)+s\le\tfrac12+s\le\tfrac58<1$, so both fold curves $x=\pm(c(t)+s)$ stay strictly inside $(-1,1)$ and stay separated from $x=0$. Wherever $|x|\ge c(t)+s$, we have $x^2+\tfrac14 t>0$, hence $g(t,x)>0$, and $0\le|h|<\tfrac12$, so $\tfrac32<2+h<\tfrac52$. Therefore on all of $(-1,1)^2$ with $|x|\ge c(t)+s$,
+\[ \tfrac32 s < |z| = g(t,x)+s(2+h) < \tfrac58+\tfrac18\cdot\tfrac52 = \tfrac{15}{16} < 1. \]
+For $|x|>c(t)+s$ the four $z$-branches $-(g+s(2+|h|))<-(g+s(2-|h|))<g+s(2-|h|)<g+s(2+|h|)$ are strictly separated in $(-1,1)$, and along $|x|=c(t)+s$ they meet only in the two disjoint fold curves $z=\pm(g+2s)\in(-1,1)$. Thus $W_s$ has four disjoint components, one for each choice of the signs of $x$ and $z$, each a disk folded along $|x|=c(t)+s$.
+
+\emph{The family is a tame tangle bundle.} Over $B=[0,\tfrac18]$ with strata $\{0\}$ and $(0,\tfrac18]$, the fold curves $x=\pm(c(t)+s)$ and the $z$-branches vary continuously on $B\times[-1,1]^2$ and stay strictly inside $(-1,1)$ in both $x$ and $z$. Thus the closed $3$-mesh bundle on $B\times[-1,1]^3$ with point strata $t=0$ over $s=0$, $x=\pm(c(t)+s)$, and these $z$-branches restricts to an open $3$-mesh bundle on $B\times(-1,1)^3$ refining $W=\bigcup_{s\in B}\{s\}\times W_s$. In particular each $W_s$ is tame on $(-1,1)^3$. As $s\to0$ the sets $W_s$ converge to $W_0$, and every point of $W_0$ is a limit of points of $W_s$.
+
+\emph{The generic fibre has no singular point.} For $0<s<\tfrac18$, $W_s$ is framed stratified homeomorphic to a product in the $t$-direction, with $t$-base $(1)$ and $x$-fibre $(1\,0\,1\,0\,1)$. Every point of $W_s$ has transversal dimension $1$ (on the folds) or $2$ (on the sheets), and in its normalized truss there are at most $3$ elements below any element ($1$ on a sheet, $3$ on a fold), whereas the saddle $W_0$ has $6+5+2=13$ elements.
+
+\emph{The special fibre is not normalized.} For $t>0$ we have $c(t)=0$, so the folds at $x=\pm s$ converge to $x=0$ as $s\to0$. By constructibility, $x=0$ is a point stratum over $t>0$ in the fundamental truss bundle, and this element is superfluous for $W_0$.
+
+\emph{Consequence.} If the fundamental truss bundle of every tame tangle bundle is a tangle truss bundle, as the sentence after the definition says, then this family is a perturbation, and the saddle is not stable, contrary to the classification in dimension $3$. If the printed definition is applied, with normalized fibres, the family is not a perturbation, and that sentence is false.
+\end{counterexample}
+
+\begin{counterexample}[{The cone on a non-convex quadrilateral}]
+\label[{A 2-tangle singularity in the open 3-cube with a closed source, which the printed classification proof does not treat.}]{cex:ddm-quadrilateral-source}
+Use coordinates $(t,y,z)$. In the square $t=-1$ let $h$ be the quadrilateral with consecutive vertices
+\[
+ a=(-\tfrac34,0),\quad p=(\tfrac12,-\tfrac12),\quad v=(0,0),\quad q=(\tfrac12,\tfrac12)
+\]
+in the $(y,z)$-plane, and let $s$ be the cone on $h$ in $(-1,1)^3$. It is a $2$-tangle singularity with source $h$ and empty target $\mathrm{id}_0$, since all its points other than the cone point are regular or fold points.
+
+\emph{The source contains a circle.} The proof states that the source of a singularity with target $\mathrm{id}_i$ cannot contain a $1$-sphere. For $i=0$ the source is always a $1$-sphere, as here.
+
+\emph{The complexity is $13$.} In the $y$-direction the folds of $h$ are at $a$, at $v$, and at $p$ and $q$ together. The numbers of points of $h$ over the successive elements $(1\,0\,1\,0\,1\,0\,1)$ of the $y$-fibre are $0,1,2,3,4,2,0$, with sum $12$. The cone point adds one, and there is nothing for $t>0$. So $\#Q=13$.
+
+\emph{Saddles and cusps have the same complexity.} For the cusp the source has $1,2,3,2,1$ points over $(1\,0\,1\,0\,1)$, the slice $t=0$ has $1,1,1$, and the target has $1$: the sum is $13$. For the saddle the numbers are $2,1,0,1,2$, then $2,1,2$, then $2$: the sum is $13$.
+
+\emph{Consequence.} The proof perturbs $s$, with source and target fixed, into a tangle that contains only extrema, saddles and cusps, and uses that all of these are strictly less complex than $s$. While $t$ increases, only cusps and saddles can change the number of folds on a component of the slice, and an extremum removes a component with two folds. The source $h$ is one component with four folds. So the tangle must contain a cusp or a saddle, whose complexity $13$ is not strictly less than that of $s$. The printed argument therefore does not show that $s$ is unstable.
+\end{counterexample}
+
+\begin{counterexample}[{A fold whose two sides exchange places}]
+\label[{A stable 2-tangle singularity in the open 4-cube that is not equivalent, even up to reflection, to any of the four singularities listed in the paper.}]{cex:ddm-turning-fold}
+Use coordinates $(t,y,z,w)$ on $(-1,1)^4$ and put $m=\min(|t|,|y|)$. Let $W$ be the union of
+\[\begin{aligned}
+ F &= \{y=z=w=0\}, \\
+ A &= \{y<0,\ z=\operatorname{sgn}(t)\,m,\ w=y\}, \qquad B = \{y<0,\ z=-\operatorname{sgn}(t)\,m,\ w=-y\}.
+\end{aligned}\]
+So $W$ is a disk folded along the $t$-axis. The two sides lie over $y<0$. In the $z$-coordinate $A$ is below $B$ for $t<0$, they agree for $t=0$, and $A$ is above $B$ for $t>0$. The $w$-coordinate always separates them.
+
+\emph{It is a singularity.} $W$ is a closed PL surface, invariant under scaling, so it is the cone of a PL circle in the boundary of the cube. The sides are graphs over $(t,y)$, so their points are $2$-transversal. At $(t_0,0,0,0)$ with $t_0\ne0$ the set $W$ is, near the point, a product in the $t$-direction, so the point is $1$-transversal. The normalized truss has base $(1\,0\,1)$ in $t$ and fibres $(1\,0\,1)$ in $y$. Over $y<0$ the fibre in $z$ is $(1\,0\,1\,0\,1)$ for $t\neq0$ and $(1\,0\,1)$ for $t=0$. The base point $t=0$ cannot be removed, because the $z$-order of $A$ and $B$ changes there. So the truss is a cone truss with cone point $0$. The poset $Q$ of cells of $W$ has the nine elements
+\[
+ A_l,B_l,F_l,\quad A_0,B_0,0,\quad A_r,B_r,F_r,
+\]
+where $l$, $0$, $r$ stand for $t<0$, $t=0$, $t>0$.
+
+\emph{It is stable.} Let $(S,W')$ be the generic fibre of a perturbation. So there is a tangle truss bundle over $1\to0$ with special fibre $(T,Q)$, and every element of $Q$ receives an arrow from an element of $W'$. We show that some $x\in W'$ has $\#W'^{\le x}\ge 9=\#Q$. Recall that in a $1$-truss bordism from $R$ to $R'$ each element of dimension $0$ of $R$ is related to exactly one of dimension $0$ of $R'$, each element of dimension $1$ of $R'$ is related to exactly one of dimension $1$ of $R$, and the relation is monotone.
+
+(1) \emph{Elements of $W'$.} The normal form at $x\in W'$ is a product of $k=\operatorname{tdim}(x)\le2$ open intervals with a cone. Coarsening sends $x$ to the cone point, whose first $k$ coordinates have dimension $1$ and whose other coordinates have dimension $0$, and it never lowers the dimension of a coordinate. So the $z$- and $w$-coordinates of $x$ always have dimension $0$. So if the $y$-coordinate of $x$ has dimension $1$, then $k\ge2$. Hence $k=2$, the $z$- and $w$-coordinates of $x$ have dimension $0$, and near $x$ the surface is a single sheet over the $(t,y)$-plane.
+
+(2) \emph{The sheets at the left end.} For $p\in S_1$ let $e_-(p)$ and $e_+(p)$ be the first and last elements of the $y$-fibre over $p$. By (1), the elements of $W'$ over $e_-(p)$ form a finite set that does not depend on $p$, up to following sheets in the $t$-direction. Over $p$ related to $p_0\in\{l,0,r\}$ each such sheet is related to exactly one of $A_{p_0},B_{p_0}$. Since $A_l<A_0>A_r$ and $B_l<B_0>B_r$, the letter does not depend on $p$. Both letters occur, because $A_l$ and $B_l$ receive arrows, and only elements over $e_-(p)$ with $p$ the first element of $S_1$ have arrows to them. No element of $W'$ lies over $e_+(p)$, because $W$ is empty over $y>0$.
+
+(3) \emph{$S_1$ has an element of dimension $0$.} Otherwise $S_1=(1)$, and its element is related to both $l$ and $r$. Monotonicity over $l$ puts the sheets with letter $A$ strictly below those with letter $B$ in the $z$-order, and monotonicity over $r$ puts them strictly above.
+
+(4) \emph{The element $x$.} Let $p'\in S_1$ have dimension $0$, and follow a sheet over $e_-(p')$ in the $y$-direction. As long as the elements met are $2$-transversal the sheet continues. No sheet reaches $e_+(p')$. So there is a first $x\in W'$ over $p'$ that is not $2$-transversal. All its coordinates have dimension $0$, and some $1$-cell $n$ over $p'$ lies below it.
+
+(5) \emph{Counting.} The cells of $W'$ below $x$ form a circle $C$, in which $2$-cells and $1$-cells alternate. A $1$-cell over $p'$ joins a $2$-cell on the side $t<p'$ to one on the side $t>p'$. The other $1$-cells stay on one side. So the number of $1$-cells of $C$ over $p'$ is even, and it is positive because of $n$. If it is at least $4$, then $\#W'^{\le x}\ge1+4+4=9$. Otherwise it is $2$, say $n$ and $n'$, and $C\setminus\{n,n'\}$ consists of two arcs, one on each side. Each has odd length, and begins and ends with a $2$-cell.
+Suppose first that $n$ and $n'$ lie over the same $y$-interval. A $2$-cell is related to at most one cell of $W'$ over a given $y$-interval, by (1). So each arc has two different ends and length at least $3$, and $\#W'^{\le x}\ge1+2+3+3=9$.
+Suppose now that $n$ and $n'$ lie over the two different $y$-intervals next to the $y$-coordinate $\sigma$ of $x$. If the lengths of the arcs add up to at least $6$, we are done. Otherwise they are $(1,1)$, $(1,3)$ or $(3,1)$. In an arc of length $3$ with middle cell $f$, the $y$-coordinate of $f$ is related to $\sigma$, so it separates the $y$-intervals that are related to those of $n$ and $n'$. So the two $2$-cells of the arc lie over different $y$-intervals, and $f$ is not a fold. Then $W'$ is, near $x$, the graph of a continuous function of $(t,y)$, and translation along this graph shows that $x$ is $2$-transversal. This is a contradiction.
+
+\emph{It is not equivalent to the four listed ones.} Let $(P,W_P)$ be a path of tangles, with coordinates $(u,t,y,z,w)$. For $u\in P_1$ let $a(u)$ be the first element of the $t$-fibre over $u$. If $x\in W_P$ lies over $a(u)$, its $t$-coordinate has dimension $1$, so $\operatorname{tdim}(x)\ge2$ as in (1), and $W_P$ is locally a product in the $u$-direction near $x$. So the number of elements over $a(u)$ of transversal dimension $2$, which are the folds in the $y$-direction, does not depend on $u$. The same holds for the last element of the $t$-fibre. Hence the pair (number of folds for $t$ near $-1$, number of folds for $t$ near $1$) is an invariant of $\mathsf F$-equivalence. Reflections preserve it or exchange its entries. For $W$ it is $(1,1)$. For the extrema, saddles and cusps it is $(2,0)$ or $(0,2)$, and for the braid trivializing singularity, which goes from a braid of two strands to two parallel strands, it is $(0,0)$.
+\end{counterexample}
+
+\begin{counterexample}[{Perturbing the braid trivializing singularity}]
+\label[{The braid trivializing singularity, with a straight crossing line, has 13 elements and can be perturbed into a tangle in which every element has at most 9 elements below it.}]{cex:ddm-braid-perturbs}
+Use coordinates $(t,x,y,z)$ on $(-1,1)^4$ and write $w=y+\mathrm i z$. For a homeomorphism $F$ from the square $(-1,1)^2$ to an open subset of $\mathbb C$ with $|F|<\frac12$ and $F(0,0)=0$, let
+\[ W_F=\{(t,x,y,z):\ w^2=F(t,x)\}. \]
+$W_F$ is a disk, a double cover of the square branched at the origin. Its two points over $(t,x)\ne(0,0)$ have the same $y$-coordinate if and only if $F(t,x)$ is a negative real number. Then their $z$-coordinates are different. Let $\Gamma_F$ be the set of these points together with the origin.
+
+\emph{The singularity.} For $F_0=\frac14(t+\mathrm i x)$ the set $\Gamma_{F_0}$ is $\{t\le0,\ x=0\}$. So for $t<0$ there is one crossing, at $x=0$, and for $t>0$ there is none. So the singularity goes from a braid to two parallel strands. This is the braid trivializing singularity as the text describes it, with a crossing that is represented by a straight line. Over $t<0$ the $x$-fibre of the normalized truss is $(1\,0\,1)$ with $2,2,2$ points of $W$, over $t=0$ it is $(1\,0\,1)$ with $2,1,2$ points, and over $t>0$ it is $(1)$ with $2$ points. So $\#Q=6+5+2=13$.
+
+\emph{The perturbation.} For small $s>0$ choose $F_s$ such that $\Gamma_{F_s}$ is the path that runs from the origin along $t=0$ to $x=-s$ and then along $x=-s$ with $t\le0$, and such that $F_s\to F_0$ for $s\to0$. Now the normalized truss has over $t=0$ the $x$-fibre $(1\,0\,1\,0\,1)$, with the points $x=-s$ and $x=0$, over $t<0$ the $x$-fibre $(1\,0\,1)$ with the point $x=-s$, and over $t>0$ the $x$-fibre $(1)$. For $s\to0$ both points over $t=0$ go to $x=0$, and the interval between them disappears. So this is a tangle truss bundle with normalized fibres, and every element of $Q$ receives an arrow.
+
+\emph{Counting.} Below the branch point there are, over $t=0$, two elements on each side and the point itself, over $t<0$ two elements in the last $x$-interval, and over $t>0$ two elements: $5+2+2=9$. Over the corner $(0,-s)$ of $\Gamma_{F_s}$ there are two separate sheets, and below each of the two elements there are $3$ elements over $t=0$, $3$ over $t<0$ and $1$ over $t>0$: $7$. Below every other element there are at most $3$. Since $13>9$, the singularity with the straight crossing line is not stable in the sense of the definition. The statement counts singularities up to $\mathsf F$-equivalence. The example does not exclude that another representative, for instance the one at the branch point of the perturbed tangle, with its $9$ elements, is stable.
+\end{counterexample}
+
+\begin{counterexample}[{A circle and a diamond}]
+\label[{A smooth circle and a PL diamond in the open square that are framed stratified homeomorphic, but not by a piecewise differentiable homeomorphism.}]{cex:ddm-circle-diamond}
+Let $0<r<1$. In the open square, with coordinates $(x,y)$, take the circle $x^2+y^2=r^2$ and the diamond $|x|+|y|=r$. Both are tame closed $1$-tangles with two folds. They are framed stratified homeomorphic: keep $x$ fixed, and in each vertical fibre take the increasing piecewise linear map that matches the marked heights. This is continuous at the folds, because the two marked heights come together at $0$ on both sides.
+
+Let $H$ be a framed homeomorphism of the square that takes the circle to the diamond, and suppose that it is piecewise differentiable, with injective differentials on the simplices. Then $H=(h(x),H_2(x,y))$, and $H$ is bi-Lipschitz near the point $p=(r,0)$. For small $\delta>0$ the point $q=(r-\delta,\sqrt{2r\delta-\delta^2})$ lies on the circle, and $|q-p|=\sqrt{2r\delta}$. Since $H(p)$ is a corner of the diamond and $H(q)$ lies on the diamond, $|H(q)-H(p)|$ is at most a constant times $|h(r)-h(r-\delta)|$, hence $O(\delta)$. This contradicts the lower bound for $|H(q)-H(p)|$ by a constant times $\sqrt{2r\delta}$.
+
+So the framed stratified homeomorphism in Observation~3.4.17 cannot always be chosen to be piecewise differentiable. The two smooth structures on the circle agree, so the example does not refute the conclusion of the observation.
+\end{counterexample}
+
+\begin{counterexample}[{A circle with an infinitely flat fold}]
+\label[{A tame smooth embedding of a circle in the square that is a limit of embeddings that are not tame, in the Whitney topology.}]{cex:ddm-flat-fold}
+In $(-1,1)^2$, with coordinates $(x,z)$, where the framing projects to $x$, let $C$ be a smoothly embedded circle with exactly two points at which the projection to $x$ is critical, such that near the right one, $(\frac12,0)$, it is the graph $x=\frac12-e^{-1/z^2}$. Then $C$ is a tame smooth tangle with two folds.
+
+Let $\chi$ be a smooth function with small support that is $1$ near $0$, and for $\varepsilon>0$ replace this graph by $x=\frac12-\psi_\varepsilon(z)$, with
+\[ \psi_\varepsilon(z)=e^{-1/z^2}\bigl(1+\varepsilon\,\chi(z)\sin(z^{-3})\bigr),\qquad \psi_\varepsilon(0)=0. \]
+All derivatives of $e^{-1/z^2}\sin(z^{-3})$ tend to $0$ for $z\to0$, so these curves are smooth and converge to $C$ in the $C^\infty$-topology. For $\chi=1$,
+\[ \psi_\varepsilon'(z)=e^{-1/z^2}\Bigl(\frac{2}{z^{3}}\bigl(1+\varepsilon\sin(z^{-3})\bigr)-\frac{3\varepsilon}{z^{4}}\cos(z^{-3})\Bigr). \]
+For $z\to0$ the last term dominates, so the derivative changes its sign infinitely often. The projection to $x$ has infinitely many strict local extrema on the perturbed curve. Each of them is a point stratum in every mesh that refines it, and meshes have finitely many strata. So the perturbed curve is not tame for any $\varepsilon>0$. The tame smooth embeddings of the circle in the square do not form an open set.
+\end{counterexample}
+
+\end{document}

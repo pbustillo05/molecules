@@ -1,0 +1,13 @@
+{
+  "chapitre_1.tex": {
+    "lines": 3468,
+    "sha256": "8a762a3b21c7e2ae780cf6372d463ee7c3b7a0ad7add586c99569dc2c117a051"
+  },
+  "chapitre_2.tex": {
+    "lines": 3908,
+    "sha256": "1235e3af2491df09c2d6bc73b5871d90b0483d911cec46fc550b205cc8e31313"
+  },
+  "metadata/source.archive": {
+    "sha256": "3da6257c125f8419e6d7dc2e6055b40aa83d151d047037d47c43dde9c3a5fd37"
+  }
+}

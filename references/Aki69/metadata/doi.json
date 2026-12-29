@@ -1,0 +1,7 @@
+{
+  "doi": "10.1090/s0002-9947-1969-0253329-1",
+  "requested_url": "https://doi.org/10.1090/S0002-9947-1969-0253329-1",
+  "resolved_url": "https://api.crossref.org/v1/works/10.1090%2FS0002-9947-1969-0253329-1/transform",
+  "content_type": "application/x-bibtex",
+  "sha256": "c3d91052e3306cc02becb09713f00481c4f9dbd1d18956d13850df53d19a0230"
+}

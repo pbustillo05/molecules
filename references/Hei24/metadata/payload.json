@@ -1,0 +1,13 @@
+{
+  "chapter-diagrams.tex": {
+    "lines": 5643,
+    "sha256": "8c3cfc603d025be7ebced24cd91c666063bf1812ae56c1b748819687cd2e3e7c"
+  },
+  "chapter-fct.tex": {
+    "lines": 8301,
+    "sha256": "8d17ad9af4f108b50edf6184c3bca24559ad6ec4c9b66c5085dc7eec61705e24"
+  },
+  "metadata/source.archive": {
+    "sha256": "61969f81baee3ce23da0eb0c2b50274b3bce46333de0eeaca1ff78e64a7a22cf"
+  }
+}

@@ -1,0 +1,359 @@
+\documentclass[../../../draft/main.tex]{subfiles}
+\usepackage{longtable}
+\hypersetup{pdftitle={Audit of Flagged higher categories}}
+\begin{document}
+\SemanTeXContext{ctx:493f4ad76ed5463a963e1eefb4d56d02}
+\section*{Audit of \emph{Flagged higher categories}}
+
+by David Ayala and John Francis
+
+This is an audit of \cite{AF18}, unit by unit. We read \href{https://arxiv.org/abs/1801.08973v1}{arXiv:1801.08973v1}; numbers are those of this version.
+The checking was done by AI models. No person has verified it.
+The verdicts are explained in \texttt{references/AUDITS.md}.
+
+\textbf{Two verdicts.} Definition 0.5 calls every colimit diagram of closed morphisms a Segal cover. As printed, this forces the values of Segal sheaves to be discrete, and most units depend on it. Remark 0.6, where sheaves on closed morphisms are presheaves on cells, and the proof of Lemma 1.7 point to the covers of an object of $\Theta_n$ by its cells; Remark 1.6 uses all pushouts. So each unit has a second verdict, for the covers by cells. If it is likely true, Definition 0.5 is the only problem.
+
+\textbf{Lean formalization.} The Lean column compares each unit against \href{https://github.com/formal-math-library/quantum-topology/tree/4934c65b}{\nolinkurl{formal-math-library/quantum-topology}} (commit \texttt{4934c65b}).
+None of the theorems of \cite{AF18} (Theorem 0.26, Corollary 0.32, Proposition 2.4) is formalized.
+However, five core definitions from \S0 are formalized in \nolinkurl{library/Canon/AlgebraicTopology/Theta/} with explicit repairs: \nolinkurl{CategoryTheory.Theta} fixes the typo in Definition 0.2, and \nolinkurl{CategoryTheory.Theta.IsSegalCovering} fixes the inconsistency of Definition 0.5 by taking pushout squares of inert morphisms in the full category $\Theta_n$ rather than colimits in $\Theta_n^{\mathrm{cls}}$.
+
+\textbf{Count.} Of 76 units, 5 have the verdict disproved, 59 inconsistent, 2 caveat, 1 not settled, 9 likely true.
+With the usual covers, the numbers are: 5 disproved, 2 inconsistent, 13 argument broken, 8 caveat, 2 not settled, 3 open question, 43 likely true.
+In the Lean library (\nolinkurl{formal-math-library/quantum-topology}, commit \texttt{4934c65b}): 5 fixed statement, and 71 non-formalized.
+A second AI session examined 76 units, marked in the column \texttt{refereed} of the table \texttt{verdicts.csv} next to this file; among them are all non-trivial verdicts listed below. Some entries were changed afterwards, and a further AI session checked most of these changes.
+The 9 units that are likely true are listed only in that table. Below the table are 30 units that are inconsistent only because they depend on a definition that is inconsistent as printed.
+
+\begin{longtable}{>{\raggedright}p{0.23\textwidth}>{\raggedright}p{0.12\textwidth}>{\raggedright}p{0.13\textwidth}>{\raggedright}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}}
+\hline
+\textbf{Result} & \textbf{As printed} & \textbf{With the usual covers} & \textbf{Lean} & \textbf{Reason}\\
+\hline\noalign{\smallskip}
+\endhead
+\multicolumn{5}{l}{\emph{Introduction}}\\*
+Introduction, the three assertions beginning ``In this paper we give'' (The three assertions stated informally) & inconsistent & argument broken & non-formalized & Uses the Segal covers of Definition 0.5, too many as printed. Under the usual covers: informal versions of Theorem 0.26, Corollary 0.32 and Conjecture 0.44. The proofs of the first two use the false Proposition 2.4. We then know of no counterexample. See \mention{cex:flag-same-source-span}, \mention{cex:flag-constant-diagram}, \mention{cex:flag-walking-two-cell}.\\
+Definition 0.2 & caveat & caveat & fixed statement & The component morphisms are said to lie in $\Theta_n$ where $\Theta_{n-1}$ is meant, as the next sentence uses. \emph{Lean:} Modest fix: formalizes Joyal's category $\Theta_n$ recursively as the iterated wreath product opposite $(\mathrm{thetaOp}\,n)^{\mathrm{op}}$ together with inert (closed) morphisms and k-cells, fixing the printed typo where component morphisms were stated to lie in $\Theta_n$ rather than $\Theta_{n-1}$.\\
+Notation 0.4 (The presheaf corepresenting an invertible i-morphism) & caveat & caveat & non-formalized & Needs the set-valued nerve of Definition 2.1 and $0<i$, as in Definition 0.5. With the groupoid-valued nerve of Remark 0.3 the case $i=1$ would be constant. See \mention{cex:flag-groupoid-valued-nerve}.\\
+Definition 0.5 (Segal covers, Segal sheaves, univalent Segal sheaves) & inconsistent & likely true & fixed statement & With every colimit diagram of closed morphisms as a cover, Segal sheaves have discrete values and only identities as $n$-cells. For $n=1$ this excludes the nerve of the free arrow. Remark 0.6 and the proof of Lemma 1.7 point to the covers by cells. See \mention{cex:flag-same-source-span}, \mention{cex:flag-constant-diagram}, \mention{cex:flag-top-cells}. \emph{Lean:} Modest-to-deep definition fix: \cite{AF18}'s printed Segal covers (all colimits in $\Theta_n^{\mathrm{cls}}$) are inconsistent and exclude the nerve of the free arrow $[1]$. Lean restricts \nolinkurl{Theta.IsSegalCovering} to pushout squares of inert morphisms in the full category $\Theta_n$ (not in $\Theta_n^{\mathrm{cls}}$), under which representables and all N-fold Segal spaces give Segal sheaves (\nolinkurl{SegalSheafSanity.isSegalSheaf_representable}, \nolinkurl{HigherCat.exists_isSegalSheaf}). Presheaves are TopCat-valued, limits are explicit homotopy limits, and SegalSheaf $n$ is the Dwyer-Kan hammock localization at levelwise weak homotopy equivalences.\\
+Definition 0.7 ($(\infty,n)$-categories) & inconsistent & likely true & fixed statement & Uses the Segal covers of Definition 0.5. As printed these exclude the nerve of the free arrow. Under the usual covers it is the definition of Rezk, and nothing wrong was found. See \mention{cex:flag-same-source-span}, \mention{cex:flag-constant-diagram}. \emph{Lean:} Modest fix: defines $\mathrm{Cat}_n$ directly as the Dwyer-Kan hammock localization of univalent Segal sheaves on $\Theta_n$ (using the fixed pushout-in-$\Theta_n$ Segal coverings) rather than by the universal property as an initial presentable $\infty$-category under $\Theta_n$.\\
+Definition 0.9 (i-connective functor) & inconsistent & likely true & fixed statement & Uses $(\infty,n)$-categories (Definition 0.7), hence the Segal covers of Definition 0.5. As printed these exclude the nerve of the free arrow. Under the usual covers: nothing wrong found. See \mention{cex:flag-same-source-span}, \mention{cex:flag-constant-diagram}. \emph{Lean:} Modest model fix: encodes i-connective maps between strict TopCat-valued presheaves on $\Theta_n$ by requiring $\pi_0$-surjectivity of the comparison map $C(c_k)\to C(\partial c_k)\times^h_{D(\partial c_k)} D(c_k)$ built via recursive homotopy pullbacks cellBoundarySpace (under the fixed Segal coverings).\\
+Definition 0.12 (Flagged $(\infty,n)$-category) & inconsistent & likely true & fixed statement & Uses $(\infty,n)$-categories (Definition 0.7), hence the Segal covers of Definition 0.5. As printed these exclude the nerve of the free arrow. Under the usual covers: nothing wrong found. Depends on Definition 0.9. See \mention{cex:flag-same-source-span}, \mention{cex:flag-constant-diagram}. \emph{Lean:} Modest fix: defines flagged $(\infty,n)$-categories as strict sequences Fin (n+1) $\to$ UnivalentSegalSheaf $n$ (localized via Dwyer-Kan hammocks at levelwise weak equivalences) using the fixed Segal coverings, reading '(infinity,k)-category' explicitly via weak equivalence along cell degeneracies cellDegeneracy for $k$ $\leq$ $i$ and 'i-connective' via $\pi_0$-surjectivity of cellLiftComparison. No theorems of \cite{AF18} are proved about FlaggedInftyNCategory.\\
+Example 0.16 (Rings and the Morita category) & inconsistent & caveat & non-formalized & Uses flagged categories (Definition 0.12), hence the Segal covers of Definition 0.5, too many as printed. Under the usual covers only slips: the tensor factors are reversed, and bimodules compose associatively only up to isomorphism. See \mention{cex:flag-same-source-span}, \mention{cex:flag-constant-diagram}.\\
+Example 0.21 (The flagged bordism category) & inconsistent & not settled & non-formalized & Uses flagged categories (Definition 0.12), hence the covers of Definition 0.5, too many as printed. Under the usual covers: equivalent manifolds are $h$-cobordant; we could not settle the converse for $4$-manifolds that are not simply connected. See \mention{cex:flag-same-source-span}, \mention{cex:flag-constant-diagram}.\\
+Observation 0.22 & inconsistent & caveat & non-formalized & Uses $(\infty,n)$-categories (Definition 0.7), hence the Segal covers of Definition 0.5. As printed these exclude the nerve of the free arrow, and the inclusion of $\Theta_1$ in $\Theta_2$ does not preserve them. Under the usual covers one imprecision: univalence diagrams are preserved only up to a change of the index category and up to diagrams that impose no condition. For example, $\Theta_0$ has none, and the left adjoint of $\Theta_0\to\Theta_1$ sends the one of $\Theta_1$ there. The conclusion holds. See \mention{cex:flag-top-cells}.\\
+Theorem 0.26 (Flagged $(\infty,n)$-categories are Segal sheaves) & inconsistent & argument broken & non-formalized & Uses the Segal covers of Definition 0.5, too many as printed. Under the usual covers: the proof uses Proposition 2.4 (formula for univalent-completion), which is false, in Lemmas 1.9, 1.14 and 1.16. The theorem is not refuted. Depends on Definition 0.12. See \mention{cex:flag-same-source-span}, \mention{cex:flag-constant-diagram}, \mention{cex:flag-walking-two-cell}, \mention{cex:flag-not-epi}. \emph{Lean:} Not formalized. The main theorem of \cite{AF18} (equivalence between flagged $(\infty,n)$-categories and Segal sheaves on $\Theta_n$) is completely absent from quantum-topology.\\
+Remark 0.27 (Model independence) & inconsistent & argument broken & non-formalized & Uses the Segal covers of Definition 0.5, too many as printed. Under the usual covers: its conclusion is Theorem 0.26, whose proof uses the false Proposition 2.4. We then know of no counterexample. Depends on Definition 0.7. See \mention{cex:flag-same-source-span}, \mention{cex:flag-constant-diagram}.\\
+Remark 0.29 (Condition (2) and strict $n$-groupoids) & inconsistent & caveat & non-formalized & Uses $n$-groupoid objects (Definition 0.28), hence the Segal covers of Definition 0.5, too many as printed. Under the usual covers one slip: $\Theta_1$ is printed for $\Theta_n$. See \mention{cex:flag-same-source-span}, \mention{cex:flag-constant-diagram}.\\
+Corollary 0.32 ($n$-groupoid objects are flags of spaces) & inconsistent & argument broken & non-formalized & Uses the Segal covers of Definition 0.5, too many as printed. Under the usual covers: the proof uses Lemmas 1.14, 1.16 and 3.3, whose proofs rest on the false Proposition 2.4. The corollary is not refuted; for $n=1$ see Remark 0.35. Depends on Theorem 0.26, Definition 0.28. See \mention{cex:flag-same-source-span}, \mention{cex:flag-constant-diagram}, \mention{cex:flag-walking-two-cell}, \mention{cex:flag-sphere-flag}. \emph{Lean:} Not formalized. Equivalence between n-flagged $\infty$-groupoids and $n$-groupoid objects is absent.\\
+Remark 0.34 & inconsistent & argument broken & non-formalized & Uses the Segal covers of Definition 0.5, too many as printed. Under the usual covers: it rests on Lemma 1.16 (the counit is a univalent-completion), whose proof uses the false Proposition 2.4. It is not refuted; for $n=1$ see Remark 0.35. Depends on Definition 0.12. See \mention{cex:flag-same-source-span}, \mention{cex:flag-constant-diagram}, \mention{cex:flag-walking-two-cell}.\\
+Remark 0.36 (The n-Cech nerve) & inconsistent & argument broken & non-formalized & Uses the Segal covers of Definition 0.5, too many as printed. Under the usual covers: restates Corollary 0.32 for the $n$-\v{C}ech nerve; the proof of that corollary rests on the false Proposition 2.4. We then know of no counterexample. Depends on Definition 0.28. See \mention{cex:flag-same-source-span}, \mention{cex:flag-constant-diagram}, \mention{cex:flag-walking-two-cell}.\\
+Remark 0.37 (Koszul duality for $n=1$) & disproved & disproved & non-formalized & For $X_1=B\mathbb Z/2$ the enveloping algebra of the tangent Lie algebra is not the group ring. For $X_1=K(\mathbb Z/2,3)$ the group ring is that of a point and does not determine $X_1$. Not used later; Remark 0.38 only comments on it. See \mention{cex:flag-group-ring-enveloping}.\\
+Remark 0.38 (Speculation for general $n$) & not settled & not settled & non-formalized & The remark is introduced by ``we speculate'' and contains no precise statement that could be checked.\\
+Example 0.42 (The free isomorphism as a colimit) & inconsistent & caveat & non-formalized & Uses gaunt diagrams (Definition 0.39), hence the covers of Definition 0.5, too many as printed. Under the usual covers: true for slices over the presheaf, as in Definition 0.5; for slices over the category, as printed, the diagram is gaunt. See \mention{cex:flag-same-source-span}, \mention{cex:flag-constant-diagram}, \mention{cex:flag-gaunt-isomorphism}.\\
+Conjecture 0.44 & inconsistent & open question & non-formalized & A conjecture on flagged categories and gaunt diagrams, stated through the Segal covers of Definition 0.5, too many as printed. Under the usual covers it is an open question of the paper; nothing is claimed about it here. Depends on Definition 0.39, Definition 0.12. See \mention{cex:flag-same-source-span}, \mention{cex:flag-constant-diagram}.\\
+Problem 0.46 (Criteria for gaunt diagrams) & inconsistent & open question & non-formalized & A problem on gaunt diagrams, stated through the Segal covers of Definition 0.5, too many as printed. Under the usual covers it is an open question of the paper; nothing is claimed about it here. Depends on Definition 0.39. See \mention{cex:flag-same-source-span}, \mention{cex:flag-constant-diagram}.\\
+Problem 0.47 (Attaching a cell to a gaunt category) & inconsistent & open question & non-formalized & A problem on attaching cells, stated through the Segal covers of Definition 0.5, too many as printed. Under the usual covers it is an open question of the paper; nothing is claimed about it here. Depends on Definition 0.7, Definition 0.39. See \mention{cex:flag-same-source-span}, \mention{cex:flag-constant-diagram}.\\
+\multicolumn{5}{l}{\emph{Section 1}}\\*
+Lemma 1.3 (Fibrations of Segal and univalent sheaves) & inconsistent & caveat & non-formalized & Uses the Segal covers of Definition 0.5. As printed these exclude the nerve of the free arrow. Under the usual covers: as in Observation 0.22, univalence diagrams are preserved only up to a change of the index category and up to diagrams that impose no condition. The proof also calls covers limit diagrams, a slip that is not used. The statement holds. See \mention{cex:flag-top-cells}, \mention{cex:flag-same-source-span}.\\
+Remark 1.6 (Segal condition through pushouts) & disproved & disproved & non-formalized & Says that Segal sheaves are the presheaves that carry all pushouts of closed morphisms to pullbacks. This fails for the printed covers and for the usual ones: the nerve of the free arrow does not carry every such pushout to a pullback. See \mention{cex:flag-pushout-criterion}. \emph{Lean:} Not formalized (the printed reduction to pushouts in $\Theta_n^{\mathrm{cls}}$ is false). Note that Lean's \nolinkurl{Theta.IsSegalCovering} (\nolinkurl{Canon/AlgebraicTopology/Theta/Basic.lean}) instead uses pushouts of inert morphisms in the full category $\Theta_n$, avoiding the false pushouts in $\Theta_n^{\mathrm{cls}}$.\\
+Lemma 1.7 (The adjunction restricts to Segal sheaves) & inconsistent & caveat & non-formalized & Uses the Segal covers of Definition 0.5, too many as printed. Under the usual covers: the proof checks colimits in $\mathrm{Cat}_i$ where $\mathrm{Shv}(\Theta_i)$ is needed; the same argument applies. The proof itself reduces to the cells of $T$. See \mention{cex:flag-same-source-span}, \mention{cex:flag-constant-diagram}.\\
+Lemma 1.9 (The left adjoint takes values in flagged categories) & inconsistent & argument broken & non-formalized & Uses the Segal covers of Definition 0.5, too many as printed. Under the usual covers: the proof identifies two completions by Proposition 2.4 (formula for univalent-completion), which is false already for $n=2$. The map (e) in the proof is not an equivalence in general. We then know of no counterexample. Depends on Definition 0.12. See \mention{cex:flag-same-source-span}, \mention{cex:flag-constant-diagram}, \mention{cex:flag-walking-two-cell}, \mention{cex:flag-two-group}.\\
+Corollary 1.10 (The restricted adjunction) & inconsistent & argument broken & non-formalized & Uses the Segal covers of Definition 0.5, too many as printed. Under the usual covers: a formal consequence of Lemma 1.9 (the left adjoint), whose proof uses the false Proposition 2.4. We then know of no counterexample. Depends on Definition 0.12. See \mention{cex:flag-same-source-span}, \mention{cex:flag-constant-diagram}, \mention{cex:flag-walking-two-cell}.\\
+Lemma 1.14 (The unit squares are limits) & inconsistent & argument broken & non-formalized & Uses the Segal covers of Definition 0.5, too many as printed. Under the usual covers: not refuted; the proof uses the false Proposition 2.4, also at $T_{<n}$, where the formula and the completion differ, and calls two maps epimorphisms that are not: the two objects in $[1]$, and $S\to E(S)$ for the $3$-cell $S$. See \mention{cex:flag-same-source-span}, \mention{cex:flag-constant-diagram}, \mention{cex:flag-walking-two-cell}, \mention{cex:flag-not-epi}, \mention{cex:flag-two-group}.\\
+Lemma 1.16 (The counit is a univalent-completion) & inconsistent & argument broken & non-formalized & Uses the Segal covers of Definition 0.5, too many as printed. Under the usual covers: not refuted; the proof uses the false Proposition 2.4, and its maps (a) and (b) are not equivalences in general; it assumes effectiveness of $i$-groupoid objects for $i>1$ (Corollary 0.32), and in showing that the map $(b)$ is an equivalence takes $S=[1]$, for which $S_{<i}=S$ when $i>1$, so the induced fibres are contractible rather than loop spaces. Depends on Definition 0.12, Corollary 1.10. See \mention{cex:flag-same-source-span}, \mention{cex:flag-constant-diagram}, \mention{cex:flag-walking-two-cell}, \mention{cex:flag-two-group}.\\
+\multicolumn{5}{l}{\emph{Section 2}}\\*
+Definition 2.1 (The functor $E$) & inconsistent & inconsistent & non-formalized & The index set uses values of $f$ that are not defined. If it is read as the edges between $f(i-1)$ and $f(i)$, the sets at the $2$-cell are not those of a strict groupoid. See \mention{cex:flag-groupoid-completion-count}.\\
+Observation 2.2 ($E$ is strict groupoid-completion) & disproved & disproved & non-formalized & By the formula of Definition 2.1 the sets at the $2$-cell are finite. The strict groupoid completion of the $2$-cell has infinitely many arrows. See \mention{cex:flag-groupoid-completion-count}, \mention{cex:flag-groupoid-valued-nerve}.\\
+Observation 2.3 ($E$ takes values in $n$-groupoid objects) & inconsistent & inconsistent & non-formalized & Concerns the functor of Definition 2.1, which is not defined as printed. The strict groupoid completion that Observation 2.2 has in view does take values in $n$-groupoid objects under the usual covers. Depends on Definition 0.28. See \mention{cex:flag-groupoid-completion-count}.\\
+Proposition 2.4 (Formula for univalent-completion) & disproved & disproved & non-formalized & With $E(U)$ as described in Observation 2.2, fails for the usual covers with $n=2$ and for the printed covers with $n=3$. The formula need not give a Segal sheaf, and what it gives need not be univalent. The homotopy $H_S$ in the proof does not exist. Lemmas 1.9, 1.14 and 1.16 use this formula. See \mention{cex:flag-walking-two-cell}, \mention{cex:flag-printed-covers}, \mention{cex:flag-no-filler}, \mention{cex:flag-completion-descent}. \emph{Lean:} Not formalized (the printed formula for univalent completion is false). \nolinkurl{Canon/AlgebraicTopology/Theta/FramedTangle.lean} defines only the universal-property predicate \nolinkurl{CategoryTheory.Theta.UnivalentCompletion} without any existence theorem or formula.\\
+Section 2.2, proof of Proposition 2.4, claim marked $(\dagger)$ (Claim (dagger) in the proof of 2.4) & disproved & disproved & non-formalized & Fails for $S$ the $2$-cell and $\mathcal G$ the nerve of the $2$-category with one object, arrows $\mathbb Z/2$ and one $2$-cell between any two: $|\mathcal G|$ is connected, $|\mathcal G^S|$ has two components. For the printed covers take $n=3$. See \mention{cex:flag-groupoid-exponential}, \mention{cex:flag-printed-covers}, \mention{cex:flag-no-filler}.\\
+\multicolumn{5}{l}{\emph{Section 3}}\\*
+Lemma 3.3 (The adjunction restricts to groupoids) & inconsistent & argument broken & non-formalized & Uses the Segal covers of Definition 0.5, too many as printed. Under the usual covers: not refuted; connectivity rests on Lemma 1.9, whose proof uses the false Proposition 2.4, and the equivalence of the values at $E(T)$ and $T$ fails for $n=3$. Depends on Definition 0.28. See \mention{cex:flag-same-source-span}, \mention{cex:flag-constant-diagram}, \mention{cex:flag-walking-two-cell}, \mention{cex:flag-sphere-flag}.\\
+Remark 3.4 (Description of the two adjoints) & inconsistent & argument broken & non-formalized & Uses the Segal covers of Definition 0.5, too many as printed. Under the usual covers: the connectivity is quoted from Lemma 1.9 (the left adjoint), whose proof uses the false Proposition 2.4. We then know of no counterexample. Depends on Definition 0.28. See \mention{cex:flag-same-source-span}, \mention{cex:flag-constant-diagram}, \mention{cex:flag-walking-two-cell}.\\
+Remark 3.5 (The counit as a connective cover) & inconsistent & argument broken & non-formalized & Uses the Segal covers of Definition 0.5, too many as printed. Under the usual covers: it rests on Lemma 3.3 and Corollary 0.32, whose proofs use the false Proposition 2.4. The two special cases at the end hold. We then know of no counterexample. See \mention{cex:flag-same-source-span}, \mention{cex:flag-constant-diagram}, \mention{cex:flag-walking-two-cell}.\\
+\hline
+\end{longtable}
+
+\subsection*{Findings}
+
+\subsubsection*{Units with no problem of their own}
+The statements of the following 30 units depend on a definition that is inconsistent as printed. With the usual covers, we found nothing else wrong with them:
+Introduction, list beginning ``a group by its moduli space of torsors'', Remark~0.6, Observation~0.8, Example~0.10, Remark~0.11, Example~0.13, Example~0.14, Example~0.15, Example~0.17, Example~0.18, Example~0.19, Example~0.20, Terminology~0.23, Observation~0.24, Remark~0.25, Definition~0.28, Observation~0.31, Remark~0.33, Remark~0.35, Definition~0.39, Example~0.40, Example~0.41, Remark~0.43, Remark~0.45, Lemma~1.4, Corollary~1.5, Observation~1.8, Observation~1.15, Lemma~3.1, Remark~3.2.
+
+\subsection*{Counterexamples}
+Where stated, $NX$ is the presheaf of \emph{sets} of strict functors into a strict $n$-category $X$; Definition 2.1 of the paper says ``presheaf of sets''.
+
+Each counterexample was found in one AI session and checked in another, in most cases by the same model.
+
+\begin{counterexample}[{Two arrows with the same source}]
+\label[{The printed class of Segal covers contains a square that forces every Segal sheaf on $\Theta_1$ to be constant.}]{cex:flag-same-source-span}
+Let $n=1$, so that $\Theta_1^{\mathrm{cls}}$ is the category of finite ordinals $[p]$ and inclusions of
+intervals. Consider the span $[1]\xleftarrow{0}[0]\xrightarrow{0}[1]$. A cocone to $[m]$
+consists of two interval inclusions $[1]\to[m]$ that agree at $0$, and these are equal. So the pushout in
+$\Theta_1^{\mathrm{cls}}$ is $[1]$ with identity legs, and this square is a Segal cover in the sense of
+Definition 0.5.
+
+Let $F$ carry it to a limit diagram. Then the diagonal $F[1]\to F[1]\times_{F[0]}F[1]$, formed over the source
+map, is an equivalence, so the source map $F[1]\to F[0]$ is a monomorphism. It has a section, given by the degeneracy.
+So it is an equivalence. By the usual Segal squares, which are also covers, every $F[p]\to F[0]$ is an
+equivalence, and $F$ is constant. In particular the representable presheaf $[1]$ is not a Segal sheaf in the
+printed sense: $(\mathrm{id}_0,\,0\to1)$ is a pair of arrows with common source which are not equal.
+
+The same square is not a colimit diagram in $\mathrm{Cat}_1$, where the pushout is $1\leftarrow0\to2$.
+A presheaf on the category of the cells $c_0,c_1$ with the two inclusions $c_0\rightrightarrows c_1$ is a graph, and the source map
+of a graph need not be injective. So presheaves on closed cells are not equivalent to the sheaves on
+$\Theta_1^{\mathrm{cls}}$ for the printed covers by restriction.
+The example concerns only the printed class of covers.
+\end{counterexample}
+
+\begin{counterexample}[{Constant diagrams over a circle, and the empty diagram}]
+\label[{The printed Segal covers force every Segal sheaf to have discrete values, and for $n=0$ to be a point.}]{cex:flag-constant-diagram}
+Let $J$ be the category with two objects and two parallel nonidentity arrows. Its classifying space is a circle. Let $n\ge0$ and
+$T\in\Theta_n$, and let $J^{\triangleright}\to\Theta_n^{\mathrm{cls}}$ be constant at $T$. As $J$ is nonempty and connected and $\Theta_n^{\mathrm{cls}}$ is an ordinary
+category, a cocone from the constant diagram on $J$ to $X$ is one map $T\to X$. So the constant diagram is a colimit
+diagram, hence a printed Segal cover. The same holds in $\Theta_n$.
+
+A presheaf $F$ carries it to a limit diagram exactly when the map $F(T)\to\mathrm{Map}(S^1,F(T))$ to constant loops is an equivalence. Then evaluation $\mathrm{Map}(S^1,F(T))\to F(T)$ is one too, and
+its fibre at $x$ is $\Omega_xF(T)$. So all loop spaces of $F(T)$ are contractible, and $F(T)$ is discrete.
+In particular the constant presheaf at $S^1$ is not a printed Segal sheaf, although $S^1$ is an $\infty$-groupoid, and it is Segal for the usual covers.
+
+For $n=0$ the category $\Theta_0^{\mathrm{cls}}$ is a point, whose object is initial. So the empty diagram with cone point $c_0$ is a printed cover, and
+$F(c_0)$ is contractible for every printed Segal sheaf. So the printed definition gives a point for $\mathrm{Shv}(\Theta_0)$ and for
+$\mathrm{Cat}_0$, not the $\infty$-category of spaces.
+\end{counterexample}
+
+\begin{counterexample}[{Top-dimensional cells are degenerate for the printed covers}]
+\label[{For $n\ge1$ every printed Segal sheaf has only degenerate $n$-cells, and the inclusion of $\Theta_1$ in $\Theta_2$ does not preserve printed covers.}]{cex:flag-top-cells}
+Let $n\ge1$ and let $s\colon c_{n-1}\to c_n$ be the source. It is an epimorphism in $\Theta_n^{\mathrm{cls}}$. For $n=1$, an interval inclusion
+$[1]\to[q]$ is determined by the image of $0$. For $n>1$, a closed map $c_n\to[q](T_1,\dots,T_q)$ is an index $i$ with a closed map $c_{n-1}\to T_i$, its
+restriction along $s$ is the index $i$ with the restriction along the source $c_{n-2}\to c_{n-1}$, and one concludes by induction.
+So the square with two copies of $s$ and corner $c_n$, with identity legs, is a pushout in $\Theta_n^{\mathrm{cls}}$, hence a printed Segal cover.
+
+If $F$ carries it to a limit diagram, then $s^*\colon F(c_n)\to F(c_{n-1})$ is a monomorphism. It has a section, the degeneracy, so it is an equivalence.
+The representable presheaf $c_n$ does not have this property: the identity of $c_n$ and the map $c_n\to c_{n-1}\xrightarrow{s}c_n$ have the same source.
+
+\emph{Covers are not preserved.} For $n=1$ this is the square with two copies of $0\colon[0]\to[1]$. In
+$\Theta_2^{\mathrm{cls}}$ it is not a pushout: the shape $[1]([1])=c_2$ receives two different closed maps from $c_1$ with the same
+source, namely its two $1$-arrows. So $\Theta_1\to\Theta_2$ does not carry printed covers to printed covers.
+\end{counterexample}
+
+\begin{counterexample}[{The pushout criterion for Segal sheaves}]
+\label[{The criterion of Remark 1.6 fails for the usual covers and for the printed covers.}]{cex:flag-pushout-criterion}
+Let $n=1$. Remark 1.6 says that a presheaf is Segal if and only if it carries pushouts in $\Theta_1^{\mathrm{cls}}$ to pullbacks.
+
+\emph{Usual covers.} The nerve of the free arrow $[1]$ is Segal in the usual sense. The square with two copies of $0\colon[0]\to[1]$ and
+corner $[1]$, with identity legs, is a pushout in $\Theta_1^{\mathrm{cls}}$ (see \mention{cex:flag-same-source-span}). The nerve of $[1]$ has three arrows,
+$\mathrm{id}_0$, $\mathrm{id}_1$ and $0\to1$, and $5$ pairs of arrows with common source. So it does not carry this square to a pullback.
+
+\emph{Printed covers.} The constant presheaf at a circle carries every pushout square to a pullback square, since its restriction maps are identities.
+It is not Segal for the printed covers, by \mention{cex:flag-constant-diagram}.
+\end{counterexample}
+
+\begin{counterexample}[{The groupoid-valued nerve of the free isomorphism}]
+\label[{With the nerve of Remark 0.3 the presheaf of the free isomorphism is constant at a point, so univalence for $1$-morphisms would be no condition.}]{cex:flag-groupoid-valued-nerve}
+Remark 0.3 defines the nerve of $C$ at $T$ as the groupoid of strict functors $T\to C$ and natural isomorphisms. Let $n=1$ and let $C=E(c_1)$ have objects
+$0,1$ and one arrow between any two objects. Between any two functors $[p]\to C$ there is exactly one natural transformation, and it is
+invertible. So the nerve of $C$ has contractible values and equals the nerve of $c_0$. If Notation 0.4 is read with this nerve, the map $E(c_1)\to c_0$ is an
+equivalence of presheaves, and every Segal sheaf is univalent. But Definition 2.1 assigns to $c_1$ at $[0]$ the set $\{0,1\}$, so Observation 2.2 fails
+at $c_1$ for this nerve.
+\end{counterexample}
+
+\begin{counterexample}[{The formula for univalent completion fails for the walking invertible 2-cell}]
+\label[{With set-valued strict nerves, the formula of Proposition 2.4 fixes a Segal sheaf that is not univalent.}]{cex:flag-walking-two-cell}
+Let $n=2$. Let $D$ be the strict $2$-category with objects $a,b$, exactly two nonidentity
+$1$-arrows $f,g\colon a\to b$, and exactly one $2$-cell between any two parallel $1$-arrows. This is the
+walking invertible $2$-cell $c_1\wr E(c_1)$. Let $B$ be its underlying ordinary category. Write $N$ for the
+set-valued strict nerve on $\Theta_2$, and let $E(U)=N(G_U)$, where $G_U$ is the strict groupoid
+completion of $U\in\Theta_2$, as in Observation 2.2.
+
+\emph{The formula fixes $ND$.} The nerve is fully faithful and preserves products, so
+$\mathrm{Map}(T\times E(U),ND)$ is the set of strict functors $T\times G_U\to D$. Since $D$ has one $2$-cell
+between any two parallel $1$-arrows, this is the set of ordinary functors
+$F\colon T_1\times (G_U)_1\to B$ on underlying categories. The groupoid $(G_U)_1$ is nonempty and connected,
+and the only invertible arrows of $B$ are identities. Hence $F(\mathrm{id}_x,h)$ is an identity for
+every arrow $h$ of $(G_U)_1$. It follows that $F(x,u)$ does not depend on $u$. For $t\colon x\to y$ in $T_1$ and $h\colon u\to v$, the two factorizations
+of $(t,h)$ give $F(t,\mathrm{id}_v)=F(t,\mathrm{id}_u)$. So $F$ factors uniquely through
+$T_1$, and
+\[
+  ND(T)\longrightarrow \mathrm{Map}(T\times E(U),ND)
+\]
+is a bijection for all $T,U$. The colimit over $U\in\Theta_2^{\mathrm{op}}$ of a constant diagram is its
+value, because $\Theta_2^{\mathrm{op}}$ has an initial object. Therefore $ND\to L(ND)$ is an equivalence.
+
+\emph{$ND$ is not univalent.} It satisfies the Segal condition, as the nerve of a strict $2$-category.
+Univalence for $2$-cells asks that $ND(c_1)\to\mathrm{Map}(N(c_1\wr E(c_1)),ND)$ be an equivalence. The
+source is the set of arrows of $B$, with $4$ elements. The target is the set of functors $B\to B$, with
+$6$ elements: two constant functors, and four that fix $a$ and $b$. So $L(ND)$ is not univalent and is not the
+univalent completion of $ND$.
+
+\emph{The convention on nerves.} The sheaf $ND$ is a Segal sheaf of spaces with discrete values, so only the reading of $E(U)$ as a
+presheaf of sets matters. If $E(U)$ is instead the presheaf represented by the $\infty$-groupoid completion of $U$, it is
+constant at a point, since that completion is contractible. The formula then gives $L(F)=F$ for every $F$ and fails already for $n=1$.
+\end{counterexample}
+
+\begin{counterexample}[{A groupoid object and its cotensor with a 2-cell have different colimits}]
+\label[{For a $2$-groupoid object with contractible colimit, the map in claim $(\dagger)$ of the proof of Proposition 2.4 is not surjective on components.}]{cex:flag-groupoid-exponential}
+Let $n=2$ and $S=c_2$, with set-valued strict nerves. Let $X$ be the strict $2$-category with one
+object, $1$-arrows the group $\mathbb Z/2$, and exactly one $2$-cell between any two $1$-arrows. Put
+$G=NX$. All cells of $X$ are strictly invertible, so $G$ is a $2$-groupoid object. As $X$ has one object, $|G|$ is connected.
+
+For $T\in\Theta_2$, the set $G^S(T)=G(S\times T)$ is the set of ordinary functors
+$S_1\times T_1\to \mathbb Z/2$, that is, of functors $T_1\to C$, where $C$ is the category of functors from
+$S_1=(a\rightrightarrows b)$ to $\mathbb Z/2$. Hence $\pi_0|G^S|$ is the set of components of
+$C$. An object of $C$ is a pair $(x,y)$ in $(\mathbb Z/2)^2$, and an arrow $(x,y)\to(x',y')$ is a pair $(r_a,r_b)$ with
+$x'+r_a=r_b+x$ and $y'+r_a=r_b+y$. So $x-y$ is constant on components, and $C$ has two components.
+The map $|G|\to|G^S|$ has connected source, so it is not an equivalence.
+\end{counterexample}
+
+\begin{counterexample}[{The formula for univalent completion and descent}]
+\label[{For $n=2$ the formula of Proposition 2.4 does not preserve Segal sheaves, and for $n=3$ the values at strict completions need not form a groupoid object.}]{cex:flag-completion-descent}
+Use the usual covers, and let $E(U)$ be the set-valued nerve of the free strict groupoid completion of $U$, as in Observation 2.2. Both parts concern property (1) in the proof of Proposition 2.4, and its proof.
+
+\emph{$L(F)$ is not Segal.} Let $n=2$, let $H$ be the symmetric group on three letters, and let $F$ be the set-valued nerve of the strict $2$-category with one object, $1$-arrows $H$ and exactly one $2$-cell between any two $1$-arrows. Let $T_m=[1]([m-1])$, which has $m$ parallel $1$-arrows. A strict functor from $T_m$ is an element $(h_1,\dots,h_m)$ of $H^m$. A strict functor from $T_m\times E(U)$ is a functor from the underlying category of $E(U)$ to the groupoid with the objects $H^m$ and the arrows $(a,b)\colon(h_s)\mapsto(bh_sa^{-1})$, because all $2$-cells are unique. So $L(F)(T_m)$ is the realization of the nerve of a strict $2$-groupoid with exactly one $2$-cell between parallel arrows, and it is the discrete set of orbits of $H\times H$ on $H^m$. Normalize $h_1=1$. The orbits are the orbits of $H$ on $H^{m-1}$ by simultaneous conjugation, and there are $1,3,11$ of them for $m=1,2,3$. For $m=3$ Burnside's formula gives $(6^2+3\cdot2^2+2\cdot3^2)/6=11$. But $T_3$ is covered by two copies of $T_2$ that meet in $T_1$, and the corresponding fibre product has $3\cdot3=9$ elements. So $L(F)$ is not a Segal sheaf. For example, if $x\ne y$ are transpositions, then $(x,1,x)$ and $(x,1,y)$ lie in different orbits and have the same restrictions to the two copies of $T_2$.
+
+\emph{Groupoid objects.} The proof uses that $U\mapsto F(T\times E(U))$ is an $n$-groupoid object. Let $n=3$, $T=c_0$ and $K=K(\mathbb Z,4)$, and let $F=\mathsf{fN}(K=K=K\to*)$. In the notation of \mention{cex:flag-sphere-flag} we have $F(P)=\mathrm{Map}(|P|_2,K)$. Let $R_m=[1]([1]([m]))$, which has $m+1$ parallel $2$-cells. The underlying strict $2$-groupoid of the completion of $R_m$ is freely generated by these $2$-cells over the free groupoid on two parallel arrows. Contract one of the two arrows. What remains is the free crossed module over $\mathbb Z$ on $m+1$ generators that all map to $1\in\mathbb Z$. By the Peiffer identity the action is trivial and the generators commute, so it is the sum map $\mathbb Z^{m+1}\to\mathbb Z$, with kernel $\mathbb Z^m$ and trivial cokernel. So $|E(R_m)|_2$ is a $K(\mathbb Z^m,2)$. The shape $R_2$ is covered by two copies of $R_1$ that meet in $R_0$. We have $F(E(R_0))=K$, which is simply connected. So the path components of the fibre product are $H^4(K(\mathbb Z,2);\mathbb Z)^2=\mathbb Z^2$, while those of $F(E(R_2))$ are $H^4(K(\mathbb Z^2,2);\mathbb Z)=\mathbb Z^3$. The product of the two classes of degree $2$ is not zero and restricts to zero on both copies. So $U\mapsto F(E(U))$ does not satisfy the Segal condition.
+\end{counterexample}
+
+\begin{counterexample}[{A $2$-group with one arrow}]
+\label[{For the strict $2$-groupoid with one arrow and $2$-cells $\mathbb Z/2$, comparison maps in the proofs of Lemmas 1.9, 1.14 and 1.16 are not equivalences.}]{cex:flag-two-group}
+Use the usual covers and $n=2$, and let $E(U)$ be the set-valued nerve of the free strict groupoid completion of $U$, as in Observation 2.2. Let $A=\mathbb Z/2$ and $K=K(A,2)$, and let $F$ be the set-valued nerve of the strict $2$-category with one object, one $1$-arrow and the group $A$ of $2$-cells. All cells are invertible, so $F$ is a $2$-groupoid object and $F(E(U))=F(U)$. Restricted to $\Delta\times\Delta$ it has the values $A^{pq}$, so $|F|=K$. An element of $F(U)$ is an independent label in $A$ for each generating $2$-cell of $U$.
+
+\emph{Products.} In $c_1\times U$ a $1$-arrow of $c_1$ and a $2$-cell of $U$ have a product that can be composed in two ways, so the labels of the $2$-cell at the two ends of the $1$-arrow are equal. Hence $F(c_1\times E(U))=F(U)$ and, for the parallel pair $B=\partial c_2$, also $F(B\times E(U))=F(U)$. In the same way $F(c_2\times E(U))=A\times F(U)$.
+
+\emph{Lemma 1.9, map (e).} Take $n=j=2$ and $i=k=1$. The map $F(c_1\times E(U))\to F(\partial c_1\times E(U))$ is the diagonal $F(U)\to F(U)^2$. The restriction of $F^2$ to $\Theta_1$ is constant at a point, and so is its left Kan extension. So the source of (e) is the realization of $*\times_{F^2}F=*$, and it is a point. The target is $*\times_{K\times K}K\simeq\Omega K=K(A,1)$. So (e) is not an equivalence. Both sides are connected, so this does not contradict the surjectivity that the proof needs.
+
+\emph{Lemma 1.14.} The proof applies the formula of Proposition 2.4 at $T_{<n}$. Take $T=c_2$, so $T_{<2}=B$. The formula gives $|F(B\times E(\bullet))|=K$. By Lemma 3.1 the univalent completion of $F$ is constant at $K$, and its value at $B$ is $\mathrm{Map}(S^1,K)\simeq K\times K(A,1)$. These are different. Proposition 2.4 states its formula for objects of $\Theta_n$, and $B$ is not one.
+
+\emph{Lemma 1.16, maps (a) and (b).} Let $X=(*\to*\to K)$, a flag of spaces that satisfies the connectivity conditions. For a shape $U$ the quotient $|U|_2/|U|_1$ is a wedge of $2$-spheres, one for each generating $2$-cell, and $\mathrm{Map}_*(S^2,K)=A$. So the nerve of $X$ is $F$. Take $i=2$ and $T=c_2$. The map (b) goes from $|F(B\times E(\bullet))|=K$ to $\mathrm{Map}(S^1,K)\simeq K\times K(A,1)$, and the map on loop spaces goes from the connected space $K(A,1)$ to a space with two components. The map (a) goes from $A\times K$ to $K$. So neither is an equivalence.
+
+\emph{Scope.} The examples refute steps of the proofs. They do not refute the three lemmas: the map (a) is identified with the counit through the formula of Proposition 2.4, which is false.
+\end{counterexample}
+
+\begin{counterexample}[{There is no contraction of the 2-cell to its source}]
+\label[{The strict functor $H_S$ required in the proof of Proposition 2.4 does not exist for $S$ the $2$-cell; this uses no convention on nerves.}]{cex:flag-no-filler}
+Let $n=2$ and $S=c_2$, with $1$-arrows $f\ne g\colon a\to b$ and one nonidentity $2$-cell
+$f\Rightarrow g$. Suppose that $H\colon c_2\times S\to S$ is a strict functor with $H(0,-)$ constant at $a$
+and $H(1,-)=\mathrm{id}_S$. Choose a $1$-arrow $u\colon 0\to1$ of the first factor, and put
+$h_x=H(u,\mathrm{id}_x)\colon a\to x$. The only $1$-arrow $a\to a$ is the identity, so
+$h_a=\mathrm{id}_a$. For $v\in\{f,g\}$,
+\[
+ (u,v)=(u,\mathrm{id}_b)\circ(\mathrm{id}_0,v)=(\mathrm{id}_1,v)\circ(u,\mathrm{id}_a)
+\]
+gives $h_b=v\circ h_a=v$. Hence $f=g$, a contradiction.
+\end{counterexample}
+
+\begin{counterexample}[{Two presheaves on $\Theta_3$ that are Segal for the printed covers}]
+\label[{For $n=3$ the counterexamples to Proposition 2.4 and to claim $(\dagger)$ of its proof also satisfy descent for every printed Segal cover.}]{cex:flag-printed-covers}
+Let $n=3$. For $T=[p](S_1,\dots,S_p)$ with $S_i=[r_i](W_{i1},\dots,W_{ir_i})$ let $T_1$ be the underlying ordinary category. It is free on the graph with
+vertex set $V(T)=\{0,\dots,p\}$ and edge set $E(T)=\{(i,v):1\le i\le p,\ 0\le v\le r_i\}$. For an ordinary category $B$ let $F_B(T)$ be the set of functors $T_1\to B$. This is the nerve
+of the strict $3$-category with underlying category $B$, exactly one $2$-cell between parallel $1$-arrows, and only identity $3$-cells.
+
+\emph{Claim.} For a colimit diagram $T_j\to T$ in $\Theta_3^{\mathrm{cls}}$ the maps $\mathrm{colim}\,V(T_j)\to V(T)$ and $\mathrm{colim}\,E(T_j)\to E(T)$ are bijections. Hence
+$F_B(T)=\lim F_B(T_j)$, a limit of sets, and $F_B$ is a Segal sheaf for the printed covers.
+
+Closed maps are translations on the intervals $[p]$, $[r_i]$ and on those of the $W_{im}$. For a shape $S$ let $S^+$ be two copies of $S$ joined by an edge labelled $[0]$. The two inclusions $\iota_0,\iota_1\colon S\to S^+$ differ at every vertex.
+
+\emph{Outer edges.} Let $O(T)=\{1,\dots,p\}$, and let $\varepsilon\colon\mathrm{colim}\,O(T_j)\to\{0,1\}$ be any function. Sending each component of $T_j$ over $i$ to $S_i^+$ by
+$\iota_\varepsilon$ gives a cocone to $[p](S_1^+,\dots,S_p^+)$. It factors through $T$, and a translation $S_i\to S_i^+$ that agrees with $\iota_0$ at one vertex is $\iota_0$. So $\varepsilon$
+depends only on $i$, and $\mathrm{colim}\,O(T_j)\to O(T)$ is injective. If $i$ were not in the image, $\iota_0$ and $\iota_1$ at $i$ would give two factorizations of one cocone. So it is bijective.
+
+\emph{Middle edges.} The same argument with $W_{im}^+$ in place of $S_i^+$ shows that the pairs $(i,m)$ with $1\le m\le r_i$ glue bijectively.
+
+\emph{The set $E$.} Fix $(i,v)$. If $r_i=0$, use the outer edges. Let $r_i>0$. The map is surjective at $(i,v)$, since a middle edge at $v$ is hit. The occurrences of $v$ as
+the end of the middle edge below it form one class, and so do those as the start of the edge above it. If these two classes exist and differ, no component of any $T_j$ contains both edges at $v$. Then one gets
+a cocone to the shape in which $v$ is replaced by an edge $v_0\to v_1$ labelled $[0]$: everything below goes to the part ending at $v_0$, everything above to the part starting at $v_1$, and
+an isolated occurrence of $v$ goes to $v_0$ if it is in the first class and to $v_1$ otherwise. It does not factor through $T$, because a translation of $[r_i]$ cannot keep the lower edges and shift the upper ones. Any further class
+consists of components that are the single vertex $v$. Sending these to a vertex $v'\ne v$ of $S_i$, and all else as before, gives a cocone to $T$. A factorization $T\to T$ is the identity on middle
+edges, hence the identity, a contradiction. So there is one class.
+
+\emph{The set $V$.} For $p>0$ the same argument applies with outer edges in place of middle edges. For $p=0$ all $T_j$ are $[0]$, and the index category is nonempty and connected, because
+$[0]$ is not initial and has two maps to $[1]([0])$. This proves the claim.
+
+\emph{Proposition 2.4.} Let $B$ have two objects $a,b$ and two nonidentity arrows $a\rightrightarrows b$. The computation of \mention{cex:flag-walking-two-cell} uses only underlying categories, so it applies to
+$F_B$ on $\Theta_3$: the formula fixes $F_B$, and $F_B$ is not univalent for $2$-cells, since $4\ne6$.
+
+\emph{Claim (dagger).} Let $B=\mathbb Z/2$, a category with one object. All cells are invertible, so $G=F_B$ is a $3$-groupoid object. The computation of \mention{cex:flag-groupoid-exponential} applies with $S=c_2$: the space $|G|$ is connected and
+$|G^S|$ has two components.
+\end{counterexample}
+
+\begin{counterexample}[{Counting the arrows of the completed 2-cell}]
+\label[{The sets of Definition 2.1 at the $2$-cell are not those of the nerve of a strict $2$-groupoid.}]{cex:flag-groupoid-completion-count}
+In Definition 2.1 take $T=[1]([0])$ and $S=[0]$. Then $q=0$, and the printed index set for $i=1$ refers to $f(1)$, which is not
+defined. Read the index set as the edges traversed by $f$. For
+$T=c_2=[1](c_1)$ and $S=c_1=[1]([0])$ the displayed set has $6$ elements: one for each of the two constant
+functions $f$, and $|E(c_1)([0])|=2$ for each of the two nonconstant ones. At $S=[0]$ it has $2$ elements.
+
+So there would be two objects $a,b$, one arrow $a\to a$, one arrow $b\to b$, two arrows $h,h'\colon a\to b$ and two arrows $b\to a$. Let $k$ be an
+arrow $b\to a$. The only endomorphisms are identities, so $hk=\mathrm{id}_b$ and $kh'=\mathrm{id}_a$. Then $h=h(kh')=(hk)h'=h'$, a contradiction.
+Hence these sets are not the values of the nerve of any strict $2$-category, contrary to Observation 2.2.
+
+The strict groupoid completion of $c_2$ itself has infinitely many arrows. Let $f,g$ be the two $1$-arrows of $c_2$, and let $Z$ be the strict $2$-groupoid with one object,
+$1$-arrows the group $\mathbb Z$, and exactly one $2$-cell between any two $1$-arrows. The strict functor $c_2\to Z$ with
+$f\mapsto1$, $g\mapsto0$ extends to the completion and sends $(g^{-1}f)^k$ to $k$. The displayed set at $c_1$ is finite.
+\end{counterexample}
+
+\begin{counterexample}[{A pointed flag with a sphere in degree two}]
+\label[{For $X=(*,*,S^2,*)$ and $n=3$, the values of the nerve at the $3$-cell and at its strict groupoid completion differ.}]{cex:flag-sphere-flag}
+Use the usual covers and $n=3$. For a presheaf $P$ on $\Theta_3$ let $|P|_i$ be the colimit of its restriction to $\Theta_i^{\mathrm{op}}$. For a flag of
+spaces $X$ and a shape $T$, $\mathsf{fN}(X)(T)$ is the space of maps of flags $|T|_\bullet\to X$, since every $X_i$ is a constant presheaf. Taking colimits in $T$ gives
+$\mathrm{Map}(P,\mathsf{fN}(X))=\mathrm{Map}(|P|_\bullet,X)$ for every $P$. Let $X=(*\to*\to S^2\to*)$. The map $*\to S^2$ is $1$-connective and
+$S^2\to*$ is $2$-connective, so $X$ is a $3$-flagged $\infty$-groupoid. Put $F=\mathsf{fN}(X)$. Then
+\[
+  \mathrm{Map}(P,F)=\mathrm{Map}_*(|P|_2/|P|_1,\,S^2).
+\]
+
+\emph{The 3-cell.} Let $\alpha,\beta\colon f\Rightarrow g$ be the $2$-cells of $c_3$. Here $|c_3|_1$ is a circle and $|c_3|_2$ is a $2$-sphere, the union of two discs along it. So
+$F(c_3)=(\Omega^2S^2)^2$, and the pair of degrees of $\alpha,\beta$ takes all values in $\mathbb Z^2$.
+Let $E(c_3)$ be the set-valued nerve of the strict $3$-groupoid completion. Its underlying $1$-groupoid is free on $f,g$, so $|E(c_3)|_1$ is a circle. Its underlying strict
+$2$-groupoid is freely generated by $\alpha,\beta$ over this free groupoid. It has trivial $\pi_1$, and $\pi_2=\mathbb Z$ generated by $\beta^{-1}\alpha$. So $|E(c_3)|_2\simeq K(\mathbb Z,2)$. A map $\varphi\colon E(c_3)\to F$ gives
+$h\colon K(\mathbb Z,2)\to S^2$, of degree $d=\deg\alpha-\deg\beta$ on $\pi_2$ up to sign. Let $y$ generate $H^2(S^2)$ and $x$ generate $H^2(K(\mathbb Z,2))$. As $y^2=0$ and
+$h^*y=\pm dx$, we get $d^2x^2=0$, so $d=0$. Hence $F(E(c_3))\to F(c_3)$ misses the components with $\deg\alpha\ne\deg\beta$. The proof of
+Lemma 3.3 says that this map is an equivalence for every $n$-flagged $\infty$-groupoid.
+\end{counterexample}
+
+\begin{counterexample}[{Two morphisms that are not epimorphisms}]
+\label[{The proof of Lemma 1.14 uses that the end points of the free arrow, and the $3$-cell in its strict groupoid completion, are epimorphisms of Segal sheaves; both fail.}]{cex:flag-not-epi}
+Use the usual covers.
+
+\emph{(a) $n=1$.} Take $T=[1]$ and $S=[0]$ in the square before the reduction in the proof of Lemma 1.14. Its upper horizontal map is the inclusion
+$\{0,1\}\to[1]$, and it is said to be an epimorphism in $\mathrm{Shv}(\Theta_1)$. Let $C$ be the nerve of the category with two objects $0,1$ and two arrows $0\to1$.
+The two functors $[1]\to C$ that fix $0$ and $1$ agree on $\{0,1\}$ and are different.
+
+\emph{(b) $n=3$.} The same proof uses that $S\to E(S)$ is an epimorphism for every $S\in\Theta_n$. Take $S=c_3$, and
+$F=\mathsf{fN}(*\to*\to K(\mathbb Z,4)\to*)$. In the notation of \mention{cex:flag-sphere-flag},
+$F(c_3)=\mathrm{Map}_*(S^2\vee S^2,K(\mathbb Z,4))$ is connected. The space $|E(c_3)|_2/|E(c_3)|_1$ is $K(\mathbb Z,2)\vee S^2$, since the circle is null-homotopic in $K(\mathbb Z,2)$. So
+$\pi_0F(E(c_3))=H^4(K(\mathbb Z,2)\vee S^2)=\mathbb Z$. A map from a space with infinitely many components to a connected space is not a
+monomorphism. So $c_3\to E(c_3)$ is not an epimorphism in $\mathrm{Shv}(\Theta_3)$.
+\end{counterexample}
+
+\begin{counterexample}[{The rational group ring of a finite group}]
+\label[{For $X_1=B\mathbb Z/2$ the group ring of the loop space is not the universal enveloping algebra of any dg Lie algebra over a field of characteristic zero.}]{cex:flag-group-ring-enveloping}
+Remark 0.37 takes a field $k$ of characteristic $0$ and a pointed connected space $X_1$. It
+identifies one augmented algebra both with the universal enveloping algebra of a Lie algebra $\mathfrak g$, the tangent space of $X_1$ at its point, and with the algebra
+$k[\Omega X_1]$ of chains on the loop space. Take $X_1=B\mathbb Z/2$. Then
+$k[\Omega X_1]=k[\mathbb Z/2]$ has total dimension $2$ and is concentrated in degree $0$.
+
+By the theorem of Poincar\'e, Birkhoff and Witt and Quillen's theorem that $H_*(U\mathfrak g)=U(H_*\mathfrak g)$ in characteristic $0$, the graded vector
+space $H_*(U\mathfrak g)$ is isomorphic to the graded symmetric algebra of $H_*(\mathfrak g)$. If $H_*(\mathfrak g)=0$, this has
+dimension $1$. If $H_*(\mathfrak g)$ has a nonzero class of even degree, all its powers are nonzero and the dimension
+is infinite. If $H_*(\mathfrak g)$ has a nonzero class of odd degree, that class is a nonzero element of odd degree. In no case is
+the result of dimension $2$ and concentrated in degree $0$. So the two identifications cannot both hold for this space.
+
+\emph{Simply connected spaces.} The last claim of the remark, that $X_1$ is recovered from the augmented algebra $k[\Omega X_1]$, also fails
+for simply connected spaces of finite type. Take $X_1=K(\mathbb Z/2,3)$. Then $\Omega X_1=K(\mathbb Z/2,2)$ has
+the $k$-homology of a point, so $k[\Omega X_1]\simeq k$ as for $X_1=*$. The construction ${\sf MC}$ depends only on the algebra, so it gives equivalent
+stacks for both spaces. The stacks assigned to them are the constant ones. For the \'etale topology their values on an algebraically closed field
+containing $k$ are $K(\mathbb Z/2,3)$ and $*$, so they are not equivalent.
+\end{counterexample}
+
+\begin{counterexample}[{The printed slice over the free isomorphism}]
+\label[{The diagram of Example 0.42, with the slice formed in $\mathrm{Cat}_1$ as printed, is a gaunt colimit diagram.}]{cex:flag-gaunt-isomorphism}
+Use the usual covers and $n=1$. In $\mathrm{Cat}_1$ the free isomorphism $E(c_1)$ is equivalent to $*$. Example 0.42 defines
+$\Delta_{/E(c_1)}$ as $\Delta\times_{\mathrm{Cat}_1}(\mathrm{Cat}_1)_{/E(c_1)}$. The slice over a terminal object is the whole category, so this is $\Delta$, and the diagram is
+$\Delta^{\triangleright}\to\mathrm{Cat}_1$ with cone point $*$.
+
+It is a colimit diagram, because the colimit of all representable presheaves is the terminal presheaf. Its composite with the maximal $\infty$-groupoid functor
+$(-)_{\le0}$ sends $[p]$ to the set $\{0,\dots,p\}=\Delta([0],[p])$. The colimit of a corepresentable functor is a point, which is $(*)_{\le0}$. So both composites are colimit diagrams, and the
+diagram is gaunt. The example says that it is not. The same computation applies to $\Theta_n$ and $E(c_i)$, which is a point in $\mathrm{Cat}_n$.
+If the slice is formed among presheaves of sets, the maximal $\infty$-groupoids have colimit $\{0,1\}$, and the claim of the example holds.
+\end{counterexample}
+
+\end{document}

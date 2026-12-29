@@ -1,0 +1,1089 @@
+\documentclass[../../../draft/main.tex]{subfiles}
+\usepackage{longtable}
+\hypersetup{pdftitle={Audit of Local structures on stratified spaces}}
+\begin{document}
+\SemanTeXContext{ctx:a67a6e34b9584a49908b8e59686b789d}
+\section*{Audit of \emph{Local structures on stratified spaces}}
+
+by David Ayala, John Francis and Hiro Lee Tanaka
+
+This is an audit of \cite{AFT17}, unit by unit. We read \href{https://arxiv.org/abs/1409.0501v6}{arXiv:1409.0501v6}; numbers are those of this version.
+The checking was done by AI models. No person has verified it. Units that are likely true were mostly read only once.
+The verdicts are explained in \texttt{references/AUDITS.md}.
+
+\textbf{Lean formalization.} The Lean column compares each unit against \href{https://github.com/formal-math-library/quantum-topology/tree/4934c65b}{\nolinkurl{formal-math-library/quantum-topology}} (commit \texttt{4934c65b}, zero \texttt{sorry} in proof files; module paths below live under \nolinkurl{library/}).
+Lean keeps the same analytic conical-smoothness condition along the cone locus as Definition 3.1.4 (fixing two sign typos) and disproves Remark 8.1.5 (\nolinkurl{Topology.Conical.exists_isSmoothOpenEmbedding_not_tendsto_fderiv}).
+It makes modest surgical fixes to the definitions of atlases, open embeddings, and conically smooth maps (enforcing joint limits, explicit smooth inverses, off-locus compatibility, and an all-charts test so composition holds), and gives deep original proofs of narrowed versions of isotopy extension (8.2.6), Kan mapping spaces for $\mathrm{Snglr}$ (4.1.4), and generation from basics (1.3.1, 8.3.10).
+Links, unzipping (\S7.2--\S7.3), constructible bundles (\S3.6), partitions of unity, tubular neighborhoods, ``Basics are easy'' (\S4.3), Ran spaces (\S3.7), and constructible sheaves or enter/exit paths (\S1.2, \S4.4--\S4.5, \S6) are non-formalized.
+
+\textbf{Count.} Of 311 units, 45 have the verdict disproved, 12 inconsistent, 45 argument broken, 47 caveat, 1 not settled, 5 open question, 156 likely true.
+In the Lean library (\nolinkurl{formal-math-library/quantum-topology}, commit \texttt{4934c65b}): 12 formalized faithfully, 18 fixed statement, 1 disproved in Lean, and 280 non-formalized.
+A second AI session examined 187 units, marked in the column \texttt{refereed} of the table \texttt{verdicts.csv} next to this file; among them are all non-trivial verdicts listed below. Some entries were changed afterwards, and a further AI session checked most of these changes.
+The 135 units that are likely true and non-formalized are listed only in that table. So is one caveat that concerns a misprint. A statement with the verdict \emph{argument broken} is not refuted in the form in which it is judged.
+
+\begin{longtable}{>{\raggedright}p{0.26\textwidth}>{\raggedright}p{0.14\textwidth}>{\raggedright}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}}
+\hline
+\textbf{Result} & \textbf{As printed} & \textbf{Lean} & \textbf{Reason}\\
+\hline\noalign{\smallskip}
+\endhead
+\multicolumn{4}{l}{\emph{Introduction}}\\*
+Equation (1.1) ($\mathrm{Aut}(X)$ and $\mathrm{Aut}(C(X))$) & disproved & non-formalized & Fails on path components. For a K3 surface $X$ the cone $C(X)$ has an automorphism that acts by $-1$ on $H_2(X)$. By a theorem of Donaldson no automorphism of $X$ acts in this way. See \mention{cex:aft-k3-cone}.\\
+Introduction, display after ``there are the following equivalences'' (Three descriptions of sheaves) & argument broken & non-formalized & The displayed equivalences are those of Theorem 1.2.5 (constructible sheaves and enter-paths). Its proof passes through Lemma 4.3.6 (self-embeddings of a basic), which is false. We know of no counterexample. See \mention{cex:aft-k3-cone}, \mention{cex:aft-angular-derivative}.\\
+\multicolumn{4}{l}{\emph{Section 1}}\\*
+Definition 1.1.3 (Tangent classifier) & likely true & formalized faithfully & Uses that mapping spaces are Kan complexes (4.1.4, not refuted). \emph{Lean:} Faithfully formalizes the tangent classifier as the restricted Yoneda functor on Snglr sending $X$ to $\mathrm{Entr}(X)$ $\to$ Bsc, built over the fixed conically smooth embedding spaces proved to be Kan complexes in \nolinkurl{Topology.kanComplex_embeddingSpace}.\\
+Example 1.1.4 & caveat & non-formalized & The square is a pullback up to labels, as in Example 1.1.8. Two copies of $\mathbb R^n$ with two unrelated labels have only Euclidean charts, and they are not a manifold with one label. See \mention{cex:aft-label-split}.\\
+Definition 1.1.5 & likely true & formalized faithfully & Uses that mapping spaces are Kan complexes (4.1.4, not refuted). \emph{Lean:} Faithfully formalizes $\mathrm{Entr}(X)=\mathrm{Bsc}_{/X}$ (modeled via the fat slice altSliceOver) and its isomorphism-class subcomplex $\mathrm{Entr}_{[B]}(X)$, without claiming equivalence with exit paths.\\
+Definition 1.1.6 (Category of basics) & likely true & formalized faithfully & \emph{Lean:} Faithfully defines a category of basics as a right fibration $B$ $\to$ Bsc over the coherent nerve bscNerve.\\
+Definition 1.1.7 (B-manifolds) & likely true & formalized faithfully & \emph{Lean:} Faithfully defines B-manifolds $\mathrm{Mfld}(B)$ and proves equivalence with the homotopy pullback of right fibrations/presheaves over $B$ along the tangent classifier (\nolinkurl{BManifold.exists_pullback_rightFibrations}, \nolinkurl{BManifold.exists_tangentClassifier_pullback}).\\
+Example 1.1.8 & caveat & non-formalized & The word ``precisely'' holds up to labels: two lines with two unrelated labels have only Euclidean charts and are not a manifold with one label. Remark 2.3.7 mentions a convention on labels. See \mention{cex:aft-label-split}.\\
+Theorem 1.2.3 (Continuous structures are tangential (absolute case)) & argument broken & non-formalized & The proof uses descent for enter-paths (Lemma 6.1.1), hence Lemma 4.4.8, whose proof uses Lemma 4.3.6 (self-embeddings of a basic). That lemma is false. We know of no counterexample. See \mention{cex:aft-k3-cone}, \mention{cex:aft-angular-derivative}. \emph{Lean:} Not formalized. Constructible sheaves and exit-path equivalences for stratified spaces are absent from quantum-topology (\nolinkurl{Canon/Topology/Sheaves/Constructible.lean} concerns classical derived sheaves of R-modules on topological spaces).\\
+Remark 1.2.4 & argument broken & non-formalized & Restates Theorem 1.2.3 (sheaves and basics), whose proof uses the false Lemma 4.3.6 (self-embeddings of a basic). We know of no counterexample.\\
+Theorem 1.2.5 (Continuous structures are tangential (relative case)) & argument broken & non-formalized & (Cbl) uses Lemmas 4.4.8, 6.1.1 and 6.1.8, which rest on the false Lemma 4.3.6 (self-embeddings of a basic). For (Rel) the paper gives a ``Sketch proof'' and writes ``We leave the details to the reader.'' We know of no counterexample. See \mention{cex:aft-k3-cone}, \mention{cex:aft-angular-derivative}. \emph{Lean:} Not formalized. Neither the constructible-sheaf equivalence $\mathrm{Shv}^{\mathrm{cbl}}(X)\simeq\mathrm{Psh}(\mathrm{Entr}(X))$ nor the relative version is formalized.\\
+Corollary 1.2.7 & argument broken & non-formalized & Stated as a consequence of Theorem 1.2.5 (constructible sheaves and enter-paths), without separate proof. The proof of that theorem uses Lemma 4.3.6 (self-embeddings of a basic), which is false. We know of no counterexample.\\
+Remark 1.2.8 & not settled & non-formalized & The last sentence uses ``a sheaf of locally free $\mathbb R_{\geq0}$-modules'', a notion that the paper does not define. So we could not check it.\\
+Remark 1.2.9 & argument broken & non-formalized & Derives Corollary 1.2.10 (exit-paths) from Theorem 1.2.5 (constructible sheaves), whose proof uses the false Lemma 4.3.6 (self-embeddings of a basic). We know of no counterexample.\\
+Corollary 1.2.10 & argument broken & non-formalized & Deduced from Theorem 1.2.5 (constructible sheaves and enter-paths), whose proof uses the false Lemma 4.3.6 (self-embeddings of a basic). We know of no counterexample. \emph{Lean:} Not formalized. \nolinkurl{Canon/AlgebraicTopology/Quasicategory/Shape/ExitPath.lean} defines Lurie's topological $\mathrm{Sing}^A(X)$ for Alexandrov stratified spaces, not an equivalence $\mathrm{Sing}_S(X)^{\mathrm{op}}\simeq\mathrm{Entr}(X)$.\\
+Corollary 1.2.11 & argument broken & non-formalized & The formal step is correct. It starts from the equivalence of Corollary 1.2.10 (exit-paths), whose proof uses the false Lemma 4.3.6 (self-embeddings of a basic). We know of no counterexample.\\
+Proposition 1.2.12 & argument broken & non-formalized & The proof is Lemma 4.5.1. It uses Theorem 4.3.1 (basics are easy), part (1) of which is false, and Lemma 4.4.8, whose proof uses the false Lemma 4.3.6 (self-embeddings of a basic). We know of no counterexample. See \mention{cex:aft-k3-cone}, \mention{cex:aft-angular-derivative}. \emph{Lean:} Not formalized. Localization of $\mathrm{Entr}^d(X)$ to $\mathrm{Entr}(X)$ is bypassed by the Lean factorization-homology architecture.\\
+Proposition 1.2.13 & argument broken & non-formalized & The proof is Lemma 4.5.1. It calls a category of basics around a region filtered. For the plane with two marked points and a disc that contains both, this category is empty. We know of no counterexample. See \mention{cex:aft-slice-empty}. \emph{Lean:} Not formalized. Refinements are not inverted or used in Lean's excision proof.\\
+Remark 1.2.14 & argument broken & non-formalized & Restates Proposition 1.2.13 (refinements are localizations) through Corollary 1.2.10 (exit-paths); the proofs of both have gaps. As worded, the remark also inverts paths that change the stratum of $X$: for $X=\mathbb R\times[0,\infty)$ and $\widetilde X=C(S^0)\times[0,\infty)$ the path $t\mapsto(0,t)$ is one, and it is not invertible for $X$. The paths have to stay in one stratum of $X$. We know of no counterexample to Proposition 1.2.13.\\
+Theorem 1.2.15 (Structured versions) & argument broken & non-formalized & Judged with the condition on open covers in Definition 6.0.6, read with covering sieves. With the pullback square of that definition, part (1) is false. The proof reduces it to Theorems 1.2.3 and 1.2.5 (sheaves and basics), whose proofs use the false Lemma 4.3.6 (self-embeddings of a basic). We know of no counterexample to the version with covering sieves. See \mention{cex:aft-k3-cone}, \mention{cex:aft-angular-derivative}, \mention{cex:aft-coloured-points}.\\
+Section 1.2, sentence beginning ``Theorem 1.2.18 below shows'' (Sheaf condition by collar-gluings only) & argument broken & non-formalized & Judged with the value at the empty manifold required to be a point; a constant presheaf fails only there. The claim rests on Theorem 1.2.18, whose proof uses Proposition 8.2.3 and Lemma 4.3.6, both false. We then know of no counterexample. See \mention{cex:aft-constant-excisive}.\\
+Definition 1.2.17 (Excisive functors) & caveat & non-formalized & The value at the empty manifold has to be initial. This is not printed, so constant functors are excisive. It holds if the empty colimit is counted among the finite pushouts, both here and in the hypothesis on $\mathcal C$. See \mention{cex:aft-constant-excisive}.\\
+Theorem 1.2.18 (Structures are 1-excisive functors) & argument broken & non-formalized & Judged with an initial value at the empty manifold, which Definition 1.2.17 omits; constant functors fail only there. The proof uses Lemma 6.1.1 (descent) and Theorem 8.3.10 (handlebodies), which rest on the false Lemma 4.3.6 and Proposition 8.2.3. We then know of no counterexample. See \mention{cex:aft-constant-excisive}. \emph{Lean:} Not formalized. Coproduct-excisive functors on $\mathrm{Mfld}(B)$ and their identification with $\mathrm{Psh}(B)$ are not formalized.\\
+Theorem 1.3.1 (Open handlebody decompositions) & argument broken & fixed statement & Judged with the empty space counted as finitary, as Example 8.3.8 needs. The proof uses Proposition 8.2.3 (tubular neighbourhoods) and Lemma 8.5.2 (regular levels), both false. We then know of no counterexample. Depends on Lemma 8.3.9, Lemma 7.1.2. See \mention{cex:aft-empty-finitary}. \emph{Lean:} Deep fix (both statement weakening and different proof): does not prove part (2) (compact with boundary is finitary) or a single sequential union of finitary pieces. Instead proves that a singular manifold is generated from basics and the empty set by interleaved collar-gluings and monotone sequential unions iff it is second countable, by direct induction on link rank without resolution of singularities, tubular neighborhoods, or regular levels.\\
+Conjecture 1.5.1 (Conically smooth approximation) & open question & non-formalized & An open question of the paper: whether conically smooth maps approximate all stratified maps. Nothing is claimed about it here.\\
+Conjecture 1.5.2 & open question & non-formalized & An open question of the paper: Thom transversality for conically smooth maps. Nothing is claimed about it here.\\
+Conjecture 1.5.3 & open question & non-formalized & Part (3), on Whitney stratified spaces, is claimed as a theorem by Nocera and Volpe, arXiv:2105.09243, Sections 2 and 3; see also \cite{ABP25}, Remark 2.14. We did not check the proof. Parts (1) and (2), on algebraic varieties and orbifolds, are not theorems there.\\
+Section 1.5, definition of $\mathrm{Ran}_{\leq k}(M)$ (Stratification of the Ran space by cardinality) & caveat & non-formalized & The stratifying poset has to be $\{1,\dots,k\}$ with its usual order, and not a part of $\mathbb N^{\mathrm{op}}$. Open sets of a poset are closed upwards, so with $\mathbb N^{\mathrm{op}}$ the locus of singletons would be open. Its preimage in $\mathbb R^2$ is the diagonal. The space agrees with that of Definition 3.7.1 for connected $M$ only.\\
+Remark 1.5.4 & caveat & non-formalized & For $k=2$ the automorphisms give self-equivalences of the sphere that commute with the antipode, not all self-equivalences. The word ``equivariant'' is missing.\\
+Conjecture 1.5.5 & open question & non-formalized & An open question of the paper: when homeomorphisms of $\mathbb R^n$ are recovered from the Ran space. Nothing is claimed about it here.\\
+Section 1.5, passage beginning ``Now, consider the sections of the functor'' (Sections of the Ran category) & disproved & non-formalized & Describes the fibre over $x\in M$ of the sections of $\mathrm{Ent}(\mathrm{Ran}(M))\to\mathrm{Fin}^{\mathrm{surj}}$. For $M$ nonempty this functor has no section, so the fibre is empty. The category given in the text is not empty. See \mention{cex:aft-no-sections}.\\
+Question 1.5.6 & open question & non-formalized & An open question of the paper, which calls it ``somewhat informal''. Nothing is claimed about it here.\\
+\multicolumn{4}{l}{\emph{Section 2}}\\*
+Definition 2.1.2 (Posets as spaces) & caveat & non-formalized & Says that the functor from posets to spaces preserves limits. It preserves finite limits, the only ones used later. An infinite product of posets has a finer topology than the product of the spaces. See \mention{cex:aft-poset-product}. \emph{Lean:} Not formalized as a theorem (the arbitrary-limits claim is absent). \nolinkurl{Topology.WithUpper} (\nolinkurl{Canon/Topology/Stratified/Morphism.lean}) encodes the upper topology on a poset and \nolinkurl{Topology.WithUpperSet} (\nolinkurl{Canon/Topology/Stratified/CZero.lean}) encodes the Alexandrov topology.\\
+Definition 2.1.3 (Stratified space) & likely true & fixed statement & \emph{Lean:} Modest fix: Lean adds the conditions Hausdorff and paracompact, as \cite{AFT16} does in Section 1.1; Definition 2.1.3 has neither. As in the paper, the stratification map is continuous for the Alexandrov topology.\\
+Definition 2.1.10 (Stratified map) & likely true & fixed statement & \emph{Lean:} Lean asks the maps of posets to be continuous for the upper topology WithUpper. The paper uses the Alexandrov topology. The two agree on finite posets; for infinite posets Lean admits fewer maps.\\
+Definition 2.1.11 (Open embeddings of stratified spaces) & caveat & fixed statement & No condition on the map of labels is printed, although Example 2.1.12 uses one: it is an open embedding of posets. The condition on strata also presumes that strata are manifolds, which holds for all $C^0$ stratified spaces. See \mention{cex:aft-label-split}, \mention{cex:aft-cantor-identity}. \emph{Lean:} Modest fix: formalizes stratified open embeddings as topological open embeddings covered by a StratifiedHom whose poset map is injective on the range of the source stratification (rather than requiring open embeddings on topological manifolds before $C^0$ structure is defined); omits second countability.\\
+Definition 2.1.15 (Topological stratified spaces) & likely true & fixed statement & \emph{Lean:} Modest fix: formalizes the inductive class of $C^0$ stratified spaces over StratifiedSpace (paracompact Hausdorff with Alexandrov-continuous stratification, omitting second countability), using arbitrary paracompact products and order-embeddings of posets on open embeddings and open covers.\\
+Remark 2.1.18 & caveat & non-formalized & Says that the stratification map is always surjective. Property (4) of Definition 2.1.15 also admits an empty stratum, and Examples 3.5.16 and 3.5.17 use unoccupied labels. The remark holds for the labels that are occupied. See \mention{cex:aft-empty-stratum}.\\
+Definition 2.2.1 (Topological basics) & likely true & formalized faithfully & \emph{Lean:} Faithfully defines $C^0$ basics $\mathbb{R}^n\times C(L)$ on a compact stratified space $L$ (using \nolinkurl{Topology.OpenCone} from \nolinkurl{Canon/Topology/Stratified/CZero.lean}).\\
+Lemma 2.2.2 (Basics form a basis) & caveat & non-formalized & The first step of the proof turns a basis into an open cover. By Remark 2.1.13 the labels have to be covered as well. So every label has to be occupied, as in Remark 2.1.18, and open embeddings have to be open on labels, as in Example 2.1.12. In the step for property (4) one has to assume $X\in\mathcal T$, not $Y\in\mathcal T$.\\
+Remark 2.3.6 & caveat & non-formalized & Assigns to each label the dimension of its stratum, a natural number. A stratum with components of every dimension has none. A bound on the dimension of each stratum is not enough: a line with label $0$ over $[1]$, together with a point with label $1$, has the dimensions $1$ and $0$ on $0<1$. The remark holds for the connected components of the strata, with the order of Remark 2.3.7. See \mention{cex:aft-infinite-dimension}.\\
+Definition 2.4.4 (Depth) & likely true & fixed statement & \emph{Lean:} Lean uses a different notion, the one of \cite{AFT16}, Section 1.1: the depth of the poset. HasRank is the largest number of elements of a chain, which is this depth plus one. The paper takes the difference between the local dimension of the space and that of the stratum. The two can differ: the cone on a circle has depth 2 in the paper and depth 1 in Lean.\\
+Example 2.4.5 (Cones and depth) & likely true & fixed statement & \emph{Lean:} Lean proves that $\mathbb{R}^i\times C(L)$, for compact $L$, has rank one more than $L$. The example is about the paper's depth, which is n+1 at the cone point of the cone on a closed n-manifold.\\
+Remark 2.4.9 & disproved & non-formalized & Says that translation by $i$ is a continuous and open map of the poset $\mathbb P$. It is not open for $i=1$, and for $i=-1$ it leaves $\mathbb P$. Only continuity for $i\ge0$ is used later. See \mention{cex:aft-translation-map}.\\
+Lemma 2.4.10 & disproved & non-formalized & Says that local depth and local dimension are constant on strata. The disjoint union of a point and a circle with one label is a counterexample; Remark 2.4.3 allows such strata. See \mention{cex:aft-point-circle}.\\
+Remark 2.4.11 & disproved & non-formalized & The triangle uses maps out of the label posets, which exist only if depth and dimension are constant on strata. This fails for a point and a circle with one label (Lemma 2.4.10). The equality of the maps out of $X$ holds. See \mention{cex:aft-point-circle}.\\
+Remark 2.4.12 & inconsistent & non-formalized & Speaks of the map from the label poset to $\mathbb P$, which need not exist: Lemma 2.4.10 (constant depth and dimension on strata) is false, for example for a point and a circle with one label. See \mention{cex:aft-point-circle}.\\
+Corollary 2.4.14 & argument broken & non-formalized & The printed construction pulls back along the map of Lemma 2.4.10 (constant depth and dimension on strata), which need not exist. We know of no counterexample to the corollary. See \mention{cex:aft-point-circle}.\\
+\multicolumn{4}{l}{\emph{Section 3}}\\*
+Definition 3.1.2 & caveat & non-formalized & The cone variable is paired with the base point, and it has to be paired with the displaced point. For $f(u,s)=(u+s,s)$ on $\mathbb R\times[0,\infty)$ the printed derivative at $0$ is $(v,s)\mapsto(v-s,s)$. The rescaled maps $\gamma_{1/t,0}f\gamma_{t,0}$, which Lemmas 3.3.8 and 4.3.5 use, are $(v,s)\mapsto(v+s,s)$. With $f=(f_E,f_C)$ one has to take $(t,v,u,c)\mapsto(t,f_E(v,c),f_E(u,*),f_C(v,c))$.\\
+Example 3.1.3 & likely true & formalized faithfully & The limit is meant jointly in all variables, as the diagram shows. \emph{Lean:} Faithfully proves that for empty links, being conically $C^k$ along $\mathbb{R}^i$ for all $k$ is equivalent to ordinary smoothness ContDiffOn.\\
+Definition 3.1.4 (Conically smooth along) & caveat & formalized faithfully & Two signs in the displayed formula for the derivative at $u$ are wrong: for $f(u)=u+1$ the printed expression has no limit. The definition by extension to $t=0$ is not affected. The extension is unique if the target link is Hausdorff, as all links used later are. See \mention{cex:aft-base-point}. \emph{Lean:} Faithfully formalizes iterated conical $C^k$ differentiability along the cone locus by joint continuous extension of the scaling difference quotient to $t$ $=$ 0, correcting the two sign typos in the paper's displayed formula without strengthening derivatives on the link. \nolinkurl{PointwiseLimits.lean} (\nolinkurl{Topology.exists_not_isTransitionAlongRays_comp}, \nolinkurl{Topology.not_maximal_isAtlasAlongRays}) proves that reading the limit raywise rather than jointly breaks composition and maximality.\\
+Remark 3.1.6 & caveat & non-formalized & The square is printed with projections for which it does not commute, for example for $f(u)=u+1$. It commutes for the projections to the base coordinate. See \mention{cex:aft-base-point}.\\
+Example 3.1.7 & caveat & non-formalized & Smoothness of $g$ is used and not stated: for $g(u)=|u|$ the map is not conically smooth. The first coordinate at $t=0$ is $0$, not $1$. See \mention{cex:aft-base-point}.\\
+Lemma 3.1.10 (Chain rule) & likely true & formalized faithfully & \emph{Lean:} Faithfully proves the chain rule for maps conically $C^k$ along the cone locus by induction on $k$.\\
+Definition 3.2.4 (Basics) & likely true & fixed statement & That morphisms compose follows by induction from 3.1.10 and 3.1.11. \emph{Lean:} Modest technical fix (keeps the same analytic condition along the cone locus): explicitly requires transition maps between basics to have conically smooth inverses on their images (rather than $Df$ injective), requires off-locus embeddings to lie directly in the atlas of the locus complement, and defines the rank recursion via \nolinkurl{ConicalLevel.upTo}. \nolinkurl{OneWayTransitions.lean} (\nolinkurl{Topology.exists_maximal_isAtlasOneWay}) and \nolinkurl{ChartsOffLocus.lean} (\nolinkurl{Topology.exists_maximal_isAtlasByLinkCharts}) prove that dropping either condition admits invalid maximal atlases.\\
+Example 3.2.6 & argument broken & non-formalized & The last sentence is taken from Lemma 4.3.7 (equivalent basics), whose proof asserts a smooth lift that need not exist; this already follows from \cite{ABP25}, Remark 2.3. We know of no counterexample to the sentence.\\
+Definition 3.2.10 (Atlases) & likely true & fixed statement & \emph{Lean:} Modest technical fix: defines conically smooth structures by rank recursion and proves bijection with $C^0$ stratified spaces carrying a maximal atlas of basics (\nolinkurl{Topology.existsUnique_charts_eq_iff} in \nolinkurl{AtlasOfBasics.lean}) once transition inverses, direct off-locus chart compatibility, and joint limits are enforced.\\
+Definition 3.2.12 (The sheaf of conically smooth structures) & caveat & non-formalized & Pulling back atlases needs every label to be occupied, as in Remark 2.1.18. The space $(0,\infty)\to[1]$ with the label $0$ unoccupied embeds openly in $[0,\infty)$, but no atlas of it covers its labels.\\
+Example 3.2.15 & likely true & formalized faithfully & \emph{Lean:} Faithfully proves that every paracompact Hausdorff smooth manifold with one stratum carries a rank-1 conically smooth atlas containing the inverses of its smooth charts on balls.\\
+Example 3.2.19 & caveat & non-formalized & Identifies spaces of depth zero with smooth manifolds. This holds up to labels, as in Example 1.1.8: two lines with two unrelated labels are not a manifold with one label. See \mention{cex:aft-label-split}.\\
+Definition 3.2.21 & likely true & fixed statement & \emph{Lean:} Modest fix: defines Snglr with morphisms explicitly required to be conically smooth isomorphisms onto an open stratified subspace (rather than one-way conically smooth open embeddings), and omits second countability from the objects.\\
+Proposition 3.2.23 (Basics form a basis) & likely true & formalized faithfully & \emph{Lean:} Faithfully proves that basic charts form a topological basis around every point of a conically smooth stratified space.\\
+Definition 3.3.1 (Conically smooth) & caveat & fixed statement & For a target without cone point the clause for basics tests the cone locus only: $|s-1|$ on $[0,\infty)$ passes it and fails the clause for all charts. Remark 3.1.5 announces the stronger clause, which later results use. See \mention{cex:aft-abs-value}. \emph{Lean:} Modest fix: tests conical smoothness on all pairs of charts sending the source cone locus into the target cone locus (and on link charts away from the locus), closing the depth-0 loophole of the printed basics clause; \nolinkurl{Maps.lean} proves equivalence with SmoothOn on every chart pair and \nolinkurl{OverMonotone.lean} proves equivalence with monotone poset maps.\\
+Example 3.3.2 & disproved & non-formalized & Says that for $V$ of depth zero it suffices to be conically smooth along $\mathbb R^i$. The function $|s-1|$ on $[0,\infty)$ is, but it fails the clause of Definition 3.3.1 for all charts, which Remark 3.1.5 announces. See \mention{cex:aft-abs-value}.\\
+Proposition 3.3.5 & likely true & fixed statement & Read with the clause for all charts in 3.3.1. \emph{Lean:} Modest fix: proves composition of conically smooth maps under the fixed all-charts definition \nolinkurl{Topology.IsConicallySmoothMap} (the proof itself is straightforward local chart composition).\\
+Proposition 3.3.7 & disproved & non-formalized & The cube map $x\mapsto x^3$ of the line is a conically smooth stratified open embedding and does not pull back the atlas to the atlas, since its inverse is not smooth. The other implication is not refuted. See \mention{cex:aft-cubic}. \emph{Lean:} Not formalized (the printed proposition is false for maps like $x\mapsto x^3$). Related: \nolinkurl{Topology.exists_maximal_isAtlasOneWay} (\nolinkurl{Canon/Lemmas/Topology/Conical/OneWayTransitions.lean}) constructs the analogous $x\mapsto \|x\|^2 x$ obstruction for one-way transitions, and Lean avoids Proposition 3.3.7 by requiring conically smooth inverses in IsConicallySmoothOpenEmbedding.\\
+Lemma 3.3.8 (Inverse function theorem) & disproved & non-formalized & The ``if'' part fails for $s+s^2\sin(s^{-2})$ on $[0,\infty)$, not injective near $0$. The ``only if'' part, called ``manifest'', fails as printed for $x\mapsto x^3$; for embeddings that preserve atlases it is not refuted. See \mention{cex:aft-half-line-fold}. \emph{Lean:} Not formalized (the printed inverse function theorem is false). Lean never uses an inverse function theorem for conically smooth maps.\\
+Observation 3.3.10 & disproved & non-formalized & Only the second item fails. It cites Proposition 3.3.7 (open embeddings and atlases), and the cube map $x\mapsto x^3$ is a conically smooth open embedding that does not preserve the atlas. See \mention{cex:aft-cubic}.\\
+Proposition 3.4.2 & likely true & formalized faithfully & \emph{Lean:} Faithfully proves that every basic carries a conically smooth structure with its identity as a chart and that basics form a full subcategory of Snglr (both at the 1-categorical and coherent-nerve level).\\
+Lemma 3.4.4 & caveat & non-formalized & States a natural transformation on compact spaces and open embeddings. The cone does not send $\emptyset\to Z$ to an open embedding. Naturality holds for isomorphisms, as the proof says. See \mention{cex:aft-cone-not-functorial}.\\
+Lemma 3.4.5 & likely true & fixed statement & \emph{Lean:} Modest partial formalization: proves that any closed union of strata is a stratified subspace and, when the ambient space is compact, inherits a conically smooth structure with conically smooth inclusion; general non-closed consecutive subposets $X_{|Q}$ are not formalized.\\
+Corollary 3.4.6 & disproved & non-formalized & Says that the points of depth $k$ form a union of strata. A stratum can contain points of two depths, for example the apexes of $C(\{1,2\})$ and $C(S^1)$ with one label. The set is still a smooth manifold. See \mention{cex:aft-two-cones}.\\
+Example 3.4.7 & caveat & non-formalized & The word ``weakly'' is missing: Definition 3.6.1 asks a constructible bundle with source of depth zero to be a fibre bundle, and $\{0\}\to[0,\infty)$ is not one. After Remark 3.6.2 the paper itself speaks of ``examples of weakly constructible bundles''. See \mention{cex:aft-point-in-half-line}.\\
+Lemma 3.4.8 (Products) & caveat & non-formalized & The second transformation is stated for compact spaces and open embeddings. The join is natural for isomorphisms only: $\emptyset\star W\to Z\star W$ is not open for nonempty $W$. See \mention{cex:aft-cone-not-functorial}.\\
+Example 3.5.1 (Stratified spaces of dimension 0 are countable discrete spaces) & caveat & non-formalized & Holds up to labels, as in Example 1.1.8: two points with two unrelated labels are not a discrete space with one label. See \mention{cex:aft-label-split}.\\
+Example 3.5.2 (Smooth manifolds) & caveat & non-formalized & Holds up to labels, as in Example 1.1.8: two lines with two unrelated labels have only Euclidean charts and are not a manifold with one label. See \mention{cex:aft-label-split}.\\
+Example 3.5.6 (Simplicial complexes) & caveat & non-formalized & For $U_\sigma$ one has to take the open star of $\sigma$, not the interior of the union $K_\sigma$, and for $F$ the smallest simplex that contains $\sigma\cup\sigma'$, not the one of highest dimension. As printed, the first fails for a vertex of a single edge, and the second for the two ends of the common edge of two triangles. The dimension of the complex must be at most $n$. See \mention{cex:aft-star-interior}.\\
+Example 3.5.7 (Permutable corners) & caveat & non-formalized & The teardrop has corner charts if simplices are labelled by dimension, as in Example 2.1.12. With one label for each face, as in Example 3.5.5, the edges at the corner have different labels and the chart is not admitted. See \mention{cex:aft-label-split}.\\
+Example 3.5.8 (Embedded submanifolds) & disproved & non-formalized & The collection of charts described is not an atlas: for a point in the plane it contains $rz$ and $r^3z$, which have no common refinement. See \mention{cex:aft-radial-charts}.\\
+Example 3.5.9 & caveat & non-formalized & ``Countable'' has to include ``locally finite'': a vertex in infinitely many triangles has no compact link. For the complexes see also Example 3.5.6.\\
+Example 3.5.15 (Global quotients) & argument broken & non-formalized & For ``constructible embedding'' one has to read ``weakly constructible'', as in Example 3.4.7. The argument then uses the derivative of an automorphism as an element of $\mathrm{GL}(U)$ (Lemma 4.3.5), which is false; see also \cite{ABP25}, Remark 2.3. We know of no counterexample. See \mention{cex:aft-angular-derivative}.\\
+Example 3.5.16 (Isotropy stratification) & caveat & non-formalized & The poset should contain only the subgroups that occur as stabilizers: for the rotations of $\mathbb R^2$ by $C_4$, the subgroup $C_2$ does not occur. The induction should not use Example 3.5.15 (global quotients), whose argument has a gap. For smooth actions one can use invariant exponential charts instead. At a point with stabilizer $H$, fixed subspace $F$ and complement $N$ they give the quotient chart $F\times C(S(N)/H)$, with smooth changes of charts in polar coordinates, and one inducts on the order of $H$.\\
+Example 3.5.17 (Coincidences) & disproved & non-formalized & Says that a conically smooth map induces a stratified map of coincidence spaces. For $x\mapsto x^2$ the pairs $(1,-1)$ and $(1,2)$ lie in one stratum, and their images lie in two. See \mention{cex:aft-coincidence-square}.\\
+Proposition 3.5.18 & argument broken & non-formalized & Part (3) needs a surjective map of index sets, the only case used later: for one index in two the induced map is a projection. Its proof tests conical smoothness after forgetting the coincidences, which does not suffice. In the proof of part (2) the scale has to be measured from the mean of the points. Parts (1) and (2) need a convention on labels, for example for a point and for $[0,1]$ with both ends in one stratum. Part (3) is false if refinements count as embeddings, even for the identity map of index sets. For morphisms of $\mathrm{Snglr}$ we know of no counterexample. See \mention{cex:aft-coincidence-inclusion}, \mention{cex:aft-coincidence-derivative}.\\
+Definition 3.6.1 & inconsistent & fixed statement & For constructible bundles the definition uses ``the natural map'' of links. It need not exist: $(s,t)\mapsto[s^2,t+1/s]$ from a cylinder to the cone on a circle induces none. The other classes of maps are well defined. Depends on Proposition 7.3.10, Definition 7.3.11. See \mention{cex:aft-link-map-spiral}, \mention{cex:aft-point-in-half-line}. \emph{Lean:} Partial fix: formalizes only refinements (as conically smooth homeomorphisms that immerse each stratum in cone-locus charts) and open stratified morphisms, proving both compose. Submersions, constructible bundles, and weakly constructible bundles are completely non-formalized.\\
+Remark 3.6.2 & inconsistent & non-formalized & Concerns the recursion in the definition of constructible bundles, which uses a map of links that need not exist (Definition 3.6.1). It also uses links of strata that are not closed, which Section 7 does not define. For spaces of unbounded depth, such as $\coprod_mC(\Delta^m)$, the induction on depth has to be made locally. See \mention{cex:aft-point-in-half-line}.\\
+Section 3.6, sentences after Remark 3.6.2 (Typical refinements and weakly constructible bundles) & disproved & non-formalized & Says that collar-gluings are weakly pre-constructible bundles. This fails as in Remark 8.3.3: a fibre over an end can be a comb, which is not a stratified space. See \mention{cex:aft-comb}.\\
+Example 3.6.3 & caveat & non-formalized & In the third item the fibrewise cone needs a convention on labels when a stratum of the base is not connected: over two points with one label, rays with two labels give a space without charts. See \mention{cex:aft-cone-labels}.\\
+Section 3.7, passage beginning ``Consider the sub-stratified space'' (Surjective coincidence spaces) & caveat & non-formalized & For ``constructible embedding'' one has to read ``weakly constructible'', as in Example 3.4.7: the diagonal $\mathbb R\to\mathbb R^2$ is not a fibre bundle. The subspace called a connected component is in general a union of components. See \mention{cex:aft-point-in-half-line}.\\
+Definition 3.7.1 (Ran spaces) & caveat & non-formalized & For infinite $i$ the colimit is not a $C^0$ stratified space, because it is not locally compact. For finite $i$ see Proposition 3.7.5. See \mention{cex:aft-ran-infinite}. \emph{Lean:} Not formalized. Ran spaces of stratified spaces are never defined or used in quantum-topology.\\
+Remark 3.7.2 & caveat & non-formalized & The symbol $\cong$ can only mean a homotopy equivalence when $k>1$: the nonempty subsets of the circle with at most five points do not form a manifold. See \mention{cex:aft-ran-five-circle}.\\
+Remark 3.7.4 & disproved & non-formalized & The relation on the labels is not a partial order: for $P=\{a<b\}$ it holds in both directions between $(0,1)$ and $(1,1)$. Nothing later depends on it. See \mention{cex:aft-ran-order}.\\
+Proposition 3.7.5 & argument broken & non-formalized & The proof uses Example 3.5.15 (global quotients) and Lemma 3.7.6 (pushouts), which is false, and the map in its last step does not factor through finite subsets. We know of no counterexample. See \mention{cex:aft-two-origins}. \emph{Lean:} Not formalized. Lean proves siftedness of disks over a manifold directly by disk shrinking and center models rather than via Ran spaces.\\
+Lemma 3.7.6 & disproved & non-formalized & The pushout need not be Hausdorff when the image of $E$ is not closed: folding two copies of $(0,\infty)\subset[0,\infty)$ gives a half-line with two origins. Asking that the image be closed does not help: the lemma fails also for the square with one closed edge collapsed to a point. The proof also uses the false Proposition 8.2.3. See \mention{cex:aft-two-origins}, \mention{cex:aft-collapsed-edge}.\\
+\multicolumn{4}{l}{\emph{Section 4}}\\*
+Definition 4.1.2 & caveat & fixed statement & ``Conically smooth open embedding'' has to mean a morphism that preserves atlases, as in Definition 3.2.4. Read literally it includes the cube map $x\mapsto x^3$, which does not. See \mention{cex:aft-cubic}. \emph{Lean:} Modest partial fix: formalizes the simplicial enrichment of Snglr and Bsc via families of atlas-preserving open embeddings over extended simplices $\Delta^p_e$ (with \nolinkurl{IsVectorProduct.isOpenEmbeddingFamily_iff_isConicallySmoothOpenEmbedding} in \nolinkurl{VectorProduct.lean}), fixing the smooth-inverse requirement; does not formalize the enriched category Strat of all conically smooth maps.\\
+Lemma 4.1.4 & argument broken & fixed statement & The proof says that maps near an embedding in a family are embeddings; $x-t^2x^3$ is one only for $t=0$. The first part also uses Proposition 8.2.3 (tubular neighbourhoods), which is false. There are two slips as well: for nonempty connected $M$ the product over $q\in Q$ should be a coproduct, and the horn is generated by the proper faces with $i\in S$, not $i\notin S$. The map $\alpha$ also has to be the identity on the extended faces, not only on the faces $\Delta^S$. We know of no counterexample. Depends on Lemma 3.3.8. See \mention{cex:aft-embedding-family}. \emph{Lean:} Deep fix (both narrowed statement and completely different proof): proves that Snglr(X,Y) is a Kan complex (hence the coherent nerves of Snglr and Bsc are quasicategories), omitting Strat(X,Y). Replaces the paper's broken proof (which relied on false tubular neighborhoods and the false IFT) with a direct deduction from Lean's isotopy extension theorem \nolinkurl{Topology.isotopyExtensionIn_univ}.\\
+Convention 4.1.5 & argument broken & non-formalized & Rests on Lemma 4.1.4 (mapping spaces are Kan complexes), which is not refuted, but whose proof has a gap.\\
+Theorem 4.3.1 (Basics are easy) & disproved & non-formalized & Part (1) fails: for a K3 surface $Z$ the space $\mathrm{Bsc}(U,U)$ with $U=C(Z)$ has components that do not come from $\mathrm{Aut}(Z)$. Parts (2) to (5) are not refuted; the proofs use Lemmas 4.3.6 and 4.3.7, both false. See \mention{cex:aft-k3-cone}. \emph{Lean:} Not formalized. The entire Section 4.3 theory of self-embeddings of basics (Basics are easy) is omitted and bypassed by Lean's factorization-homology proofs.\\
+Corollary 4.3.2 (Unique local types) & disproved & non-formalized & Says that the link of a point is unique up to isomorphism. Some closed smooth manifolds of dimension $4$ that are homeomorphic and not diffeomorphic have isomorphic cones. The other clauses are not refuted. See \mention{cex:aft-homeomorphic-links}.\\
+Lemma 4.3.5 & disproved & non-formalized & The derivative of an automorphism need not be smooth off the apex. \cite{ABP25}, Remark 2.3, thanking Lukas Waas, already observes that a conically smooth map of $C(Z)$ may have a derivative that is only continuous on $Z$. An explicit automorphism is added here. See \mention{cex:aft-angular-derivative}.\\
+Lemma 4.3.6 & disproved & non-formalized & The inclusion of $\mathrm O(U)$ in the later terms is not an equivalence when $U$ is the cone on a K3 surface: it has automorphisms that are not isotopic to one that comes from the link. See \mention{cex:aft-k3-cone}. \emph{Lean:} Not formalized. Self-embeddings of basics and linearization along the cone locus are not formalized.\\
+Lemma 4.3.7 & disproved & non-formalized & The implications to (5) fail for homeomorphic manifolds of dimension $4$ that are not diffeomorphic. The smooth lift asserted in the proof need not exist either; this already follows from \cite{ABP25}, Remark 2.3, where the derivative is only continuous on the link. See \mention{cex:aft-homeomorphic-links}, \mention{cex:aft-angular-derivative}.\\
+Corollary 4.4.3 & argument broken & non-formalized & Deduced from Theorem 4.3.1 (basics are easy), part (1) of which is false. We know of no counterexample to the corollary.\\
+Lemma 4.4.4 & argument broken & non-formalized & Judged with the opposite order on local types, and with open embeddings that are open on labels as in Example 2.1.12. With the printed order the map is not continuous on $[0,\infty)$. The step on uniqueness cites Lemma 4.3.7 (equivalent basics), which is false. Moreover, the charts considered at $x$ have to be centred at $x$: in $[0,\infty)$ the basic $[0,\infty)$ contains every point, and it has larger depth than the interior points. We know of no counterexample. See \mention{cex:aft-order-of-types}.\\
+Proposition 4.4.7 & argument broken & non-formalized & The proof cites Lemma 4.4.4 (the stratification by local type), whose proof uses the false Lemma 4.3.7 (equivalent basics). We know of no counterexample.\\
+Lemma 4.4.8 & argument broken & non-formalized & The proof uses Lemma 4.3.6 (self-embeddings of a basic) and Theorem 8.2.6 (isotopy extension), both false as printed. We know of no counterexample to the lemma. See \mention{cex:aft-k3-cone}, \mention{cex:aft-angular-derivative}.\\
+Example 4.4.10 & argument broken & non-formalized & Rests on Remark 1.2.9 and Corollary 1.2.10 (exit-paths), whose proof uses the false Lemma 4.3.6. In the fourth item the ends of the join are in the other order. We know of no other error. See \mention{cex:aft-join-order}.\\
+Lemma 4.5.1 & argument broken & non-formalized & A category of basics around a region, called filtered, is empty for a disc with two marked points. The proof also uses Theorem 4.3.1 (basics are easy) and Lemma 4.4.8, which rest on the false Lemma 4.3.6. Moreover, for $U=X=[0,\infty)$ the slice in the application of Theorem B has a terminal object, while the category $W_{r|U}$ with which it is identified has at least two components. The comma category in Theorem B allows all types of source. We know of no counterexample. See \mention{cex:aft-slice-empty}.\\
+\multicolumn{4}{l}{\emph{Section 5}}\\*
+Example 5.1.6 (Boundaries and permutable corners) & disproved & non-formalized & Says that these spaces are ``precisely'' the smooth manifolds with boundary. In dimension $8$ there is one whose boundary has no collar, so it is not a smooth manifold with boundary. See \mention{cex:aft-exotic-sphere}.\\
+Example 5.1.7 (Embedded submanifolds) & disproved & non-formalized & Describes morphisms by smooth lifts to the blow-up. For a point in the plane the automorphism $[s,t]\mapsto[s,t+\sqrt s]$ has none. That conically smooth maps need not lift smoothly already follows from \cite{ABP25}, Remark 2.3. See \mention{cex:aft-no-smooth-lift}.\\
+Example 5.2.5 & caveat & non-formalized & Holds up to labels, as in Example 1.1.8: two spaces $\mathbb R^n$ with two unrelated labels are not a manifold with one label. See \mention{cex:aft-label-split}.\\
+Example 5.2.6 (Framed 1-manifolds with boundary) & caveat & non-formalized & With one point over $\mathbb R$, as printed, the right fibration describes labelled boundary points and not orientations. For the stated morphisms, which preserve orientation, there are two points over $\mathbb R$. See \mention{cex:aft-interval-labels}.\\
+Example 5.2.10 (Submanifolds) & disproved & non-formalized & Says that the pullback does not change the first three mapping spaces. For $n=7$ it also records a second smooth structure off the submanifold: on $S^7$ there are $28$ classes. So the first mapping space is not as stated. See \mention{cex:aft-two-smoothings}.\\
+Example 5.2.11 & disproved & non-formalized & The first part uses Example 5.2.10 (submanifolds), which fails for $n=7$. The first part also needs a locally finite collection: the lines $\{1/m\}\times\mathbb R$ in $\mathbb R^2$, for $m\ge1$, have no chart at $(0,0)$. In the second part no right fibration has the stated fibres and projections for $S=\{(a,a),(a,b)\}$ with $a\ne b$ (and with trivial $\mathrm O(n)$-action on the label set, for any non-symmetric $S$). See \mention{cex:aft-asymmetric-labels}.\\
+Example 5.2.12 (Framed submanifolds) & disproved & non-formalized & Says that the composite to $\Delta^1$ is an equivalence. The fibre over $1$ is the Grassmannian (for example $\mathbb{RP}^1$ for a line in the plane), so a $\mathcal D_{d\subset n}^{\mathrm{fr}}$-manifold is a framed manifold with an unframed submanifold, rather than one with a null-homotopy of the Gauss map as the last sentence describes. See \mention{cex:aft-framed-submanifold}.\\
+Example 5.2.13 (Specified intersections) & disproved & non-formalized & A knotted link satisfies the hypotheses: for a trefoil and an unknot in $S^3$ the cone on the trefoil is not a smooth surface in $\mathbb R^4$ at the cone point. See \mention{cex:aft-knotted-cone}.\\
+Example 5.2.14 (Manifolds with corners) & disproved & non-formalized & In dimension $8$ there is a space with these charts whose boundary has no collar, so it is not a smooth manifold with corners. Transition maps at a corner also need not be linear. See \mention{cex:aft-exotic-sphere}, \mention{cex:aft-corner-derivative}.\\
+Construction 5.2.15 (Stratum-wise structures) & inconsistent & non-formalized & The construction does not always give a right fibration: if the fibre over $[0,\infty)$ is nonempty and the fibre over $\mathbb R$ is empty, the inclusion $(0,\infty)\subset[0,\infty)$ has no lift. Nonempty fibres do not help: orientations over $\mathbb R^3$ and a point over all other basics do not extend to a right fibration either. See \mention{cex:aft-stratumwise}, \mention{cex:aft-projective-orientation}.\\
+\multicolumn{4}{l}{\emph{Section 6}}\\*
+Remark 6.0.3 & caveat & non-formalized & Says that a conically smooth stratified space is ``by definition, finite dimensional''. The disjoint union of all $\mathbb R^n$ is a counterexample. Each point has a neighbourhood of finite dimension, which suffices for the conclusion. See \mention{cex:aft-infinite-dimension}.\\
+Definition 6.0.6 & inconsistent & non-formalized & The definition is a pullback square with right Kan extension. It is said to agree with a condition on open covers and does not: for $1$-manifolds in two colours there is an object of the pullback that is not a sheaf. The condition on open covers has to be read with the covering sieves they generate. With the poset of members only, the cover of three points by $\{1,2\}$ and $\{2,3\}$ would give $A^3\simeq A^4$ for the value $A$ at a point. See \mention{cex:aft-two-colour-sheaf}, \mention{cex:aft-coloured-points}.\\
+Lemma 6.1.1 & argument broken & non-formalized & The proof uses Lemma 4.4.8 (strata of enter-paths), whose own proof uses the false Lemma 4.3.6 (self-embeddings of a basic). We know of no counterexample.\\
+Corollary 6.1.2 & argument broken & non-formalized & The formal step is correct. It starts from Lemma 6.1.1 (descent for enter-paths), whose proof passes through the false Lemma 4.3.6 (self-embeddings of a basic). We know of no counterexample.\\
+Lemma 6.1.3 & argument broken & non-formalized & The proof uses Lemma 4.4.8 (strata of enter-paths), whose own proof uses the false Lemma 4.3.6 (self-embeddings of a basic). We know of no counterexample.\\
+Lemma 6.1.4 & argument broken & non-formalized & The proof uses Corollary 4.4.3 and Lemma 6.1.3, which rest on Theorem 4.3.1 (basics are easy) and Lemma 4.3.6 (self-embeddings of a basic). That lemma and part (1) of that theorem are false. We know of no counterexample.\\
+Lemma 6.1.8 & argument broken & non-formalized & The proof uses Lemmas 4.4.8 and 6.1.1, which rest on the false Lemma 4.3.6 (self-embeddings of a basic). The compatibility of the two squares is asserted without proof. We know of no counterexample.\\
+Theorem 6.1.9 & argument broken & non-formalized & Restates part (Cbl) of Theorem 1.2.5 (constructible sheaves and enter-paths). The proof uses Lemma 6.1.8, which rests on the false Lemma 4.3.6 (self-embeddings of a basic). We know of no counterexample. Depends on Lemma 4.4.8.\\
+Theorem 6.2.3 & argument broken & non-formalized & Judged with the condition on open covers in Definition 6.0.6, read with covering sieves. With the pullback square of that definition, part (1) is false: for points in two colours the two categories are not equivalent. Restates Theorem 1.2.15 (structured versions). The proof uses Theorem 1.2.3 and Lemma 6.1.1, which rest on the false Lemma 4.3.6 (self-embeddings of a basic). We know of no counterexample to the version with covering sieves. See \mention{cex:aft-coloured-points}.\\
+Lemma 6.3.1 & argument broken & non-formalized & The proof uses Lemma 6.1.1 (descent for enter-paths), which rests on the false Lemma 4.3.6 (self-embeddings of a basic). We know of no counterexample.\\
+Notation 6.3.2 (Seq-finite presheaves) & caveat & non-formalized & No convention on the empty presheaf is stated. Without it the presheaf of the circle is not finite in this sense, although Proposition 6.3.3 needs it. See \mention{cex:aft-empty-finitary}.\\
+Proposition 6.3.3 & argument broken & non-formalized & Judged with the empty presheaf counted as finite. The proof uses Theorem 8.3.10 (handlebodies) and Lemma 6.3.1 (collar-gluings), whose proofs use false results. We then know of no counterexample. See \mention{cex:aft-empty-finitary}.\\
+Theorem 6.3.4 & argument broken & non-formalized & Restates Theorem 1.2.18 and is judged in the same way, with an initial value at the empty manifold. The proof uses Lemma 6.1.1 (descent) and Theorem 8.3.10 (handlebodies), which rest on the false Lemma 4.3.6 and Proposition 8.2.3. We then know of no counterexample. See \mention{cex:aft-constant-excisive}.\\
+\multicolumn{4}{l}{\emph{Section 7}}\\*
+Lemma 7.1.1 (Conically smooth partitions of unity) & caveat & non-formalized & The bump function in the proof is not smooth, because the homeomorphism $C(Z)\times C(W)\cong C(Z\star W)$ of the paper adds the two radii. On $\mathbb R\times[0,\infty)$, with the cutoff $\varphi'$ of the proof, the function is $\varphi'(|x|+r)$. It is not differentiable in $x$ at a point $(0,r)$ where $\varphi'$ has nonzero derivative. A smooth cutoff in $\|x\|^2+r^2$, as a map to $\mathbb R$ with one stratum, repairs the proof. \emph{Lean:} Not formalized. Conically smooth partitions of unity on general stratified spaces are not formalized (Lean builds localized cutoff moves directly on Euclidean balls and cone radii in its isotopy extension proof).\\
+Lemma 7.1.2 & argument broken & non-formalized & The function built in the proof need not be proper: with a partition of unity on the intervals $(n-1,n+1)$ it can vanish on all of $\mathbb Z$. We know of no counterexample to the lemma. See \mention{cex:aft-proper-sum}.\\
+Lemma 7.1.3 & disproved & non-formalized & Parts (2) and (3) fail for a bundle with fibre $S^6$ over $S^1\times[0,\infty)$ that is trivial over the boundary circle and not over the parallel circles. Part (1) is not refuted. See \mention{cex:aft-exotic-sphere}.\\
+Corollary 7.1.4 & argument broken & non-formalized & Deduced from part (2) of Lemma 7.1.3 (bundles over basics), which is false. We know of no counterexample to the corollary.\\
+Section 7.2, introduction (Corners of a simultaneous blow-up) & caveat & non-formalized & Calls the corners of a simultaneous blow-up the unit normal bundles of the intersections. They are fibre products of the unit normal bundles of the submanifolds: for two lines in the plane, four points and not a circle. See \mention{cex:aft-corner-links}.\\
+Remark 7.2.7 & caveat & non-formalized & Holds up to labels. Let both ends of $[0,1]$ have one label, and give them the corner labels $\{1\}$ and $\{2\}$. Definition 7.2.5 is a condition on charts and admits this, but the corner map does not factor through the stratifying poset.\\
+Definition 7.2.8 (Faces) & caveat & non-formalized & Faces of a $\mathcal B$-manifold are stratified spaces and need not be $\mathcal B$-manifolds: the face of $[0,\infty)$ is a point, which is not a $1$-manifold. See \mention{cex:aft-face-dimension}.\\
+Remark 7.2.10 & caveat & non-formalized & The structure has to record the given corners, since every stratified space has the constant structure with value $\emptyset$. The statement on the action of $\Sigma_I$ needs $|I|\ge2$.\\
+Example 7.2.12 & disproved & non-formalized & For $n=8$ and $I$ a point there is an object whose boundary has no collar. So the category is not that of smooth manifolds with boundary, as stated. The case of empty $I$ is fine. See \mention{cex:aft-exotic-sphere}.\\
+Example 7.2.18 & caveat & non-formalized & The formula has depth at least $k$ where Definition 7.2.15 has depth $k$. For $[0,\infty)$ and $k=0$ the two differ. See \mention{cex:aft-interior-depth}.\\
+Definition 7.3.2 (k-unzip) & inconsistent & non-formalized & Defines the unzip as a final object. For the cone on a circle, the case of a point in the plane, there is none: $s\mapsto[s^2,1/s]$ has no limit on the link. \cite{ABP25}, Remark 2.14, already questions the unzip result of Section 7. See \mention{cex:aft-unzip-spiral}. \emph{Lean:} Not formalized. The theory of k-unzips and manifolds with corners is completely absent.\\
+Definition 7.3.3 (Links) & inconsistent & non-formalized & Links are defined from the unzip of Definition 7.3.2, which does not exist for the cone on a circle. See \mention{cex:aft-unzip-spiral}. \emph{Lean:} Not formalized. Links of strata via unzipping are completely absent.\\
+Example 7.3.4 & disproved & non-formalized & The spherical blow-up is not final when the codimension is at least two: the curve $s\mapsto[s^2,1/s]$ into the plane, in polar coordinates, does not lift to it. See also \cite{ABP25}, Remark 2.14. See \mention{cex:aft-unzip-spiral}.\\
+Lemma 7.3.5 (Facts on unzipping) & disproved & non-formalized & Part (6) fails: $[0,\infty)\times S^1$ is not final over the cone on a circle. Part (3) fails for a point in the line. The others are not refuted. That conically smooth maps need not lift smoothly already follows from \cite{ABP25}, Remark 2.3. See \mention{cex:aft-unzip-spiral}, \mention{cex:aft-unzip-pullback}.\\
+Corollary 7.3.6 & disproved & non-formalized & Says that every such space has a $k$-unzip. The cone on a circle has none, as $s\mapsto[s^2,1/s]$ shows. \cite{ABP25}, Remark 2.14, already says that what the result of Section 7 should imply is not the case. See \mention{cex:aft-unzip-spiral}.\\
+Corollary 7.3.7 & disproved & non-formalized & Asserts that every such $X$ has a $k$-unzip; the cone on a circle has none. \cite{ABP25}, Remark 2.14, already says that what the unzip result should imply is not the case. See \mention{cex:aft-unzip-spiral}.\\
+Theorem 7.3.8 (Unzipping) & disproved & non-formalized & The mapping property fails for the cone on a circle and maps from a cylinder. \cite{ABP25}, after Theorem 2.10 and in Remark 2.14, already says that the consequence for categories fails; that no such object exists is added here. See \mention{cex:aft-unzip-spiral}. \emph{Lean:} Not formalized. Resolution of singularities (unzip) is completely absent and bypassed throughout the formalization.\\
+Lemma 7.3.9 & inconsistent & non-formalized & Enriches the functors of Corollary 7.3.6 and Theorem 7.3.8 (unzip), which do not exist for the cone on a circle. See \mention{cex:aft-unzip-spiral}.\\
+Proposition 7.3.10 & disproved & non-formalized & Uniqueness fails for a point in the plane: $[s,t]\mapsto[s,t+\sqrt s]$ does not lift to a conically smooth map of the cylinder. Existence fails for the two axes in a closed quadrant, if the closed face is meant as in Definition 7.2.8; the model in the proof omits one face. See \mention{cex:aft-no-smooth-lift}, \mention{cex:aft-quadrant-axes}.\\
+Definition 7.3.11 & inconsistent & non-formalized & Defined through Proposition 7.3.10 (unzip along a subspace). Uniqueness there fails already for a point in the plane, and existence fails for the two axes in a closed quadrant, if the closed face is meant as in Definition 7.2.8. The definition also calls bundles constructible that the proposition only says are weakly constructible. See \mention{cex:aft-no-smooth-lift}, \mention{cex:aft-quadrant-axes}. \emph{Lean:} Not formalized. Links of closed constructible subspaces are completely absent.\\
+\multicolumn{4}{l}{\emph{Section 8}}\\*
+Notation 8.1.1 & inconsistent & non-formalized & Vector fields that point inward are called a sub-vector space. On $[0,\infty)$ they contain $d/dr$ and not $-d/dr$. The third item uses the unzip of $X$, which need not exist (Theorem 7.3.8). See \mention{cex:aft-inward-fields}.\\
+Definition 8.1.2 (Vector fields) & inconsistent & non-formalized & Parallel vector fields are defined through the unzip of $X$, which need not exist, for example for the cone on a circle (Theorem 7.3.8). Depends on Notation 8.1.1.\\
+Lemma 8.1.3 (Flows) & disproved & non-formalized & The first item fails for the field $d/dx$ on the line, with its flow defined for all times, and $\epsilon(x)=-x$: the composite is the constant map to $0$ and not an isomorphism. On the circle it fails on every domain of the flow, for arbitrarily short positive times $\epsilon$, and also in the half on inward fields. See \mention{cex:aft-flow-time}, \mention{cex:aft-short-flow-times}. \emph{Lean:} Not formalized. Parallel vector fields and their flows are not formalized.\\
+Definition 8.1.4 & inconsistent & non-formalized & A flow is a map with the properties of Lemma 8.1.3. Read with its first item, the field $d/dx$ on the line has no flow. The unit field on the circle has none, even on a small neighbourhood of time $0$. See \mention{cex:aft-flow-time}, \mention{cex:aft-short-flow-times}.\\
+Remark 8.1.5 (Tangent bundles for manifolds with corners) & disproved & disproved in Lean & The transition functions need not be continuous at the boundary: the derivative of $s+\frac12s^2\sin(1/s)$ has no limit at $0$. At a corner they need not be linear. See \mention{cex:aft-oscillating-derivative}, \mention{cex:aft-corner-derivative}. \emph{Lean:} Disproved in Lean with no sorry: constructs the ripple automorphism $(x,y,c)\mapsto(x + r^2\sin(y/r^2), y, c)$ on $\mathbb R^2\times C(X)$ over $C(X)$ (which for $X=*$ is the $\langle 1\rangle$-manifold with boundary $\mathbb R^2\times$ $\mathbb R_{\geq 0}$) and proves it is a conically smooth automorphism whose fiberwise derivative has no limit as $r\to 0^+$, refuting continuity of the tangent transition maps along the boundary/cone locus.\\
+Example 8.1.6 & caveat & non-formalized & The line bundle is not the tangent bundle of the boundary: for $[0,\infty)$ the boundary is a point, and its tangent bundle is zero. See \mention{cex:aft-face-dimension}.\\
+Lemma 8.2.1 & disproved & non-formalized & Says that each closed face has a collar. Corners are a condition on charts only, and in dimension $8$ there is a space with these charts whose boundary has no collar. See \mention{cex:aft-exotic-sphere}.\\
+Corollary 8.2.2 & disproved & non-formalized & For $T$ with one element this is Lemma 8.2.1 (collars of faces), which fails for a space of dimension $8$ whose boundary has no collar. See \mention{cex:aft-exotic-sphere}.\\
+Proposition 8.2.3 (Tubular neighborhoods of strata) & disproved & non-formalized & Fails for a space of dimension $8$ and depth $1$: its deepest stratum $S^6\times S^1$ has no tubular neighbourhood. See \mention{cex:aft-exotic-sphere}. \emph{Lean:} Not formalized (the printed proposition is false). Lean bypasses tubular neighborhoods completely.\\
+Remark 8.2.4 & argument broken & non-formalized & That the quotient is not contractible does not by itself give a bundle without a reduction. For $\mathbb Z\subset\mathbb R$ the quotient is a circle, and still every principal $\mathbb R$-bundle over a paracompact base reduces to $\mathbb Z$, because $\mathrm B\mathbb R$ is contractible. A specific obstruction or a reference is needed. We do not refute the conclusion.\\
+Proposition 8.2.5 (Regular neighborhoods) & disproved & non-formalized & Fails for the space of dimension $8$ that refutes Proposition 8.2.3 (tubular neighbourhoods), with $Y$ its deepest stratum, which has no collar. See \mention{cex:aft-exotic-sphere}. \emph{Lean:} Not formalized (the printed proposition is false). Lean bypasses regular neighborhoods completely.\\
+Theorem 8.2.6 (Isotopy extension theorem) & disproved & fixed statement & Fails when the refinement in the statement is not an isomorphism: for three arcs that meet at a point of the plane, turning one of them does not extend. Both maps also fail to be Kan fibrations when the refinement is the identity: the first for a sphere with one marked point, and the second because a trefoil can shrink into a marked point. See \mention{cex:aft-three-arcs}, \mention{cex:aft-long-trefoil}, \mention{cex:aft-marked-sphere}. \emph{Lean:} Deep fix (both statement restriction and completely different proof): the printed theorem for general refinements is false, so Lean restricts to parameterized compactly-supported isotopy extension for partial families of local conically smooth open embeddings (PartialFamily, IsMove in IsotopyExtension/\nolinkurl{Solves.lean}). Replaces the paper's broken proof (regular neighborhoods, flows, unzipping) with an original proof by well-founded induction on link rank, dyadic scaled blocks along the cone locus, and controlled isotopy assembly.\\
+Definition 8.3.2 & likely true & formalized faithfully & \emph{Lean:} Faithfully formalizes collar-gluings as maps to [-1,1] trivialized as $\mathbb{R}\times X_0$ over (-1,1) and proves equivalence with being a locally trivial fiber bundle of singular manifolds over (-1,1).\\
+Remark 8.3.3 & disproved & non-formalized & Says that a collar-gluing is a pre-constructible bundle. Its fibres over the two ends need not be stratified spaces: for a collar-gluing of $S^2$ one of them can be a comb. See \mention{cex:aft-comb}.\\
+Example 8.3.4 & caveat & non-formalized & Holds for a compact hypersurface if the collar goes, on every component, from one fixed side of $M$ to the other. Without this it fails for two points on a circle. For a noncompact hypersurface the map to the closed interval need not be continuous outside the collar, as for a collar of a line in the plane that narrows at infinity. See \mention{cex:aft-open-collar}, \mention{cex:aft-opposite-collars}.\\
+Example 8.3.5 & disproved & non-formalized & The decomposition would give the tubular neighbourhood of Proposition 8.2.3, which does not exist for a space of dimension $8$ and depth $1$. See \mention{cex:aft-exotic-sphere}.\\
+Definition 8.3.6 & caveat & non-formalized & The empty space is not among the generators. As printed, every finitary space is weakly contractible, although Example 8.3.8 counts all compact manifolds as finitary. See \mention{cex:aft-empty-finitary}. \emph{Lean:} Not formalized separately. Instead of finitary spaces (where the printed definition omitted the empty set), Lean defines IsGluedFromBasics (\nolinkurl{Canon/Lemmas/Topology/Conical/Generation/Generated.lean}), which explicitly includes both the empty set and sequential unions.\\
+Definition 8.3.7 & caveat & non-formalized & As in Definition 8.3.6 (finitary spaces), the empty space is not among the generators, and as printed only weakly contractible spaces are obtained. See \mention{cex:aft-empty-finitary}.\\
+Example 8.3.8 & caveat & non-formalized & Holds once the empty space counts as finitary. As printed, the circle is not finitary, because all spaces that Definition 8.3.6 generates are weakly contractible. See \mention{cex:aft-empty-finitary}.\\
+Lemma 8.3.9 & argument broken & non-formalized & The proof cites part (3) of Lemma 7.1.3 (bundles over basics) and needs trivializations as in part (2). Both parts are false. We know of no counterexample to the lemma.\\
+Theorem 8.3.10 (Open handlebody decompositions) & argument broken & fixed statement & Judged with the empty space counted as finitary. The proof uses Proposition 8.2.3 (tubular neighbourhoods) and Lemma 8.5.2 (regular levels), both false, and Lemmas 7.1.2 and 8.3.9, whose proofs have gaps. In the smooth case of part (1) the functions considered need not have finitely many critical points: $e^{-1/x}\sin^2(\pi/x)$ on $[0,1]$ has infinitely many. For part (2), there is a proper function none of whose bands is finitary. We then know of no counterexample. See \mention{cex:aft-empty-finitary}, \mention{cex:aft-proper-levels}. \emph{Lean:} Deep fix (statement weakening and completely different proof): omits part (1) (compact with corners is finitary) and weakens part (2) from a single sequential union of finitary open sets to interleaved collar-gluings and monotone sequential unions starting from basics and the empty set, proving this characterizes second-countable singular manifolds by rank induction without unzipping, tubular neighborhoods, or regular levels.\\
+Corollary 8.3.11 & argument broken & non-formalized & Judged with the empty space counted as finitary. The proof uses Lemma 8.3.9 and Theorem 8.3.10 (handlebodies), whose proofs use false results. We then know of no counterexample. See \mention{cex:aft-empty-finitary}.\\
+Lemma 8.5.2 & disproved & non-formalized & A level at a value that is regular on every stratum need not be a stratified space: for $x+r^2\sin(x/r^4)$ on $\mathbb R\times[0,\infty)$ the zero level has infinitely many circles through one point. The lemma fails also for proper functions. See \mention{cex:aft-regular-level}, \mention{cex:aft-proper-levels}.\\
+Lemma 8.5.3 & argument broken & non-formalized & The proof uses Lemma 2.4.10 (depth and dimension are constant on strata), which is false. The statement is not in doubt: Sard applies on the pieces of each stratum where the dimension is constant.\\
+\hline
+\end{longtable}
+
+\subsection*{Findings}
+
+\subsubsection*{The main theorems}
+Theorems 1.2.3, 1.2.5 and 1.2.15, Corollary 1.2.10 and Proposition 1.2.12, on sheaves and exit-paths, are not refuted. Their proofs use Lemma 4.4.8, whose proof uses Lemma 4.3.6: the space of self-embeddings of a basic $\mathbb R^i\times C(Z)$ is equivalent to $\mathrm O(\mathbb R^i)\times\mathrm{Aut}(Z)$. This is false: for a K3 surface $Z$ the cone $C(Z)$ has automorphisms not isotopic to one from $Z$. So (1.1) and Theorem 4.3.1(1) also fail.
+
+Theorem 1.3.1 (handlebodies) is not refuted if the empty space counts as finitary. Its proof uses Proposition 8.2.3 and Lemma 8.5.2, both false. Nor is Theorem 1.2.18 (excisive functors) if the value at the empty manifold is asked to be initial. Its proof uses Lemma 4.3.6 and Proposition 8.2.3.
+
+Disproved are Propositions 8.2.3 and 8.2.5 (tubular and regular neighbourhoods), Theorem 7.3.8 (unzip) and Theorem 8.2.6 (isotopy extension). Both maps in Theorem 8.2.6 can fail to be Kan fibrations even when the refinement is the identity (\mention{cex:aft-marked-sphere}, \mention{cex:aft-long-trefoil}).
+
+Inconsistent are the definitions of unzips (7.3.2), links (7.3.3) and constructible bundles (3.6.1), which use objects or maps that need not exist.
+
+That a conically smooth map of $C(Z)$ may have a derivative only continuous on $Z$ is Remark 2.3 of \cite{ABP25}, with thanks to Lukas Waas. Remark 2.14 there says that this conflicts with what Section 7 should imply. We add an explicit automorphism, and that the cone on a circle has no unzip.
+The K3 surface is in \mention{cex:aft-k3-cone}, the derivative that is only continuous in \mention{cex:aft-angular-derivative}, and the cone on a circle in \mention{cex:aft-unzip-spiral}.
+
+\subsection*{Counterexamples}
+Throughout, $H=[0,\infty)$ has the strata $\{0\}$ and $(0,\infty)$, so that $H=C(*)$.
+The open cone on $Z$ is $C(Z)$, with points $[r,z]$ for $r\geq0$ and apex $[0,z]$.
+Near a point $p$ of the cone locus $\mathbb R^i\times\{\mathrm{apex}\}$ of $\mathbb R^i\times C(Z)$, conical smoothness of $f$ along $\mathbb R^i$ asks that the rescaled maps
+\[
+  (p,v,[r,z])\longmapsto\gamma_{1/u,-f(p)/u}f(p+uv,[ur,z]),\qquad u>0,
+\]
+extend continuously to $u=0$, that the extension at $u=0$, called the derivative, has the same property, and so on.
+A continuous map whose derivative is a fixed linear or conical map passes all further tests.
+Subsets of a poset are open when they are closed upwards.
+
+Each counterexample was found in one AI session and checked in another, in most cases by the same model.
+
+\begin{counterexample}[{A map that is conically smooth along the apex only}]
+\label[{The function $|s-1|$ on the half-line is conically smooth along the apex and is not conically smooth.}]{cex:aft-abs-value}
+Let $f\colon H=C(*)\to\mathbb R$, $f(s)=|s-1|$. Near $s=0$ it is $1-s$, so it is conically smooth along the
+apex. The target has depth $0$, so Example 3.3.2 calls $f$ conically smooth. The composite of $f$ with the
+chart $e\colon\mathbb R\to(0,\infty)\subset H$, $e(u)=e^u$, is $|e^u-1|$, which is not smooth at $u=0$. So $f$ does not
+satisfy the clause of Definition 3.3.1 that tests all pairs of charts.
+\end{counterexample}
+
+\begin{counterexample}[{The cube map}]
+\label[{The cube map of the line is a conically smooth open embedding that does not pull the atlas back to the atlas.}]{cex:aft-cubic}
+Let $f\colon\mathbb R\to\mathbb R$, $f(x)=x^3$, where $\mathbb R$ has one stratum. It is smooth, so it is
+conically smooth, and it is a homeomorphism, so it is a stratified open embedding. Its inverse is not smooth
+at $0$. The identity chart belongs to the atlas $\mathcal A$ of $\mathbb R$. If $f^*\mathcal A=\mathcal A$,
+then $f$ and the identity would be compatible charts, and $x\mapsto x^{1/3}$ would be smooth.
+So $f$ is conically smooth and $f^*\mathcal A\neq\mathcal A$. This contradicts Proposition 3.3.7,
+and the second item of Observation 3.3.10 for the same reason.
+\end{counterexample}
+
+\begin{counterexample}[{A fold near the end of the half-line}]
+\label[{A conically smooth self-map of the half-line has identity derivative at zero and is injective near no neighbourhood of it.}]{cex:aft-half-line-fold}
+On $H=C(*)$ let $f(s)=s+s^2\sin(s^{-2})$, $f(0)=0$. For $0<s<1$ we have $f(s)\ge s-s^2>0$, and for $s\ge1$ we have $0<s^{-2}\le1$, so $\sin(s^{-2})>0$ and $f(s)>0$. So
+$f$ is a stratified map. It is smooth on $(0,\infty)$. The rescaled maps $f(us)/u=s+us^2\sin(u^{-2}s^{-2})$ converge to $s$, uniformly on compact sets. So $f$ is
+conically smooth with $D_0f=\mathrm{id}$. For $s>0$,
+\[
+  f'(s)=1+2s\sin(s^{-2})-\frac2s\cos(s^{-2}) .
+\]
+At $s^{-2}=2\pi k$ this is $1-2/s<0$, and at $s^{-2}=(2k+1)\pi$ it is $1+2/s>0$. So $f$ is not monotone on $(0,\varepsilon)$ for any $\varepsilon>0$, and hence not injective. This
+contradicts the ``if'' part of Lemma 3.3.8.
+\end{counterexample}
+
+\begin{counterexample}[{Translation and absolute value}]
+\label[{Translation by one on the line tests the displayed formulas for the derivative, and the absolute value tests the formula for product maps.}]{cex:aft-base-point}
+Let $Z=Z'=\emptyset$ and $i=i'=1$. Here $\gamma_{t,u}(v)=tv+u$.
+
+\emph{(a)} Let $f(u)=u+1$. The formula printed in Definition 3.1.4 gives
+\[
+ \gamma_{1/t,f(u)/t}\,f\,\gamma_{t,-u}(v)=\frac{(tv-u+1)+(u+1)}t=v+\frac2t ,
+\]
+which has no limit as $t\to0$. The extension that defines the derivative does exist, and $D_uf(v)=v$. So two signs in the displayed formula are wrong.
+
+\emph{(b)} For the same $f$ we have $Df(v,u)=(v,u+1)$. In the square of Remark 3.1.6 one way round gives $v$ and the other gives $f(v)=v+1$. So the square does
+not commute.
+
+\emph{(c)} In Example 3.1.7 let $Z=Z'=*$, $h_s=\mathrm{id}$ and $g(u)=|u|$. The map $(u,s)\mapsto(|u|,s)$ has the form required there. At $u=0$ the rescaled first
+coordinate is $|v|$, and at $u=-2t$, $v=1$ it is $-1$. So there is no continuous extension to $t=0$.
+\end{counterexample}
+
+\begin{counterexample}[{Two radial charts with no common refinement}]
+\label[{The two charts $rz$ and $r^3z$ of the plane at the origin satisfy the conditions of Example 3.5.8 and are not compatible.}]{cex:aft-radial-charts}
+Let $M=\mathbb R^2$ and $L=\{0\}$. Let $\psi_1,\psi_2\colon C(S^1)\to M$ be
+$\psi_1[r,z]=rz$ and $\psi_2[r,z]=r^3z$. Both restrict to diffeomorphisms
+$(0,\infty)\times S^1\to M\smallsetminus L$ and to the map of points $\{0\}\to L$. So both belong to the
+collection that Example 3.5.8 calls an atlas.
+
+Suppose a basic $W$ around $0$ had conically smooth open embeddings $k_1,k_2\colon W\to C(S^1)$ with
+$\psi_1k_1=\psi_2k_2$. Then the radial coordinates satisfy $\rho_1=\rho_2^3$. Both derivatives at the
+apex exist and are injective (Definition 3.2.4), so along a ray $\rho_j(us)/u$ tends, for $s>0$, to a
+positive finite limit $a_j$ as $u\to0$. But $\rho_1(us)/u=u^2(\rho_2(us)/u)^3\to0$. This is a contradiction.
+\end{counterexample}
+
+\begin{counterexample}[{Cones on open embeddings}]
+\label[{The cone and the join do not send open embeddings of compact spaces to open embeddings.}]{cex:aft-cone-not-functorial}
+Let $Z\ne\emptyset$ be compact. The map $\emptyset\to Z$ is an open embedding of compact stratified spaces. The induced map
+$\mathbb R^i\times C(\emptyset)=\mathbb R^i\to\mathbb R^i\times C(Z)$ is the inclusion of the cone locus, which is not open. So
+$Z\mapsto\mathrm{Sm}(\mathbb R^i\times C(Z))$ is not a presheaf on compact stratified spaces and open embeddings, and the naturality in Lemma 3.4.4 makes
+sense for isomorphisms only. In the same way $\emptyset\star W=W\to Z\star W$ is not open for $W\neq\emptyset$, which concerns the join in Lemma 3.4.8.
+\end{counterexample}
+
+\begin{counterexample}[{The endpoint of the half-line}]
+\label[{The inclusion of the endpoint in the half-line has a source of depth zero and is not a fibre bundle.}]{cex:aft-point-in-half-line}
+Let $H=[0,\infty)$ with strata $\{0\}$ and $(0,\infty)$.
+
+\emph{(a)} The inclusion $\{0\}\to H$ is a consecutive inclusion of strata, and its source has depth $0$. For such a source Definition 3.6.1 asks a
+constructible bundle to be a smooth fibre bundle. Every neighbourhood of $0$ in $H$ contains points with fibre $*$ and points with empty fibre. So the inclusion is
+not a fibre bundle, and not a constructible bundle. It is a weakly constructible bundle, and after Remark 3.6.2 the paper calls the maps of Example 3.4.7 ``weakly constructible bundles which are not fiber bundles''. This is the case $Q=\{0\}$ of that example. The diagonal
+$\mathbb R\to\mathbb R^2$, with the plane stratified by the diagonal and its complement, fails in the same way; it is the map $X^{sJ}\to X^{sI}$ of Section 3.7 for $X=\mathbb R$, $|J|=1$, $|I|=2$.
+
+\emph{(b)} For the identity of $H$ and the open stratum $q$, Definition 3.6.1 and the remark after it use $\mathrm{Link}_{X_q}(X)$ with $X_q=(0,\infty)$. This is not a closed subset of $H$, and the
+link in Section 7 is constructed for closed strata.
+\end{counterexample}
+
+\begin{counterexample}[{Links are not natural for weakly constructible bundles}]
+\label[{A conically smooth, proper, weakly constructible map from a cylinder to a cone induces no map of links.}]{cex:aft-link-map-spiral}
+Let $X=H\times S^1$, $Y=C(S^1)$ and $f(s,t)=[s^2,t+1/s]$ for $s>0$, $f(0,t)=\text{apex}$. Near $(0,t)$ the rescaled
+map is $(v,s)\mapsto[us^2,\,t+uv+1/(us)]$, which converges to the apex as $u\to0$. So the derivative is the constant map at the apex, and $f$ is conically smooth. It is proper. Over the apex it is
+$\{0\}\times S^1\to *$, and over the open stratum it is a diffeomorphism. So $f$ is a weakly constructible bundle.
+Let $q$ be the apex. Definition 3.6.1 of a constructible bundle uses ``the natural map''
+\[
+  \mathrm{Link}_{X_q}(X)=S^1\longrightarrow X_q\times\mathrm{Link}_{Y_q}(Y)=S^1\times S^1 .
+\]
+A map induced by $f$ on links is the boundary value of a continuous lift
+$H\times S^1\to H\times S^1$ of $f$. The only lift on $s>0$ is
+$(s^2,t+1/s)$, and it has no limit as $s\to0$. So no such map exists, and the clause does not say whether $f$ is
+constructible.
+\end{counterexample}
+
+\begin{counterexample}[{The star of a vertex of an edge}]
+\label[{For a vertex of an edge, the interior of the union of the edges that contain it is the whole edge and not an open cone.}]{cex:aft-star-interior}
+In Example 3.5.6 let $\mathsf S=\Delta^1$ and let $\sigma$ be a vertex. Then $K_\sigma=\Delta^1$, and its interior in $|\mathsf S|=\Delta^1$ is $\Delta^1$, which is compact. The example identifies it with
+$\mathbb R^0\times C(\mathrm{Link}(\sigma))=[0,\infty)$, which is not compact. With open stars
+instead, for $\sigma=\sigma'$ the highest-dimensional simplex $F$ that contains $\sigma\cup\sigma'$ is the edge, and $U_F=(0,1)$ is not $U_\sigma\cap U_{\sigma'}=[0,1)$.
+\end{counterexample}
+
+\begin{counterexample}[{Embeddings are not open in a family over the line}]
+\label[{A smooth family of self-maps of the line is an embedding at time zero and at no other time.}]{cex:aft-embedding-family}
+Let $X=Y=\mathbb R$ and $f_t(x)=x-t^2x^3$ for $t\in\mathbb R=\Delta^1_e$. The map
+$(x,t)\mapsto(f_t(x),t)$ is smooth, so it is a $1$-simplex of $\mathrm{Strat}(X,Y)$, and $f_0$ is the
+identity. For $t\neq0$ the derivative $1-3t^2x^2$ changes sign at $x=\pm 1/(\sqrt3\,|t|)$, so $f_t$ is not
+injective. Hence no neighbourhood $O_S$ of the vertex $0$ consists of times at which $f_t$ is an open
+embedding. The proof of Lemma 4.1.4 asserts such a neighbourhood, from Lemma 3.3.8, for $p=1$, $i=1$ and
+$S=\{0\}$. The statement of Lemma 4.1.4 is not refuted by this.
+\end{counterexample}
+
+\begin{counterexample}[{One label and two labels}]
+\label[{Two maps and two spaces that differ only in their labels test the definition of open embeddings and the statements on smooth manifolds.}]{cex:aft-label-split}
+\emph{(a) Labels that merge.} Let $U=C(\{x,y\}\to\{a,b\})$ with $x\mapsto a$, $y\mapsto b$, where $a$ and $b$ are not related, and let $V=C(\{x,y\}\to\{1\})$. Both are the line
+$\mathbb R$ marked at $0$. The labels of $U$ are $*<a$ and $*<b$, and those of $V$ are $*<1$. The identity of $\mathbb R$ is a stratified map $c\colon U\to V$. It is an open embedding of
+spaces, and an open embedding of manifolds on each stratum. So it meets the two conditions printed in Definition 2.1.11. Its map of label posets sends $a$ and $b$ to $1$, so it is not injective.
+Example 2.1.12 denies that a map is an open embedding of stratified spaces for the reason that its map of posets is not an open embedding, and Remark 2.1.13 asks that the posets of a cover form an open cover. With this condition $c$ is not admitted.
+In no reading can one label of the source go to two labels of the target.
+
+\emph{(b) The corner of the teardrop.} In Example 3.5.7 let $\Delta^1$ have one label for each of its three faces, as the description of $\Delta^1$ as a join in Example 3.5.5 gives. The two edges at the corner of
+$C(\Delta^1)$ then have different labels. In the teardrop they belong to one connected stratum. So a corner chart merges two labels, as in (a). If $\Delta^1$ is labelled by the dimension of the faces, as $\Delta^2$ is in
+Example 2.1.12, the two edges have one label, and the corner chart is admitted.
+
+\emph{(c) Discrete labels.} Let $X$ be two points, or two lines, with labels in the poset $\{a,b\}$ without relations. The two pieces have the open label sets $\{a\}$ and $\{b\}$ and cover $X$. So $X$ is a conically smooth stratified
+space of depth $0$, and all its charts are Euclidean spaces. It is not isomorphic to the same manifold with one label, because its poset has two elements. So the word ``precisely'' in 1.1.8 and 5.2.5, and the statements 3.2.19, 3.5.1 and 3.5.2, hold up to labels only.
+\end{counterexample}
+
+\begin{counterexample}[{A stratum that is not a manifold}]
+\label[{The Cantor set with one label is an object whose identity does not satisfy the condition on strata in Definition 2.1.11.}]{cex:aft-cantor-identity}
+Let $K$ be the Cantor set with the constant stratification $K\to *$. It is second countable and Hausdorff, so it is listed as an object in Definition 2.1.11.
+Its only stratum is $K$, which is not a topological manifold: it is totally disconnected and has no isolated point. So the identity of $K$ is
+not an open embedding of topological manifolds on the stratum, and it is not a morphism as printed. All $C^0$ stratified spaces have manifolds as strata, so
+they are not affected.
+\end{counterexample}
+
+\begin{counterexample}[{An empty stratum}]
+\label[{The empty set with one label embeds openly in the point, so it is a $C^0$ stratified space whose stratification is not surjective.}]{cex:aft-empty-stratum}
+The inclusion $(\emptyset\to\{p\})\to(*\to\{p\})$ is open, and on the stratum $p$ it is the open embedding $\emptyset\to*$ of
+manifolds. So it is a stratified open embedding. By property (4) of Definition 2.1.15, $(\emptyset\to\{p\})$ is a $C^0$ stratified
+space. Its stratification is not surjective, contrary to Remark 2.1.18. This concerns labels without points only.
+\end{counterexample}
+
+\begin{counterexample}[{A fibrewise cone over two points}]
+\label[{The fibrewise cone of a bijection onto two points in one stratum has no charts with the printed labels.}]{cex:aft-cone-labels}
+Let $X=\{x_1,x_2\}$ with one label $p$, let $L=\{y_1,y_2\}$ with labels $a,b$ without relations, and let $\pi(y_j)=x_j$. This is a proper conically smooth fibre bundle. The pushout
+$C(\pi)=X\amalg_{\{0\}\times L}(\mathbb R_{\ge0}\times L)$ of Example 3.6.3 consists of two half-lines. Their end points have the label $p$, their open rays have the labels $a$ and $b$, and $p<a$, $p<b$.
+
+A basic is connected. So the image of a chart at $x_1$ lies in the first half-line, and its labels are $p$ and $a$. The set $\{p,a\}$ is not closed upwards, because $p<b$. So its inclusion is not an open embedding of posets, and the chart is
+not an open embedding of stratified spaces in the sense that Example 2.1.12 uses. If the two points have different labels, or if the stratum $X$ is connected, this does not occur.
+\end{counterexample}
+
+\begin{counterexample}[{An infinite product of posets}]
+\label[{The upward topology on an infinite power of the poset $0<1$ is finer than the product topology.}]{cex:aft-poset-product}
+Let $P=[1]^{\mathbb N}$ and $u=(1,1,\dots)$. The set $\{u\}$ is closed upwards, so it is open in the topology of the poset $P$. A nonempty open set of the
+product topology contains a set that restricts finitely many coordinates only, so $\{u\}$ is not open there. So the functor of 2.1.2 does not preserve
+infinite products. It preserves finite limits.
+\end{counterexample}
+
+\begin{counterexample}[{Unbounded dimension}]
+\label[{The disjoint union of all Euclidean spaces is a conically smooth stratified space of infinite dimension.}]{cex:aft-infinite-dimension}
+Let $X=\coprod_{n\ge0}\mathbb R^n$. It is second countable and Hausdorff.
+
+\emph{(a)} With one label for each component, $X$ is locally a basic, so it is a conically smooth stratified space. Its dimension is not finite, contrary to the first clause of Remark 6.0.3. Every point has a neighbourhood of
+finite dimension.
+
+\emph{(b)} With one label for all of $X$, it is a $C^0$ stratified space by property (5) of Definition 2.1.15, since each $\mathbb R^n$ with one label is one. The dimension of its only stratum is not a natural number. So Remark 2.3.6 gives no map $P\to\mathbb N$.
+\end{counterexample}
+
+\begin{counterexample}[{A point and a circle in one stratum}]
+\label[{The disjoint union of a point and a circle, with one stratum, has nonconstant local dimension on a stratum.}]{cex:aft-point-circle}
+Let $X=*\sqcup S^1$ with the constant map to a one-point poset. The point and the circle are $C^0$ stratified spaces, and their inclusions form an
+open cover by stratified open embeddings, so $X$ is a $C^0$ stratified space. The local dimension is $0$ at the point and $1$ on the circle. So the
+map $X\to\mathbb P$ does not factor through the poset, contrary to Lemma 2.4.10.
+\end{counterexample}
+
+\begin{counterexample}[{Two cones over one poset}]
+\label[{A stratum of a disjoint union of two cones contains points of two different depths.}]{cex:aft-two-cones}
+Let $X=C(\{1,2\})\sqcup C(S^1)\to\{a<b\}$, with both apexes in the stratum $a$. The first apex has depth $1$ and the second has depth $2$. So
+$X_1$ is the first apex alone, which is not a union of strata, contrary to Corollary 3.4.6.
+\end{counterexample}
+
+\begin{counterexample}[{Translation of dimensions}]
+\label[{Translation by one on the poset of depths and dimensions is not an open map.}]{cex:aft-translation-map}
+In $\mathbb P$ the relation $(k,n)\le(k',n')$ means $k\ge k'$ and $n\ge n'$, and open sets are closed upwards. So
+$\{(-1,-1)\}$ is open. For $i=1$ its image in Remark 2.4.9 is $\{(-1,0)\}$. This is not open, because
+$(-1,0)\le(-1,-1)$. For $i=-1$ the element $(0,0)$ is sent to $(0,-1)$, which is not in $\mathbb P$.
+\end{counterexample}
+
+\begin{counterexample}[{Squaring does not preserve distinct pairs}]
+\label[{The square map of the line does not induce a stratified map between the coincidence stratifications of the plane.}]{cex:aft-coincidence-square}
+Let $X=Y=\mathbb R$, $I=J=\{1,2\}$ and $f(x)=x^2$. The points $(1,-1)$ and $(1,2)$ lie in the same stratum of $X^{cI}$, that of pairs of
+distinct points. Their images $(1,1)$ and $(1,4)$ lie in different strata of $Y^{cI}$. So $f\times f$ is not a stratified
+map $X^{cI}\to Y^{cI}$, contrary to Example 3.5.17.
+\end{counterexample}
+
+\begin{counterexample}[{Index maps that are not surjective, and two points in one stratum}]
+\label[{For the inclusion of one index in two, the induced map from the square of X to X is a projection and not an embedding.}]{cex:aft-coincidence-inclusion}
+\emph{(a)} In Proposition 3.5.18(3) let $X=Y=\mathbb R$ and let $I=\{1\}\to J=\{1,2\}$ be the inclusion. The induced map
+$X^{cJ}\to Y^{cI}$ is the first projection $\mathbb R^2\to\mathbb R$, which is not injective.
+
+\emph{(b)} In part (1) let $X=\{x,y\}$ with one label and $I=\{1,2\}$. Then $X^{cI}$ has four isolated points. Two of them have the label of equal pairs, which lies below the label of distinct pairs. A chart at $(x,x)$ is a point, and its label set
+is not closed upwards. So the chart is not an open embedding of stratified spaces in the sense that Example 2.1.12 uses. If $x$ and $y$ are different strata of $X$, the label of two distinct points in the stratum of $x$ is not taken, but it lies above the label of $(x,x)$. So the chart at $(x,x)$ is again not open on labels.
+
+\emph{(c)} In parts (1) and (2) let $X$ be a point and $I=\{1,2\}$. Then $X^{cI}$ is a point, and its label poset has two elements. So the stratification is not surjective, contrary to Remark 2.1.18.
+\end{counterexample}
+
+\begin{counterexample}[{A derivative that changes stratum}]
+\label[{A stratified map to the coincidence space of two real points is smooth as a map to the plane and is not conically smooth.}]{cex:aft-coincidence-derivative}
+These examples concern two steps in the proof of Proposition 3.5.18.
+
+\emph{(a) The sum and the scale.} Let $U=\mathbb R$, and let $I$ have one element. Then $U^{cI}=\mathbb R$ has one stratum, and the map of the proof is
+$x\mapsto(x,x^2)\in\mathbb R\times H$. It sends $0$ and $1$ to different strata, so it is not stratified. If the scale is measured from the mean of the points, this does not occur.
+
+\emph{(b) Forgetting the coincidences.} Let $V=\mathbb R$ and $I=\{1,2\}$. Then $V^{cI}$ is the plane with the strata $\{y_1=y_2\}$ and $\{y_1\ne y_2\}$. In the coordinates
+$\tfrac12(y_1+y_2)$ and $y_2-y_1$ it is $\mathbb R\times C(S^0)$. Let
+\[
+  f\colon\mathbb R\times H\to V^{cI},\qquad f(p,s)=\bigl(0,\;s(p^2+s)\bigr).
+\]
+It sends $s=0$ to the diagonal and $s>0$ to its complement, so it is stratified. Its composite with $V^{cI}\to V^I=\mathbb R^2$ is a polynomial map, hence conically smooth.
+In the coordinate $y_2-y_1$, the rescaled map at $(p,0)$ is $(v,s)\mapsto s\bigl((p+uv)^2+us\bigr)$, or $s(p^2+us)$ with $f_\Delta$ as printed in Definition 3.1.2. Both tend to $sp^2$ as $u\to0$. On the stratum $s>0$ of the source this limit is $0$ for $p=0$ and
+positive for $p=1$. So the derivative is not a stratified map. Definition 3.1.4 asks that the derivative be differentiable along the cone locus in the same sense, and this is defined for stratified maps only. So $f$ is not conically smooth.
+
+So conical smoothness into $V^{cI}$ cannot be tested after composing with $V^{cI}\to V^I$, as the proof of part (3) does. The map $f$ does not come from an embedding of basics.
+
+\emph{(c) A refinement.} Let $U=C(S^1)$ be the plane with the origin marked, let $V=\mathbb R^2$ with one stratum, and let $g\colon U\to V$, $g(x,y)=(x,x^2y+y^3)$. This is a homeomorphism, its Jacobian determinant $x^2+3y^2$ is positive off the origin, and its rescaled maps at the origin
+tend to $P(x,y)=(x,0)$. So $g$ is a refinement in the sense of Definition 3.6.1. Take $I=J=\{1,2\}$ and the identity of $I$. In the cone coordinates of the proof on $U^{cI}$ and in the coordinates $\tfrac12(a+b)$ and $b-a$ on $V^{cI}$, the difference coordinate of the rescaled induced map at the pair of origins is
+\[
+  u^{-1}\bigl(g(ub)-g(ua)\bigr)\longrightarrow P(b-a).
+\]
+On the stratum of pairs of distinct points $a,b\ne0$, this limit is $0$ for $a=(1,0)$, $b=(1,1)$ and not $0$ for $a=(1,0)$, $b=(2,0)$. So the derivative is not stratified, and the induced map is not conically smooth. If refinements count as embeddings, part (3) is therefore false. The paper does not say
+what an embedding is there, and for morphisms of $\mathrm{Snglr}$ the example says nothing.
+\end{counterexample}
+
+\begin{counterexample}[{The relation on multiplicities is not antisymmetric}]
+\label[{For the poset $a<b$, the relation of Remark 3.7.4 holds in both directions between two different elements.}]{cex:aft-ran-order}
+Let $P=\{a<b\}$ and write $c=(c_a,c_b)$. The only maximum of $P$ is $b$, so $c\le c'$ means $c_b\le c'_b$. Hence $(0,1)\le(1,1)$ and
+$(1,1)\le(0,1)$, and the relation is not a partial order.
+\end{counterexample}
+
+\begin{counterexample}[{The Ran space without a bound}]
+\label[{The colimit topology on the space of all finite subsets of the line is not locally compact.}]{cex:aft-ran-infinite}
+Let $X=\mathbb R$ and let $i$ be infinite. A $C^0$ stratified space is locally compact, since it is locally $\mathbb R^i\times C(Z)$ with
+$Z$ compact. Suppose $N$ is a compact neighbourhood of $\{0\}$ in $\mathrm{Ran}(\mathbb R)=\mathrm{colim}_n\mathrm{Ran}_{\le n}(\mathbb R)$.
+For each $n$ it contains a set $S_n$ with exactly $n$ elements. Every subset of $\{S_n\mid n\ge1\}$ meets each
+$\mathrm{Ran}_{\le k}(\mathbb R)$ in a finite set, so it is closed. So $\{S_n\}$ is an infinite closed discrete subset of
+$N$, a contradiction. So Definition 3.7.1 does not give a $C^0$ stratified space when $i$ is infinite.
+\end{counterexample}
+
+\begin{counterexample}[{At most five points on a circle}]
+\label[{The space of nonempty subsets of the circle with at most five points is not a manifold.}]{cex:aft-ran-five-circle}
+Let $S\subset S^1$ have four points. A set near $S$ with at most five points has one or two points near each point of $S$, and two points near at most one of them.
+Sets of one or two points in $\mathbb R$ form the half-plane $\{(x,y)\mid x\le y\}\cong\mathbb R\times H$. So a neighbourhood of $S$ in
+$\mathrm{Ran}_{\le5}(S^1)$ is homeomorphic to $\mathbb R^4\times C(\{1,2,3,4\})$. Two of the four rays form a line, and
+$\mathbb R^4$ times this line is homeomorphic to $\mathbb R^5$ and is not open. By invariance of domain,
+$\mathrm{Ran}_{\le5}(S^1)$ is not a $5$-manifold. So the symbol $\cong$ in Remark 3.7.2 cannot mean a
+homeomorphism for $k=2$. This says nothing about a homotopy equivalence.
+\end{counterexample}
+
+\begin{counterexample}[{A half-line with two origins}]
+\label[{The pushout of a fold along the inclusion of two open half-lines in two closed ones is not Hausdorff.}]{cex:aft-two-origins}
+Let $E=(0,\infty)\times\{a,b\}$, $B=(0,\infty)$, $X=H\times\{a,b\}$. The fold $p\colon E\to B$ is a proper bundle, and
+$i\colon E\to X$ is the inclusion of a union of strata, hence an embedding and a weakly constructible bundle. The pushout
+$B\sqcup_EX$ of topological spaces is the half-line with two origins, which is not Hausdorff. So it does not underlie a
+stratified space, contrary to Lemma 3.7.6.
+\end{counterexample}
+
+\begin{counterexample}[{Collapsing an edge of the square}]
+\label[{The square with one closed edge collapsed to a point is a compact Hausdorff space, and no conically smooth structure on it is a pushout.}]{cex:aft-collapsed-edge}
+Let $X=[0,1]^2$ with the stratification by faces, $E=\{0\}\times[0,1]$, $B=*$, and let $q\colon X\to P$ be the quotient that collapses $E$ to a point $b$. The inclusion of $E$ is a closed inclusion of strata, $E\to B$ is a proper
+product bundle, and $P$ is compact and Hausdorff. Suppose that $P$ has a conically smooth structure that makes it the pushout for conically smooth maps, as in Lemma 3.7.6. The point $b$ is a stratum, so it is the apex of a chart $C(L)\hookrightarrow P$ with $L$ compact.
+Let $\rho$ be the radius in this chart.
+
+Put $y_n=2^{-n}$ for $n\ge1$. Since $q(0,y_n)=b$, there is $x_n$ with $0<x_n<y_n^2$ such that $q(x_n,y_n)$ lies in the chart and $\rho(q(x_n,y_n))<y_n^4$. The rectangles
+\[
+  R_n=\{(x,y)\mid 0<x<2y_n^2,\ \tfrac34y_n<y<\tfrac54y_n\}
+\]
+are disjoint, because $\tfrac54y_{n+1}<\tfrac34y_n$. For $n\ge2$ let $F_n\ge0$ be a smooth function with compact support in $R_n\cap(0,1)^2$ and with maximal value $F_n(x_n,y_n)=y_n^2$. Put $F=\sum_{n\ge2}F_n$.
+
+The function $F$ is conically smooth. Away from the corner $(0,0)$ the sum is locally finite, and every term vanishes near the boundary. On $R_n$ we have $F\le y_n^2\le2y^2$. So the rescaled maps of $F$ at the corner tend to $0$, uniformly on compact sets, and the derivative there is $0$.
+
+Since $F=0$ on $E$, the pushout property gives a conically smooth $G\colon P\to\mathbb R$ with $Gq=F$ and $G(b)=0$. The rescaled maps $u^{-1}G([u,z])$ converge uniformly in $z\in L$ as $u\to0$, so $|G|\le c\rho$ near $b$ for some constant $c$.
+But $\rho(q(x_n,y_n))\to0$ and
+\[
+  \frac{F(x_n,y_n)}{\rho(q(x_n,y_n))}>\frac{y_n^2}{y_n^4}=y_n^{-2}\longrightarrow\infty .
+\]
+This is a contradiction. So Lemma 3.7.6 fails also when $X$ is compact and the image of $E$ is closed.
+\end{counterexample}
+
+\begin{counterexample}[{The Ran category has no sections}]
+\label[{Restricting a section over finite sets to sets with two elements contradicts the cohomology of infinite projective space.}]{cex:aft-no-sections}
+Let $M$ be a nonempty smooth $n$-manifold, and suppose that $\mathrm{Ent}(\mathrm{Ran}(M))\to\mathrm{Fin}^{\mathrm{surj}}$ has a section. Restrict it to the full subgroupoid
+$B\Sigma_2$ of sets with two elements. Over this subgroupoid the functor is $\mathrm{Conf}_2(M)/\Sigma_2\to B\Sigma_2$, the classifying map of the double cover
+$\mathrm{Conf}_2(M)\to\mathrm{Conf}_2(M)/\Sigma_2$. So the identity of $B\Sigma_2\simeq\mathbb{RP}^\infty$ factors through $\mathrm{Conf}_2(M)/\Sigma_2$. This is a manifold of dimension $2n$, so its cohomology
+with coefficients $\mathbb F_2$ vanishes in degree $2n+1$. But the generator $u\in H^1(\mathbb{RP}^\infty;\mathbb F_2)$ has $u^{2n+1}\ne0$. This is a contradiction.
+
+So the category $\widetilde{\mathsf T}M$ of sections in Section 1.5 is empty, and so is its fibre over $x\in M$. The paper identifies this fibre with $\mathrm{Ent}(\mathrm{Ran}(T_xM))$, which is not empty.
+\end{counterexample}
+
+\begin{counterexample}[{A derivative that is not smooth off the apex}]
+\label[{An automorphism of the open cone on a circle has a derivative at the apex that is not conically smooth.}]{cex:aft-angular-derivative}
+Fix $0<\varepsilon<1$. On $C(S^1)$ let
+\[
+  f[r,t]=\bigl[r,\;t+\varepsilon\sqrt{\sin^2t+r^2}\,\bigr].
+\]
+For $r>0$ it is smooth, it preserves $r$, and its angular derivative
+$1+\varepsilon\sin t\cos t/\sqrt{\sin^2t+r^2}$ lies in $[1-\varepsilon,1+\varepsilon]$. So it is a
+diffeomorphism of $(0,\infty)\times S^1$. The rescaled maps are
+$[r,t]\mapsto[r,t+\varepsilon\sqrt{\sin^2t+u^2r^2}]$ and converge uniformly on compact sets to
+\[
+  D_0f[r,t]=[r,\;t+\varepsilon|\sin t|\,].
+\]
+This map is its own derivative, so $f$ is conically smooth along the apex; the inverses converge in the
+same way. So $f$ is an automorphism of $C(S^1)$ fixing the apex. But $D_0f$ is not smooth at
+$t=0$, $r>0$. Hence $D_0f$ is not a morphism of $\mathrm{Bsc}$, and $D_0$ does not take values in
+$\mathrm{GL}(U)\subset\mathrm{Bsc}(U,U)$. This contradicts Lemma 4.3.5. The smooth lift asserted in the proof of
+Lemma 4.3.7 does not exist for $f$ either: on the cylinder $f$ restricts to $t\mapsto t+\varepsilon|\sin t|$ at $r=0$.
+
+\emph{Credit.} Remark 2.3 of \cite{ABP25}, with thanks to Lukas Waas for the example, already states that a map
+$[s,z]\mapsto[s,f_s(z)]$ of $C(Z)$, given by a smooth family $f_s$ for $s>0$ with a limit $f_0$ that is only continuous, is conically
+smooth. So a derivative may be only continuous on the link. The explicit automorphism is added here.
+\end{counterexample}
+
+\begin{counterexample}[{A cone automorphism that is not a cone}]
+\label[{For the K3 surface $Z$, the open cone on $Z$ has an automorphism that is not isotopic to the cone of an automorphism of $Z$.}]{cex:aft-k3-cone}
+Let $Z$ be the smooth $4$-manifold underlying a K3 surface.
+\begin{enumerate}
+\item By Freedman, there is a homeomorphism $h\colon Z\to Z$ acting by $-1$ on $H_2(Z;\mathbb Z)$.
+\item By Donaldson (\emph{Topology} 29, 1990), no diffeomorphism of $Z$ acts by $-1$: diffeomorphisms preserve the
+orientation of the maximal positive subspaces of $H^2(Z;\mathbb R)$, which have dimension $3$.
+\item The homeomorphism $h\times\mathrm{id}$ of the $5$-manifold $Z\times(0,\infty)$ can be approximated by a
+diffeomorphism. By Kirby and Siebenmann, the smooth structures on
+$Z\times(0,\infty)$ up to concordance form a torsor under $[Z,\mathrm{TOP}/\mathrm O]$ (\emph{Foundational essays}, Essay~IV, Theorem 10.1). As $\dim Z=4$ and
+$\mathrm{TOP}/\mathrm O$ has $\pi_3=\mathbb Z/2$ as its only nonzero homotopy group in degrees $\le6$ (Essay~V, 5.0), this is
+$H^3(Z;\mathbb Z/2)=0$. For a manifold of dimension $5$ without boundary, a concordance gives an isotopy that is smaller than any given positive continuous function on the manifold \cite[text={Essay I, Theorem 4.1}, page=33]{KS77}.
+So there is a diffeomorphism $F(s,z)=(F_1(s,z),F_2(s,z))$ of $(0,\infty)\times Z$ with
+$|F_1(s,z)-s|\le s^2/2$ and $d(F_2(s,z),h(z))\le s$ for $s\le1$, isotopic to $\mathrm{id}\times h$ through
+homeomorphisms, and with the analogous estimates for $F^{-1}$ and $h^{-1}$.
+\end{enumerate}
+Extend $F$ to $C(Z)$ by the apex. The rescaled maps $[r,z]\mapsto[u^{-1}F_1(ur,z),F_2(ur,z)]$ converge
+uniformly on compact sets to $C(h)\colon[r,z]\mapsto[r,h(z)]$, which is its own derivative; similarly
+for $F^{-1}$. So $F$ is an automorphism of $C(Z)$, and it acts by $-1$ on
+$H_2(C(Z)\smallsetminus\text{apex})=H_2(Z)$.
+
+The action on $H_2$ is constant on components of $\mathrm{Aut}(C(Z))$, and on $\mathrm{Bsc}(C(Z),C(Z))$.
+By (2), no element of $\mathrm{Aut}(Z)$ acts by $-1$. So
+$\mathrm{Aut}(Z)\to\mathrm{Aut}(C(Z))$ and $\mathrm{Aut}(Z)\to\mathrm{Bsc}(C(Z),C(Z))$ are not surjective on
+$\pi_0$. This contradicts (1.1), Theorem 4.3.1(1) and Lemma 4.3.6. Parts (2)--(5) of Theorem 4.3.1 are not
+refuted by it.
+\end{counterexample}
+
+\begin{counterexample}[{Isomorphic cones on manifolds that are not diffeomorphic}]
+\label[{Two closed simply connected smooth $4$-manifolds that are homeomorphic and not diffeomorphic have isomorphic open cones.}]{cex:aft-homeomorphic-links}
+Let $Y=\mathbb{CP}^2\#9\overline{\mathbb{CP}}{}^2$ and let $Z$ be the Dolgachev surface with
+multiple fibres of orders $2$ and $3$. Both are closed and simply connected. They are homeomorphic by
+Freedman and not diffeomorphic by Donaldson (\emph{J.~Differential Geom.}~26, 1987). Let $h\colon Z\to Y$ be a homeomorphism. Since
+$H^3(Z;\mathbb Z/2)=0$, step (3) of \mention{cex:aft-k3-cone} applies to $\mathrm{id}\times h$ and
+gives a diffeomorphism $(0,\infty)\times Z\to(0,\infty)\times Y$ that extends by the apex to an isomorphism
+$C(Z)\cong C(Y)$ with derivative $C(h)$. So $C(Z)\cong C(Y)$ and $Z\not\cong Y$. This contradicts
+the last clause of Corollary 4.3.2, with both charts taken at the apex of $X=C(Y)$, and the implications
+$(1)\Rightarrow(5)$ and $(4)\Rightarrow(5)$ of Lemma 4.3.7.
+\end{counterexample}
+
+\begin{counterexample}[{The order on local types}]
+\label[{With the order in which a type is below the types it embeds in, the type map of the half-line is not continuous.}]{cex:aft-order-of-types}
+In $[\mathrm{Bsc}]$ one has $[\mathbb R]\le[\mathbb R_{\ge0}]$ and not conversely. In the paper open subsets of a poset are closed upwards, so
+$\{[V]\mid[\mathbb R_{\ge0}]\le[V]\}$ is open. Its preimage under $X=\mathbb R_{\ge0}\to[\mathrm{Bsc}]$, $x\mapsto$ local type, is
+$\{0\}$, which is not open. So the map of Lemma 4.4.4 is not continuous for the printed order.
+\end{counterexample}
+
+\begin{counterexample}[{An empty slice category}]
+\label[{For the plane refined by two marked points, no basic of the refinement contains a disc around both points, so a slice category in the proof of Lemma 4.5.1 is empty.}]{cex:aft-slice-empty}
+Let $X=\mathbb R^2$ with one stratum and let $\widetilde X$ be the plane with $(0,0)$ and $(1,0)$ as two further strata of dimension $0$. The identity
+is a refinement $\widetilde X\to X$. Let $U=\mathbb R^2$, so $X_{[U]}=X$. Every basic of $\widetilde X$ has a disc as its image in $X$, so it belongs to $W_r^{[U]}$. Let $R\subset X$ be the open disc of radius $2$ around $0$. The proof of Lemma 4.5.1 states that the category
+of basics $\widetilde U'\hookrightarrow\widetilde X$ with $R\subset U'$ is filtered. A basic of $\widetilde X$ is $\mathbb R^2$ or
+$C(S^1)$, so it contains at most one marked point, while $R$ contains two. So this category is empty, and
+Quillen's Theorem A does not apply as stated. The statement of the lemma is not refuted by this.
+\end{counterexample}
+
+\begin{counterexample}[{The direction of the join}]
+\label[{For a point on the line, morphisms of enter paths go from the complement to the point, and the printed parametrised join has them in the other direction.}]{cex:aft-join-order}
+In the fourth item of Example 4.4.10 let $M=\mathbb R$ and $W=\{0\}$. In $\mathrm{Ent}(W\subset M)$ there is a morphism from an interval in
+$M\smallsetminus W$ to an interval around $0$ that contains it, and there is no morphism in the other direction, because the cone point has to go to the cone point. In
+$\mathcal I\bigstar_{\mathcal K}\mathcal J$ morphisms go from $\mathcal I$ to $\mathcal J$. With $\mathcal I=\mathrm{Sing}(W)$ they go from
+$W$ to $M\smallsetminus W$. So the two ends are in the other order.
+\end{counterexample}
+
+\begin{counterexample}[{Labelled ends instead of orientations}]
+\label[{A right fibration with one point over the line and two points over the half-line gives labelled boundary points on unoriented one-manifolds.}]{cex:aft-interval-labels}
+Example 5.2.6 describes $\mathcal I\to\mathcal I'$ as the right fibration with one point over $\mathbb R$ and two points over $\mathbb R_{\ge0}$. Let
+$P$ be the corresponding presheaf, $P(\mathbb R)=*$ and $P(\mathbb R_{\ge0})=\{+,-\}$. The space
+$\mathrm{Bsc}(\mathbb R_{\ge0},\mathbb R_{\ge0})$ is connected, and all restrictions to $\mathbb R$ are the constant map. So a structure on a $1$-manifold with boundary is
+an arbitrary map from its boundary to $\{+,-\}$. The interval $[0,1]$ has four structures, and an orientation gives only two of
+them. The automorphism $x\mapsto-x$ of $\mathbb R$ preserves the only structure on $\mathbb R$. So the morphisms of this right fibration
+are not the orientation-preserving embeddings, and its manifolds are not oriented $1$-manifolds.
+\end{counterexample}
+
+\begin{counterexample}[{Two smooth structures on one sphere}]
+\label[{In dimension seven the pullback that defines submanifold basics records a second smooth structure, so its first mapping space is not the orthogonal group.}]{cex:aft-two-smoothings}
+In Example 5.2.10 let $n=7$ and $0\le d<7$. By definition a $\mathcal D_{d\subset n}$-manifold with empty singular locus is a smooth
+$7$-manifold $M$ with a lift of the classifying map $M\to\mathcal D_7^{\mathrm{PL}}$ of its underlying PL manifold to $\mathcal D_7$. The smooth
+structure of $M$ gives one lift. By smoothing theory (Hirsch and Mazur, \emph{Smoothings of piecewise linear manifolds}, Part~II, Theorem 4.2; for the unstable range Kirby and Siebenmann, \emph{Foundational essays}, Essay~V, 5.0, p.~246), for a closed manifold of dimension at least $5$
+the homotopy classes of lifts of the PL tangent classifier to the smooth one are the concordance classes of smooth structures compatible with the PL structure. For
+$M=S^7$ these are the elements of $\Theta_7\cong\mathbb Z/28$ (Kervaire and Milnor).
+
+The example says that $\mathcal D_{d\subset n}\to\mathcal D^{\mathsf{Kink}}_{d\subset n}$ is an equivalence on the mapping space of $\mathbb R^n$. Then its
+restriction over the object $\mathbb R^n$ would be an equivalence, because it is a right fibration and $\mathrm{PL}(7)/\mathrm O(7)$ is connected, and each
+smooth $M$ would have a contractible space of lifts. For $S^7$ there are $28$ classes. So the first of the three mapping
+spaces is not as stated, and for $n-d\le3$ (for instance $d=4$) the functor is not an equivalence. A $\mathcal D_{d\subset 7}$-manifold is
+not only a smooth manifold with a smooth submanifold: it carries a second smooth structure off the submanifold.
+\end{counterexample}
+
+\begin{counterexample}[{Labels on two sides of a hypersurface}]
+\label[{An asymmetric set of ordered pairs of colours does not define a structure on hypersurfaces without a chosen side.}]{cex:aft-asymmetric-labels}
+In the second part of Example 5.2.11 let $A=\{a,b\}$ with $a\neq b$ and $S=\{(a,a),(a,b)\}$. Let $i_+,i_-$ be the embeddings of $\mathbb R^n$ on the two sides of the
+hypersurface in $\mathbb R^{n-1\subset n}$, and let $\rho$ be the automorphism of $\mathbb R^{n-1\subset n}$ that exchanges the
+sides. Then $\rho i_+=i_-r$ for a reflection $r$ of $\mathbb R^n$. If a right fibration has fibres $A$ and $S$, with $i_+^*,i_-^*$ the two projections, then $i_+^*\rho^*=r^*i_-^*$. Because $\rho^*$ and $r^*$ are bijections, $i_+^*\rho^*$ has image of size $1$ while $r^*i_-^*$ has image of size $2$, a contradiction (for any action of $\mathrm O(n)$ on $A$). With trivial $\mathrm O(n)$-action on $A$, the same equation $i_+^*\rho^*=i_-^*$ already fails for every non-symmetric $S$, since $\rho^*$ must send $(x,y)$ to $(y,x)$. So the data do not define an $\infty$-category of basics.
+\end{counterexample}
+
+\begin{counterexample}[{Framings of an embedded line}]
+\label[{The fibre of framed submanifold basics over the closed point is a Grassmannian and is not contractible.}]{cex:aft-framed-submanifold}
+In Example 5.2.12 let $n=2$, $d=1$. The maximal $\infty$-groupoid of $\mathcal D_{1\subset2}$ on the object $\mathbb R^{1\subset2}$ is
+$B(\mathrm O(1)\times\mathrm O(1))$ by Example 5.2.10, and $\mathcal D_2\simeq B\mathrm O(2)$, $\mathcal D_2^{\mathrm{fr}}\simeq*$. So the pullback
+$\mathcal D^{\mathrm{fr}}_{1\subset2}$ has over $1\in\Delta^1$ the space
+$\mathrm O(2)/(\mathrm O(1)\times\mathrm O(1))=\mathbb{RP}^1$, which is not contractible. An equivalence of $\infty$-categories over
+$\Delta^1$ has contractible fibres. So $\mathcal D^{\mathrm{fr}}_{1\subset2}\to\Delta^1$ is not an equivalence.
+\end{counterexample}
+
+\begin{counterexample}[{A knotted cone point}]
+\label[{A specified intersection with a trefoil link is not a pair of smooth submanifolds at the cone point.}]{cex:aft-knotted-cone}
+In Example 5.2.13 let $n=4$, $k=l=2$, and let $e\colon S^1\sqcup S^1\to S^3$ be a trefoil and an unknot in disjoint balls. The basic
+$C(e)$ is $\mathbb R^4$ with the cones $K,L$ on the two knots, and it is a manifold for the category of the example. The complement of $K$ near the
+cone point has the fundamental group of the trefoil, which is not abelian. For a smooth surface in
+$\mathbb R^4$ the local complement at a point has fundamental group $\mathbb Z$. So $K$ is not a smooth submanifold of $\mathbb R^4$, for any
+smooth structure in which it is cut out as stated.
+\end{counterexample}
+
+\begin{counterexample}[{Stratum-wise structures and lifting}]
+\label[{The construction of stratum-wise structures does not give a right fibration when the fibre over the closed stratum is nonempty and the fibre over the open one is empty.}]{cex:aft-stratumwise}
+In Construction 5.2.15 let $\mathcal E^0\to\mathrm{Bsc}^{\mathrm{eq}}$ be the inclusion of the component of $H=C(*)$. This is a Kan
+fibration, with empty fibre over $\mathbb R$. Then $H$ has a lift to $\mathcal E[0]=\mathcal E^0[0]$ and $\mathbb R$ has none. The
+morphism $\mathbb R\cong(0,\infty)\subset H$ has a lift of its target. In a right fibration it would then have a lift, and so its source would have one.
+So $\mathcal E\to\mathrm{Bsc}$ is not a right fibration.
+\end{counterexample}
+
+\begin{counterexample}[{Orientations near a cone on the projective plane}]
+\label[{Prescribing orientations on the basic of dimension three and a point on every other basic does not extend to a right fibration.}]{cex:aft-projective-orientation}
+In Construction 5.2.15 let $\mathcal E^0$ have the two orientations as fibre over $U=\mathbb R^3$, with the usual action of automorphisms, and a point as fibre over every basic of another type. This is a Kan fibration over $\mathrm{Bsc}^{\mathrm{eq}}$, and
+all its fibres are nonempty.
+
+Let $V=C(\mathbb{RP}^2)$ and let
+\[
+  f\colon\mathbb R^3\hookrightarrow(0,\infty)\times\mathbb{RP}^2\subset V,\qquad f(x,y,z)=(e^z,[x:y:1]).
+\]
+Rotation of $\mathbb R^3$ about the second axis through the angle $\theta$ acts on $\mathbb{RP}^2$, and so on $V$. Composing it with $f$ gives a smooth family of open embeddings $f_\theta\colon U\hookrightarrow V$ with $f_0=f$. The rotation through $\pi$ sends
+$[x:y:1]$ to $[-x:y:-1]=[x:-y:1]$. So $f_\pi=f\rho$ with $\rho(x,y,z)=(x,-y,z)$, and $f$ and $f\rho$ lie in one component of $\mathrm{Bsc}(U,V)$.
+
+Suppose that $\mathcal E\to\mathrm{Bsc}$ is a right fibration with these fibres. On components of fibres, restriction then satisfies $f^*=\rho^*f^*$. The fibre over $V$ is a point, and its image under $f^*$ is an orientation of $\mathbb R^3$ that is fixed by $\rho^*$.
+But $\rho$ reverses orientations. So there is no such right fibration.
+\end{counterexample}
+
+\begin{counterexample}[{Two descriptions of sheaves on structured manifolds}]
+\label[{For two disjoint copies of the category of smooth one-dimensional basics, the pullback square and the condition on open covers define different sheaves.}]{cex:aft-two-colour-sheaf}
+Let $\mathcal B=\mathcal D_1\sqcup\mathcal D_1\to\mathrm{Bsc}$. A $\mathcal B$-manifold is a smooth $1$-manifold $X$ with a locally constant map
+$g\colon X\to\{1,2\}$. Let $F(X,g)$ be a point if $X=\emptyset$, the set $\{0,1\}$ if $X\ne\emptyset$ and $g=1$ everywhere, and $\emptyset$
+otherwise, with identities or the unique maps as restrictions.
+
+\emph{The square.} Its right vertical functor is the right Kan extension $\pi_*$, by the sentence before Definition 6.0.6. The value
+$(\pi_*F)(W)$ is the limit of $F(Y,g)$ over $\mathcal B$-manifolds $(Y,g)$ with an open embedding $Y\hookrightarrow W$. If $W$ has an open subspace
+isomorphic to $\mathbb R$, then this subspace with colour $2$ occurs, where $F=\emptyset$, so $(\pi_*F)(W)=\emptyset$. Otherwise only $Y=\emptyset$ occurs
+and $(\pi_*F)(W)=*$. This is a sheaf: if $W$ has an open copy of $\mathbb R$, then so has a member of any open cover of $W$. So $F$ belongs to the pullback.
+
+\emph{Open covers.} Let $X=\mathbb R\sqcup\mathbb R$ with colour $1$, covered by its two components. Descent asks that
+$F(X)\to F(\mathbb R)\times F(\mathbb R)$ be a bijection, but $F(X)$ has two elements and the product has four. So $F$ does not satisfy the
+condition that Definition 6.0.6 states as equivalent.
+\end{counterexample}
+
+\begin{counterexample}[{Points in two colours}]
+\label[{For points in two colours, the pullback square for sheaves gives a category with infinitely many subterminal objects, and presheaves on the two basics have four.}]{cex:aft-coloured-points}
+Let $\mathcal B=\mathcal D_0\sqcup\mathcal D_0$. A $\mathcal B$-manifold is a countable discrete set $D$ whose points are red or blue. For $m\ge0$ let $F_m(D)$ be a point if all points of $D$ are red and there are at most $m$ of them, and empty otherwise. A
+subset of such a $D$ has the same property, so $F_m$ is a presheaf on $\mathcal B$-manifolds.
+
+The square of Definition 6.0.6 asks that the right Kan extension $\pi_*F_m$ to all stratified spaces be a sheaf. Its value at $W$ is the limit of $F_m(D)$ over the open embeddings $D\hookrightarrow W$. If $W$ has an isolated point, then one of these is a blue point,
+where $F_m$ is empty, so $(\pi_*F_m)(W)=\emptyset$. Otherwise only $D=\emptyset$ occurs, and $(\pi_*F_m)(W)$ is a point. If $W$ has an isolated point, then so has a member of any open cover of $W$. So $\pi_*F_m$ is a sheaf, and $F_m$ belongs to the pullback.
+
+Each $F_m$ has empty or contractible values, so it is a subterminal object of the pullback, which is a full subcategory of presheaves. The $F_m$ are pairwise not equivalent, as their values on red sets show. But $\mathrm{Psh}(\mathcal B)\simeq\mathcal S\times\mathcal S$ has exactly four subterminal
+objects up to equivalence. So with the pullback square of Definition 6.0.6 the two categories in Theorem 6.2.3(1) are not equivalent. This does not concern the version with a condition on open covers.
+\end{counterexample}
+
+\begin{counterexample}[{Constant functors are excisive}]
+\label[{Constant functors satisfy the conditions of Definition 1.2.17, so excisive functors are not determined by their values on basics.}]{cex:aft-constant-excisive}
+\emph{(a)} For smooth $1$-manifolds and $\mathcal C$ the $\infty$-category of spaces, let $F(X)=*$ and let $G(X)$ be the underlying space of $X$. Pushouts of points along points and sequential
+colimits of points are points, and $G$ sends open covers by two sets to pushouts and increasing unions to sequential colimits. So both are $\amalg$-excisive in the sense of Definition 1.2.17. They
+agree on $\mathbb R$, and not on $S^1$.
+
+\emph{(b)} Let $\mathcal B=\emptyset$, which is an $\infty$-category of basics. Then $\mathrm{Mfld}(\mathcal B)=\{\emptyset\}$, and every functor $\{\emptyset\}\to\mathcal C$ satisfies the conditions of
+Definition 1.2.17. So the right-hand side of Theorem 1.2.18 is $\mathcal C$, and the left-hand side $\mathrm{Fun}(\emptyset,\mathcal C)$ is a point.
+
+\emph{(c)} Suppose one reads the definition with $F(\emptyset)$ initial. The theorem assumes only that $\mathcal C$ has finite pushouts and sequential colimits. The $\infty$-category $\mathcal C$ of nonempty
+spaces has both. It has no initial object: if $I$ is nonempty, there are at least two classes of maps from $I$ to a set with two elements. So the right-hand side would be empty, and the left-hand side contains the constant functors.
+
+\emph{(d)} The constant presheaf on smooth manifolds with value a set of two elements satisfies the sheaf condition for collar-gluings and sequential unions. It is not a sheaf, because its value on $\emptyset$ is
+not a point. This concerns the sentence of Section 1.2 that begins ``Theorem 1.2.18 below shows''.
+
+All parts concern the value at the empty space.
+\end{counterexample}
+
+\begin{counterexample}[{The empty space is not generated}]
+\label[{Every space generated from basics by collar-gluings is weakly contractible, so the circle and the empty space are not finitary as printed.}]{cex:aft-empty-finitary}
+A basic $\mathbb R^i\times C(Z)$ is contractible; it is never empty, because $C(\emptyset)=*$. Let $X$ have a collar-gluing whose
+pieces $X_{\ge-\infty}$, $X_{\leq\infty}$, $\partial$ are weakly contractible. Then $X$ is the
+union of two open subspaces, weakly equivalent to a point, with weakly contractible intersection, so $X$ is weakly contractible. So all
+members of the smallest class in Definition 8.3.6 are weakly contractible. The spaces $\emptyset$, $S^0$, $S^1$ and
+$\mathbb R\times S^1$ are not.
+
+As printed, this contradicts the following. Theorem 8.3.10(1) and Theorem 1.3.1(2) for $X=S^1$, which is compact without boundary. Theorem 8.3.10(2) and
+Theorem 1.3.1(1) for $X=S^1$: by compactness some $X_i$ equals $S^1$. The items of Example 8.3.8 on products and compact manifolds.
+Corollary 8.3.11: $C(S^1)$ is a basic and its open stratum $\mathbb R\times S^1$ is not finitary. Proposition 6.3.3: the
+presheaves with weakly contractible colimit contain the representable ones and are closed under pushouts and sequential
+colimits, while the colimits of $\tau(\emptyset)$ and $\tau(S^1)$ are $\emptyset$ and $S^1$.
+
+All of this concerns only the empty space and the empty presheaf, on which the paper states no convention. It does not
+contradict the evident meaning of these units.
+\end{counterexample}
+
+\begin{counterexample}[{A partition of unity and a sum that is not proper}]
+\label[{A locally finite sum of proper functions, weighted by a partition of unity, can vanish on an infinite discrete set.}]{cex:aft-proper-sum}
+Let $X=\mathbb R$ and $U_n=(n-1,n+1)$ for $n\in\mathbb Z$. The function
+$f_n(x)=\tan^2(\pi(x-n)/2)$ on $U_n$ is smooth and proper. Let $\varphi_n$ be a partition of unity with
+$\mathrm{supp}\,\varphi_n\subset U_n$. The integer $m$ lies in $U_m$ only, so
+$\sum_n\varphi_n(m)f_n(m)=f_m(m)=0$. Hence $f=\sum_n\varphi_nf_n$ vanishes on $\mathbb Z$ and is not proper.
+So the function built in the proof of Lemma 7.1.2 need not be proper. The statement of the lemma is not refuted by this.
+\end{counterexample}
+
+\begin{counterexample}[{Exotic monodromy that shrinks at the boundary}]
+\label[{A conically smooth sphere bundle over the product of a circle and a half-line is trivial over the boundary circle and nontrivial over every parallel circle.}]{cex:aft-exotic-sphere}
+Let $\varphi$ be an orientation-preserving diffeomorphism of $S^6=\mathbb R^6\cup\{\infty\}$, supported in the
+unit ball, that is not isotopic to the identity. It exists because $\pi_0\mathrm{Diff}^+(S^6)\cong\Theta_7\neq0$
+(Milnor, Kervaire and Milnor, Smale, Cerf; see Cerf, \emph{La stratification naturelle}, 1970, p.~8, Corollaire~2). Put $\varphi_0=\mathrm{id}$ and $\varphi_r(x)=r^2\varphi(x/r^2)$ for $r>0$. Then
+$|\varphi_r(x)-x|\le2r^2$, and the same holds for the inverses. Let
+\[
+  E=S^6\times H\times[0,1]\big/\bigl((x,r,1)\sim(\varphi_r(x),r,0)\bigr)\xrightarrow{\ \pi\ }H\times S^1 .
+\]
+
+\emph{$E$ is a conically smooth stratified space and $\pi$ is a conically smooth fibre bundle.} For $r>0$ the gluing map
+$(x,r)\mapsto(\varphi_r(x),r)$ is smooth. At $(p,0)$ its rescaling is
+$(v,r)\mapsto(u^{-1}(\varphi_{ur}(p+uv)-p),\,r)$, which differs from $(v,r)$ by at most $2ur^2$. So it is
+conically smooth with derivative the identity. The same holds for the inverse. The space $E$ has dimension $8$, two strata,
+and charts $\mathbb R^8$ and $\mathbb R^7\times C(*)$ only. Its deepest stratum is
+$D=S^6\times S^1$, and $E|_{r>0}\cong M\times(0,\infty)$, where $M$ is the mapping torus of $\varphi$.
+
+\emph{(a) $M$ is not isomorphic to $S^6\times S^1$ over $S^1$.} Otherwise the monodromy $\varphi$ would be isotopic to the identity.
+
+\emph{(b) $M$ is not diffeomorphic to $S^6\times S^1$.} Suppose it is. Pass to infinite cyclic covers and, if
+necessary, reflect $\mathbb R$. This gives a diffeomorphism $g$ of $S^6\times\mathbb R$ with
+$g(\varphi(x),t+1)=Tg(x,t)$, where $T(x,t)=(x,t+1)$. For an embedding $e\colon S^6\to S^6\times\mathbb R$ that is a
+homotopy equivalence, the region between $e(S^6)$ and $S^6\times\{-N\}$, $N$ large, is an $h$-cobordism, hence a
+product. This defines a pseudoisotopy class $[e]$ of diffeomorphisms of $S^6$, up to orientation, with
+$[e\psi]=[e][\psi]$ and $[Te]=[e]$. Put $e_t=g(\cdot,t)$. Then $[e_1]=[e_0]$, because
+$g(S^6\times[0,1])$ is a product, and $e_1\varphi=Te_0$. So $[e_0][\varphi]=[e_0]$, and $\varphi$ is
+pseudoisotopic to the identity. By Cerf it is isotopic to the identity, a contradiction.
+
+\emph{(c) $D$ has no collar in $E$.} Suppose $c\colon D\times H\to E$ is an open embedding under $D$,
+smooth on $D\times(0,\infty)$. By compactness there are $0<\delta'<\delta$ and $a>0$ such that
+$c(D\times[0,\delta'])\subset\{r<a\}\subset c(D\times[0,\delta))$, and one can continue the nesting on both sides.
+The region between $c(D\times\{\delta'\})$ and $M\times\{a\}$ is then a compact smooth $h$-cobordism of dimension $8$ with
+fundamental group $\mathbb Z$. As $\mathrm{Wh}(\mathbb Z)=0$ (Higman), it is a product by the $s$-cobordism theorem, so $D\cong M$, contrary to (b).
+
+\emph{Consequences.}
+\begin{itemize}
+\item Lemma 7.1.3(2), with $B=B_0\times C(*)$ and $B_0=S^1$: an isomorphism $E\cong E_0\times H$ over $S^1\times H$ gives $E_0\cong S^6\times S^1$ over $S^1$ at $r=0$ and $E_0\cong M$ over $S^1$ at $r=1$, contrary to (a).
+\item Lemma 7.1.3(3): the composite $E\to H\times S^1\to H$ of two bundles has fibre $D$ at $0$ and $M$ at $r>0$, so it is not locally trivial at $0$, by (b).
+\item Lemma 8.2.1, Corollary 8.2.2 (with $I=T=\{*\}$), Proposition 8.2.3 ($k=1$, where $\mathrm{Link}_1(E)=D$ and $C(\pi_1)=D\times H$), Proposition 8.2.5 ($Y=D$), and Example 8.3.5 each give a collar of $D$, contrary to (c). Here $E$ is a space with $\langle\{*\}\rangle$-corners in the sense of Definition 7.2.5, which is a condition on charts.
+\item Examples 5.1.6, 5.2.14 and 7.2.12: a smooth manifold with boundary, or with corners, has a collar. So $E$, which is a manifold for the categories of basics $\mathcal D_8^\partial$, $\mathcal D_{\langle8\rangle}$ and $\mathcal D_8^{\langle*\rangle}$, is not one of these.
+\end{itemize}
+\end{counterexample}
+
+\begin{counterexample}[{Corners over a transverse intersection}]
+\label[{Blowing up both axes of the plane gives four corner points over the origin, while the unit normal sphere of the origin is a circle.}]{cex:aft-corner-links}
+Let $W_1,W_2\subset\mathbb R^2$ be the two axes. Their simultaneous spherical blow-up is the disjoint union of the four closed quadrants. Its corners over the intersection
+$\{0\}$ are four points, that is $S^0\times S^0$. The unit normal bundle of $\{0\}$ in $\mathbb R^2$ is $S^1$. So the corners are not the unit normal
+bundles of the intersection loci, as the introduction of Section 7.2 says, but fibre products of the unit normal bundles of the $W_\lambda$.
+\end{counterexample}
+
+\begin{counterexample}[{The face of a manifold with boundary}]
+\label[{The boundary face of a one-manifold with boundary is a point, which is not a one-manifold.}]{cex:aft-face-dimension}
+Let $\mathcal B=\mathcal D_1$, $I=\{*\}$ and $\overline X=[0,\infty)$. The face $\partial_*\overline X$ is a point. It is not a
+$\mathcal D_1$-manifold, because $\mathcal D_1$ has the only object $\mathbb R$. So
+Definition 7.2.8 does not give a functor $\partial_T$ with values in $\mathrm{Mfld}(\mathcal B)$. The tangent bundle of this point is zero. So it is not a line bundle, contrary to the last sentence of Example 8.1.6.
+\end{counterexample}
+
+\begin{counterexample}[{Interior depth strata}]
+\label[{For the half-line without corners, the depth-zero stratum is open, while the formula of Example 7.2.18 gives the whole half-line.}]{cex:aft-interior-depth}
+In Example 7.2.18 let $I=\emptyset$, $X=H$, $k=0$. By Definition 7.2.15 the interior of $\overline Y_{\langle0\rangle}$ is the
+depth-$0$ stratum $(0,\infty)$. The formula gives $\mathrm{int}(X)_{\ge0}=H$, which contains the point $0$ of depth $1$.
+\end{counterexample}
+
+\begin{counterexample}[{A derivative at a corner that is not linear}]
+\label[{An automorphism of the quadrant that is homogeneous and fixes both edges has a derivative at the corner that is not linear.}]{cex:aft-corner-derivative}
+On $\mathbb R_{\ge0}^2$, in polar coordinates with $0\le\varphi\le\pi/2$, let $f(r,\varphi)=(r,\varphi+\tfrac18\sin4\varphi)$. The angular derivative
+$1+\tfrac12\cos4\varphi$ is positive and $f$ fixes both edges. So $f$ is a homeomorphism that is smooth, with smooth inverse, off the corner. It commutes
+with scaling. So it is conically smooth, is its own derivative at the corner, and is an automorphism over $\mathcal P(\{1,2\})$. If this derivative were linear, it would be the identity,
+because it fixes $e_1$ and $e_2$. But it sends the ray of angle $\pi/8$ to the ray of angle $\pi/8+1/8$. So the transition functions of
+Remark 8.1.5 are not linear on the fibres at the corner.
+\end{counterexample}
+
+\begin{counterexample}[{A derivative that oscillates at the boundary}]
+\label[{A conically smooth automorphism of the half-line has derivative one at zero and an ordinary derivative with no limit there.}]{cex:aft-oscillating-derivative}
+On $H$, near $0$, let $f(s)=s+\tfrac12s^2\sin(1/s)$, $f(0)=0$. The rescaled map $f(us)/u=s+\tfrac12us^2\sin(1/(us))$ converges
+to $s$, so $f$ is conically smooth with derivative $1$ at $0$. For $s>0$,
+$f'(s)=1+s\sin(1/s)-\tfrac12\cos(1/s)$, which is at least $\tfrac14$ for $s\leq\tfrac14$. So $f$ is a transition map between boundary
+charts. As $s\to0$, $f'(s)$ oscillates between values near $\tfrac12$ and $\tfrac32$. So the fibrewise transition functions $Df$ of
+Remark 8.1.5 are not continuous at $0$, and hence not conically smooth.
+\end{counterexample}
+
+\begin{counterexample}[{A spiral into the apex}]
+\label[{The curve $s\mapsto[s^2,1/s]$ shows that the open cone on a circle has no unzip.}]{cex:aft-unzip-spiral}
+Let $X=C(S^1)$, of depth $2$ and dimension $2$, with angle in $\mathbb R/2\pi\mathbb Z$, and let
+$p\colon H\to X$, $p(s)=[s^2,1/s]$, $p(0)=\text{apex}$. The rescaled map $s\mapsto[us^2,1/(us)]$ converges to the constant map at the apex. So $p$ is conically smooth, $p^{-1}(\text{apex})=\{0\}=\partial H$, and $p$ is an object of
+$\mathrm{Res}^2_X$. So are the quotient map $q_0\colon H\times S^1\to X$ and the open inclusion
+$j\colon X\smallsetminus\text{apex}\to X$, with empty boundary.
+
+\emph{$\mathrm{Res}^2_X$ has no final object.} Let $q\colon W\to X$ be final and
+$W^\circ=W\smallsetminus\partial W$, where $\partial W=q^{-1}(\text{apex})$. The object $j$ has a map $\sigma$ to $W$, with $q\sigma=j$, and by
+uniqueness of maps to $W$ the composite $\sigma q|_{W^\circ}$ is the inclusion of $W^\circ$. So $q$ is an isomorphism
+$W^\circ\cong(0,\infty)\times S^1$. Let $g\colon H\times S^1\to W$ and $k\colon H\to W$ be the maps from $q_0$ and
+$p$. For $s>0$ we have $k(s)=g(s^2,1/s)$. Given an angle $\theta$, choose $s_n\to0$ with
+$1/s_n\equiv\theta$. Then
+\[
+  g(0,\theta)=\lim_n g(s_n^2,\theta)=\lim_n k(s_n)=k(0)=:w_0 .
+\]
+So $g$ sends $\{0\}\times S^1$ to $w_0$, and by compactness of $S^1$, $g(r_n,\theta_n)\to w_0$ whenever $r_n\to0$.
+Near $w_0$ the space $W$ is a product $H\times N$ with $(0,\infty)\times N$ a surface, so $N$ has
+dimension $1$ and there is $w_1\in\partial W$ with $w_1\neq w_0$. It is a limit of points $g(r_n,\theta_n)$ of $W^\circ$ with
+$r_n\to0$, because $q(w_1)$ is the apex. So $w_1=w_0$, a contradiction.
+
+This contradicts Lemma 7.3.5(6) for $Z=S^1$, $k=2$, and Corollaries 7.3.6 and 7.3.7, which say that every
+such $X$ has an unzip. It contradicts Example 7.3.4 for $W=\{0\}\subset\mathbb R^2$: the spherical blow-up is $q_0$,
+and it receives no map from $p$, because the angle $1/s$ has no limit.
+
+\emph{Theorem 7.3.8.} Suppose $\mathrm{unzip}(X)$ represents conically smooth maps from smooth surfaces with
+corners to $X$. The argument above applies, with $p$ replaced by
+$P\colon H\times S^1\to X$, $P(r,\theta)=[r^2,\theta+1/r]$. The lift $K$ of $P$ satisfies
+$K(0,\theta')=\lim g(s_n^2,\theta)=g(0,\theta)$ for all $\theta,\theta'$, choosing $s_n\to0$ with $\theta'+1/s_n\equiv\theta$. So
+$g(\{0\}\times S^1)$ is a point $w_0$, and the contradiction is the same: even if $w_0$ lies in a corner chart $H\times H$, the face closure $\overline{\partial}_{\le 2}$ is still $1$-dimensional and contains $w_1\neq w_0$ in $\overline{W^\circ}$.
+
+\emph{Credit.} After Theorem 2.10, \cite{ABP25} refers for Theorem 7.3.8 to its Remark 2.3. Its Remark 2.14 says that the unzip result should imply an equivalence of
+categories with manifolds with fibered corners, that conically smooth maps would then coincide with the smooth maps of that paper, and that by Remark 2.3 they do not. That no unzip exists for $C(S^1)$ is added here.
+\end{counterexample}
+
+\begin{counterexample}[{Pullback of an unzip along a point}]
+\label[{The pullback of the unzip of the line stratified at the origin along the origin is two points, and the unzip of a point is a point.}]{cex:aft-unzip-pullback}
+Let $X=C(\{+,-\})$, the line with the origin as a stratum, and $k=1$. By Lemma 7.3.5(6),
+$H\times\{+,-\}\to X$ is a $1$-unzip. Let $f\colon O=*\to X$ be the inclusion of the origin, a conically smooth map. The
+pullback $O\times_X(H\times\{+,-\})$ is a set of two points. The point $O$ has depth $0<1$, so by Lemma 7.3.5(2) its $1$-unzip is the
+identity of $*$. A final object is unique up to isomorphism, so the pullback is not a $1$-unzip of $O$,
+contrary to Lemma 7.3.5(3) as stated for all conically smooth maps.
+\end{counterexample}
+
+\begin{counterexample}[{An automorphism with no smooth lift}]
+\label[{The automorphism $[s,t]\mapsto[s,t+\sqrt s]$ of the open cone on a circle does not lift to a smooth or conically smooth map of the cylinder.}]{cex:aft-no-smooth-lift}
+On $C(S^1)$ let $a[s,t]=[s,t+\sqrt s\,]$. The rescaled maps $[s,t+\sqrt{us}]$ converge to the identity, uniformly
+on compact sets, and the same holds for $a^{-1}[s,t]=[s,t-\sqrt s\,]$. Off the apex $a$ is a diffeomorphism. So $a$ is an automorphism of
+$C(S^1)$. Its only continuous lift to $H\times S^1$ is $\tilde a(s,t)=(s,t+\sqrt s)$. This is not smooth at
+$s=0$. It is not conically smooth either: at $(0,t)$ the $t$-component of the rescaled map is
+$v+\sqrt{us}/u$, which is unbounded as $u\to0$.
+
+\emph{Example 5.1.7} describes the self-embeddings of the basic $\mathbb R^{d\subset n}$ as those with a
+smooth lift. For $d=0$, $n=2$ the automorphism $a$ has none.
+
+\emph{Uniqueness in Proposition 7.3.10.} Let $X=C(S^1)$ and let $Y$ be the apex. The maps
+$q_0(s,t)=[s,t]$ and $q_1=aq_0$ from $H\times S^1$ to $X$ both satisfy the four conditions, with
+$\mathrm{Link}_Y(X)=\{0\}\times S^1$: the square is a pullback, all maps are proper and weakly constructible,
+and $q_0,q_1$ are isomorphisms over $X\smallsetminus Y$. The square is also a pushout: if a conically smooth map on $H\times S^1$ is constant on the boundary, then its rescaled maps at the boundary points converge uniformly in the angle, so it descends to a conically smooth map on $X$. An isomorphism $b$ between the two diagrams over $X$ satisfies
+$q_1b=q_0$, so it is $\tilde a^{-1}$, which is not conically smooth. So the diagram is not unique up to isomorphism.
+
+\emph{Credit.} The map $a$ is an instance of the maps in Remark 2.3 of \cite{ABP25}.
+\end{counterexample}
+
+\begin{counterexample}[{The two axes in the quadrant}]
+\label[{There is no unzip of the closed quadrant along the union of its two axes with a single closed face over the axes.}]{cex:aft-quadrant-axes}
+Let $X=[0,\infty)^2$ with its four strata, and let $Y$ be the union of the two axes, a closed union of strata. As in \mention{cex:aft-three-arcs}, constructible is meant as in Example 3.4.7. Suppose that $p\colon W\to X$ is an unzip as in Proposition 7.3.10. So $F=p^{-1}(Y)$ is a closed face
+$\overline\partial_TW$ in the sense of Definition 7.2.8, the map $p$ is proper, and $W\smallsetminus F$ is isomorphic to $X\smallsetminus Y=(0,\infty)^2$, which has one stratum and depth $0$. Since $F\ne W$, the set $T$ is not empty.
+
+\emph{$F$ is locally one stratum.} Let $w\in F$ have the corner label $S\supset T$. Near $w$ the space $W$ is $[0,\infty)^S\times W_S$, and $F$ is the locus where the coordinates in $T$ vanish. Let $i\in T$. The points where the coordinate $i$ is positive and the others are zero are not in $F$, so $W$
+has depth $0$ there. Hence $S=\{i\}=T$, and $W_S$ has depth $0$. So near $w$ the space $F$ is $\{0\}\times W_S$ with $W_S$ of depth $0$, and it is locally one stratum.
+
+\emph{Conclusion.} Let $A=(0,\infty)\times\{0\}$, a stratum of $Y$. The map $F\to Y$ is stratified, so it is locally constant on labels. Hence $p^{-1}(A)$ is open and closed in $F$, and it is closed in $W$. The map $p$ is proper, hence closed. Its image is closed and contains the dense subset
+$(0,\infty)^2$, so $p$ is surjective. Therefore $A=p(p^{-1}(A))$ is closed in $X$. But $(0,0)$ is a limit point of $A$. This is a contradiction.
+
+If one allows the union of the closed faces of positive codimension in place of one closed face, this argument does not apply. The identity of $X$, with its usual two corner labels, then satisfies the listed conditions.
+\end{counterexample}
+
+\begin{counterexample}[{A flow for a time that depends on the point}]
+\label[{For the field $d/dx$ on the line and the time function $-x$, the time-epsilon flow is constant.}]{cex:aft-flow-time}
+Let $X=\mathbb R$, $V=d/dx$, so $\gamma^V(x,t)=x+t$ is defined everywhere. Let $\epsilon(x)=-x$. The
+composite $x\mapsto\gamma^V(x,\epsilon(x))=0$ is constant and is not an isomorphism. This contradicts the
+first item of Lemma 8.1.3.
+\end{counterexample}
+
+\begin{counterexample}[{Short times that vary with the point}]
+\label[{On the circle, flowing along the unit field for arbitrarily short positive times that depend on the point need not be injective.}]{cex:aft-short-flow-times}
+Let $X=\mathbb R/2\pi\mathbb Z$ and $V=d/d\theta$. This field is parallel. The circle has no boundary, so the field is also inward, and the unzip of the circle is the circle. By compactness, $\gamma^V$ is defined for $0\le t\le\delta$ for some $\delta>0$. The composition law and the initial velocity in Lemma 8.1.3 give $\gamma^V(\theta,t)=\theta+t$ for these $t$.
+
+For an integer $m\ge1$ let
+\[
+  \epsilon(\theta)=\frac{2-\sin(2m\theta)}m,\qquad\text{so that}\quad\frac1m\le\epsilon\le\frac3m .
+\]
+For $3/m<\delta$ the map $h(\theta)=\gamma^V(\theta,\epsilon(\theta))=\theta+\epsilon(\theta)$ is defined. It has degree one, and $h'(\theta)=1-2\cos(2m\theta)$, which is $-1$ at $\theta=0$. An injective map of the circle of degree one has a derivative that is nowhere negative. So $h$ is not
+injective. It is neither an isomorphism nor a refinement onto its image. So the first item fails in both halves of the lemma, whatever neighbourhood of time $0$ is chosen as the domain of the flow.
+\end{counterexample}
+
+\begin{counterexample}[{Inward vector fields are not a vector space}]
+\label[{On the half-line the field d/dr points inward and its negative does not.}]{cex:aft-inward-fields}
+On $H$ the fields that point inward at $0$ are those $V=v(r)\,d/dr$ with $v(0)\ge0$. They
+contain $d/dr$ and not $-d/dr$. So $\Theta^{\mathrm{in}}(H)$ is not a sub-vector space of $\Theta(H)$, contrary to
+Notation 8.1.1. With the opposite sign, as printed there, the same argument applies.
+\end{counterexample}
+
+\begin{counterexample}[{Three arcs in the plane}]
+\label[{An isotopy that turns one of three arcs meeting at a point does not extend to an isotopy of the smooth plane.}]{cex:aft-three-arcs}
+Let $X=\mathbb R^2$ with one stratum, let $v_1=1$, $v_2=i$, $v_3=e^{5\pi i/4}$, and let $Z$ be the union of the segments from $0$ to $v_1,v_2,v_3$, stratified by its four
+vertices and three open edges. Let $\widetilde X$ be the plane with the strata of $Z$ and the complement of $Z$. Then $Z\to\widetilde X$ is a
+proper constructible embedding with $Z$ compact, where constructible is meant as in Example 3.4.7 (under Definition 3.6.1 it is only weakly constructible), and the identity $\widetilde X\to X$ is a refinement.
+
+Let $\chi$ be a smooth function on the circle with small support around $5\pi/4$ and $\chi=1$ near $5\pi/4$. Let $\rho(r)=1$ for $r\le\frac32$ and $\rho(r)=0$ for $r\ge2$, smooth. Let
+$\alpha$ be a smooth function with $\alpha(0)=0$, $\alpha(1)\neq0$, and $|\alpha|$ so small that
+\[
+  h_u(re^{i\varphi})=r\,e^{i(\varphi+\alpha(u)\chi(\varphi)\rho(r))}
+\]
+is a homeomorphism that is a diffeomorphism off $0$, for all $u\in\mathbb R$. Near $0$ it is homogeneous, so $h_u\colon\widetilde X\to X$ is conically smooth. Each $h_u$ is a refinement. So
+$f_u=h_u|_Z$ is a $1$-simplex of $\mathrm{Emb}(Z,X)$, and $f_0$ is the inclusion.
+
+Suppose $g_u$ is a lift to $\mathrm{Aut}(X)$ or $\mathrm{Emb}(X,X)$ with $g_0=\mathrm{id}$. Then $g_1$ is smooth at $0$ and restricts to $f_1$. So
+$D g_1(0)$ fixes $v_1$ and $v_2$, hence is the identity, and it sends $v_3$ to $e^{i\alpha(1)}v_3\neq v_3$. This is a contradiction. So
+neither map of Theorem 8.2.6 is a Kan fibration. Here each $f_u$ is an isometry on each arc. The case in which the refinement is an isomorphism is not decided by this; see \mention{cex:aft-long-trefoil} and \mention{cex:aft-marked-sphere}.
+\end{counterexample}
+
+\begin{counterexample}[{A trefoil that shrinks into a marked point}]
+\label[{A path of embeddings of a marked circle from an unknot to a trefoil does not lift to a path of self-embeddings of the ambient space.}]{cex:aft-long-trefoil}
+Let $X=\coprod_{j\ge0}S^3_j$. The sphere $S^3_0=\mathbb R^3\cup\{\infty\}$ has three strata: the point $0$, the rest of the compactified first axis $K$, and the complement of $K$. The other spheres are smooth, with one stratum each. Let $\widetilde X=X$, with the identity as refinement, and let $Z=K$, with the marked
+point $0$. This is a compact closed union of strata. As in \mention{cex:aft-three-arcs}, constructible is meant as in Example 3.4.7.
+
+\emph{The path.} Let $\phi$ be an odd increasing homeomorphism of $\mathbb R$, smooth, with $\phi'>0$ away from $0$, with $\phi(s)=s^3$ near $0$ and $\phi(s)=s$ for large $|s|$. Let $\kappa\colon\mathbb R\to\mathbb R^3$ be a smooth long trefoil with $\kappa(s)=(s,0,0)$ for $s\notin(1,2)$. Put $\lambda(t)=t^2/(1+t^2)$ and
+\[
+  f_t(s)=\lambda(t)\,\kappa\bigl(\phi(s)/\lambda(t)\bigr)\in S^3_1\quad(t\ne0),\qquad f_0(s)=(\phi(s),0,0),\qquad f_t(\infty)=\infty .
+\]
+
+\emph{It is a $1$-simplex of $\mathrm{Emb}(Z,X)$.} The two formulas agree unless $\lambda(t)<\phi(s)<2\lambda(t)$. So the family is smooth at every point $(s,t)$ with $s\ne0$, also at $t=0$ and at $s=\infty$. There is a constant $c$ with $|\kappa(s)|\le c|s|$, hence $|f_t(s)|\le c|s|^3$ near $s=0$, uniformly in $t$. So at the points $(0,t)$ the
+rescaled maps of the family over $\mathbb R$ tend to $(v,s)\mapsto(0,v)$, uniformly on compact sets. This limit is a fixed linear map, so the family is conically smooth. Each $f_t$ is an embedding in the sense of Definition 3.6.1. Indeed, stratify $S^3_1$ by $0$, the rest of the knot $f_t(K)$ and the complement, with the chart at $0$ given by
+$x\mapsto|x|^2x$. The identity from this space to $S^3_1$ is a refinement, and $f_t$ is the inclusion of a union of strata followed by it.
+
+\emph{The initial lift.} Let $g_0\colon X\to X$ send $S^3_j$ to $S^3_{j+1}$, by $x\mapsto\phi(|x|)x/|x|$, $0\mapsto0$, $\infty\mapsto\infty$ for $j=0$ and by the identity for $j\ge1$. The first of these maps is a refinement of $S^3_1$, so $g_0\in\mathrm{Emb}(X,X)$. Since $\phi$ is odd, $g_0$ restricts to $f_0$ on $K$.
+
+\emph{There is no lift.} Suppose that $g_t$ is a lift of the path that starts at $g_0$. Then $g_1$ restricts to an injective continuous map $S^3_0\to S^3_1$, which is a homeomorphism by invariance of domain. It sends the unknot $K$ to $f_1(K)$, which is a trefoil. This is impossible, because the complements have different
+fundamental groups. So $\mathrm{Emb}(X,X)\to\mathrm{Emb}(Z,X)$ is not a Kan fibration, although the refinement is the identity. For $\mathrm{Aut}(X)\to\mathrm{Emb}(Z,X)$ see \mention{cex:aft-marked-sphere}.
+\end{counterexample}
+
+\begin{counterexample}[{A family of refinements of the marked sphere}]
+\label[{A path of refinements of the sphere with one marked point starts at the identity and ends at a map that is not an automorphism.}]{cex:aft-marked-sphere}
+Let $X=S^2$ with one marked point, and use the chart $C(S^1)$ at this point, with points $[r,\theta]$. Let $Z=\widetilde X=X$, with the identity maps. Let $A\colon\mathbb R\to\mathbb R$ be smooth and nondecreasing with $A(\theta+2\pi)=A(\theta)+2\pi$, and constant on some open interval. Let $\chi$ be a smooth function of $r$ with values in $[0,1]$, equal to
+$1$ near $0$ and with support inside the chart. Put
+\[
+  \beta(t,r)=\sin^2(\pi t/2)\,e^{-r}\chi(r),\qquad H_{t,r}(\theta)=(1-\beta(t,r))\,\theta+\beta(t,r)A(\theta).
+\]
+Let $f_t[r,\theta]=[r,H_{t,r}(\theta)]$ in the chart, and let $f_t$ be the identity outside it, for $t\in\mathbb R$.
+
+\emph{It is a $1$-simplex of $\mathrm{Emb}(Z,X)$.} For $r>0$ we have $\beta<1$, so $H_{t,r}$ has positive derivative. Hence $f_t$ is a homeomorphism, and a diffeomorphism off the marked point. The rescaled maps of the family at the marked point and time $t$ are $(v,[s,\theta])\mapsto(v,[s,H_{t+uv,us}(\theta)])$. They tend to
+$(v,[s,H_{t,0}(\theta)])$, uniformly on compact sets. The limit preserves $s$, so it is stratified. Rescaling it again gives the same limit in the cone, so the family is conically smooth. Each $f_t$ is a refinement, and therefore an embedding in the sense of Definition 3.6.1.
+
+\emph{There is no lift to $\mathrm{Aut}(X)$.} We have $f_0=\mathrm{id}$. Since $Z=X$, a lift that starts at the identity is the path itself. But $f_1$ is not an automorphism. Otherwise the rescaled maps of $f_1^{-1}$ at the marked point would have a continuous limit $G$, and $G$ would be inverse to the limit
+$[s,\theta]\mapsto[s,A(\theta)]$ of those of $f_1$. This limit is not injective, because $A$ is constant on an interval. So $\mathrm{Aut}(X)\to\mathrm{Emb}(Z,X)$ is not a Kan fibration, although the refinement is the identity.
+\end{counterexample}
+
+\begin{counterexample}[{A collar-gluing with a comb as end}]
+\label[{A collar-gluing of the sphere has a fibre over infinity that is not locally connected.}]{cex:aft-comb}
+Let $K\subset S^2$ be the comb
+$([0,1]\times0)\cup(0\times[0,1])\cup\bigcup_{n\ge1}(\tfrac1n\times[0,1])$ in a planar chart. It is compact and contractible, and it is not
+locally connected at $(0,1)$. By Alexander duality with \v{C}ech cohomology (Bredon, \emph{Topology and geometry}, VI.8.7) $S^2\smallsetminus K$ is connected and simply connected, so by the Riemann mapping theorem there is a
+diffeomorphism $h\colon S^2\smallsetminus K\to\mathbb R^2$. Define $f\colon S^2\to[-\infty,\infty]$ by $f=\log|h|$ off $K$, with
+value $-\infty$ at $h^{-1}(0)$, and $f=+\infty$ on $K$. It is continuous, because $h^{-1}$ of a disc is compact and
+disjoint from $K$. Polar coordinates give $f^{-1}(\mathbb R)\cong\mathbb R\times S^1$ over $\mathbb R$. So $f$ is a
+collar-gluing in the sense of Definition 8.3.2. If $f$ were weakly pre-constructible, then $K=f^{-1}(+\infty)$ would be a
+stratified space for some refinement of $S^2$, hence locally connected. So Remark 8.3.3 fails.
+\end{counterexample}
+
+\begin{counterexample}[{A collar whose projection does not extend}]
+\label[{A collar of the horizontal axis in the plane has slices with limit points outside the collar, so the projection does not extend continuously.}]{cex:aft-open-collar}
+Let $M=\mathbb R^2$ and $\partial=\mathbb R\times\{0\}$, which separates $M$. The map
+\[
+  \mathbb R\times\partial\to M,\qquad (t,x)\mapsto\Bigl(\frac{x}{\sqrt{1+t^2x^2}},\,t\Bigr)
+\]
+is smooth, it is the inclusion for $t=0$, and for fixed $t$ the first coordinate has positive derivative $(1+t^2x^2)^{-3/2}$. So it is an open embedding. Its image is $W=\{(x,y)\mid|xy|<1\}$, and the projection to $t$ is $f(x,y)=y$ on $W$.
+The point $(1,1)$ is not in $W=f^{-1}(\mathbb R)$, so in Example 8.3.4 it has the value $\pm\infty$. It is the limit of the points $(1-\frac1n,1)$ of $W$, where $f=1$. So $f\colon M\to[-\infty,\infty]$ is not continuous.
+\end{counterexample}
+
+\begin{counterexample}[{Two collars with opposite directions}]
+\label[{A collar of two points on a circle whose projection has two different limits at a point outside the collar.}]{cex:aft-opposite-collars}
+Let $M=\mathbb R/2\mathbb Z$ and $\partial=\{0,1\}$. The complement of $\partial$ is two open arcs, so $\partial$ separates $M$, and both are compact. Let
+\[
+  \mathbb R\times\partial\to M,\qquad(t,p)\mapsto p+\tfrac1\pi\arctan t .
+\]
+This is a smooth open embedding, and it is the inclusion for $t=0$. Its image is the complement of $\{\frac12,\frac32\}$. As $t\to+\infty$, the points $(t,0)$ tend to $\frac12$. As $t\to-\infty$, the points $(t,1)$ also tend to $\frac12$. So the projection to $t$ has the limits
+$+\infty$ and $-\infty$ at $\frac12$, and it has no continuous extension $M\to[-\infty,\infty]$. The collar leaves one arc at $0$ and enters the same arc at $1$. If on every component of $\partial$ it goes from one fixed side of $M$ to the other, this does not occur.
+\end{counterexample}
+
+\begin{counterexample}[{Regular levels}]
+\label[{The zero level of a conically smooth function with regular value zero need not be a stratified space.}]{cex:aft-regular-level}
+Let $X=\mathbb R\times H$, with coordinates $(x,r)$, and
+\[
+  f(x,r)=x+r^2\sin(x/r^4)\quad(r>0),\qquad f(x,0)=x .
+\]
+The rescaled map at $(x,0)$ is $v+u r^2\sin((x+uv)/(u^4r^4))$, which tends to $v$ uniformly in $(x,v,r)$ on compact sets.
+So $f$ is conically smooth. On the stratum $r=0$ it is regular. At a critical point with $r>0$ put $w=x/r^4$.
+Then $\partial_xf=1+r^{-2}\cos w=0$ and
+$\partial_rf=2r\sin w-4xr^{-3}\cos w=0$. So $\cos w=-r^2$ and $x=-\tfrac12r^2\sin w$, whence
+$f=\tfrac12r^2\sin w$ and $|f|\le\tfrac12$. So $1$ is a regular value. If $f=0$, then $\sin w=0$, so $x=0$, $w=0$,
+and $\cos w=1$, a contradiction. So $0$ is a regular value.
+
+For $r>0$ the zero level is $r^2w+\sin w=0$. For $n\ge1$ and $(2n-1)\pi<w<2n\pi$ it contains the arc
+\[
+  r^2=-\frac{\sin w}{w},\qquad x=\frac{\sin^2w}{w}.
+\]
+Both ends of the arc tend to $(0,0)$, and the arc lies in $r^2\le1/((2n-1)\pi)$, $|x|\le1/((2n-1)\pi)$. So
+$f^{-1}(0)$ contains infinitely many circles through $(0,0)$, of size tending to $0$, disjoint away from that point. In a
+one-dimensional stratified space, a small conical neighbourhood of a point minus that point has finitely
+many components, because the link is compact of dimension $0$. Here every neighbourhood of $(0,0)$, minus
+that point, has infinitely many. So $f^{-1}(0)$ is not a stratified space, contrary to Lemma 8.5.2.
+\end{counterexample}
+
+\begin{counterexample}[{A proper function with no good regular level}]
+\label[{A proper conically smooth function on a strip whose levels are not locally connected and whose open bands have infinitely many components.}]{cex:aft-proper-levels}
+Let $X=\mathbb R\times[0,1]$ with its boundary as strata and with coordinates $(x,r)$. For $m\ge1$ put $r_m=2^{-m}$, $B_m=r_m^2$ and $\ell_m=B_m/8$. Let $0\le b_m\le1$ be a smooth function of $r$ with support in $(\frac34r_m,\frac54r_m)$ and $b_m(r_m)=1$. These intervals are disjoint. Let
+\[
+  f(x,r)=x+\sum_{m\ge1}B_m\,b_m(r)\sin(2\pi x/\ell_m).
+\]
+On the support of $b_m$ we have $B_m\le2r^2$, so $|f(x,r)-x|\le2r^2$. The rescaled maps at $(x,0)$ therefore tend to $v$, uniformly on compact sets, and $f$ is conically smooth. It is proper, because $|f-x|$ is bounded and $[0,1]$ is compact. On both boundary lines $f(x,r)=x$, so every value is regular there. By Sard's theorem the regular values are dense.
+
+\emph{Levels.} Let $b\in\mathbb R$. The interval $(b,b+B_m/2)$ has length $4\ell_m$, so it contains an interval $[u_m,v_m]$ of length $\ell_m/2$ with $\sin(2\pi x/\ell_m)$ negative inside and zero at the ends. Let $R_m=[u_m,v_m]\times[\frac34r_m,\frac54r_m]$. On the boundary of $R_m$ we have $f(x,r)=x>b$. At the centre of $R_m$ we have
+$f=x-B_m<b-\frac12B_m$. So $f^{-1}(b)$ meets the interior of $R_m$ and not its boundary. The rectangles $R_m$ are disjoint and converge to $(b,0)\in f^{-1}(b)$. So $f^{-1}(b)$ is not locally connected at $(b,0)$, and it is not a stratified space. This contradicts Lemma 8.5.2 for regular values $a<b$, although $f$ is proper.
+
+\emph{Bands.} Let $a<b$. For large $m$ we have $f\ge x-B_m>a$ on $R_m$. So $f^{-1}((a,b))\cap R_m=\{f<b\}\cap R_m$ is not empty and does not meet the boundary of $R_m$. Hence $f^{-1}((a,b))$ has infinitely many components. A finitary space has finitely many, by induction over collar-gluings. So the exhaustion in the proof of Theorem 8.3.10(2) does not
+consist of finitary spaces for this $f$, for any choice of regular values. This does not refute the theorem.
+\end{counterexample}
+
+\end{document}

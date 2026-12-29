@@ -1,0 +1,232 @@
+\documentclass[../../../draft/main.tex]{subfiles}
+\usepackage{longtable}
+\begin{document}
+\SemanTeXContext{ctx:4afb5fbf71444b679f375ca2c1634752}
+\section*{Audit of \emph{An $(\infty,n)$-categorical pasting theorem}}
+
+by Timothy Campion
+
+This is an audit of \cite{Cam23c}. We read \href{https://arxiv.org/abs/2311.00200v1}{arXiv:2311.00200v1} (1 November 2023), the only version on arXiv. We know of no published version. Result numbers are those of v1. Theorems A, B and C of the introduction are Theorem 4.21, Theorem 5.11 and Corollary 5.12.
+The checking was done by AI models. No person has verified it.
+The verdicts are explained in \texttt{references/AUDITS.md}.
+
+\textbf{Summary.} Theorems A, B and C are not refuted. The printed proof of Theorem A uses two lemmas on the lower boundaries of the atoms of a cell, Lemmas 4.13 and 4.14, and both have finite counterexamples. It is complete, up to small corrections, when the top-dimensional atoms of the cell are not all independent, that is, for $k=n$ in the notation of the proof. Theorem B rests on Theorem A, and Theorem C rests on Theorem B. In Theorem C folk cofibrations have to be taken in strict $\omega$-categories; for the folk model structure on ordinary categories there is a counterexample. The remaining findings concern Lemma 1.9, which is false in the generality in which it is printed, and definitions and formulas that have an evident correction.
+
+\textbf{Not checked.} Lemma 4.13(4) and the full faithfulness asserted in Lemma 4.14; the results cited from other papers, in particular those of Forest; the parts of the introduction that do not state the theorems.
+
+\begin{longtable}{>{\raggedright}p{0.32\textwidth}>{\raggedright}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}}
+\hline
+\textbf{Result} & \textbf{Verdict} & \textbf{Reason}\\
+\hline\noalign{\smallskip}
+\endhead
+Definition 1.3 & caveat & Finiteness of the components of a cell\\
+Lemma 1.9 & disproved & Walking isomorphism\\
+Proposition 1.10 & caveat & Cites Lemma 1.9; one more property is needed\\
+Definition 2.5, Fact 2.28 & caveat & Source and sink interchanged\\
+Definition 2.9 & caveat & Range of the spheres\\
+Lemmas 2.22 and 2.23, Theorem 2.25, Corollary 2.26 & caveat & General spine inclusions; levelwise $\pi_0$\\
+Lemmas 2.29 and 2.30 & caveat & Directions of maps\\
+Definition 3.1, Lemmas 3.2 and 3.3, Corollary 3.4 & caveat & Proper down-sets; finiteness\\
+Observation 4.6 & caveat & Holds for the posets of decompositions, not for all maps\\
+Proposition 4.11 & caveat & Dependent atoms can be tied\\
+Lemma 4.12 & caveat & Inclusions that do not merge two generators\\
+Lemma 4.13(1)--(3) & disproved & Interior faces of a composite\\
+Lemma 4.14, description of the image & disproved & Suspended triangle\\
+Proposition 4.15 & argument broken & Uses Lemma 4.14 outside its hypotheses\\
+Lemma 4.16 & argument broken & The square is not a pullback\\
+Lemma 4.17 & argument broken & Rests on Lemma 4.16\\
+Lemma 4.18 & argument broken & Rests on Proposition 4.15; index\\
+Remark 4.19 & argument broken & Rests on Proposition 4.15; index\\
+Theorem 4.21 (Theorem A), Remark 4.22 & argument broken & Case $k<n$: cocartesian fibration; Lemma 4.18\\
+Definition 5.6 & caveat & The object along which one glues\\
+Proposition 5.7 & argument broken & Rests on Theorem 4.21\\
+Lemma 5.8 & caveat & Length of the filtration; formula (5.10); induction hypothesis\\
+Theorem 5.11 (Theorem B) & argument broken & Rests on Proposition 5.7\\
+Corollary 5.12 (Theorem C) & argument broken & Rests on Theorem 5.11; meaning of ``folk cofibration''\\
+\hline
+\end{longtable}
+
+\subsection*{Findings}
+
+\subsubsection*{Definition 1.3: finiteness}
+\textbf{As printed.} The components of a cell are fork-free subsets, with no condition of finiteness.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} They should be finite. In the graph with vertex set $\mathbb Z$ and one edge from each $i$ to $i+1$, the set of all edges is fork-free and moves $\{0\}$ to $\{0\}$. The printed definition would make it a nonidentity endomorphism of $0$.
+
+\subsubsection*{Lemma 1.9 and Proposition 1.10: regularity}
+\textbf{As printed.} Lemma 1.9: ``Every $\mathbb G$-regular, hypercancellative strict $\omega$-category is $\Theta$-regular.''
+
+\textbf{Verdict:} disproved.
+
+\textbf{Counterexample.} See \mention{cex:cam23c-walking-isomorphism}. The proof excludes an identification of two objects because it would give an endomorphism. This endomorphism can be an identity.
+
+\textbf{Unaffected.} Proposition 1.10 holds. The proof of the lemma applies to strict $\omega$-categories in which, in addition, a composite $b\circ_ia$ is an identity on an $i$-cell only if $a$ and $b$ are. The free category on a torsion-free complex has this property, because the atoms of $b\circ_ia$ of dimension greater than $i$ are the disjoint union of those of $a$ and of $b$.
+
+\subsubsection*{Section 2: definitions and suspensions}
+\textbf{As printed.} Lemma 2.23 shows that a suspension is orthogonal to the one-dimensional spine inclusions $[1]\vee\dots\vee[1]\to[n]$ and to the maps $S^d\to[0]$. Theorem 2.25 deduces that suspension preserves flagged $(\infty,N)$-categories and strict $N$-categories.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} Theorem 2.25 needs Lemma 2.23 for all spine inclusions $\Sigma\theta_1\vee\dots\vee\Sigma\theta_r\to\theta$. The same proof applies to them. The maps $\mathbb G_m\times S^d\to\mathbb G_m$ of Definition 2.9 have to be compared with the suspensions of $S^d\to[0]$, by induction on $m$. In the proof of Lemma 2.22, applying $\pi_0$ levelwise to a presheaf need not give a strict category; one can evaluate at a point of $X$ instead. In Definition 2.9 the spheres $S^d$ should have $d\ge1$. In Definition 2.5 the words ``source'' and ``sink'' are interchanged, and Fact 2.28 uses the usual meaning. In the proof of Lemma 2.29 the maps should be $m^\sigma\colon\theta^\sigma\to\zeta^\sigma$ with $l^\sigma=m^\sigma h^\sigma$ and $g^\sigma=k^\sigma m^\sigma$. In Lemma 2.30 the inclusion goes from $\mathcal D$ to $\mathcal C$.
+
+\textbf{Unaffected.} These corrections do not change the statements of Theorem 2.25, Corollary 2.26 and Theorem 2.31.
+
+\subsubsection*{Section 3: posets of linear preorders}
+\textbf{As printed.} Lemma 3.2 identifies $\mathrm{Lin}(P)$ with the barycentric subdivision of $\mathrm{DC}(P)$, the poset of nonempty down-sets of $P$. Corollary 3.4 deduces that $\mathrm{Lin}(P)$ is contractible if $P$ is not an equivalence relation.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} The down-sets should also be proper. If $P$ has one element, then $\mathrm{Lin}(P)$ is empty and the printed $\mathrm{DC}(P)$ is a point. For a chain of two elements, $\mathrm{Lin}(P)$ has one element and the subdivision of the printed $\mathrm{DC}(P)$ has three. The set $P$ should be finite: for $P=\mathbb N$ the poset $\mathrm{Lin}(P)$ has a greatest element, and the poset of chains has none. Lemma 3.3 uses minimal elements, which exist if $P$ is finite. For preorders one first passes to the posetal reflection. In Definition 3.1 the symbols for the posets with and without the bottom element are interchanged. In the remark after it, the order of the blocks has to be respected too.
+
+\textbf{Unaffected.} For finite $P$ Corollary 3.4 holds, with the printed argument and these corrections. The paper applies it to finite sets of atoms.
+
+\subsubsection*{Observation 4.6: the adjunctions between the categories $\Theta_{n,S}$}
+\textbf{As printed.} For an initial segment $S$ of $T$, the inclusion $\Theta_{n,S}\to\Theta_{n,T}$ has a right adjoint. For $m\le n$, passage to the $m$-dimensional target gives a deformation retraction.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} In Definition 4.2 the categories $\Theta_{n,S}$ are full subcategories of $\Theta_n$, and for all maps neither assertion holds. Let $n=1$, $S=\emptyset$ and $T=\{0\}$. There are three maps $[0]\to[2]$, and no object of $\Theta_{1,\emptyset}=\{[0],[1]\}$ has three points. For $m=0$ and $n=1$ there is no natural choice of a point of $[1]$. In the example printed there, the counit should go from $\theta_2$ to $\theta_3$.
+
+\textbf{Unaffected.} The paper uses the observation only for the posets of decompositions of a cell, in Observation 4.8. There every map preserves the composite cell, and merging composites gives the right adjoint. Passage to the target also gives the functor that is needed.
+
+\subsubsection*{Proposition 4.11 and Lemma 4.12: decompositions in the top dimension}
+\textbf{As printed.} The proof of Proposition 4.11 says that $a\triangleleft_{n-1}b$ implies $b\not\leq a$ in the linear preorder of a decomposition. The proof of Lemma 4.12 says that an indecomposable morphism $\theta\to\theta'$ between decompositions that use only $\circ_i$ with $i\le n-2$ merges two adjacent generators of $\theta'$ into one.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} In Proposition 4.11 the two atoms can be equivalent in the preorder. An example is the path $[3]$, decomposed into $0\to2$ and $2\to3$, with $a$ and $b$ the first two edges. What is needed, and true, is that $b$ does not strictly precede $a$.
+
+In Lemma 4.12 there are other indecomposable morphisms. Let $n=3$, and let $\theta'=\mathbb G_3\vee\mathbb G_3$ with $3$-cells $A$ and $B$. Let $a'$ be the $1$-dimensional target of $A$, and $b$ the $1$-dimensional source of $B$. The composites $b\circ_0A$ and $B\circ_0a'$ generate a decomposition $\theta\subset\theta'$ of the same cell. No decomposition lies strictly between them, and both have two $3$-dimensional generators. The construction of the proof nevertheless works for every inclusion $\theta\subseteq\theta'$. For each $n$-dimensional generator $c$ of $\theta'$ there is a unique generator $d$ of $\theta$ with $c_n\subseteq d_n$, and one restricts the linear preorder on $d_n$ to $c_n$. By Proposition 4.11 and the interchange law this gives a cocartesian lift.
+
+\textbf{Unaffected.} Both statements hold.
+
+\subsubsection*{Lemma 4.13: lower boundaries of atoms}
+\textbf{As printed.} Let $\mu$ be an $n$-cell for which the preorders $\mathrm{At}_i(\mu)$ with $i>k$ are equivalence relations. Let $k<i\le j\le n$; boundaries are targets. Then (1) distinct atoms in $\mu_i$ have disjoint $k$-boundaries; (2) the $k$-boundary of an atom in $\mu_j$ is the union of the $k$-boundaries of the $i$-atoms in its $i$-boundary; (3) the $k$-boundary of an atom in $\mu_i$ is contained in $\mu_k$. The proof says that (2) holds ``without any `equivalence relation' hypothesis''.
+
+\textbf{Verdict:} disproved (parts (1), (2) and (3)).
+
+\textbf{Counterexample.} See \mention{cex:cam23c-suspended-triangle} for (2) and (3), and \mention{cex:cam23c-double-suspension} for (1). A face along which two atoms are composed belongs to the boundary of one of them and not to the boundary of the composite.
+
+\textbf{Unaffected.} We did not check (4), which is deduced separately. The deduction of (3) from (4) fails.
+
+\subsubsection*{Lemma 4.14: decompositions of a boundary}
+\textbf{As printed.} Let $k<l\le m\le n$ and $S\subseteq[0,k-1]$, and let $\mathrm{At}_j(\partial_m\mu)$ be an equivalence relation for $j\ge l$. Then passage to the $l$-dimensional target is fully faithful on the decompositions of $\partial_m\mu$ that use only $\circ_i$ with $i\in S$. Its image consists of the $\theta$ such that every $\langle a\rangle_l$, for $a\in\mu_i$ and $l<i\le m$, is contained in one generating $l$-cell of $\theta$.
+
+\textbf{Verdict:} disproved (the description of the image).
+
+\textbf{Counterexample.} See \mention{cex:cam23c-suspended-triangle}. The proof uses Lemma 4.13(3).
+
+\textbf{Unaffected.} The full faithfulness is not refuted.
+
+\subsubsection*{Proposition 4.15: the comparison with linear preorders}
+\textbf{As printed.} If $\mathrm{At}_i(\mu)$ is an equivalence relation for $i\ge k+1$, then the poset of decompositions of $\mu$ that use only $\circ_{k-1}$ is isomorphic to $\mathrm{Lin}(\mathrm{At}_k(\mu))$.
+
+\textbf{Verdict:} argument broken.
+
+\textbf{Failing step.} The proof obtains a pullback square from Lemma 4.14 with $l=k$ and $S=\{k-1\}$. This lemma requires $S\subseteq[0,l-2]$, and it requires that $\mathrm{At}_k(\mu)$ be an equivalence relation, which is not assumed.
+
+\textbf{Unaffected.} The proposition is not refuted. For $k=n$ it is Proposition 4.11.
+
+\subsubsection*{Lemmas 4.16 and 4.17: cocartesian fibrations}
+\textbf{As printed.} Let $\mathrm{At}_i(\mu)$ be an equivalence relation for $i\ge k+1$. Forgetting $\circ_k$ (Lemma 4.16), or all $\circ_i$ with $i\ge k$ (Lemma 4.17), is a cocartesian fibration of posets of decompositions. The proof of Lemma 4.16 pulls back Lemma 4.12, for the $(k+1)$-dimensional target, along passage to this target.
+
+\textbf{Verdict:} argument broken.
+
+\textbf{Failing step.} The square is not always a pullback; see \mention{cex:cam23c-suspended-triangle}. Its upper row is the map of Lemma 4.14 with $l=k+1$ and $S=[0,k]$, which is outside the hypothesis on $S$. Lemma 4.17 is deduced from Lemma 4.16.
+
+\textbf{Unaffected.} Neither lemma is refuted; in the counterexample both conclusions hold. Lemma 4.12 does not depend on this square.
+
+\subsubsection*{Lemma 4.18 and Remark 4.19}
+\textbf{As printed.} Let $\mathrm{At}_i(\mu)$ be an equivalence relation for $i>k$. The poset of nontrivial decompositions that use only $\circ_k$ is contractible if $\mathrm{At}_k(\mu)$ is not an equivalence relation (Lemma 4.18), and has the homotopy type of a sphere if it is (Remark 4.19).
+
+\textbf{Verdict:} argument broken.
+
+\textbf{Failing step.} The index should be $k-1$, as in Proposition 4.15. For the composite of two edges and $n=k=1$ the printed poset is empty. With the correct index, both the lemma and the remark use Proposition 4.15.
+
+\textbf{Unaffected.} With the correct index neither is refuted, and for $k=n$ the lemma follows from Proposition 4.11 and Corollary 3.4.
+
+\subsubsection*{Theorem 4.21 (Theorem A)}
+\textbf{As printed.} If $\mu$ is composite, then the poset of its nontrivial decompositions is contractible. The proof takes the largest $k$ for which $\mathrm{At}_k(\mu)$ is not an equivalence relation, and projects to the decompositions that use only $\circ_i$ with $i\le k-2$.
+
+\textbf{Verdict:} argument broken.
+
+\textbf{Failing step.} The projection is said to be a cocartesian fibration by Lemma 4.12, which covers only $k=n$. For $1<k<n$ Lemma 4.17 would be needed at a level where its hypothesis is that $\mathrm{At}_k(\mu)$ is an equivalence relation, which is false by the choice of $k$. For all $k<n$ the second projection in the proof needs Lemma 4.17 at the level $k$, and the proof also uses Lemma 4.18. Remark 4.22 restates the theorem.
+
+\textbf{Unaffected.} The theorem is not refuted. For $k=n$ the printed proof is complete, with the corrections to Section 3, to Proposition 4.11 and Lemma 4.12, and to the indices.
+
+\subsubsection*{Definition 5.6: the presheaf $F^+_\partial P$}
+\textbf{As printed.} Here $FP$ is the free strict category on $P$. The presheaf is a pushout of $F^+P$ and $F_\partial P$ along the union of $F_{n-1}P$ and the $F^+P'$ for proper subcomplexes $P'$.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} One should glue along the inverse image of $F_\partial P$ under $\gamma\colon F^+P\to FP$, as the paragraph after the definition says. If $P$ is one arrow and $n=1$, there is no map from $F_0P=[1]$ to $F^+P$ over $FP$, because $F^+P$ is empty over the identity of $[1]$. If $P=[3]$, the pair $[1]\to[3]=[3]$ given by the arrow $0\to2$ lies over $F_\partial P$ and is not collapsed by the printed pushout.
+
+\subsubsection*{Lemma 5.8: the filtration}
+\textbf{As printed.} The skeletal filtration ends with the $n$-skeleton, where $n=\dim P$. Formula (5.10) describes the inverse image of the preceding stage for every nondegenerate simplex.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} The filtration should run over all $k\ge0$. For $P=[4]$ and $n=1$ the chain $\{0,1,4\}\subset\{0,1,2,4\}\subset\{0,1,2,3,4\}$ is a nondegenerate $2$-simplex over the arrow $0\to4$. Formula (5.10) fails if $\theta$ is the globe $\mathbb G_n$: for $P=[2]$, $k=0$ and the arrow $0\to2$, the inverse image is $\partial[1]$ and the formula gives $[1]$. It holds for the simplices with $\theta_{-1}=\theta_0$, and only these are used in the induction. The proof uses Corollary 5.5, so the lemma needs the induction hypothesis of that corollary; the induction on the number of cells in Theorem 5.11 supplies it.
+
+\subsubsection*{Proposition 5.7 and Theorem 5.11 (Theorem B)}
+\textbf{As printed.} Let $P$ be a torsion-free complex of dimension $n\le N$. Proposition 5.7: the map $F^+_\partial P\to FP$ is a levelwise equivalence. Theorem 5.11: the attachment of the $n$-dimensional atoms of $P$ is preserved by the inclusion of strict into flagged $(\infty,N)$-categories.
+
+\textbf{Verdict:} argument broken.
+
+\textbf{Failing step.} Proposition 5.7 uses Theorem 4.21, and Theorem 5.11 uses Proposition 5.7.
+
+\textbf{Unaffected.} Neither result is refuted. With the corrections to Definition 5.6 and Lemma 5.8, we found no other gap in Section 5 up to Theorem 5.11.
+
+\subsubsection*{Corollary 5.12 (Theorem C)}
+\textbf{As printed.} Let $n\le N$. A pushout square of strict $n$-categories that are free on torsion-free complexes, with folk cofibrations in one direction and monomorphisms in the other, is preserved by the inclusion into flagged $(\infty,N)$-categories.
+
+\textbf{Verdict:} argument broken.
+
+\textbf{Failing step.} The proof uses Theorem 5.11. It also reduces to the attachment of one cell, and it does not argue this for a general folk cofibration. The corollary does not say in which category this term is meant. The reduction in the proof suggests strict $\omega$-categories. In the folk model structure on strict $n$-categories the statement fails already for $n=1$; see \mention{cex:cam23c-four-objects}.
+
+\textbf{Unaffected.} With the reading in strict $\omega$-categories the corollary is not refuted. For the attachment of cells it follows formally from Theorem 5.11.
+
+Our manuscript does not use this corollary. For complexes with a finite loop-free unital basis it proves the attachment of cells separately, in \mention{cor:pcpd-loop-free-attachment}.
+
+\subsection*{Counterexamples}
+
+\begin{counterexample}[{The walking isomorphism}]
+\label[{The walking isomorphism is globe-regular and hypercancellative, and it has a nondegenerate functor from the ordinal with three objects that is not a monomorphism.}]{cex:cam23c-walking-isomorphism}
+Let $A$ be the category with two objects $x,y$ and exactly one arrow between any two objects. Every endomorphism is an identity, and the two nonidentity arrows give monomorphisms $[1]\to A$. So $A$ is $\mathbb G$-regular. It is hypercancellative, since an arrow is determined by its ends. The functor $[2]\to A$ given by $x\to y\to x$ sends neither generating arrow to an identity, so it is nondegenerate. It identifies the objects $0$ and $2$.
+\end{counterexample}
+
+\begin{counterexample}[{The suspension of the oriented triangle}]
+\label[{In the suspension of the oriented triangle, the intermediate edge is in the boundary of a face of the top atom and not in the boundary of the top atom itself; this refutes two parts of a lemma on lower boundaries, the description of an image and a pullback square.}]{cex:cam23c-suspended-triangle}
+Let $P$ have the objects $x,y$, the arrows $f_0,f_1,f_2\colon x\to y$, the $2$-atoms $b\colon f_0\Rightarrow f_1$, $c\colon f_1\Rightarrow f_2$ and $d\colon f_0\Rightarrow f_2$, and one $3$-atom $a$ from $d$ to $c\circ_1b$. This is a loop-free Steiner complex, hence torsion-free by Remark 1.5 of the paper. Let $\mu=\langle a\rangle$, $n=3$ and $k=1$. The sets $\mu_3=\{a\}$ and $\mu_1=\{f_2\}$ have one element. In $\mu_2=\{b,c\}$ the two atoms are equivalent, since both are in the target of $a$. So all $\mathrm{At}_i(\mu)$ are equivalence relations. The targets are
+\[
+\langle a\rangle_1=\{f_2\},\qquad \langle b\rangle_1=\{f_1\},\qquad \langle c\rangle_1=\{f_2\}.
+\]
+\begin{itemize}
+\item Lemma 4.13(2) with $i=2$, $j=3$ would give $\{f_2\}=\{f_1\}\cup\{f_2\}$, and Lemma 4.13(3) would give $\{f_1\}\subseteq\{f_2\}$.
+\item In Lemma 4.14 take $m=n=3$, $l=1$, $k=0$ and $S=\emptyset$. The trivial decomposition of $\mu$ is sent to the trivial decomposition of $f_2$. This does not satisfy the printed condition, because $\langle b\rangle_1\not\subseteq\{f_2\}$. So the printed image is empty.
+\item In the square of Lemma 4.16 the two posets on the left are points, because $\mu$ is an atom. The upper right poset has two elements, the trivial decomposition of $c\circ_1b$ and the decomposition into $b$ and $c$. Both are sent to the trivial decomposition, which is the only element of the lower right poset. So the fibre product has two elements, and the square is not a pullback.
+\end{itemize}
+\end{counterexample}
+
+\begin{counterexample}[{The double suspension of the oriented triangle}]
+\label[{In the double suspension of the oriented triangle, two distinct atoms of the target of the top atom have the same one-dimensional target.}]{cex:cam23c-double-suspension}
+Let $P'$ be the suspension of the complex $P$ of \mention{cex:cam23c-suspended-triangle}, and keep the names of the atoms, whose dimensions are raised by one. Let $\mu=\langle a\rangle$, $n=4$ and $k=1$. Then $\mu_4=\{a\}$, $\mu_3=\{b,c\}$ and $\mu_2=\{f_2\}$, and $b,c$ are equivalent in $\mathrm{At}_3(\mu)$. So $\mathrm{At}_i(\mu)$ is an equivalence relation for $i>1$. But $\langle b\rangle_1=\langle c\rangle_1=\{y\}$, so the $1$-boundaries of the distinct $3$-atoms $b,c$ are not disjoint.
+\end{counterexample}
+
+\begin{counterexample}[{A pushout of posets with four elements}]
+\label[{A strict pushout of four finite posets, each free on an acyclic graph, along functors that are bijective on objects is not a homotopy pushout, since the classifying spaces would give a two-dimensional sphere.}]{cex:cam23c-four-objects}
+On the objects $0,1,2,3$ let $A$ be the poset with the relations $0<2$, $0<3$, $1<2$, $1<3$. Let $B$ be $A$ with $0<1$ added, let $C$ be $A$ with $2<3$ added, and let $D=[3]$. All four are free on acyclic graphs: the edges are $02,03,12,13$ for $A$, then $01,12,13$ for $B$, then $02,12,23$ for $C$, and $01,12,23$ for $D$. So $D$ is the strict pushout of $B$ and $C$ over $A$. The functors are monomorphisms and bijective on objects, so they are cofibrations in the folk model structure on categories. The classifying space of $A$ is a circle, and those of $B$, $C$ and $D$ are contractible. The classifying space of a homotopy pushout of $B$ and $C$ over $A$ is a homotopy pushout of spaces, here a $2$-sphere. So the pushout is not preserved. The functor $A\to C$ is not a folk cofibration of strict $\omega$-categories, since the indecomposable arrow $0\to3$ of $A$ becomes the composite $0\to2\to3$.
+\end{counterexample}
+
+\subsection*{Misprints}
+\begin{itemize}
+\item Proof of Proposition 4.11: $\{n\}$ should be $\{n-1\}$ in the first sentence.
+\item Proof of Theorem 4.21, end of the second paragraph: $U_{k-1}^{-1}(\mu)$ should be $U_{k-2}^{-1}(\mu)$.
+\item Proof of Proposition 5.2: in the pushout formulas $F_{n-1}T_i$ and $F_{n-2}T'$ should be the free categories on the skeleta, and the last factor for $T'$ should be $\mathbb G_{n-1}$.
+\item Proof of Proposition 5.7: injectivity follows from $\Theta$-regularity, not from hypercancellativity.
+\item Theorem 5.11, last sentence: the first functor of the composite should start from strict $N$-categories.
+\end{itemize}
+
+\end{document}

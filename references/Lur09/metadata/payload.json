@@ -1,0 +1,41 @@
+{
+  "chap0-appendix.tex": {
+    "lines": 6808,
+    "sha256": "8af44c8aafdb66d5e4a72a5113c8e1a2361c231d4487f01721acf1e93339a74e"
+  },
+  "chap2sec1-leftfib.tex": {
+    "lines": 691,
+    "sha256": "d24298a6356bffbc18de65d49ebb6be884fcb01a0786c8730f929394b962664b"
+  },
+  "chap2sec2-equivalence.tex": {
+    "lines": 1497,
+    "sha256": "60704e95fdbfe27163a3490a79de1804c13dae994dd541bdacd020c66f9fdcd6"
+  },
+  "chap3sec2-straight.tex": {
+    "lines": 1469,
+    "sha256": "28f6f64e96f837b104cc245c1354c6e6a3acd11d8fafdc445e0800301771c2c7"
+  },
+  "chap3sec3-applications.tex": {
+    "lines": 666,
+    "sha256": "ca489fe5b20163fedeba1f812aacac8f888fa5162cff252692b0942ff26be87e"
+  },
+  "chap4sec2-decomposition.tex": {
+    "lines": 1277,
+    "sha256": "6f0b3334ebc166085fac3335608d8de1720d9bcecc8bfe173b65204cd9d8bdbf"
+  },
+  "chap5sec1-presheaves.tex": {
+    "lines": 795,
+    "sha256": "3b8698d481c1edb7425333e31cda0576b489f01ac01bdb82294d65248c90f794"
+  },
+  "chap5sec2-adjoint.tex": {
+    "lines": 2123,
+    "sha256": "23d613e9f48455cf7a34c67fe0b90d314a872c05a737ab9c49ee125de6406dfd"
+  },
+  "chap6sec1-definition.tex": {
+    "lines": 1561,
+    "sha256": "588735a5c84c32ca2f2564f1a351dd62a0846f8b0db3b46a3ec8afe731166932"
+  },
+  "metadata/source.archive": {
+    "sha256": "967e2c00fe624723dc7d572e286b47f5a05d58796c0a096d5e219bd4a13fab1a"
+  }
+}

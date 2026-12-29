@@ -1,0 +1,36 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+build/
+.references-*/
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Papers stay on your machine: most may not be redistributed. Only quotations,
+# records and audits are committed.
+/references/*/*
+!/references/*/cited.tex
+!/references/*/tags.json
+!/references/*/metadata/
+!/references/*/audit/
+/references/*/audit/inputs/
+/references/**/*.pdf
+/references/**/source.archive
+
+# Generated manuscript exports and PDFs.
+/draft/**/*.pdf
+!/draft/figures/**/*.pdf
+/notes/**/*.pdf
+/draft/unrolled.tex
+
+# Local switch that lets the pre-commit hook accept staged draft/ changes.
+/.draft-unlocked

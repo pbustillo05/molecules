@@ -1,0 +1,1834 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\SemanTeXContext{ctx:f24f7b9210404d6fb72ee6ed69dd8e04}
+
+\chapter{The nerve theorem}\label{chap:nerve-theorem}
+
+The nerve of an $(\infty,n)$-category $D$ records the spaces $\Map(P,D)$ for objects $P$ of the full molecule category $\underline{\Mol}_n$.
+Binary composition of molecules gives a pullback condition on these spaces.
+Presheaves satisfying this condition are the algebras of the free-category monad $\Tmon{n}=U_n\Free$ (\mention{thm:nerve-algebraic}).
+Restriction to the globular molecules $\Theta_n$ determines such a presheaf (\mention{item:nerve-algebraic-density-globular-category}).
+In each dimension $k\geq1$, the collar theorem recovers its values on $k$-atoms from globes and lower-dimensional faces (\mention{thm:nerve-collar}).
+The Segal condition recovers its values on composites.
+Without completeness, the Segal presheaves on $\Theta_n$ are the flagged $(\infty,n)$-categories (\mention{thm:unival-flagged-segal}).
+Completeness on $\Theta_n$ characterizes the algebras that arise from $(\infty,n)$-categories (\mention{item:nerve-algebraic-univalence-free-algebras}).
+Every free $\Tmon{n}$-algebra lies in this image (\mention{cor:nerve-free-algebras-in-image}).
+Berger's active--inert factorization system on $\Theta_n$ is the restriction of the active--inert factorization system on $\Catn{n}$ (\mention{cor:mocc-theta-active-inert}).
+
+This chapter relies on \mention{sec:anchor-models}, \mention{sec:anchor-patterns}, and \mention{sec:anchor-monoidal} of the literature appendix.
+
+\section{Full molecules, Segal presheaves, and polynomiality}\label{sec:nerve-molecules}
+
+\begin{definition}[The full category of molecules]
+\label[{Defines the full subcategory $\underline{\Mol}_n\hookrightarrow\Catn{n}$ spanned by the underlying categories of $n$-molecules and names its restricted active and inert classes.}]{def:nerve-molecule-pattern}
+Let $n\geq0$.
+Let $\underline{\Mol}_n\hookrightarrow\Catn{n}$ be the full subcategory spanned by the underlying categories $P\in\Free_n$ of $n$-molecules $(P,p)\in\Mol_n$ (\use{def:mola-molecules}).
+Write $\Act$ and $\Inert$ for the restrictions to $\underline{\Mol}_n$ of the classes in $\Catn{n}$.
+\end{definition}
+
+\begin{lemma}[Basic properties of $\underline{\Mol}_n$]
+\label[{Proves dimension-extension closure, closure under active functors out of $\underline{\Mol}_n$, essential smallness, the restricted active--inert factorization system, and the elementary-atom identification for the full category of molecules.}]{lem:nerve-molecule-pattern-properties}
+Let $n\geq0$.
+The category of \use{def:nerve-molecule-pattern} has the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Objects, dimensional closure, and active-codomain closure of $\underline{\Mol}_n$.}]{item:nerve-molecule-pattern-properties-objects-dimensional-closure}
+  For every $0\leq k\leq n$ and $S\in\Mol_k$, the underlying category of $S$ belongs to $\underline{\Mol}_n$.
+  For every $0\leq k\leq n$, every $k$-atom and every globe $c_k$ belongs to $\underline{\Mol}_n$.
+  If $P\in\underline{\Mol}_n$ and $a\colon P\actto Q$ is an active functor in $\Free_n$, then $Q\in\underline{\Mol}_n$.
+  \item\label[{Essential smallness of $\underline{\Mol}_n$.}]{item:nerve-molecule-pattern-properties-essential-smallness}
+  The category $\underline{\Mol}_n$ is essentially small.
+  \item\label[{The inherited active--inert factorization system.}]{item:nerve-molecule-pattern-properties-inherited-active-inert-factorization-system}
+  The classes $(\Act,\Inert)$ restrict to an orthogonal factorization system on $\underline{\Mol}_n$.
+  \item\label[{Atoms as elementary inert objects.}]{item:nerve-molecule-pattern-properties-atoms-elementary-inert-objects}
+  Under $\Free\colon\Cpd_n\xrightarrow{\simeq}(\Free_n)^{\Inert}$, the inclusion $\Atom_n\hookrightarrow\Cpd_n$ identifies with the full subcategory of $(\underline{\Mol}_n)^{\Inert}$ spanned by the $k$-atoms for $0\leq k\leq n$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[label={prf:nerve-molecule-pattern-properties}, proves={lem:nerve-molecule-pattern-properties}, description={Uses identity extension and composition of active marks to verify dimensional and active-codomain closure, then applies smallness and the computad--inert equivalence.}]
+\emph{Assertion~\mention[short]{item:nerve-molecule-pattern-properties-objects-dimensional-closure}.}
+For $S\in\Mol_k$, its identity extension $(\walkingid^{n-k})^*S\in\Mol_n$ has the same underlying category (\use{item:mola-descent-identity-extension}, \use{lem:mola-dimension-change}).
+Atoms and globes are molecules in their respective dimensions.
+Now let $P\in\underline{\Mol}_n$ and let $a\colon P\actto Q$ be an active functor in $\Free_n$.
+By \use{def:nerve-molecule-pattern} and \use{def:mola-molecules}, $P$ admits an active mark $c_n\actto P$.
+Composing this mark with $a$ yields an active mark $c_n\actto Q$ (\use{item:cells-ofs-composition-retracts-equivalence-closure}), so $Q\in\underline{\Mol}_n$.
+
+\emph{Assertion~\mention[short]{item:nerve-molecule-pattern-properties-essential-smallness}.}
+The category $\underline{\Mol}_n\hookrightarrow\Free_n\hookrightarrow\Catn{n}$ is full, and $\Mol_n^{\simeq}$ is small (\use{cor:mola-molecules-small}).
+Hence $\underline{\Mol}_n$ is essentially small \cite[text={Proposition~4.9.7.7}, tag={03TW}]{Lur18}.
+
+\emph{Assertion~\mention[short]{item:nerve-molecule-pattern-properties-inherited-active-inert-factorization-system}.}
+Let $P,Q\in\underline{\Mol}_n$ and factor a functor $f\colon P\to Q$ as
+\[
+  P\xactto[a]S\xinertto[b]Q
+\]
+in $\Free_n$ (\use{cor:cpd-free-factorization}).
+By \mention[short]{item:nerve-molecule-pattern-properties-objects-dimensional-closure}, $S\in\underline{\Mol}_n$.
+The factorization and its orthogonality therefore restrict to this full subcategory.
+
+\emph{Assertion~\mention[short]{item:nerve-molecule-pattern-properties-atoms-elementary-inert-objects}.}
+Apply \use{thm:past-synthesis-context-conduche} to the atomic inclusion of \use{def:mola-atomic-computads}.
+By \mention[short]{item:nerve-molecule-pattern-properties-objects-dimensional-closure}, all its objects lie in $\underline{\Mol}_n$.
+\end{proof}
+
+\begin{definition}[Binary composite cocones]
+\label[{Defines binary composite cocones in the full category of molecules $\underline{\Mol}_n$.}]{def:nerve-molecule-cocones}
+Let $n\geq0$, let $0\leq i<k\leq n$, and let $P,Q\in\Mol_k$ be composable $k$-molecules with common $i$-face $R=\partial_i^+P\simeq\partial_i^-Q\in\Mol_i$, regarded as objects of $\underline{\Mol}_n$ by \use{item:nerve-molecule-pattern-properties-objects-dimensional-closure}.
+The \emph{binary composite cocone} of $Q\circ_iP$ is the square of inert functors
+\[
+  \begin{tikzcd}
+    R\arrow[r,inert]\arrow[d,inert] & Q\arrow[d,inert]\\
+    P\arrow[r,inert] & Q\circ_iP
+  \end{tikzcd}
+\]
+of \use{item:mola-descent-composition}.
+\end{definition}
+
+\begin{lemma}[Binary composite cocones are pushouts]
+\label[{Proves that every binary composite cocone $Q\circ_iP=P\amalg_RQ$ in $\underline{\Mol}_n$ is a pushout square in $\Catn{n}$ and is free on a pushout square of computads in $\Cpd_n$.}]{lem:nerve-cocone-pushout}
+Let $n\geq0$.
+For every binary composite cocone $Q\circ_iP=P\amalg_RQ$ in $\underline{\Mol}_n$ (\use{def:nerve-molecule-cocones}), the square of generating computads
+\[
+  \begin{tikzcd}
+    \Gen(R)\arrow[r]\arrow[d] & \Gen(Q)\arrow[d]\\
+    \Gen(P)\arrow[r] & \Gen(Q\circ_iP)
+  \end{tikzcd}
+\]
+is a pushout in $\Cpd_n$, and the cocone is a pushout in $\Catn{n}$, hence in $\underline{\Mol}_n$.
+\end{lemma}
+\begin{proof}[label={prf:nerve-cocone-pushout}, proves={lem:nerve-cocone-pushout}, description={Extends the pushout of generating computads in $\Cpd_k$ by empty generators to $\Cpd_n$ and applies $\Free$.}]
+Let $P,Q\in\Mol_k$ with $0\leq i<k\leq n$.
+By \use{item:mola-descent-composition}, the generating computads of the cocone form a pushout in $\Cpd_k$.
+Extension by empty generators $\mathrm{incl}\colon\Cpd_k\to\Cpd_n$ is a left adjoint with $\Free\circ\mathrm{incl}\simeq\iota\circ\Free$ (\use{lem:cpd-colimits}).
+By \use{thm:past-synthesis-context-conduche}, it therefore carries this pushout to the displayed square in $\Cpd_n$.
+Since $\Free\colon\Cpd_n\to\Catn{n}$ preserves pushouts (\use{lem:cpd-colimits}), the cocone is a pushout in $\Catn{n}$, and hence in the full subcategory $\underline{\Mol}_n$.
+\end{proof}
+
+\begin{definition}[Segal presheaves on molecules]
+\label[{Defines the full subcategory $\Seg(\underline{\Mol}_n)\hookrightarrow\PSh(\underline{\Mol}_n)$ of Segal presheaves on the full category of molecules by the atomic limit condition.}]{def:nerve-molecule-segal}
+Let $n\geq0$.
+A presheaf $F\in\PSh(\underline{\Mol}_n)$ is \emph{Segal} if for every $P\in\underline{\Mol}_n$, the functor $(\Atom_n)_{/\Gen(P)}\to(\underline{\Mol}_n)^{\Inert}_{/P}$, $(\Gen(A)\to\Gen(P))\mapsto(A\inertto P)$, given by \use{item:nerve-molecule-pattern-properties-atoms-elementary-inert-objects} and \use{thm:mola-computads-presheaves}, induces an equivalence of spaces
+\[
+  F(P)\xrightarrow{\ \simeq\ }\lim_{(A\inertto P)\in((\Atom_n)_{/\Gen(P)})^{\op}}F(A).
+\]
+Write $\Seg(\underline{\Mol}_n)\hookrightarrow\PSh(\underline{\Mol}_n)$ for the full subcategory spanned by the Segal presheaves.
+\end{definition}
+
+\begin{lemma}[Right Kan extension from atoms]
+\label[{Computes the right Kan extension of a computad along $u^{\op}\colon\Atom_n^{\op}\hookrightarrow(\underline{\Mol}_n)^{\Inert,\op}$ as $\Map_{\Cpd_n}(\Gen(-),X)$ and characterizes Segal presheaves on $\underline{\Mol}_n$ as those whose inert restriction is right Kan extended from $\Atom_n^{\op}$.}]{lem:nerve-atom-right-kan-extension}
+Let $n\geq0$, and let $u\colon\Atom_n\hookrightarrow(\underline{\Mol}_n)^{\Inert}$ be the full inclusion (\use{item:nerve-molecule-pattern-properties-atoms-elementary-inert-objects}).
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Pointwise formula for right Kan extension from atoms.}]{item:nerve-atom-rke-formula}
+  For every $X\in\Cpd_n\simeq\PSh(\Atom_n)$ (\use{thm:mola-computads-presheaves}) and every $P\in\underline{\Mol}_n$, the right Kan extension $\Ran_{u^{\op}}X\in\PSh((\underline{\Mol}_n)^{\Inert})$ satisfies
+  \[
+    (\Ran_{u^{\op}}X)(P)\simeq\Map_{\Cpd_n}\bigl(\Gen(P),X\bigr),
+  \]
+  naturally in $P\in(\underline{\Mol}_n)^{\Inert,\op}$ and $X\in\Cpd_n$.
+  \item\label[{Segal presheaves via right Kan extension from atoms.}]{item:nerve-atom-rke-segal}
+  A presheaf $F\in\PSh(\underline{\Mol}_n)$ belongs to $\Seg(\underline{\Mol}_n)$ (\use{def:nerve-molecule-segal}) if and only if the unit $F|_{(\underline{\Mol}_n)^{\Inert,\op}}\to\Ran_{u^{\op}}(F|_{\Atom_n^{\op}})$ of $u^*\dashv\Ran_{u^{\op}}$ is an equivalence.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[label={prf:nerve-atom-right-kan-extension}, proves={lem:nerve-atom-right-kan-extension}, description={Applies the canonical colimit of $\Gen(P)$ by atoms and the pointwise right Kan extension criterion along $u^{\op}$.}]
+\emph{Assertion~\mention[short]{item:nerve-atom-rke-formula}.}
+Let $X\in\Cpd_n\simeq\PSh(\Atom_n)$ and $P\in\underline{\Mol}_n$.
+Using $\Gen=\Free^{-1}$ on $(\underline{\Mol}_n)^{\Inert}$ (\use{thm:past-synthesis-context-conduche}), the canonical colimit $\Gen(P)\simeq\colim_{(\Atom_n)_{/\Gen(P)}}\Gen(A)$ in $\Cpd_n$ (\use{cor:mola-atom-density}) yields
+\[
+  \Map_{\Cpd_n}\bigl(\Gen(P),X\bigr)
+  \simeq\lim_{((\Atom_n)_{/\Gen(P)})^{\op}}X(A),
+\]
+naturally in $P\in(\underline{\Mol}_n)^{\Inert,\op}$ and $X\in\Cpd_n$.
+By the pointwise right Kan extension criterion (\cite[text={Proposition~7.3.5.1}, tag={0300}]{Lur18} and the dual of \cite[text={Corollary~7.3.6.15}, tag={030S}]{Lur18}), this identifies $P\mapsto\Map_{\Cpd_n}(\Gen(P),X)$ with $\Ran_{u^{\op}}X$.
+
+\emph{Assertion~\mention[short]{item:nerve-atom-rke-segal}.}
+Restriction $u^*$ is left adjoint to $\Ran_{u^{\op}}$ (the dual of \cite[text={Corollary~7.3.6.3}, tag={030B}]{Lur18}).
+By \mention[short]{item:nerve-atom-rke-formula}, for every $F\in\PSh(\underline{\Mol}_n)$ and every $P\in\underline{\Mol}_n$, the component at $P$ of the unit $F|_{(\underline{\Mol}_n)^{\Inert,\op}}\to\Ran_{u^{\op}}(F|_{\Atom_n^{\op}})$ is the comparison map $F(P)\to\lim_{((\Atom_n)_{/\Gen(P)})^{\op}}F(A)$ of \use{def:nerve-molecule-segal}.
+Hence $F\in\Seg(\underline{\Mol}_n)$ if and only if the unit is an equivalence.
+\end{proof}
+
+\begin{notation}[The restricted nerve]
+\label[{Defines the restricted nerve $N_{\underline{\Mol}_n}\colon\Catn{n}\to\PSh(\underline{\Mol}_n)$ and the Yoneda embedding $\yo\colon\underline{\Mol}_n\hookrightarrow\PSh(\underline{\Mol}_n)$.}]{not:nerve-restricted-nerve}
+Let $n\geq0$.
+Using the full inclusion $\underline{\Mol}_n\hookrightarrow\Catn{n}$ of \use{def:nerve-molecule-pattern}, define the \emph{restricted nerve} by
+\[
+  N_{\underline{\Mol}_n}\colon\Catn{n}\longrightarrow\PSh(\underline{\Mol}_n),
+  \qquad N_{\underline{\Mol}_n}(D)(P)=\Map(P,D),
+\]
+and write $\yo\colon\underline{\Mol}_n\hookrightarrow\PSh(\underline{\Mol}_n)$ for the Yoneda embedding.
+\end{notation}
+
+\begin{proposition}[Nerves of higher categories are Segal]
+\label[{Proves that for every $(\infty,n)$-category $D$, the restricted nerve $N_{\underline{\Mol}_n}(D)$ is Segal; in particular, every representable presheaf $\yo(P)$ is Segal.}]{prop:nerve-nerves-segal}
+Let $n\geq0$.
+For every $D\in\Catn{n}$, the restricted nerve $N_{\underline{\Mol}_n}(D)$ (\use{not:nerve-restricted-nerve}) belongs to $\Seg(\underline{\Mol}_n)$.
+In particular, for every $P\in\underline{\Mol}_n$, $\yo(P)\in\Seg(\underline{\Mol}_n)$.
+\end{proposition}
+\begin{proof}[label={prf:nerve-nerves-segal}, proves={prop:nerve-nerves-segal}, description={Applies $\Map(-,D)$ to the canonical presentation of each molecule as a colimit of atoms in $\Catn{n}$.}]
+For every $P\in\underline{\Mol}_n$, \use{cor:mola-atom-density} gives $P\simeq\colim_{(\Atom_n)_{/\Gen(P)}}A$ in $\Catn{n}$.
+Applying $\Map(-,D)\colon\Catn{n}^{\op}\to\Spa$ carries this colimit to the limit
+\[
+  \Map(P,D)\xrightarrow{\ \simeq\ }\lim_{((\Atom_n)_{/\Gen(P)})^{\op}}\Map(A,D),
+\]
+so $N_{\underline{\Mol}_n}(D)\in\Seg(\underline{\Mol}_n)$ (\use{def:nerve-molecule-segal}).
+Because $\underline{\Mol}_n\hookrightarrow\Catn{n}$ is full (\use{def:nerve-molecule-pattern}), $\yo(P)\simeq N_{\underline{\Mol}_n}(P)\in\Seg(\underline{\Mol}_n)$.
+\end{proof}
+
+\begin{theorem}[Composite characterization of molecule Segal presheaves]
+\label[{Proves that a presheaf on $\underline{\Mol}_n$ is Segal if and only if it carries every binary composite cocone to a pullback square of spaces.}]{thm:nerve-composite-segal}
+Let $n\geq0$.
+A presheaf $F\in\PSh(\underline{\Mol}_n)$ belongs to $\Seg(\underline{\Mol}_n)$ (\use{def:nerve-molecule-segal}) if and only if $F$ sends every binary composite cocone (\use{def:nerve-molecule-cocones}) to a pullback square in $\Spa$.
+\end{theorem}
+\begin{proof}[label={prf:nerve-composite-segal}, proves={thm:nerve-composite-segal}, description={Uses the right Kan extension formula from atoms to obtain necessity from computad pushouts and sufficiency by induction on dimension and inductive generation of $\Mol_k$.}]
+Let $u\colon\Atom_n\hookrightarrow(\underline{\Mol}_n)^{\Inert}$ be the full inclusion (\use{item:nerve-molecule-pattern-properties-atoms-elementary-inert-objects}).
+Let $F\in\PSh(\underline{\Mol}_n)$, let $X_F\in\Cpd_n$ correspond to $F|_{\Atom_n^{\op}}\in\PSh(\Atom_n)$ under \use{thm:mola-computads-presheaves}, put $G:=\Ran_{u^{\op}}(F|_{\Atom_n^{\op}})$, and let $\eta\colon F|_{(\underline{\Mol}_n)^{\Inert,\op}}\to G$ be the unit of $u^*\dashv\Ran_{u^{\op}}$.
+By \use{lem:nerve-atom-right-kan-extension}, $G(P)\simeq\Map_{\Cpd_n}(\Gen(P),X_F)$ naturally in $P\in(\underline{\Mol}_n)^{\Inert,\op}$, and $F\in\Seg(\underline{\Mol}_n)$ if and only if $\eta$ is an equivalence.
+
+\emph{Step~1: Segal presheaves send binary composite cocones to pullbacks.}
+For every binary composite cocone $Q\circ_iP=P\amalg_RQ$, we have $\Gen(Q\circ_iP)\simeq\Gen(P)\amalg_{\Gen(R)}\Gen(Q)$ in $\Cpd_n$ (\use{lem:nerve-cocone-pushout}).
+Hence $G\simeq\Map_{\Cpd_n}(\Gen(-),X_F)$ sends this cocone to a pullback square in $\Spa$.
+If $F\in\Seg(\underline{\Mol}_n)$, then $\eta$ is an equivalence, so $F$ also sends every binary composite cocone to a pullback square in $\Spa$.
+
+\emph{Step~2: the converse.}
+Suppose $F$ sends every binary composite cocone to a pullback square in $\Spa$.
+Because $u$ is fully faithful, $\eta_A$ is an equivalence for every $A\in\Atom_n$ (the dual of \cite[text={Corollary~7.3.6.15}, tag={030S}]{Lur18}).
+We prove by induction on $0\leq k\leq n$ that $\eta_P$ is an equivalence for every $P\in\Mol_k$, regarded in $\underline{\Mol}_n$ via \use{item:nerve-molecule-pattern-properties-objects-dimensional-closure}.
+For $k=0$, $\Mol_0\simeq\ast$ (\use{lem:mola-dimension-zero}), so $P\simeq c_0\in\Atom_n$ and $\eta_P$ is an equivalence.
+For $1\leq k\leq n$, assume that $\eta_S$ is an equivalence for every $0\leq j<k$ and every $S\in\Mol_j$, and let $\cW\hookrightarrow\Mol_k$ be the replete full subcategory spanned by those $P\in\Mol_k$ for which $\eta_P$ is an equivalence.
+Then $\cW$ has the following properties:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item for every $Q\in\Mol_{k-1}$, $\walkingid^*Q\in\cW$ by \use{item:mola-descent-identity-extension} and the induction hypothesis;
+  \item every $k$-atom lies in $\cW$;
+  \item if $P,Q\in\cW$ are composable along $R\in\Mol_i$ with $0\leq i<k$, then $Q\circ_iP\in\cW$, since $F$ and $G$ both send the binary composite cocone to a pullback square and $\eta_P$, $\eta_Q$, and $\eta_R$ are equivalences.
+\end{enumerate}
+By inductive generation of $\Mol_k$ (\use{thm:mola-atoms-generate}), $\cW=\Mol_k$.
+Taking $k=n$ covers all of $\underline{\Mol}_n$ (\use{def:nerve-molecule-pattern}), so $\eta$ is an equivalence and $F\in\Seg(\underline{\Mol}_n)$.
+\end{proof}
+
+\begin{corollary}[Colimits of Segal presheaves on molecules]
+\label[{Proves that $\Seg(\underline{\Mol}_n)\hookrightarrow\PSh(\underline{\Mol}_n)$ admits an accessible left adjoint and that its Yoneda embedding carries binary composite cocones to pushouts.}]{cor:nerve-segal-colimits}
+Let $n\geq0$.
+The inclusion $\Seg(\underline{\Mol}_n)\hookrightarrow\PSh(\underline{\Mol}_n)$ admits an accessible left adjoint; in particular, $\Seg(\underline{\Mol}_n)$ is cocomplete.
+The Yoneda embedding factors as a fully faithful functor
+\[
+  \yo\colon\underline{\Mol}_n\hookrightarrow\Seg(\underline{\Mol}_n)
+\]
+and carries every binary composite cocone $Q\circ_iP=P\amalg_RQ$ to a pushout in $\Seg(\underline{\Mol}_n)$.
+\end{corollary}
+\begin{proof}[label={prf:nerve-segal-colimits}, proves={cor:nerve-segal-colimits}, description={Localizes at the small collection of binary composite maps and applies the composite Segal criterion and Yoneda to their colimits.}]
+Choose a small model of $\underline{\Mol}_n$ (\use{item:nerve-molecule-pattern-properties-essential-smallness}).
+The binary composite cocones give a small set of maps
+\[
+  \yo(P)\amalg_{\yo(R)}\yo(Q)\longrightarrow \yo(Q\circ_iP)
+\]
+in its presheaf category.
+By \use{thm:nerve-composite-segal}, their local objects are exactly $\Seg(\underline{\Mol}_n)$.
+By \cite[text={Theorem~9.5.7.1}, tag={06VH}]{Lur18}, $\Seg(\underline{\Mol}_n)$ is an accessible reflective localization of $\PSh(\underline{\Mol}_n)$, so the inclusion admits an accessible left adjoint and $\Seg(\underline{\Mol}_n)$ is cocomplete.
+Representables are Segal by \use{prop:nerve-nerves-segal}, and Yoneda remains fully faithful in this full subcategory \cite[text={Theorem~8.3.3.13}, tag={03NJ}]{Lur18}.
+The displayed maps become equivalences in the localization, which is the asserted pushout property.
+\end{proof}
+
+\begin{notation}[Algebraic patterns and Segal objects]
+\label[{Fixes the notation $\cO^{\mathrm{el}}$, $\cO^{\mathrm{int}}$, $i_{\cO}$, $j_{\cO}$, $\Seg_{\cO}(\cC)$, $U_{\cO}$, $\Free_{\cO}$, $T_{\cO}$, and $\Act_{\cO}(O)$ for an algebraic pattern $\cO$ after Chu--Haugseng.}]{not:nerve-pattern-notation}
+Let $\cO$ be an algebraic pattern \cite[text={Definition~2.1}, label={auto:b2a3d1e057db:definition:1}]{CH21}, with inert--active factorization system $(\cO^{\mathrm{int}},\cO^{\mathrm{act}})$, full subcategory $\cO^{\mathrm{el}}\hookrightarrow\cO^{\mathrm{int}}$ of elementary objects, full elementary inclusion $i_{\cO}\colon\cO^{\mathrm{el}}\hookrightarrow\cO^{\mathrm{int}}$, and wide inert inclusion $j_{\cO}\colon\cO^{\mathrm{int}}\to\cO$.
+For every $\cO$-complete $\infty$-category $\cC$, write $\Seg_{\cO}(\cC)\hookrightarrow\Fun(\cO,\cC)$ for the full subcategory of Segal $\cO$-objects \cite[text={Definition~2.7}, label={auto:b2a3d1e057db:defn:2}]{CH21}, and similarly $\Seg_{\cO^{\mathrm{int}}}(\cC)\hookrightarrow\Fun(\cO^{\mathrm{int}},\cC)$ for the inert subpattern $\cO^{\mathrm{int}}$.
+Write $U_{\cO}\colon\Seg_{\cO}(\cC)\to\Fun(\cO^{\mathrm{el}},\cC)$ for restriction along $j_{\cO}\circ i_{\cO}$.
+When $\cC$ is presentable, write $\Free_{\cO}$ for the left adjoint of $U_{\cO}$ and $T_{\cO}:=U_{\cO}\Free_{\cO}$ for the associated monad on $\Fun(\cO^{\mathrm{el}},\cC)$, called the \emph{free Segal space monad} of $\cO$ when $\cC=\Spa$ \cite[text={Corollary~8.2}, label={cor:freemonadic}]{CH21}.
+For each $O\in\cO$, write $\Act_{\cO}(O):=\bigl((\cO^{\mathrm{act}})_{/O}\bigr)^{\simeq}$ for the $\infty$-groupoid of active morphisms into $O$ in $\cO$ \cite[text={Notation~8.3}, label={auto:b2a3d1e057db:notation:4}]{CH21}.
+\end{notation}
+
+\begin{definition}[Extendable and slim patterns]
+\label[{Defines extendable and slim algebraic patterns after Chu--Haugseng.}]{def:nerve-pattern-terms}
+Let $\cO$ be an algebraic pattern (\use{not:nerve-pattern-notation}).
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item\label[{Extendable algebraic patterns.}]{item:nerve-pattern-terms-extendable}
+  The pattern $\cO$ is \emph{extendable} if left Kan extension $j_{\cO,!}\colon\Fun(\cO^{\mathrm{int}},\Spa)\to\Fun(\cO,\Spa)$ restricts to $\Seg_{\cO^{\mathrm{int}}}(\Spa)\to\Seg_{\cO}(\Spa)$ (equivalent to \cite[text={Definition~8.5}, label={defn:pattext}]{CH21} by \cite[text={Proposition~8.8}, label={prop:extendable}]{CH21}).
+  \item\label[{Slim algebraic patterns.}]{item:nerve-pattern-terms-slim}
+  The pattern $\cO$ is \emph{slim} if every object $O\in\cO$ admits an active morphism $O\to E$ to some elementary object $E\in\cO^{\mathrm{el}}$ \cite[text={Definition~14.7}, label={def slim}]{CH21}.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Polynomial monads]
+\label[{Defines polynomial monads on presheaf $\infty$-categories $\Spa^{\cI}$ after Chu--Haugseng.}]{def:nerve-polynomial-monad}
+Let $\cI$ be a small $\infty$-category, and write $\Spa^{\cI}=\Fun(\cI,\Spa)\simeq\PSh(\cI^{\op})$.
+A monad $T$ on $\Spa^{\cI}$ is \emph{polynomial} if its unit $\eta\colon\id\to T$ and multiplication $\mu\colon T^2\to T$ are cartesian natural transformations and its underlying endofunctor is a local right adjoint \cite[text={Definition~10.4}, label={auto:b2a3d1e057db:defn:22}]{CH21}.
+\end{definition}
+
+\begin{definition}[Saturated patterns]
+\label[{Defines the Weber pattern $\cW(T)$, complete polynomial monads, the saturation $\sigma_{\cO}\colon\cO\to\cW(T_{\cO})$ of a slim extendable pattern, and saturated algebraic patterns after Chu--Haugseng.}]{def:nerve-pattern-saturation}
+Use the notation of \use{not:nerve-pattern-notation} and \use{def:nerve-polynomial-monad}.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item\label[{Weber pattern and completeness of a polynomial monad.}]{item:nerve-pattern-saturation-weber}
+  For a polynomial monad $T$ on $\Spa^{\cI}$, its \emph{Weber pattern} is the algebraic pattern $\cW(T)$ whose opposite $\cW(T)^{\op}\hookrightarrow\Alg_T(\Spa^{\cI})$ is the full subcategory spanned by the free $T$-algebras on objects $X\in\Spa^{\cI}$ admitting a $T$-generic morphism $I\to TX$ from some representable $I\in\cI^{\op}$, equipped with the inert--active factorization system opposite to the Kleisli active--inert factorization system and with elementary objects the free $T$-algebras on representables \cite[text={Definition~11.7, Corollary~12.21, and the opening of \S13}, label={def:Wint}]{CH21}\hiddenmention{CH21:cor intactfact}\hiddenmention{CH21:sec:poly1}.
+  The polynomial monad $T$ is \emph{complete} if the induced functor $\cI\to\cW(T)^{\mathrm{el}}$ is an equivalence \cite[text={Definition~15.1}, label={auto:b2a3d1e057db:defn:29}]{CH21}.
+  \item\label[{Saturation of a slim extendable pattern.}]{item:nerve-pattern-terms-saturation}
+  For a slim extendable pattern $\cO$ (\use{def:nerve-pattern-terms}) with free Segal space monad $T_{\cO}$ (\use{src:nerve-ch21-polynomial}), its \emph{saturation} is the Weber pattern $\overline{\cO}:=\cW(T_{\cO})$, equipped with the canonical morphism of algebraic patterns $\sigma_{\cO}\colon\cO\to\overline{\cO}$ \cite[text={Remark~14.13}, label={rem:overlineO}]{CH21}.
+  \item\label[{Saturated algebraic patterns.}]{item:nerve-pattern-terms-saturated}
+  A slim extendable pattern $\cO$ is \emph{saturated} if the Yoneda embedding $\cO^{\op}\to\Fun(\cO,\Spa)$ factors through $\Seg_{\cO}(\Spa)$, that is, $\Map_{\cO}(O,-)\in\Seg_{\cO}(\Spa)$ for every $O\in\cO$ \cite[text={Definition~14.15}, label={auto:b2a3d1e057db:defn:28}]{CH21}.
+\end{enumerate}
+\end{definition}
+
+\begin{construction}[The molecular pattern]
+\label[{Equips the opposite $\cO=\underline{\Mol}_n^{\op}$ of a small model of $\underline{\Mol}_n$ with its algebraic pattern structure.}]{con:nerve-molecular-pattern}
+Let $n\geq0$, and choose a small equivalent model of the essentially small $\infty$-category $\underline{\Mol}_n$ (\use{item:nerve-molecule-pattern-properties-essential-smallness}).
+The \emph{molecular pattern} is the algebraic pattern $\cO:=\underline{\Mol}_n^{\op}$ (\use{not:nerve-pattern-notation}) equipped with the inert--active factorization system opposite to $(\Act,\Inert)$ (\use{item:nerve-molecule-pattern-properties-inherited-active-inert-factorization-system}) and the full subcategory of elementary objects $\cO^{\mathrm{el}}:=\Atom_n^{\op}$ (\use{item:nerve-molecule-pattern-properties-atoms-elementary-inert-objects}).
+\end{construction}
+
+\begin{lemma}[The molecular pattern is slim, extendable, and saturated]
+\label[{Proves that $\cO=\underline{\Mol}_n^{\op}$ is a slim, extendable, and saturated algebraic pattern, and identifies $\Free_{\cO}X\simeq j_{\cO,!}i_{\cO,*}X$ naturally with $N_{\underline{\Mol}_n}(\Free X)$ via the molecular colimit formula.}]{lem:nerve-molecular-pattern-saturated}
+Let $n\geq0$, and let $\cO=\underline{\Mol}_n^{\op}$ be the molecular pattern (\use{con:nerve-molecular-pattern}).
+Then $\cO$ is slim, extendable, and saturated (\use{def:nerve-pattern-terms}, \use{def:nerve-pattern-saturation}).
+Moreover, under $\Fun(\cO^{\mathrm{el}},\Spa)=\PSh(\Atom_n)\simeq\Cpd_n$ (\use{thm:mola-computads-presheaves}) and $\Seg_{\cO}(\Spa)=\Seg(\underline{\Mol}_n)$ (\use{def:nerve-molecule-segal}), for every $X\in\Cpd_n$ the action of $\Free$ on mapping spaces yields a natural transformation $\tau_X\colon i_{\cO,*}X\to j_{\cO}^*N_{\underline{\Mol}_n}(\Free X)$ in $\Fun(\cO^{\mathrm{int}},\Spa)$ whose transpose under $j_{\cO,!}\dashv j_{\cO}^*$ is an equivalence
+\[
+  \alpha_X\colon\Free_{\cO}X\simeq j_{\cO,!}i_{\cO,*}X\xrightarrow{\ \simeq\ }N_{\underline{\Mol}_n}(\Free X)
+\]
+in $\Seg(\underline{\Mol}_n)$, naturally in $X\in\Cpd_n$, with
+\[
+  (j_{\cO,!}i_{\cO,*}X)(P)\simeq\colim_{(P\actto Q)\in\Mol(P)^{\simeq}}X(Q)
+  \qquad(P\in\underline{\Mol}_n).
+\]
+\end{lemma}
+\begin{proof}[label={prf:nerve-molecular-pattern-saturated}, proves={lem:nerve-molecular-pattern-saturated}, description={Verifies slimness from active marks, identifies $i_{\cO,*}X$ via right Kan extension from atoms and $\Act_{\cO}(P)\simeq\Mol(P)^{\simeq}$, proves $\alpha_X$ is an equivalence via labelled cells, and deduces extendability and saturation from Segalness of nerves.}]
+By \use{con:nerve-molecular-pattern}, $\Fun(\cO^{\mathrm{el}},\Spa)=\PSh(\Atom_n)\simeq\Cpd_n$ (\use{thm:mola-computads-presheaves}) and $\Seg_{\cO}(\Spa)=\Seg(\underline{\Mol}_n)$ (\use{def:nerve-molecule-segal}).
+Every $P\in\underline{\Mol}_n$ admits an active mark $c_n\actto P$ (\use{def:nerve-molecule-pattern}, \use{def:mola-molecules}), which is an active morphism $P\actto c_n$ in $\cO$.
+The globe $c_n$ is the atom on the profile $\id_{\partial c_n}$ for $n\geq1$, and $c_0=\At(\varnothing)$ (\use{def:mola-atoms}), so $c_n\in\Atom_n^{\op}=\cO^{\mathrm{el}}$.
+Hence $\cO$ is slim (\use{item:nerve-pattern-terms-slim}).
+
+Since $i_{\cO}\colon\Atom_n^{\op}\hookrightarrow(\underline{\Mol}_n)^{\Inert,\op}$ is $u^{\op}$, \use{item:nerve-atom-rke-formula} yields
+\[
+  (i_{\cO,*}X)(P)\simeq\Map_{\Cpd_n}\bigl(\Gen(P),X\bigr)=X(P),
+\]
+naturally in $P\in\cO^{\mathrm{int}}=(\underline{\Mol}_n)^{\Inert,\op}$ and $X\in\Cpd_n$.
+The action of $\Free$ on mapping spaces yields the natural transformation $\tau_X\colon i_{\cO,*}X\to j_{\cO}^*N_{\underline{\Mol}_n}(\Free X)$ in $\Fun(\cO^{\mathrm{int}},\Spa)$, transposing under $j_{\cO,!}\dashv j_{\cO}^*$ to $\alpha_X\colon j_{\cO,!}i_{\cO,*}X\to N_{\underline{\Mol}_n}(\Free X)$ in $\PSh(\underline{\Mol}_n)$.
+
+Let $P\in\underline{\Mol}_n$.
+Every active functor $P\actto Q$ in $\Free_n$ has $Q\in\underline{\Mol}_n$ (\use{item:nerve-molecule-pattern-properties-objects-dimensional-closure}).
+Hence $\Act_{\cO}(P)\simeq\Mol(P)^{\simeq}$ (\use{not:nerve-pattern-notation}, \use{def:mola-molecules}).
+By \use{src:nerve-ch21-lke},
+\[
+  (j_{\cO,!}i_{\cO,*}X)(P)\simeq\colim_{(P\actto Q)\in\Mol(P)^{\simeq}}X(Q),
+\]
+under which $\alpha_{X,P}$ sends $(a\colon P\actto Q,\,g\in X(Q))$ to $\Free(g)\circ a\in\Map(P,\Free X)$.
+This is the equivalence of \use{lem:mola-free-factorizations} and \use{item:mola-cells-labelled-mapping-spaces-colimits-molecular-labelings}, so $\alpha_X\colon j_{\cO,!}i_{\cO,*}X\xrightarrow{\simeq}N_{\underline{\Mol}_n}(\Free X)$ is an equivalence in $\PSh(\underline{\Mol}_n)$, naturally in $X\in\Cpd_n$.
+
+Every object of $\Seg_{\cO^{\mathrm{int}}}(\Spa)$ is of the form $i_{\cO,*}X$ (\use{src:nerve-ch21-monadicity}), and $N_{\underline{\Mol}_n}(\Free X)\in\Seg(\underline{\Mol}_n)=\Seg_{\cO}(\Spa)$ (\use{prop:nerve-nerves-segal}).
+Hence $\cO$ is extendable (\use{item:nerve-pattern-terms-extendable}), and $\Free_{\cO}\simeq j_{\cO,!}i_{\cO,*}$ (\use{src:nerve-ch21-extendable-free}).
+Because $\yo(P)\in\Seg(\underline{\Mol}_n)$ for every $P\in\underline{\Mol}_n$ (\use{prop:nerve-nerves-segal}), $\cO$ is also saturated (\use{item:nerve-pattern-terms-saturated}).
+\end{proof}
+
+\begin{notation}[The $\Tmon{n}$-algebra comparison functor]
+\label[{Defines the free--forgetful adjunction $\Free_{\Tmon{n}}\dashv U_{\Tmon{n}}$ and the comparison functor $\kappa_n\colon\Catn{n}\to\Alg_{\Tmon{n}}(\Cpd_n)$ induced by $\Free\dashv U_n$.}]{not:nerve-comparison-functor}
+Let $n\geq0$, with $\Free\dashv U_n\colon\Cpd_n\rightleftarrows\Catn{n}$ (\use{prop:past-synthesis-realization-right-adjoint}) and free-category monad $\Tmon{n}=U_n\Free$ (\use{not:cpd-monad}).
+Write $\Free_{\Tmon{n}}\dashv U_{\Tmon{n}}\colon\Cpd_n\rightleftarrows\Alg_{\Tmon{n}}(\Cpd_n)$ for the free--forgetful adjunction of $\Tmon{n}$.
+Write
+\[
+  \kappa_n\colon\Catn{n}\longrightarrow\Alg_{\Tmon{n}}(\Cpd_n)
+\]
+for the comparison functor over $\Cpd_n$ induced by the left $\Tmon{n}$-module structure on $U_n$ (\use{src:nerve-ha-endomorphism-monads}).
+\end{notation}
+
+\begin{proposition}[Segal presheaves on molecules are $\Tmon{n}$-algebras]
+\label[{Proves that $U_{\cO}\colon\Seg(\underline{\Mol}_n)\to\Cpd_n$ is monadic with monad $T_{\cO}\simeq\Tmon{n}$ given by the molecular colimit formula, and that the induced equivalence $\Phi_{\cO}\colon\Seg(\underline{\Mol}_n)\xrightarrow{\simeq}\Alg_{\Tmon{n}}(\Cpd_n)$ identifies $N_{\underline{\Mol}_n}$ with $\kappa_n$.}]{prop:nerve-segal-algebras}
+Let $n\geq0$, let $\cO=\underline{\Mol}_n^{\op}$ be the molecular pattern (\use{con:nerve-molecular-pattern}), and let $\kappa_n\colon\Catn{n}\to\Alg_{\Tmon{n}}(\Cpd_n)$ be the comparison functor (\use{not:nerve-comparison-functor}).
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Monadicity and formula for $\Tmon{n}$.}]{item:nerve-segal-algebras-monad}
+  The restriction $U_{\cO}\colon\Seg(\underline{\Mol}_n)\to\Cpd_n$ is monadic with monad $T_{\cO}\simeq\Tmon{n}$, and for every $X\in\Cpd_n$ and every $A\in\underline{\Mol}_n$ with $\Gen(A)\in\Atom_n$,
+  \[
+    (\Tmon{n}X)(A)\simeq\colim_{(A\actto P)\in\Mol(A)^{\simeq}}X(P).
+  \]
+  \item\label[{Equivalence between Segal presheaves on molecules and $\Tmon{n}$-algebras.}]{item:nerve-segal-algebras-equivalence}
+  The induced functor $\Phi_{\cO}\colon\Seg(\underline{\Mol}_n)\xrightarrow{\simeq}\Alg_{\Tmon{n}}(\Cpd_n)$ is an equivalence over $\Cpd_n$ satisfying $\Phi_{\cO}\circ N_{\underline{\Mol}_n}\simeq\kappa_n$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[label={prf:nerve-segal-algebras}, proves={prop:nerve-segal-algebras}, description={Matches $T_{\cO}$ with the endomorphism monad $\Tmon{n}$ of $U_n$ via Lurie's endomorphism-monad criterion and $\alpha\colon\Free_{\cO}\xrightarrow{\simeq}N_{\underline{\Mol}_n}\Free$, then evaluates $\alpha_X$ at atoms.}]
+By \use{src:nerve-ch21-monadicity} and \use{lem:nerve-molecular-pattern-saturated}, $\Free_{\cO}\dashv U_{\cO}\colon\Cpd_n\rightleftarrows\Seg(\underline{\Mol}_n)$ is monadic with $\Free_{\cO}\simeq j_{\cO,!}i_{\cO,*}$ and counit $\varepsilon_{\cO}$, inducing an equivalence $\Phi_{\cO}\colon\Seg(\underline{\Mol}_n)\xrightarrow{\simeq}\Alg_{T_{\cO}}(\Cpd_n)$ over $\Cpd_n$.
+In particular, $U_{\cO}$ lifts to a left $T_{\cO}$-module $\overline U_{\cO}$ with action $U_{\cO}\varepsilon_{\cO}$ (\use{src:nerve-ha-endomorphism-monads}).
+Since $U_{\cO}\circ N_{\underline{\Mol}_n}\simeq U_n$ (\use{prop:mola-free-nerve-realization}), precomposing $\overline U_{\cO}$ with $N_{\underline{\Mol}_n}$ lifts $U_n$ to a left $T_{\cO}$-module $\overline U_n$ with action $U_{\cO}\varepsilon_{\cO}N_{\underline{\Mol}_n}$, yielding the commutative diagram
+\[
+  \begin{tikzcd}[column sep=large]
+    \Catn{n}\arrow[r,"N_{\underline{\Mol}_n}"]\arrow[dr,"U_n"'] & \Seg(\underline{\Mol}_n)\arrow[r,"\Phi_{\cO}","\simeq"']\arrow[d,"U_{\cO}"] & \Alg_{T_{\cO}}(\Cpd_n)\arrow[dl,"U_{T_{\cO}}"]\\
+    & \Cpd_n. &
+  \end{tikzcd}
+\]
+Let $\tau_X$ and $\alpha_X\colon\Free_{\cO}X\xrightarrow{\simeq}N_{\underline{\Mol}_n}(\Free X)$ be the natural transformations of \use{lem:nerve-molecular-pattern-saturated}.
+Restricting $\tau_X$ to $A\in\underline{\Mol}_n$ with $\Gen(A)\in\Atom_n$ gives $\Free\colon X(A)\to\Map(A,\Free X)$, which is the unit $\eta_X\colon X\to U_n\Free X\simeq U_{\cO}N_{\underline{\Mol}_n}(\Free X)$ (\use{prop:mola-free-nerve-realization}).
+The adjunction $\Free_{\cO}\dashv U_{\cO}$ is the composite of the equivalence $i_{\cO,*}\colon\Fun(\cO^{\mathrm{el}},\Spa)\xrightarrow{\simeq}\Seg_{\cO^{\mathrm{int}}}(\Spa)$ and $j_{\cO,!}\dashv j_{\cO}^*$ restricted to the Segal subcategories.
+Thus $\alpha\colon\Free_{\cO}\xrightarrow{\simeq}N_{\underline{\Mol}_n}\Free$ is the adjoint mate $(\varepsilon_{\cO}N_{\underline{\Mol}_n}\Free)\circ(\Free_{\cO}\eta)$ of $\eta$.
+Hence the composite
+\[
+  T_{\cO}\xrightarrow{\ T_{\cO}\eta\ }T_{\cO}U_n\Free\xrightarrow{\ U_{\cO}\varepsilon_{\cO}N_{\underline{\Mol}_n}\Free\ }U_n\Free
+\]
+is $U_{\cO}(\alpha)$, which is an equivalence.
+
+By \use{src:nerve-ha-endomorphism-monads}, $\overline U_n$ exhibits $T_{\cO}$ as the endomorphism monad $\Tmon{n}$ of $U_n$.
+Hence $T_{\cO}\simeq\Tmon{n}$ on $\Cpd_n$ and $\Phi_{\cO}\circ N_{\underline{\Mol}_n}\simeq\kappa_n\colon\Catn{n}\to\Alg_{\Tmon{n}}(\Cpd_n)$, proving \mention[short]{item:nerve-segal-algebras-equivalence}.
+Evaluating $\alpha_X$ at $A\in\underline{\Mol}_n$ with $\Gen(A)\in\Atom_n$ via \use{lem:nerve-molecular-pattern-saturated} gives
+\[
+  (\Tmon{n}X)(A)\simeq\colim_{(A\actto P)\in\Mol(A)^{\simeq}}X(P),
+\]
+proving \mention[short]{item:nerve-segal-algebras-monad}.
+\end{proof}
+
+\begin{proposition}[$\Tmon{n}$ is a complete polynomial monad]
+\label[{Proves that the free-category monad $\Tmon{n}$ on $\Cpd_n$ is a complete polynomial monad and that $\sigma_{\cO}\colon\underline{\Mol}_n^{\op}\xrightarrow{\simeq}\cW(\Tmon{n})$ is an equivalence of algebraic patterns.}]{prop:nerve-polynomial-comonadic}
+Let $n\geq0$, and let $\cO=\underline{\Mol}_n^{\op}$ be the molecular pattern (\use{con:nerve-molecular-pattern}).
+Then the free-category monad $\Tmon{n}$ on $\Cpd_n$ (\use{not:cpd-monad}) is a complete polynomial monad (\use{def:nerve-polynomial-monad}, \use{def:nerve-pattern-saturation}), and the saturation morphism
+\[
+  \sigma_{\cO}\colon\underline{\Mol}_n^{\op}\xrightarrow{\ \simeq\ }\cW(\Tmon{n})
+\]
+is an equivalence of algebraic patterns.
+\end{proposition}
+\begin{proof}[label={prf:nerve-polynomial-comonadic}, proves={prop:nerve-polynomial-comonadic}, description={Combines slimness, extendability, and saturation of $\underline{\Mol}_n^{\op}$ with $T_{\cO}\simeq\Tmon{n}$ and Chu--Haugseng's saturation results.}]
+By \use{lem:nerve-molecular-pattern-saturated}, $\cO=\underline{\Mol}_n^{\op}$ is slim, extendable, and saturated, and by \use{item:nerve-segal-algebras-monad}, $\Tmon{n}\simeq T_{\cO}$.
+Hence $\Tmon{n}$ is polynomial by \use{src:nerve-ch21-polynomial} and complete by \use{src:nerve-ch21-monad-complete}, and $\sigma_{\cO}\colon\underline{\Mol}_n^{\op}\xrightarrow{\simeq}\cW(\Tmon{n})$ is an equivalence of algebraic patterns by \use{src:nerve-ch21-saturation}.
+\end{proof}
+
+\section{The collar theorem}\label{sec:nerve-collar}
+
+Let $1\leq k\leq n$ and $B\in\partial\Mol_k$.
+By \mention{thm:nerve-collar}, the atomic cocone map $q_B\colon\operatorname{Corep}_k(B)\to \yo(\At B)$ is an equivalence in $\Seg(\underline{\Mol}_n)$.
+In $\Seg(\underline{\Mol}_n)$, $\yo(\At B)$ is thus obtained by attaching one $k$-globe to the faces of $B$ along its boundary.
+Every $F\in\Seg(\underline{\Mol}_n)$ carries this atomic cocone to a limit in $\Spa$.
+The proof of \mention{thm:nerve-collar} builds the collar $\Col_\bullet(B)$ (\mention{def:nerve-collar}) and a retraction $\tilde t_\bullet(B)$ of its cocone map $e_\bullet(B)$ (\mention{lem:nerve-collar-labels}).
+The inverse of $q_B$ is $\tilde t_k(B)\circ \yo(h_B)$, where $h_B\colon\At(B)\to\Col(B)$ is adjoint to $\phi_B^{-1}$ under $\At\dashv\partial$.
+
+\begin{notation}[The globular index and inert face inclusions]
+\label[{Names the inert globular indexing category, its diagram of globes, and the inert face inclusions $f_j^\epsilon(S)$ and face cocones $f_{<r}(S), f(S)$ used by the corepresenting objects and collars.}]{not:nerve-globular-index}
+Fix $n\geq0$.
+For $1\leq m\leq n$, let $\mathbb G_{\geq m}$ be the full subcategory of $(\underline{\Mol}_n)^{\Inert}$ spanned by $c_m,\ldots,c_n$, and write
+\[
+  c_\bullet\colon\mathbb G_{\geq m}\longrightarrow\underline{\Mol}_n
+\]
+for the inclusion.
+Use $\Face_m$ and $\Face_m^\pm$ for the face posets of \use{not:globular-boundaries}, $c\colon\Face_{n+1}\to\underline{\Mol}_n$ for their diagram of globes $(i,\epsilon)\mapsto c_i$, and $\sigma_j^\epsilon$ for the globular inclusions of \use{not:pasting-globes}.
+For $0\leq m\leq n$, $S\in\Mol_m$, and $(j,\epsilon)\in\Face_m$, write $f_j^\epsilon(S)\colon\partial_j^\epsilon S\inertto S$ for the inert face inclusion (\use{def:mola-faces}, \use{lem:mola-restriction-formula}).
+For $1\leq r\leq m$, write $f_{<r}(S)$ for the resulting inert face cocone $\Face_r\to(\underline{\Mol}_n)^{\Inert}_{/S}$ obtained from $\Face_r\to(\Free_n)_{/c_m}$ (\use{lem:mola-restriction-functorial}), abbreviating $f(S):=f_{<m}(S)$ when $r=m$.
+\end{notation}
+
+\begin{lemma}[Identification of the globular index]
+\label[{Identifies the globular index $\mathbb G_{\geq m}$ with the ordinary category of face inclusions among globes $c_m,\ldots,c_n$.}]{lem:nerve-globular-index}
+For every $n\geq0$ and $1\leq m\leq n$, the category $\mathbb G_{\geq m}$ of \use{not:nerve-globular-index} is equivalent to the ordinary category with objects $c_m,\ldots,c_n$ whose morphisms $c_j\to c_k$ are $\sigma_j^-,\sigma_j^+$ for $j<k$, $\id_{c_j}$ for $j=k$, and none for $j>k$, subject to the relations of \use{item:cells-basic-composition-globular-face-inclusions}.
+\end{lemma}
+\begin{proof}[label={prf:nerve-globular-index}, proves={lem:nerve-globular-index}, description={Combines discreteness of mapping spaces between globes with generator preservation by inert maps to identify the morphisms of $\mathbb G_{\geq m}$ with the globular face inclusions.}]
+The embedding of \use{item:cells-basic-globular-sums-simplices} makes the mapping spaces between globes discrete.
+An inert map preserves computad generators (\use{thm:past-synthesis-context-conduche}), so between these strict globes the only possible inert maps $c_j\to c_k$ are the two signed face maps for $j<k$, the identity for $j=k$, and none for $j>k$.
+Conversely, the signed face maps lift to computad maps by \use{lem:cpd-globes}, hence are inert by \use{thm:past-synthesis-context-conduche}.
+Their relations are those of \use{item:cells-basic-composition-globular-face-inclusions}, identifying $\mathbb G_{\geq m}$ with the stated ordinary category.
+\end{proof}
+
+\begin{construction}[Corepresenting objects of profiles]
+\label[{Constructs the corepresenting objects $\operatorname{Corep}_\bullet(B)$ of profiles, their cocone maps $e_S$, endpoint transformations $u^\pm$, and atomic cocone maps $q_B$ from the coherent inert face diagrams.}]{con:nerve-corep-cocone}
+Fix $n\geq0$ and use \use{not:nerve-globular-index} and \use{lem:nerve-globular-index}.
+All colimits below are taken in $\Seg(\underline{\Mol}_n)$ or its indicated functor category (\use{cor:nerve-segal-colimits}).
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item\label[{Corepresenting object.}]{item:nerve-corep-cocone-corepresenting}
+  For $1\leq m\leq n$ and $B\in\partial\Mol_m$, applying \use{lem:mola-restriction-functorial} to $\Face_m\to(\Free_n)_{/\partial c_m}$ (\use{not:globular-boundaries}) yields the inert face diagram
+  \[
+    B_\bullet\colon\Face_m\longrightarrow(\underline{\Mol}_n)^{\Inert},
+    \qquad (j,\epsilon)\longmapsto B_j^\epsilon,
+  \]
+  and the active marking $\mu_B\colon c|_{\Face_m}\Longrightarrow B_\bullet$ in $\Fun(\Face_m,\underline{\Mol}_n)$ (\use{item:mola-descent-profiles}, \use{item:nerve-molecule-pattern-properties-objects-dimensional-closure}).
+  Write
+  \[
+    \yo(\partial c_m):=\colim_{(j,\epsilon)\in\Face_m}\yo(c_j),
+    \qquad \yo(B):=\colim_{(j,\epsilon)\in\Face_m}\yo(B_j^\epsilon).
+  \]
+  The \emph{corepresenting object} of $B$ is the pushout
+  \[
+    \operatorname{Corep}_\bullet(B):=\yo(c_\bullet)\mathop{\amalg}_{\const(\yo(\partial c_m))}\const\bigl(\yo(B)\bigr)
+    \quad\text{in }\Fun\bigl(\mathbb G_{\geq m},\Seg(\underline{\Mol}_n)\bigr),
+  \]
+  formed along the globular-face transformation $\sigma\colon\const(\yo(\partial c_m))\to \yo(c_\bullet)$ and the transformation induced by $\mu_B$.
+  To specify the dependence on $B$, take this pushout of the restriction diagrams in $\Fun(\partial\Mol_m\times\mathbb G_{\geq m},\Seg(\underline{\Mol}_n))$ before evaluation at $B$.
+  Write $\operatorname{Corep}_k(B):=\operatorname{Corep}_\bullet(B)(c_k)$ for $m\leq k\leq n$.
+
+  \item\label[{Cocone maps.}]{item:nerve-corep-cocone-maps}
+  For $1\leq r\leq k\leq n$ and $S\in\Mol_k$, put
+  \[
+    \partial_{<r}S:=(\partial c_r\to c_k)^!S\in\partial\Mol_r
+  \]
+  (\use{lem:mola-cartesian-transport}).
+  Apply \use{lem:mola-restriction-functorial} to $\Face_r\to(\Free_n)_{/c_k}$.
+  Define the \emph{cocone map}
+  \[
+    e_S\colon\operatorname{Corep}_k(\partial_{<r}S)\longrightarrow \yo(S)
+  \]
+  by the resulting cocone: its restriction to $\yo(c_k)$ is the active mark of $S$, and its restriction to $\yo(\partial_{<r}S)$ is the colimit of the inert face inclusions.
+  Suppress $r$ from $e_S$ when it is specified by $\partial_{<r}S$.
+
+  \item\label[{Endpoint maps $u^\pm$.}]{item:nerve-corep-cocone-endpoint-maps}
+  For $2\leq m\leq n$ and $B'\in\partial\Mol_{m-1}$, define the \emph{endpoint maps}
+  \[
+    u^-,u^+\colon\const\bigl(\operatorname{Corep}_{m-1}(B')\bigr)
+    \rightrightarrows\operatorname{Corep}_\bullet(B')|_{\mathbb G_{\geq m}}
+  \]
+  as the transformations induced by $\sigma_{m-1}^-,\sigma_{m-1}^+\colon\const(c_{m-1})\rightrightarrows c_\bullet|_{\mathbb G_{\geq m}}$.
+
+  \item\label[{The atomic cocone map $q_B$.}]{item:nerve-corep-cocone-atomic-map}
+  Let $1\leq m\leq n$ and let $B\in\partial\Mol_m$.
+  Let $\eta_B\colon B\xrightarrow{\simeq}\partial\At(B)$ be the unit of \use{thm:mola-atom-adjunction}.
+  Define the \emph{atomic cocone map} by
+  \[
+    q_B:=e_{\At(B)}\circ\operatorname{Corep}_m(\eta_B)\colon\operatorname{Corep}_m(B)\longrightarrow \yo(\At B).
+  \]
+\end{enumerate}
+\end{construction}
+
+\begin{lemma}[Universal property and functoriality of corepresenting objects]
+\label[{Identifies the mapping spaces out of corepresenting objects with $R_{B,k}(F)$ and proves functoriality of their cocone maps and naturality of their two face squares.}]{lem:nerve-corep-cocone-properties}
+Let $n\geq0$ and use the construction of \use{con:nerve-corep-cocone}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Mapping spaces from corepresenting objects.}]{item:nerve-corep-cocone-properties-mapping-spaces-corepresenting-cocones}
+  For $1\leq m\leq k\leq n$, $B\in\partial\Mol_m$, and $F\in\Seg(\underline{\Mol}_n)$, set
+  \[
+    R_{B,k}(F):=F(c_k)\mathop{\times}_{\lim_{\Face_m^{\op}}F(c_j)}\lim_{\Face_m^{\op}}F(B_j^\epsilon),
+    \qquad R_B(F):=R_{B,m}(F).
+  \]
+  Restriction to the defining cocone induces an equivalence
+  \[
+    \Map_{\Seg(\underline{\Mol}_n)}\bigl(\operatorname{Corep}_k(B),F\bigr)
+    \xrightarrow{\ \simeq\ }R_{B,k}(F),
+  \]
+  natural in $B$, $c_k\in\mathbb G_{\geq m}$, and $F$.
+  \item\label[{Functoriality of the corepresenting comparison.}]{item:nerve-corep-cocone-properties-functoriality-corepresenting-comparison}
+  For $1\leq r\leq k\leq n$, the cocone maps define a functor
+  \[
+    \Mol_k\longrightarrow\Fun\bigl([1],\Seg(\underline{\Mol}_n)\bigr),
+    \qquad S\longmapsto\bigl(e_S\colon\operatorname{Corep}_k(\partial_{<r}S)\to \yo(S)\bigr).
+  \]
+  For $2\leq m\leq n$ and $S\in\Mol_m$, the following squares commute, naturally in $S$:
+  \[
+    \begin{tikzcd}[column sep=huge,row sep=large]
+      \operatorname{Corep}_{m-1}(\partial_{<m-1}S)\arrow[r,"e_{\partial_{m-1}^\pm S}"]\arrow[d,"u_{c_m}^\pm"']
+        &\yo(\partial_{m-1}^\pm S)\arrow[d,"\yo(f_{m-1}^\pm(S))"]\\
+      \operatorname{Corep}_m(\partial_{<m-1}S)\arrow[r,"e_S"'] &\yo(S).
+    \end{tikzcd}
+  \]
+\end{enumerate}
+\end{lemma}
+\begin{proof}[label={prf:nerve-corep-cocone-properties}, proves={lem:nerve-corep-cocone-properties}, description={Tests the defining pointwise pushout by mapping spaces and takes colimits of the coherent restriction diagrams, including their two terminal face subdiagrams.}]
+\emph{Assertion~\mention[short]{item:nerve-corep-cocone-properties-mapping-spaces-corepresenting-cocones}.}
+Colimits in the functor category are pointwise \cite[text={Proposition~7.1.8.2}, tag={05QG}]{Lur18}.
+Mapping the defining pushout of $\operatorname{Corep}_k(B)$ into $F$ gives the pullback of $\Map(\yo(c_k),F)$ and $\Map(\yo(B),F)$ over $\Map(\yo(\partial c_m),F)$.
+Yoneda and the two defining colimits identify these three spaces with the three entries in $R_{B,k}(F)$.
+This construction takes place in the functor categories of $B$, $c_k$, and $F$, so the equivalence is natural in all three variables.
+
+\emph{Assertion~\mention[short]{item:nerve-corep-cocone-properties-functoriality-corepresenting-comparison}.}
+The restriction diagrams and their active markings are functorial in $S$ by \use{lem:mola-restriction-functorial}.
+Taking their $\Face_r$-colimits and the defining pushouts gives the asserted arrow-valued functor.
+For the face squares, apply the same restriction lemma to
+\[
+  \Face_m^\pm=\Face_{m-1}\cup\{(m-1,\pm)\}\longrightarrow(\Free_n)_{/c_m}.
+\]
+The terminal object $(m-1,\pm)$ identifies $\partial_{<m-1}S$ with $\partial(\partial_{m-1}^\pm S)$ in $\partial\Mol_{m-1}$.
+The two inclusions of this face diagram into the diagram over $S$ induce the two displayed squares on taking colimits and pushouts.
+They arise from natural transformations of the restriction diagrams, which supplies their naturality in $S$ and their common lower-face coherences.
+\end{proof}
+
+\begin{construction}[The collar pushout diagrams]
+\label[{Constructs the boundary cocone maps, their comparison homotopies, the triple-globe diagram and its pushed-out maps, including the identity-extension transformations reused in the collar proof.}]{con:nerve-collar-diagrams}
+Let $n\geq0$, let $2\leq m\leq n$, and let
+\[
+  B=(P,Q,\tau)\in\partial\Mol_m
+  \simeq\Mol_{m-1}\times_{\partial\Mol_{m-1}}\Mol_{m-1}
+\]
+(\use{item:mola-descent-profiles}).
+Put $B':=\partial P$, with $\tau\colon B'\xrightarrow{\simeq}\partial Q$, and $T:=\At(B')$.
+Use the corepresenting objects of \use{con:nerve-corep-cocone} and the globular index of \use{not:nerve-globular-index} and \use{lem:nerve-globular-index}.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item\label[{Boundary cocones.}]{item:nerve-collar-diagrams-boundary-cocones}
+  Let $\varepsilon_P\colon T\to P$ be the counit of $\At\dashv\partial$ at $P$, and let $\varepsilon_Q$ be the composite $T\xrightarrow{\At\tau}\At(\partial Q)\to Q$ of $\At\tau$ with the counit at $Q$ (\use{thm:mola-atom-adjunction}).
+  Put
+  \[
+    v^-:=e_P\colon\operatorname{Corep}_{m-1}(B')\to \yo(P),
+    \qquad
+    v^+:=e_Q\circ\operatorname{Corep}_{m-1}(\tau)\colon\operatorname{Corep}_{m-1}(B')\to \yo(Q).
+  \]
+  Let $\ell_P\colon\const(\yo(P))\to\operatorname{Corep}_\bullet(B)$ and $\ell_Q\colon\const(\yo(Q))\to\operatorname{Corep}_\bullet(B)$ be the composites through $\const(\yo(B))$.
+  Define
+  \[
+    \ell_{\mathrm{mid}}\colon\operatorname{Corep}_\bullet(B')|_{\mathbb G_{\geq m}}\longrightarrow\operatorname{Corep}_\bullet(B)
+  \]
+  from the identity on $\yo(c_\bullet)$ and the map $\yo(B')\to \yo(B)$ induced by the common lower face diagram.
+  Let $h^-$ and $h^+$ be the restrictions of the pushout cocone of $\operatorname{Corep}_\bullet(B)$ to the face subdiagrams $\Face_m^-$ and $\Face_m^+$ of $\Face_m$:
+  \[
+    h^-\colon\ell_P\circ\const(v^-)\simeq\ell_{\mathrm{mid}}\circ u^-,
+    \qquad
+    h^+\colon\ell_Q\circ\const(v^+)\simeq\ell_{\mathrm{mid}}\circ u^+.
+  \]
+
+  \item\label[{The triple-globe diagram.}]{item:nerve-collar-diagrams-triple-globe-diagram}
+  In $\Fun(\mathbb G_{\geq m},\Theta_n)$, set
+  \[
+    \Gamma_\bullet:=c_\bullet\amalg_{\const(c_{m-1})}c_\bullet
+        \amalg_{\const(c_{m-1})}c_\bullet,
+  \]
+  with each gluing formed along the target of the preceding copy and the source of the following copy.
+  Write $\mathrm{in}_1,\mathrm{in}_2,\mathrm{in}_3$ for the three leaf inclusions and $\nabla_\bullet\colon c_\bullet\to\Gamma_\bullet$ for their walking composite (\use{not:pasting-globes}).
+  Define $\pi_\bullet\colon\Gamma_\bullet\to c_\bullet$ by
+  \[
+    \pi_\bullet\mathrm{in}_1=\sigma_{m-1}^-\walkingid^{\bullet-(m-1)},
+    \qquad \pi_\bullet\mathrm{in}_2=\id,
+    \qquad \pi_\bullet\mathrm{in}_3=\sigma_{m-1}^+\walkingid^{\bullet-(m-1)}.
+  \]
+  The globular relations used in these diagrams are those of \use{item:cells-basic-globular-identities}.
+
+  \item\label[{Pushed-out maps.}]{item:nerve-collar-diagrams-pushed-out-maps}
+  Regard $\Gamma_\bullet$ as a diagram in $\underline{\Mol}_n$ by \use{not:nerve-globular-inclusion}.
+  In $\Fun(\mathbb G_{\geq m},\Seg(\underline{\Mol}_n))$, put
+  \[
+    \widetilde\Gamma_\bullet
+      :=\yo(\Gamma_\bullet)\amalg_{\const(\yo(\partial c_{m-1}))}\const\bigl(\yo(B')\bigr),
+  \]
+  where $\const(\yo(\partial c_{m-1}))\to\yo(\Gamma_\bullet)$ is the common restriction of $\yo(\mathrm{in}_1)$, $\yo(\mathrm{in}_2)$ and $\yo(\mathrm{in}_3)$ to the faces of dimension less than $m-1$ (\use{item:cells-basic-composition-globular-face-inclusions}).
+  Pushing out the maps of \mention[short]{item:nerve-collar-diagrams-triple-globe-diagram} along $\const(\yo(\partial c_{m-1}))\to\const(\yo(B'))$ defines
+  \[
+    \operatorname{Corep}_\bullet(B')|_{\mathbb G_{\geq m}}
+    \xrightarrow{\widetilde\nabla}\widetilde\Gamma_\bullet
+    \xrightarrow{\widetilde\pi}\operatorname{Corep}_\bullet(B')|_{\mathbb G_{\geq m}},
+  \]
+  and leaf maps $\mathrm{in}_a\colon\operatorname{Corep}_\bullet(B')|_{\mathbb G_{\geq m}}\to\widetilde\Gamma_\bullet$ for $a\in\{1,2,3\}$.
+  For $r\in\{m-1,m\}$, write
+  \[
+    \widehat{\walkingid}_r\colon\operatorname{Corep}_\bullet(B')|_{\mathbb G_{\geq m}}
+        \longrightarrow\const\bigl(\operatorname{Corep}_r(B')\bigr)
+  \]
+  for the map pushed out from $\walkingid^{\bullet-r}\colon c_\bullet\to\const(c_r)$.
+\end{enumerate}
+\end{construction}
+
+\begin{lemma}[Corepresenting objects are double pushouts]
+\label[{Identifies the boundary cocone maps $v^\pm$ via $\varepsilon_P,\varepsilon_Q$ and proves the double-pushout decomposition of $\operatorname{Corep}_\bullet(B)$ in $\Fun(\mathbb G_{\geq m},\Seg(\underline{\Mol}_n))$.}]{lem:nerve-collar-faces}
+Let $n\geq0$, let $2\leq m\leq n$, and let $B\in\partial\Mol_m$.
+Use the objects and maps of \use{con:nerve-collar-diagrams}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Identification of the boundary cocone maps.}]{item:nerve-collar-faces-boundary-maps}
+  The maps $v^-$ and $v^+$ satisfy
+  \[
+    v^-\simeq \yo(\varepsilon_P)\circ q_{B'},\qquad
+    v^+\simeq \yo(\varepsilon_Q)\circ q_{B'}.
+  \]
+  \item\label[{Double-pushout decomposition of $\operatorname{Corep}_\bullet(B)$.}]{item:nerve-collar-faces-boundary-face-comparison-collars}
+  The cocone with legs $\ell_P,\ell_{\mathrm{mid}},\ell_Q$ and homotopies $h^-,h^+$ induces an equivalence
+  \begin{equations*}[rL]
+    &\const\bigl(\yo(P)\bigr)\mathop{\amalg}_{\const(\operatorname{Corep}_{m-1}(B'))}
+      \bigl(\operatorname{Corep}_\bullet(B')|_{\mathbb G_{\geq m}}\bigr)
+      \mathop{\amalg}_{\const(\operatorname{Corep}_{m-1}(B'))}\const\bigl(\yo(Q)\bigr)\\
+    &\hspace{5em}\xrightarrow{\ \simeq\ }\operatorname{Corep}_\bullet(B)
+  \end{equations*}
+  in $\Fun(\mathbb G_{\geq m},\Seg(\underline{\Mol}_n))$, with gluings $(v^-,u^-)$ and $(u^+,v^+)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[label={prf:nerve-collar-faces}, proves={lem:nerve-collar-faces}, description={Computes $v^\pm$ from the triangle identities of $\At\dashv\partial$ and derives the double-pushout decomposition of $\operatorname{Corep}_\bullet(B)$ by pushout pasting from $\Face_m=\Face_m^-\cup_{\Face_{m-1}}\Face_m^+$.}]
+\emph{Assertion~\mention[short]{item:nerve-collar-faces-boundary-maps}.}
+By the triangle identity for $\At\dashv\partial$ (\use{thm:mola-atom-adjunction}), $\partial\varepsilon_P\circ\eta_{B'}\simeq\id_{B'}$ and $\partial\varepsilon_Q\circ\eta_{B'}\simeq\tau$ in $\partial\Mol_{m-1}$.
+Cocone functoriality (\use{item:nerve-corep-cocone-properties-functoriality-corepresenting-comparison}) along $\varepsilon_P$ and $\varepsilon_Q$ therefore gives $\yo(\varepsilon_P)\circ q_{B'}\simeq e_P=v^-$ and $\yo(\varepsilon_Q)\circ q_{B'}\simeq e_Q\circ\operatorname{Corep}_{m-1}(\tau)=v^+$.
+
+\emph{Assertion~\mention[short]{item:nerve-collar-faces-boundary-face-comparison-collars}.}
+The elements $(m-1,-)$ and $(m-1,+)$ are incomparable in $\Face_m=\Face_m^-\cup_{\Face_{m-1}}\Face_m^+$ and terminal in $\Face_m^-$ and $\Face_m^+$ respectively (\use{not:globular-boundaries}); when $m=2$, the intersection $\Face_m^-\cap\Face_m^+$ is $\Face_1=\{(0,-),(0,+)\}$.
+Hence $\mathrm{N}(\Face_m)\cong\mathrm{N}(\Face_m^-)\amalg_{\mathrm{N}(\Face_{m-1})}\mathrm{N}(\Face_m^+)$.
+By \use{src:mocc-pushout-colimits}, \use{item:unival-lur09-cofinality-final}, and \cite[text={dual of Corollary~7.2.2.3}, tag={02XR}]{Lur18}, the defining colimits of \use{item:nerve-corep-cocone-corepresenting} in $\Seg(\underline{\Mol}_n)$ yield the pushouts
+\[
+  \yo(\partial c_m)\simeq \yo(c_{m-1})\mathop{\amalg}_{\yo(\partial c_{m-1})}\yo(c_{m-1}),
+  \qquad
+  \yo(B)\simeq \yo(P)\mathop{\amalg}_{\yo(B')}\yo(Q).
+\]
+Write $\bar\mu_{B'}\colon \yo(\partial c_{m-1})\to \yo(B')$ and $\bar\mu_B\colon \yo(\partial c_m)\to \yo(B)$ for the colimit maps induced by $\mu_{B'}$ and $\mu_B$ (\use{item:nerve-corep-cocone-corepresenting}).
+By pushout pasting \cite[text={Proposition~7.6.2.40}, tag={03FZ}]{Lur18}, pushing out $\yo(\partial c_m)$ along $\bar\mu_{B'}$ yields the equivalence
+\[
+  \yo(\partial c_m)\mathop{\amalg}_{\yo(\partial c_{m-1})}\yo(B')
+  \simeq\operatorname{Corep}_{m-1}(B')\mathop{\amalg}_{\yo(B')}\operatorname{Corep}_{m-1}(B').
+\]
+In $\Fun(\mathbb{G}_{\geq m},\Seg(\underline{\Mol}_n))$, form the vertical diagram
+\[
+  \begin{tikzcd}[column sep=huge]
+    \const\bigl(\yo(\partial c_m)\bigr)\arrow[r,"\sigma"]\arrow[d]
+      & \yo(c_\bullet)\arrow[d]\\
+    \const\bigl(\operatorname{Corep}_{m-1}(B')\amalg_{\yo(B')}\operatorname{Corep}_{m-1}(B')\bigr)\arrow[r,"{(u^-,u^+)}"]\arrow[d,"\const(v^-\amalg_{\yo(B')}v^+)"']
+      & \operatorname{Corep}_\bullet(B')|_{\mathbb{G}_{\geq m}}\arrow[d,"\ell_{\mathrm{mid}}"]\\
+    \const\bigl(\yo(P)\amalg_{\yo(B')}\yo(Q)\bigr)\arrow[r,"{(\ell_P,\ell_Q)}"']
+      & \operatorname{Corep}_\bullet(B).
+  \end{tikzcd}
+\]
+Pasting the pushout defining $\yo(\partial c_m)\amalg_{\yo(\partial c_{m-1})}\yo(B')$ on the left of the top square produces the defining pushout of $\operatorname{Corep}_\bullet(B')|_{\mathbb{G}_{\geq m}}$, so the top square is a pushout \cite[text={Proposition~7.6.2.40}, tag={03FZ}]{Lur18}.
+The left vertical composite is $\const(\bar\mu_B)$, so the outer rectangle is the defining pushout of $\operatorname{Corep}_\bullet(B)$ (\use{item:nerve-corep-cocone-corepresenting}).
+Hence the bottom square is a pushout \cite[text={Proposition~7.6.2.40}, tag={03FZ}]{Lur18}.
+Factor $v^-\amalg_{\yo(B')}v^+$ as the cobase change $v^-\amalg_{\yo(B')}\id_{\operatorname{Corep}_{m-1}(B')}$ of $v^-$ along the first leg followed by the cobase change $\id_{\yo(P)}\amalg_{\yo(B')}v^+$ of $v^+$ along the second leg.
+By pushout pasting \cite[text={Proposition~7.6.2.40}, tag={03FZ}]{Lur18}, this splits the bottom square into successive pushouts along $\const(v^-)$ via $u^-$ and along $\const(v^+)$ via $u^+$.
+The resulting cocone with legs $\ell_P,\ell_{\mathrm{mid}},\ell_Q$ and homotopies $h^-,h^+$ therefore induces the asserted equivalence.
+\end{proof}
+
+\begin{lemma}[The pushed-out triple globe retracts onto $\operatorname{Corep}_\bullet(B')$]
+\label[{Proves the $3$-leaf pushout decomposition of $\widetilde\Gamma_\bullet$ and the retraction and compatibility identities of $\widetilde\nabla$, $\widetilde\pi$, and $\widehat{\walkingid}_r$.}]{lem:nerve-triple-globe-retraction}
+Let $n\geq0$, let $2\leq m\leq n$, and let $B\in\partial\Mol_m$.
+Use the objects and maps of \use{con:nerve-collar-diagrams}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{The $3$-leaf pushout decomposition of $\widetilde\Gamma_\bullet$.}]{item:nerve-triple-globe-retraction-leaf-decomposition}
+  The leaf inclusions of $\Gamma_\bullet$ are inert and its walking composite $\nabla_\bullet$ is active.
+  The three pushed-out leaf maps induce an equivalence
+  \begin{equations*}[rL]
+    &\bigl(\operatorname{Corep}_\bullet(B')|_{\mathbb G_{\geq m}}\bigr)
+      \mathop{\amalg}_{\const(\operatorname{Corep}_{m-1}(B'))}
+      \bigl(\operatorname{Corep}_\bullet(B')|_{\mathbb G_{\geq m}}\bigr)\\
+    &\qquad\mathop{\amalg}_{\const(\operatorname{Corep}_{m-1}(B'))}
+      \bigl(\operatorname{Corep}_\bullet(B')|_{\mathbb G_{\geq m}}\bigr)
+      \xrightarrow{\ \simeq\ }\widetilde\Gamma_\bullet,
+  \end{equations*}
+  with $u^+$ on each preceding leaf glued to $u^-$ on the following leaf.
+  \item\label[{Retraction and identity-collapse identities on $\widetilde\Gamma_\bullet$.}]{item:nerve-triple-globe-retraction-identities}
+  The maps $\widetilde\nabla$, $\widetilde\pi$, and $\widehat{\walkingid}_r$ satisfy the following identities:
+  \begin{enumerate}[label=\textup{(\alph*)}]
+    \item $\widetilde\pi\circ\widetilde\nabla\simeq\id$;
+    \item $\widetilde\nabla\circ u^-\simeq\mathrm{in}_1\circ u^-$ and $\widetilde\nabla\circ u^+\simeq\mathrm{in}_3\circ u^+$;
+    \item $\widetilde\pi\circ\mathrm{in}_1\simeq u^-\circ\widehat{\walkingid}_{m-1}$;
+    \item $\widetilde\pi\circ\mathrm{in}_2\simeq\id$;
+    \item $\widetilde\pi\circ\mathrm{in}_3\simeq u^+\circ\widehat{\walkingid}_{m-1}$;
+    \item $\widehat{\walkingid}_{m-1}\circ u^\pm\simeq\id$ and $\const(\widehat{\walkingid}_{m-1}(c_m))\circ\widehat{\walkingid}_m\simeq\widehat{\walkingid}_{m-1}$.
+  \end{enumerate}
+\end{enumerate}
+\end{lemma}
+\begin{proof}[label={prf:nerve-triple-globe-retraction}, proves={lem:nerve-triple-globe-retraction}, description={Pushes out the strict globular sandwich retraction along $\const(\yo(\partial c_{m-1}))\to\const(\yo(B'))$ using binary composite Segalness.}]
+At $c_k\in\mathbb{G}_{\geq m}$, we have $\Gamma_k=\Sigma^{m-1}([3];c_{k-m},c_{k-m},c_{k-m})$ in $\Theta_n$.
+Splitting off the third leaf and then separating the first two presents $\Gamma_k$ by two binary composite cocones (\use{lem:nerve-globular-segal-restriction}), so the three leaf inclusions are inert (\use{def:nerve-molecule-cocones}).
+The map $\nabla_k$ is $\nabla_{m-1,k}$ followed by a cobase change of $\nabla_{m-1,k}$, hence is active (\use{item:cells-ofs-generation-active-class}).
+By \use{prop:cells-basic}\mention[short]{item:cells-basic-composition-globular-face-inclusions}--\mention[short]{item:cells-basic-retractions-globular-codiagonals}, the maps $\Gamma_\bullet$, $\nabla_\bullet$, $\pi_\bullet$, and $\walkingid^{\bullet-r}$ ($r\in\{m-1,m\}$) are natural over $\mathbb{G}_{\geq m}$, commute with $\sigma|_{\Face_{m-1}}$, and satisfy the strict globular identities
+\begin{equations*}[rL1rL]
+  \pi_\bullet\circ\nabla_\bullet&=\id_{c_\bullet}, &
+  \walkingid^{\bullet-(m-1)}\circ\sigma_{m-1}^\pm&=\id_{c_{m-1}},\\
+  \nabla_\bullet\circ\sigma_{m-1}^-&=\mathrm{in}_1\circ\sigma_{m-1}^-, &
+  \nabla_\bullet\circ\sigma_{m-1}^+&=\mathrm{in}_3\circ\sigma_{m-1}^+.
+\end{equations*}
+By \use{cor:nerve-segal-colimits}, applied pointwise to these two cocones,
+\[
+  \yo(\Gamma_\bullet)\simeq \yo(c_\bullet)\mathop{\amalg}_{\const(\yo(c_{m-1}))}\yo(c_\bullet)\mathop{\amalg}_{\const(\yo(c_{m-1}))}\yo(c_\bullet)
+\]
+in $\Fun(\mathbb{G}_{\geq m},\Seg(\underline{\Mol}_n))$.
+By \cite[text={Proposition~7.6.2.40}, tag={03FZ}]{Lur18}, pushing out along $\const(\yo(\partial c_{m-1}))\to\const(\yo(B'))$ commutes with this $3$-leaf pushout, proving \mention[short]{item:nerve-triple-globe-retraction-leaf-decomposition}.
+It therefore transports the globular identities of $\nabla_\bullet$, $\pi_\bullet$, and $\walkingid^{\bullet-r}$ to the stated identities of \mention[short]{item:nerve-triple-globe-retraction-identities}.
+\end{proof}
+
+\begin{proposition}[Functorial collars exist]
+\label[{Proves inductively that every $m$-profile $B$ admits a collar diagram $\Col_\bullet(B)$, cocone map $e_\bullet(B)$, and boundary equivalence $\phi_B\colon\partial\Col(B)\xrightarrow{\simeq}B$ satisfying the iterated-composite and pushout decompositions.}]{prop:nerve-collar-exists}
+Let $1\leq m\leq n$ and let $B\in\partial\Mol_m$.
+Use the inert face inclusions of \use{not:nerve-globular-index}, the corepresenting objects of \use{con:nerve-corep-cocone}, and, for $m\geq2$, the diagrams of \use{con:nerve-collar-diagrams}.
+There exist, inductively in $m$, a diagram $\Col_\bullet(B)\colon\mathbb{G}_{\geq m}\to(\underline{\Mol}_n)^{\Inert}$ (writing $\Col(B):=\Col_m(B)$), a morphism $e_\bullet(B)\colon\operatorname{Corep}_\bullet(B)\to \yo(\Col_\bullet(B))$ in $\Fun(\mathbb{G}_{\geq m},\Seg(\underline{\Mol}_n))$, and an equivalence $\phi_B\colon\partial\Col(B)\xrightarrow{\simeq}B$ in $\partial\Mol_m$ satisfying:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{The collar cocone map.}]{item:nerve-collar-exists-cocone-map}
+  the restriction of $e_\bullet(B)$ to $\yo(c_\bullet)$ is a pointwise active mark $\mu_\bullet(B)\colon c_\bullet\Rightarrow\Col_\bullet(B)$, and its restriction to each representable face leg $\yo(B_j^\epsilon)$ of $\const(\yo(B))$ is induced by a pointwise inert map;
+  \item\label[{The collar boundary equivalence.}]{item:nerve-collar-exists-boundary-equiv}
+  we have $e_m(B)\simeq e_{\Col(B)}\circ\operatorname{Corep}_m(\phi_B^{-1})$;
+  \item\label[{The collar in dimension one.}]{item:nerve-collar-dimension-one}
+  for $m=1$, $\Col_\bullet(B)=c_\bullet$, the map $e_\bullet(B)$ is inverse to the equivalence $\yo(c_\bullet)\xrightarrow{\simeq}\operatorname{Corep}_\bullet(B)$, and $\phi_B\colon\partial c_1\xrightarrow{\simeq}B$ is the mark of $B$;
+  \item\label[{The inductive collar decomposition.}]{item:nerve-collar-inductive-construction}
+  for $m\geq2$, writing $B=(P,Q,\tau)$ with $B'=\partial P\xrightarrow[\simeq]{\tau}\partial Q$, $C':=\Col_{m-1}(B')$, $\beta^\pm:=\Col_\bullet(B')(\sigma_{m-1}^\pm)\colon\const(C')\Rightarrow\Col_\bullet(B')|_{\mathbb{G}_{\geq m}}$, and forming the $m$-atoms (\use{def:mola-atoms})
+  \[
+    A_B^-:=\At\bigl(P,C',\phi_{B'}^{-1}\bigr),
+    \qquad
+    A_B^+:=\At\bigl(C',Q,\tau\circ\phi_{B'}\bigr)
+    \qquad\text{in }\Mol_m,
+  \]
+  we have at every $c_k\in\mathbb{G}_{\geq m}$ the iterated binary $(m-1)$-composite
+  \[
+    \Col_k(B)\simeq(\walkingid^{k-m})^*A_B^+\circ_{m-1}\Col_k(B')\circ_{m-1}(\walkingid^{k-m})^*A_B^-\in\Mol_k,
+  \]
+  with inert pushout legs $j^-,j_{\mathrm{mid}},j^+$ of $\Col_\bullet(B)$ gluing $f_{m-1}^+(A_B^-)$ to $\beta^-$ and $\beta^+$ to $f_{m-1}^-(A_B^+)$, whose Yoneda images $\yo(j^-),\yo(j_{\mathrm{mid}}),\yo(j^+)$ give in $\Fun(\mathbb{G}_{\geq m},\Seg(\underline{\Mol}_n))$ the pushout decomposition
+  \begin{equations*}[rL]
+    \yo\bigl(\Col_\bullet(B)\bigr)
+    &\simeq\const\bigl(\yo(A_B^-)\bigr)\mathop{\amalg}_{\const(\yo(C'))}\bigl(\yo(\Col_\bullet(B'))|_{\mathbb{G}_{\geq m}}\bigr)\\
+    &\qquad\mathop{\amalg}_{\const(\yo(C'))}\const\bigl(\yo(A_B^+)\bigr);
+  \end{equations*}
+  moreover, $e_\bullet(B)\colon\operatorname{Corep}_\bullet(B)\to \yo(\Col_\bullet(B))$ is obtained on the double pushout $\operatorname{Corep}_\bullet(B)$ (\use{item:nerve-collar-faces-boundary-face-comparison-collars}) by gluing
+  \[
+    \yo(j^-)\circ\const\bigl(\yo(f_{m-1}^-(A_B^-))\bigr),
+    \qquad
+    \widetilde\psi\circ\widetilde\nabla,
+    \qquad
+    \yo(j^+)\circ\const\bigl(\yo(f_{m-1}^+(A_B^+))\bigr),
+  \]
+  where $\widetilde\psi\colon\widetilde\Gamma_\bullet\to \yo(\Col_\bullet(B))$ is obtained on the $3$-leaf pushout $\widetilde\Gamma_\bullet$ (\use{item:nerve-triple-globe-retraction-leaf-decomposition}) by gluing
+  \[
+    \yo(j^-)\circ\const(e_{A_B^-})\circ\widehat{\walkingid}_m,
+    \qquad
+    \yo(j_{\mathrm{mid}})\circ e_\bullet(B')|_{\mathbb{G}_{\geq m}},
+    \qquad
+    \yo(j^+)\circ\const(e_{A_B^+})\circ\widehat{\walkingid}_m.
+  \]
+\end{enumerate}
+\end{proposition}
+\begin{proof}[label={prf:nerve-collar-exists}, proves={prop:nerve-collar-exists}, description={Verifies inductively that the pushout lands in binary composites of molecules, that $\widetilde\psi$ and $e_\bullet(B)$ glue along the natural face squares of $A_B^\pm$, and that objectwise active--inert uniqueness extracts $\phi_B\colon\partial\Col(B)\xrightarrow{\simeq}B$ from $e_m(B)$.}]
+For $m=1$, the two components $c_0\to B_0^\pm$ of $\mu_B$ are equivalences (\use{item:mola-descent-profiles}, \use{lem:mola-dimension-zero}).
+Hence so are the mark $\partial c_1\to B$, the induced map $\yo(\partial c_1)\to\yo(B)$, and its cobase change $\yo(c_\bullet)\to\operatorname{Corep}_\bullet(B)$.
+The data of \mention[short]{item:nerve-collar-dimension-one} therefore exist, and they satisfy \mention[short]{item:nerve-collar-exists-cocone-map} and \mention[short]{item:nerve-collar-exists-boundary-equiv}.
+
+Now let $m\geq2$ and assume the proposition for $m-1$.
+The category $(\Free_n)^{\Inert}\simeq\Cpd_n$ has small colimits, and its inclusion into $\Catn{n}$ preserves them (\use{thm:past-synthesis-context-conduche}, \use{lem:cpd-colimits}).
+Define $\Col_\bullet(B)$ as the pointwise pushout in $\Fun(\mathbb{G}_{\geq m},(\Free_n)^{\Inert})$,
+\[
+  \Col_\bullet(B):=\const(A_B^-)\mathop{\amalg}_{\const(C')}\bigl(\Col_\bullet(B')|_{\mathbb{G}_{\geq m}}\bigr)\mathop{\amalg}_{\const(C')}\const(A_B^+),
+\]
+with pushout legs $j^-,j_{\mathrm{mid}},j^+$ satisfying
+\[
+  j^-\circ\const\bigl(f_{m-1}^+(A_B^-)\bigr)\simeq j_{\mathrm{mid}}\circ\beta^-,
+  \qquad
+  j_{\mathrm{mid}}\circ\beta^+\simeq j^+\circ\const\bigl(f_{m-1}^-(A_B^+)\bigr).
+\]
+
+\emph{Step~1: $\Col_k(B)\simeq(\walkingid^{k-m})^*A_B^+\circ_{m-1}\Col_k(B')\circ_{m-1}(\walkingid^{k-m})^*A_B^-$.}
+Naturality of the active mark $\mu_\bullet(B')\colon c_\bullet\Rightarrow\Col_\bullet(B')$ along $\sigma_{m-1}^\pm\colon c_{m-1}\to c_k$ ($k\geq m$) gives active--inert factorizations $\mu_k(B')\circ\sigma_{m-1}^\pm\simeq\beta^\pm_{c_k}\circ\mu_{m-1}(B')$, so $\partial_{m-1}^\pm\Col_k(B')\simeq C'$ with inert inclusion $\beta^\pm_{c_k}$ (\use{item:cells-ofs-contractible-active-inert-factorizations}).
+By induction on $k-m$ from \use{item:mola-faces-constructors-identity-extensions}, the $(m-1)$-faces of $(\walkingid^{k-m})^*A_B^\pm$ are those of $A_B^\pm$, with the same inert face inclusions.
+By this and \use{item:mola-descent-composition}, at every $c_k\in\mathbb{G}_{\geq m}$ the pushout $\Col_k(B)$ is the underlying category of the iterated binary $(m-1)$-composite
+\[
+  \Col_k(B)\simeq(\walkingid^{k-m})^*A_B^+\circ_{m-1}\Col_k(B')\circ_{m-1}(\walkingid^{k-m})^*A_B^-\in\Mol_k.
+\]
+Hence $\Col_\bullet(B)$ takes values in $(\underline{\Mol}_n)^{\Inert}$, and \use{cor:nerve-segal-colimits} applied pointwise yields the pushout decomposition for $\yo(\Col_\bullet(B))$ in $\Fun(\mathbb{G}_{\geq m},\Seg(\underline{\Mol}_n))$ with legs $\yo(j^-),\yo(j_{\mathrm{mid}}),\yo(j^+)$.
+
+\emph{Step~2: the leaf and double-pushout gluings define $\widetilde\psi$ and $e_\bullet(B)$.}
+Identify $\partial_{<m-1}A_B^\pm$ with $B'$ via the defining boundaries of $A_B^-$ and $A_B^+$.
+By the natural face squares of $A_B^-$ and $A_B^+$ (\use{item:nerve-corep-cocone-properties-functoriality-corepresenting-comparison}) and the inductive identification $e_{m-1}(B')\simeq e_{C'}\circ\operatorname{Corep}_{m-1}(\phi_{B'}^{-1})$, we obtain the face-compatibility equivalences
+\begin{equations*}[rL1rL]
+  e_{A_B^-}\circ u_{c_m}^-&\simeq \yo\bigl(f_{m-1}^-(A_B^-)\bigr)\circ v^-, &
+  e_{A_B^-}\circ u_{c_m}^+&\simeq \yo\bigl(f_{m-1}^+(A_B^-)\bigr)\circ e_{m-1}(B'),\\
+  e_{A_B^+}\circ u_{c_m}^-&\simeq \yo\bigl(f_{m-1}^-(A_B^+)\bigr)\circ e_{m-1}(B'), &
+  e_{A_B^+}\circ u_{c_m}^+&\simeq \yo\bigl(f_{m-1}^+(A_B^+)\bigr)\circ v^+.
+\end{equations*}
+We have $\widehat{\walkingid}_m\circ u^\pm\simeq\const(u_{c_m}^\pm)$, and naturality of $e_\bullet(B')$ gives $e_\bullet(B')|_{\mathbb{G}_{\geq m}}\circ u^\pm\simeq \yo(\beta^\pm)\circ\const(e_{m-1}(B'))$.
+Consequently, the pushout homotopies $\yo(j^-)\circ\const(\yo(f_{m-1}^+(A_B^-)))\simeq \yo(j_{\mathrm{mid}})\circ \yo(\beta^-)$ and $\yo(j_{\mathrm{mid}})\circ \yo(\beta^+)\simeq \yo(j^+)\circ\const(\yo(f_{m-1}^-(A_B^+)))$ glue the three leaf maps along $\const(e_{m-1}(B'))$ into $\widetilde\psi\colon\widetilde\Gamma_\bullet\to \yo(\Col_\bullet(B))$.
+Because $\widetilde\nabla\circ u^-\simeq\mathrm{in}_1\circ u^-$ and $\widetilde\nabla\circ u^+\simeq\mathrm{in}_3\circ u^+$ (\use{item:nerve-triple-globe-retraction-identities}), the outer identities above glue $\yo(j^-)\circ\const(\yo(f_{m-1}^-(A_B^-)))$, $\widetilde\psi\circ\widetilde\nabla$, and $\yo(j^+)\circ\const(\yo(f_{m-1}^+(A_B^+)))$ on the double pushout $\operatorname{Corep}_\bullet(B)$ (\use{item:nerve-collar-faces-boundary-face-comparison-collars}) into $e_\bullet(B)\colon\operatorname{Corep}_\bullet(B)\to \yo(\Col_\bullet(B))$.
+
+\emph{Step~3: $\phi_B\colon\partial\Col(B)\xrightarrow{\simeq}B$ and $e_m(B)\simeq e_{\Col(B)}\circ\operatorname{Corep}_m(\phi_B^{-1})$.}
+Restricted to $\yo(c_k)$, $e_k(B)$ equals $(\widetilde\psi\circ\widetilde\nabla)|_{\yo(c_k)}$, which by \use{item:mola-descent-composition} is the active composite mark $\mu_{\Col_k(B)}\colon c_k\actto\Col_k(B)$.
+On each representable face leg of $\yo(B)=\yo(P)\amalg_{\yo(B')}\yo(Q)$, $e_k(B)$ is induced by an inert composite with $j^-,j_{\mathrm{mid}},j^+$ (\use{item:cells-ofs-composition-retracts-equivalence-closure}).
+At $k=m$, by full faithfulness of $\yo$, $e_m(B)$ represents an objectwise active--inert factorization $c|_{\Face_m}\xactto[\mu_B]B_\bullet\inertto\const(\Col(B))$ of $\mu_{\Col(B)}\circ\sigma|_{\Face_m}$ in $\Fun(\Face_m,\Catn{n})$.
+By uniqueness of objectwise active--inert factorizations (\use{prop:cells-ofs}, \use{lem:cells-orthogonality}, \cite[text={Corollary~9.6.8.16}, tag={04PV}]{Lur18}) and \use{lem:mola-restriction-functorial}, this gives an equivalence $\phi_B\colon\partial\Col(B)\xrightarrow{\simeq}B$ in $\partial\Mol_m$, namely the diagonal of the unique factorization, with $e_m(B)\simeq e_{\Col(B)}\circ\operatorname{Corep}_m(\phi_B^{-1})$.
+\end{proof}
+
+\begin{definition}[The collar of a profile]
+\label[{Names the collar diagram $\Col_\bullet(B)$, cocone map $e_\bullet(B)$, boundary equivalence $\phi_B$, and inductive pushout data of \mention{prop:nerve-collar-exists}.}]{def:nerve-collar}
+For $1\leq m\leq n$ and $B\in\partial\Mol_m$, the data $(\Col_\bullet(B),e_\bullet(B),\phi_B)$ of \use{prop:nerve-collar-exists} (together with $A_B^\pm$, $\beta^\pm$, $j^-,j_{\mathrm{mid}},j^+$, and $\widetilde\psi$ for $m\geq2$) are the \emph{collar} of $B$.
+\end{definition}
+
+\begin{lemma}[Collar retractions and the collar collapse]
+\label[{Constructs by induction on $m$ a retraction $\tilde t_\bullet(B)\colon \yo(\Col_\bullet B)\to\operatorname{Corep}_\bullet(B)$ of $e_\bullet(B)$ in $\Fun(\mathbb{G}_{\geq m},\Seg(\underline{\Mol}_n))$ via double pushouts and simultaneous $3$-leaf unit reduction, and extracts the collar collapse $d_B\colon\Col(B)\to\At(B)$ in $\Mol_m$ with $\partial d_B\simeq\phi_B$ and cocone functoriality matching $q_B\circ H_m(B)$.}]{lem:nerve-collar-labels}
+Let $1\leq m\leq n$ and let $B\in\partial\Mol_m$, with collar $(\Col_\bullet(B),e_\bullet(B),\phi_B)$ (\use{def:nerve-collar}).
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{A homotopy retraction of the collar comparison.}]{item:nerve-collar-labels-homotopy-retraction-comparison}
+  In $\Fun(\mathbb{G}_{\geq m},\Seg(\underline{\Mol}_n))$, there exist a morphism $\tilde t_\bullet(B)\colon \yo(\Col_\bullet(B))\to\operatorname{Corep}_\bullet(B)$ and a homotopy $H_\bullet(B)\colon\tilde t_\bullet(B)\circ e_\bullet(B)\simeq\id_{\operatorname{Corep}_\bullet(B)}$.
+  \item\label[{The collar collapse as an active molecular map.}]{item:nerve-collar-labels-collapse-active-molecular-map}
+  There is a morphism $d_B\colon\Col(B)\to\At(B)$ in $\Mol_m$ such that:
+  \begin{enumerate}[label=\textup{(\alph*)}]
+    \item $\yo(d_B)\simeq q_B\circ\tilde t_m(B)$;
+    \item $\eta_B^{-1}\circ\partial d_B\simeq\phi_B$ in $\partial\Mol_m$;
+    \item the composite homotopy
+    \[
+      \yo(d_B)\circ e_m(B)
+      \simeq e_{\At(B)}\circ\operatorname{Corep}_m(\partial d_B\circ\phi_B^{-1})
+      \simeq q_B,
+    \]
+    given by \use{item:nerve-collar-exists-boundary-equiv}, the functoriality of \use{item:nerve-corep-cocone-properties-functoriality-corepresenting-comparison} along $d_B$, and \textup{(b)}, agrees under \textup{(a)} with $q_B\circ H_m(B)$.
+  \end{enumerate}
+\end{enumerate}
+\end{lemma}
+\begin{proof}[label={prf:nerve-collar-labels}, proves={lem:nerve-collar-labels}, description={Inducts on $m$: maps the $3$-piece pushout $\yo(\Col_\bullet B)$ into the double pushout $\operatorname{Corep}_\bullet(B)$ to define $\tilde t_\bullet(B)$, constructs $H_\bullet(B)$ simultaneously on all three leaves of $\widetilde\Gamma_\bullet$ using the naturality squares of $h^\pm$ along $\const(H_{m-1}(B'))$, and extracts $d_B\in\Mol_m$ and $\partial d_B\simeq\phi_B$ by objectwise active--inert orthogonality in $\Fun(\Face_m,\Catn{n})$.}]
+We induct on $m\geq1$.
+For $m=1$, $e_\bullet(B)$ is an equivalence (\use{item:nerve-collar-dimension-one}).
+Let $\tilde t_\bullet(B)\colon\yo(c_\bullet)\xrightarrow{\simeq}\operatorname{Corep}_\bullet(B)$ be its inverse, let $H_\bullet(B)$ be the resulting homotopy, and let $d_B\colon c_1\to\At(B)$ be the mark of $\At(B)$.
+Then \textup{(a)} holds because $q_B$ restricts to this mark on $\yo(c_1)$ (\use{item:nerve-corep-cocone-maps}), and \textup{(b)} holds because $\partial\Mol_1\simeq\ast$.
+Restriction along $\yo(c_1)\xrightarrow{\simeq}\operatorname{Corep}_1(B)$ carries both homotopies in \textup{(c)} to the constant homotopy at the mark of $\At(B)$.
+
+Now let $m\geq2$, assume \mention[short]{item:nerve-collar-labels-homotopy-retraction-comparison}--\mention[short]{item:nerve-collar-labels-collapse-active-molecular-map} for $m-1$, and keep the notation $B=(P,Q,\tau)$, $B'=\partial P\xrightarrow[\simeq]{\tau}\partial Q$, $C'=\Col_{m-1}(B')$, $T=\At(B')$, $\varepsilon_P,\varepsilon_Q$, $v^\pm$, $\ell_P,\ell_{\mathrm{mid}},\ell_Q$, and $h^\pm$ of \use{con:nerve-collar-diagrams} and \use{def:nerve-collar}.
+By \mention[short]{item:nerve-collar-labels-collapse-active-molecular-map} for $B'$ and the triangle identities $\partial\varepsilon_P\circ\eta_{B'}\simeq\id_{B'}$ and $\partial\varepsilon_Q\circ\eta_{B'}\simeq\tau$, we have $\partial(\varepsilon_P\circ d_{B'})\simeq\phi_{B'}$ and $\partial(\varepsilon_Q\circ d_{B'})\simeq\tau\circ\phi_{B'}$ in $\partial\Mol_{m-1}$.
+Transposing $(\id_P,\varepsilon_P\circ d_{B'})\colon\partial A_B^-\to\partial(\walkingid^*P)$ and $(\varepsilon_Q\circ d_{B'},\id_Q)\colon\partial A_B^+\to\partial(\walkingid^*Q)$ under $\At\dashv\partial$ (\use{thm:mola-atom-adjunction}) yields morphisms $\delta_B^-\colon A_B^-\to\walkingid^*P$ and $\delta_B^+\colon A_B^+\to\walkingid^*Q$ in $\Mol_m$ with
+\[
+  \partial_{m-1}^-\delta_B^-\simeq\id_P,
+  \qquad
+  \partial_{m-1}^+\delta_B^-\simeq\varepsilon_P\circ d_{B'},
+  \qquad
+  \partial_{m-1}^-\delta_B^+\simeq\varepsilon_Q\circ d_{B'},
+  \qquad
+  \partial_{m-1}^+\delta_B^+\simeq\id_Q
+\]
+in $\Mol_{m-1}$.
+
+\emph{Step~1: construction of $\tilde t_\bullet(B)$.}
+On the $3$-term pushout decomposition of $\yo(\Col_\bullet(B))$ from \use{item:nerve-collar-inductive-construction}, consider the left span diagram in $\Fun(\mathbb{G}_{\geq m},\Seg(\underline{\Mol}_n))$,
+\[
+  \begin{tikzcd}[column sep=5em,row sep=large]
+    \const\bigl(\yo(A_B^-)\bigr)\arrow[d,"\const(\yo(\delta_B^-))"'] & \const\bigl(\yo(C')\bigr)\arrow[l,"\const(\yo(f_{m-1}^+))"']\arrow[r,"\yo(\beta^-)"]\arrow[d,"\const(\tilde t_{m-1}(B'))"] & \yo\bigl(\Col_\bullet(B')\bigr)\big|_{\mathbb{G}_{\geq m}}\arrow[d,"\tilde t_\bullet(B')|_{\mathbb{G}_{\geq m}}"]\\
+    \const\bigl(\yo(P)\bigr) & \const\bigl(\operatorname{Corep}_{m-1}(B')\bigr)\arrow[l,"\const(v^-)"']\arrow[r,"u^-"] & \operatorname{Corep}_\bullet(B')\big|_{\mathbb{G}_{\geq m}},
+  \end{tikzcd}
+\]
+and its symmetric right counterpart, obtained by replacing $A_B^-$, $\delta_B^-$, $f_{m-1}^+$, $\beta^-$, $v^-$, $u^-$, and $P$ by $A_B^+$, $\delta_B^+$, $f_{m-1}^-$, $\beta^+$, $v^+$, $u^+$, and $Q$.
+The inner squares commute by naturality of $\tilde t_\bullet(B')$ along $\sigma_{m-1}^\pm$.
+The left outer square commutes because $f_{m-1}^+(\walkingid^*P)=\id_P$ (\use{item:mola-faces-constructors-identity-extensions}) and \use{item:nerve-collar-faces-boundary-maps} give
+\[
+  \yo\bigl(\delta_B^-\circ f_{m-1}^+(A_B^-)\bigr)
+  \simeq \yo(\varepsilon_P\circ d_{B'})
+  \simeq \yo(\varepsilon_P)\circ q_{B'}\circ\tilde t_{m-1}(B')
+  \simeq v^-\circ\tilde t_{m-1}(B'),
+\]
+and symmetrically for the right outer square.
+Composing the pushout legs with $\ell_P$, $\ell_{\mathrm{mid}}$, and $\ell_Q$ and gluing via $h^\pm\circ\const(\tilde t_{m-1}(B'))$ defines $\tilde t_\bullet(B)\colon \yo(\Col_\bullet(B))\to\operatorname{Corep}_\bullet(B)$ in $\Fun(\mathbb{G}_{\geq m},\Seg(\underline{\Mol}_n))$.
+
+\emph{Step~2: the $3$-leaf homotopy $\widetilde H\colon\tilde t_\bullet(B)\circ\widetilde\psi\simeq\ell_{\mathrm{mid}}\circ\widetilde\pi$.}
+Because $\walkingid\circ\sigma|_{\Face_{m-1}}=\sigma|_{\Face_{m-1}}$ (\use{item:cells-basic-identity-collapse-globular-faces}) and $f_{<m-1}(\walkingid^*P)=f(P)$ (\use{item:mola-faces-constructors-identity-extensions}), we have $e_{\walkingid^*P}\simeq v^-\circ\widehat{\walkingid}_{m-1}(c_m)$ and, symmetrically, $e_{\walkingid^*Q}\circ\operatorname{Corep}_m(\tau)\simeq v^+\circ\widehat{\walkingid}_{m-1}(c_m)$.
+Cocone functoriality (\use{item:nerve-corep-cocone-properties-functoriality-corepresenting-comparison}) along $\delta_B^-$ and $\delta_B^+$ in $\Mol_m$ therefore yields homotopies
+\[
+  \alpha_{\delta_B^-}\colon \yo(\delta_B^-)\circ e_{A_B^-}\simeq v^-\circ\widehat{\walkingid}_{m-1}(c_m),
+  \qquad
+  \alpha_{\delta_B^+}\colon \yo(\delta_B^+)\circ e_{A_B^+}\simeq v^+\circ\widehat{\walkingid}_{m-1}(c_m).
+\]
+We construct a homotopy $\widetilde H\colon\tilde t_\bullet(B)\circ\widetilde\psi\simeq\ell_{\mathrm{mid}}\circ\widetilde\pi$ on the $3$-leaf pushout $\widetilde\Gamma_\bullet$ (\use{lem:nerve-triple-globe-retraction}) using $\const(\widehat{\walkingid}_{m-1}(c_m))\circ\widehat{\walkingid}_m\simeq\widehat{\walkingid}_{m-1}$ on the three leaves:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item on leaf~$1$, compose $\ell_P\circ\const(\alpha_{\delta_B^-})\circ\widehat{\walkingid}_m$ with $h^-\circ\widehat{\walkingid}_{m-1}$;
+  \item on leaf~$2$, take $\ell_{\mathrm{mid}}\circ H_\bullet(B')|_{\mathbb{G}_{\geq m}}$;
+  \item on leaf~$3$, compose $\ell_Q\circ\const(\alpha_{\delta_B^+})\circ\widehat{\walkingid}_m$ with $h^+\circ\widehat{\walkingid}_{m-1}$.
+\end{enumerate}
+At the first interface $\const(\operatorname{Corep}_{m-1}(B'))$, where $\mathrm{in}_1\circ u^+$ is glued to $\mathrm{in}_2\circ u^-$, restrict the homotopy on leaf~$1$ along $u^+$ and the homotopy on leaf~$2$ along $u^-$.
+By face naturality along $\delta_B^-$, \mention[short]{item:nerve-collar-labels-collapse-active-molecular-map} for $B'$, and \use{item:nerve-collar-faces-boundary-maps}, the leaf-$1$ restriction identifies $\alpha_{\delta_B^-}\circ u_{c_m}^+$ with $\yo(\varepsilon_P)\circ q_{B'}\circ H_{m-1}(B')\simeq v^-\circ H_{m-1}(B')$.
+By naturality of $H_\bullet(B')$, the leaf-$2$ restriction is $\ell_{\mathrm{mid}}\circ u^-\circ\const(H_{m-1}(B'))$.
+Let $r':=\tilde t_{m-1}(B')\circ e_{m-1}(B')$ and $H':=H_{m-1}(B')\colon r'\simeq\id_{\operatorname{Corep}_{m-1}(B')}$.
+Since $\widehat{\walkingid}_{m-1}\circ u^+\simeq\id$, the naturality square of $h^-\colon\ell_P\circ\const(v^-)\simeq\ell_{\mathrm{mid}}\circ u^-$ along $\const(H')$ glues leaves~$1$ and~$2$:
+\[
+  \begin{tikzcd}[column sep=6.8em,row sep=large]
+    \ell_P\circ\const(v^-\circ r')\arrow[r,"\ell_P\circ\const(v^-\circ H')","\simeq"']\arrow[d,"h^-\circ\const(r')"'] & \ell_P\circ\const(v^-)\arrow[d,"h^-"]\\
+    \ell_{\mathrm{mid}}\circ u^-\circ\const(r')\arrow[r,"\ell_{\mathrm{mid}}\circ u^-\circ\const(H')"'] & \ell_{\mathrm{mid}}\circ u^-.
+  \end{tikzcd}
+\]
+On the second interface the symmetric naturality square of $h^+$ along $\const(H')$ glues leaves~$2$ and~$3$, defining $\widetilde H$.
+
+\emph{Step~3: assembly of $H_\bullet(B)\colon\tilde t_\bullet(B)\circ e_\bullet(B)\simeq\id_{\operatorname{Corep}_\bullet(B)}$.}
+Precomposing $\widetilde H$ with $\widetilde\nabla$ and using $\widetilde\pi\circ\widetilde\nabla\simeq\id$ (\use{item:nerve-triple-globe-retraction-identities}) gives $H_{\mathrm{mid}}\colon\tilde t_\bullet(B)\circ e_\bullet(B)\circ\ell_{\mathrm{mid}}\simeq\ell_{\mathrm{mid}}$.
+On $\const(\yo(P))$ and $\const(\yo(Q))$, $\partial_{m-1}^-\delta_B^-\simeq\id_P$ and $\partial_{m-1}^+\delta_B^+\simeq\id_Q$ yield homotopies $H_P\colon\tilde t_\bullet(B)\circ e_\bullet(B)\circ\ell_P\simeq\ell_P$ and $H_Q\colon\tilde t_\bullet(B)\circ e_\bullet(B)\circ\ell_Q\simeq\ell_Q$.
+Because $\widetilde\nabla\circ u^-\simeq\mathrm{in}_1\circ u^-$ and $\pi_\bullet\circ\nabla_\bullet\circ\sigma_{m-1}^-=\sigma_{m-1}^-$ in $\Theta_n$, the restriction of $H_{\mathrm{mid}}$ along $u^-$ is the leaf-$1$ homotopy at $u^-$.
+Its first step $\ell_P\circ\const(\alpha_{\delta_B^-}\circ u_{c_m}^-)$ identifies with $H_P\circ\const(v^-)$ by face naturality along $\delta_B^-$, compatibly with $\tilde t_\bullet(B)e_\bullet(B)(h^-)$, and its second step is $h^-$.
+The symmetric comparison along $u^+$ glues $H_{\mathrm{mid}}$ to $H_Q$, so $H_P$, $H_{\mathrm{mid}}$, and $H_Q$ glue on the double pushout $\operatorname{Corep}_\bullet(B)$ into $H_\bullet(B)\colon\tilde t_\bullet(B)\circ e_\bullet(B)\simeq\id_{\operatorname{Corep}_\bullet(B)}$ in $\Fun(\mathbb{G}_{\geq m},\Seg(\underline{\Mol}_n))$, proving \mention[short]{item:nerve-collar-labels-homotopy-retraction-comparison}.
+
+\emph{Assertion~\mention[short]{item:nerve-collar-labels-collapse-active-molecular-map}.}
+By full faithfulness of $\yo\colon\underline{\Mol}_n\hookrightarrow\Seg(\underline{\Mol}_n)$, $q_B\circ\tilde t_m(B)$ is represented by a functor $d_B\colon\Col(B)\to\At(B)$ in $\underline{\Mol}_n$.
+Since $\operatorname{Corep}_m(B)=\yo(c_m)\amalg_{\yo(\partial c_m)}\yo(B)$, restricting $\Lambda_B:=q_B\circ H_m(B)\colon \yo(d_B)\circ e_m(B)\simeq q_B$ in $\Map_{\Seg(\underline{\Mol}_n)}(\operatorname{Corep}_m(B),\yo(\At B))$ along $\yo(c_m)$ yields via full faithfulness of $\yo$ a marking homotopy $\alpha_{d_B}\colon d_B\circ\mu_{\Col B}\simeq\mu_{\At B}$, lifting $d_B$ to $\Mol_m$.
+The remaining data of $\Lambda_B$ identify with a diagonal filler, having diagonal $\phi_B\colon\partial\Col(B)\xrightarrow{\simeq}B$, for the objectwise active--inert lifting square in $\Fun(\Face_m,\Catn{n})$
+\[
+  \begin{tikzcd}[column sep=huge,row sep=large]
+    c|_{\Face_m}\arrow[r,active,"\mu_B"]\arrow[d,active,swap,outer sep=4pt,"\mu_{\partial\Col B}"] & B_\bullet\arrow[d,inert,"f(\At B)\circ\eta_B"]\\
+    \partial\Col(B)\arrow[r,"d_B\circ f(\Col B)"']\arrow[ur,dashed,"\phi_B"] & \const(\At B)
+  \end{tikzcd}
+\]
+whose commutativity homotopy is induced by $\alpha_{d_B}$.
+Meanwhile, applying \use{lem:mola-restriction-functorial} to $d_B\in\Mol_m$ produces a diagonal filler of the same lifting square with diagonal $\eta_B^{-1}\circ\partial d_B$ and $2$-cell encoding the cocone functoriality homotopy of $d_B$.
+Because the space of diagonal fillers is contractible (\use{prop:cells-ofs}, \use{lem:cells-orthogonality}, \cite[text={Corollary~9.6.8.16}, tag={04PV}]{Lur18}) and $\partial\Mol_m\hookrightarrow\Fun(\Face_m,\Catn{n})_{c|_{\Face_m}/}$ is fully faithful (\use{item:mola-descent-profiles}, \use{item:mola-restriction-functorial-cartesian-section-molecular-occurrences}, \use{lem:mola-cartesian-transport}), these two fillers are equivalent.
+The equivalence of their diagonals is \textup{(b)}, and the identification of their homotopies over $\alpha_{d_B}$ is \textup{(c)}.
+\end{proof}
+
+\begin{definition}[The collar retraction and collapse]
+\label[{Names the retraction $\tilde t_\bullet(B)$, homotopy $H_\bullet(B)$, and collar collapse $d_B\colon\Col(B)\to\At(B)$ of \mention{lem:nerve-collar-labels}.}]{def:nerve-collar-collapse}
+For $1\leq m\leq n$ and $B\in\partial\Mol_m$, the \emph{collar retraction} $\tilde t_\bullet(B)\colon \yo(\Col_\bullet(B))\to\operatorname{Corep}_\bullet(B)$, the homotopy $H_\bullet(B)\colon\tilde t_\bullet(B)\circ e_\bullet(B)\simeq\id_{\operatorname{Corep}_\bullet(B)}$, and the \emph{collar collapse} $d_B\colon\Col(B)\to\At(B)$ in $\Mol_m$ are those of \use{lem:nerve-collar-labels}.
+\end{definition}
+
+\begin{theorem}[The collar theorem]
+\label[{Proves that for every $k$-profile $B$, the atomic cocone map $q_B\colon\operatorname{Corep}_k(B)\to \yo(\At B)$ is an equivalence in $\Seg(\underline{\Mol}_n)$, and hence $q_B^*\colon F(\At(B))\to R_B(F)$ is an equivalence in $\Spa$ for every $F\in\Seg(\underline{\Mol}_n)$.}]{thm:nerve-collar}
+Let $n\geq0$, let $1\leq k\leq n$, and let $B\in\partial\Mol_k$.
+Then the atomic cocone map
+\[
+  q_B\colon\operatorname{Corep}_k(B)\xrightarrow{\ \simeq\ }\yo(\At B)
+\]
+of \use{con:nerve-corep-cocone} is an equivalence in $\Seg(\underline{\Mol}_n)$.
+Hence for every $F\in\Seg(\underline{\Mol}_n)$, precomposition with $q_B$ followed by the equivalence of \use{item:nerve-corep-cocone-properties-mapping-spaces-corepresenting-cocones} is an equivalence
+\[
+  q_B^*\colon F\bigl(\At(B)\bigr)\xrightarrow{\ \simeq\ }R_B(F)
+\]
+in $\Spa$, naturally in $F$.
+\end{theorem}
+\begin{proof}[label={prf:nerve-collar}, proves={thm:nerve-collar}, description={Transposes $\phi_B^{-1}$ under $\At\dashv\partial$ to a collar section $h_B\colon\At(B)\to\Col(B)$ and shows that $\tilde t_k(B)\circ \yo(h_B)$ is a two-sided inverse to $q_B$ in $\Seg(\underline{\Mol}_n)$.}]
+Let $\tilde t_k(B)$, $H_k(B)$, and $d_B\colon\Col(B)\to\At(B)$ be given by \use{def:nerve-collar-collapse}, and let $h_B\colon\At(B)\to\Col(B)$ in $\Mol_k$ be the transpose of $\phi_B^{-1}\colon B\xrightarrow{\simeq}\partial\Col(B)$ under $\At\dashv\partial$ (\use{thm:mola-atom-adjunction}), so $\partial h_B\circ\eta_B\simeq\phi_B^{-1}$ in $\partial\Mol_k$.
+By cocone functoriality (\use{item:nerve-corep-cocone-properties-functoriality-corepresenting-comparison}) along $h_B$, we have $\yo(h_B)\circ q_B\simeq e_{\Col(B)}\circ\operatorname{Corep}_k(\phi_B^{-1})\simeq e_k(B)$ (\use{def:nerve-collar}).
+Put $s_B:=\tilde t_k(B)\circ \yo(h_B)\colon \yo(\At B)\to\operatorname{Corep}_k(B)$ in $\Seg(\underline{\Mol}_n)$.
+Then
+\[
+  s_B\circ q_B=\tilde t_k(B)\circ \yo(h_B)\circ q_B\simeq\tilde t_k(B)\circ e_k(B)\xrightarrow[\ \simeq\ ]{\ H_k(B)\ }\id_{\operatorname{Corep}_k(B)}.
+\]
+Conversely, since $\eta_B^{-1}\circ\partial d_B\simeq\phi_B$ (\use{item:nerve-collar-labels-collapse-active-molecular-map}), we have $\partial(d_B\circ h_B)\circ\eta_B\simeq\partial d_B\circ\phi_B^{-1}\simeq\eta_B$ in $\partial\Mol_k$, so transposing back under $\At\dashv\partial$ gives $d_B\circ h_B\simeq\id_{\At(B)}$ in $\Mol_k$; hence
+\[
+  q_B\circ s_B=q_B\circ\tilde t_k(B)\circ \yo(h_B)\simeq \yo(d_B)\circ \yo(h_B)\simeq \yo(d_B\circ h_B)\simeq\id_{\yo(\At B)}.
+\]
+Thus $q_B\colon\operatorname{Corep}_k(B)\xrightarrow{\simeq}\yo(\At B)$ is an equivalence in $\Seg(\underline{\Mol}_n)$, and applying $\Map_{\Seg(\underline{\Mol}_n)}(-,F)$ yields $q_B^*\colon F(\At B)\xrightarrow{\simeq}R_B(F)$ for every $F\in\Seg(\underline{\Mol}_n)$ by \use{item:nerve-corep-cocone-properties-mapping-spaces-corepresenting-cocones}.
+\end{proof}
+
+\section{Segal presheaves on \texorpdfstring{$\Theta_n$}{Theta\_n}}\label{sec:nerve-theta-segal}
+
+\mention{prop:nerve-precomplete-theta-segal} identifies $\Seg(\Theta_n)$ with reduced Segal $n$-fold spaces without completeness.
+It is the case $(k,m)=(n,0)$ of Haugseng's comparison (\mention{src:nerve-hau17-theta-iterated}).
+
+\begin{definition}[Segal presheaves on $\Theta_n$]
+\label[{Defines the binary-partition Segal maps, their strongly saturated class, and the full category of Segal presheaves on Joyal's category.}]{def:nerve-theta-segal}
+Let $n\geq0$, with $\Theta_n$ and its suspension as in \use{not:cells-theta}, and write $\yo\colon\Theta_n\hookrightarrow\PSh(\Theta_n)$ for Yoneda.
+Let $\mathrm{Segal}_{\Theta_n}$ be the small set consisting, for every $0\leq s<n$, every $0<k<m$, and every $u_1,\ldots,u_m\in\Theta_{n-s-1}$, of the binary-partition map
+\begin{equations*}[rL]
+  &\yo\bigl(\Sigma^s(\{0,\ldots,k\};u_1,\ldots,u_k)\bigr)
+    \mathop{\amalg}_{\yo(c_s)}
+    \yo\bigl(\Sigma^s(\{k,\ldots,m\};u_{k+1},\ldots,u_m)\bigr)\\
+  &\hspace{5em}\longrightarrow \yo\bigl(\Sigma^s([m];u_1,\ldots,u_m)\bigr).
+\end{equations*}
+Write $S_{\Theta_n}$ for its strongly saturated closure.
+A presheaf on $\Theta_n$ is \emph{Segal} if it is local for these maps; write
+\[
+  \Seg(\Theta_n):=S_{\Theta_n}^{-1}\PSh(\Theta_n)
+  \hookrightarrow\PSh(\Theta_n)
+\]
+for the full subcategory of Segal presheaves.
+\end{definition}
+
+\begin{construction}[The grid functor]
+\label[{Defines the recursive grid functor $\delta_n\colon\Delta^{\times n}\to\Theta_n$.}]{con:nerve-theta-grid-models}
+Let $n\geq0$.
+Define $\delta_0=\id_\ast$ and, recursively for $n\geq1$,
+\[
+  \delta_n\colon\Delta^{\times n}\longrightarrow\Theta_n,
+  \qquad
+  \delta_n([m],\mathbf k)
+    =([m];\delta_{n-1}(\mathbf k),\ldots,\delta_{n-1}(\mathbf k)).
+\]
+For a morphism $(\phi,\mathbf f)\colon([m],\mathbf k)\to([l],\mathbf h)$, its outer ordinal map is $\phi$ and every wreath component is $\delta_{n-1}(\mathbf f)$.
+\end{construction}
+
+\begin{definition}[Reduced Segal $n$-fold spaces as local objects]
+\label[{Defines recursively the generating sets $\mathrm{Segal}_{\Delta^{\times n}}$ and $\mathrm{Glob}_{\Delta^{\times n}}$, their strongly saturated class $S_{\Delta^{\times n}}$, and the full subcategory $\Seg^{\mathrm{red}}(\Delta^{\times n})$ of local objects.}]{def:nerve-reduced-segal-generators}
+Let $n\geq0$, and write $\yo_{\Delta^{\times n}}\colon\Delta^{\times n}\hookrightarrow\PSh(\Delta^{\times n})$ for the Yoneda embedding.
+For $n\geq1$, $X\in\PSh(\Delta)$, and $Y\in\PSh(\Delta^{\times(n-1)})$, write $X\boxtimes Y\in\PSh(\Delta^{\times n})$ for the exterior product $([m],\mathbf r)\mapsto X([m])\times Y(\mathbf r)$.
+Define small sets $\mathrm{Segal}_{\Delta^{\times n}}$ and $\mathrm{Glob}_{\Delta^{\times n}}$ of morphisms in $\PSh(\Delta^{\times n})$ recursively as follows: for $n=0$, put $\mathrm{Segal}_{\Delta^{\times0}}:=\varnothing$ and $\mathrm{Glob}_{\Delta^{\times0}}:=\varnothing$; for $n\geq1$, let:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item\label[{Outer Segal maps on $\Delta^{\times n}$.}]{item:nerve-reduced-segal-outer}
+  the \emph{outer Segal maps} be, for every $0<k<m$ and every $\mathbf r\in\Delta^{\times(n-1)}$, the binary-partition maps
+  \[
+    \bigl(\yo_\Delta\{0,\ldots,k\}\mathop{\amalg}_{\yo_\Delta\{k\}}\yo_\Delta\{k,\ldots,m\}\bigr)\boxtimes \yo_{\Delta^{\times(n-1)}}(\mathbf r)
+    \longrightarrow \yo_\Delta[m]\boxtimes \yo_{\Delta^{\times(n-1)}}(\mathbf r);
+  \]
+  \item\label[{Inner Segal maps on $\Delta^{\times n}$.}]{item:nerve-reduced-segal-inner}
+  the \emph{inner Segal maps} be, for every $m\geq0$ and every $f\in\mathrm{Segal}_{\Delta^{\times(n-1)}}$, the maps $\yo_\Delta[m]\boxtimes f$;
+  \item\label[{Globularity maps on $\Delta^{\times n}$.}]{item:nerve-reduced-segal-glob}
+  $\mathrm{Glob}_{\Delta^{\times n}}$ consist, for every $1\leq i<n$ and all $m_1,\ldots,m_{i-1},m_{i+1},\ldots,m_n\geq0$, of the maps
+  \[
+    \yo_{\Delta^{\times n}}\bigl([m_1],\ldots,[m_{i-1}],[0],[m_{i+1}],\ldots,[m_n]\bigr)
+    \longrightarrow \yo_{\Delta^{\times n}}\bigl([m_1],\ldots,[m_{i-1}],[0],[0],\ldots,[0]\bigr)
+  \]
+  induced by the unique morphism $([m_{i+1}],\ldots,[m_n])\to([0],\ldots,[0])$ in $\Delta^{\times(n-i)}$.
+\end{enumerate}
+Let $\mathrm{Segal}_{\Delta^{\times n}}$ be the union of the outer and inner Segal maps, let $S_{\Delta^{\times n}}$ be the strongly saturated class generated by $\mathrm{Segal}_{\Delta^{\times n}}\cup\mathrm{Glob}_{\Delta^{\times n}}$, and write
+\[
+  \Seg^{\mathrm{red}}(\Delta^{\times n}):=S_{\Delta^{\times n}}^{-1}\PSh(\Delta^{\times n})
+  \hookrightarrow\PSh(\Delta^{\times n})
+\]
+for the full subcategory of $S_{\Delta^{\times n}}$-local objects.
+\end{definition}
+
+\begin{lemma}[Accessible localizations and reduced Segal $n$-fold spaces]
+\label[{Proves that $\Seg(\Theta_n)$ and $\Seg^{\mathrm{red}}(\Delta^{\times n})$ are accessible reflective localizations of their presheaf categories and identifies $\Seg^{\mathrm{red}}(\Delta^{\times n})$ with the reduced Segal $n$-fold simplicial spaces of \mention{def:cells-complete-segal}.}]{lem:nerve-theta-segal-localizations}
+Let $n\geq0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Accessible reflective localizations for $\Theta_n$ and $\Delta^{\times n}$.}]{item:nerve-theta-segal-localizations-accessible}
+  Both local-object categories $\Seg(\Theta_n)\hookrightarrow\PSh(\Theta_n)$ (\use{def:nerve-theta-segal}) and $\Seg^{\mathrm{red}}(\Delta^{\times n})\hookrightarrow\PSh(\Delta^{\times n})$ (\use{def:nerve-reduced-segal-generators}) are accessible reflective localizations of their respective presheaf categories.
+  \item\label[{Identification with reduced Segal $n$-fold simplicial spaces.}]{item:nerve-theta-segal-localizations-reduced}
+  An $n$-fold simplicial space $X\in\PSh(\Delta^{\times n})$ belongs to $\Seg^{\mathrm{red}}(\Delta^{\times n})$ if and only if $X$ is a reduced Segal $n$-fold simplicial space in the sense of \use{def:cells-complete-segal}.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[label={prf:nerve-theta-segal-localizations}, proves={lem:nerve-theta-segal-localizations}, description={Applies Lurie's small-set localization criterion for (i) and unwinds locality against the outer, inner, and globularity generators by Yoneda for (ii).}]
+\emph{Assertion~\mention[short]{item:nerve-theta-segal-localizations-accessible}.}
+Both $\mathrm{Segal}_{\Theta_n}$ and $\mathrm{Segal}_{\Delta^{\times n}}\cup\mathrm{Glob}_{\Delta^{\times n}}$ are small sets of morphisms in presheaf $\infty$-categories, so \cite[text={Theorem~9.5.7.1}, tag={06VH}]{Lur18} yields the accessible reflective localizations.
+
+\emph{Assertion~\mention[short]{item:nerve-theta-segal-localizations-reduced}.}
+By the Yoneda lemma, locality for $\mathrm{Glob}_{\Delta^{\times n}}$ states that for all $1\leq i<n$ and all $m_j\geq0$, the map
+\[
+  X_{m_1,\ldots,m_{i-1},0,0,\ldots,0}\longrightarrow X_{m_1,\ldots,m_{i-1},0,m_{i+1},\ldots,m_n}
+\]
+is an equivalence, which is the reduced condition of \use{def:cells-complete-segal}.
+By induction on $n$, locality for the outer and inner Segal maps states that every one-variable simplicial row $W$ of $X$ satisfies $W_m\xrightarrow{\simeq}W_k\times_{W_0}W_{m-k}$ for all $0<k<m$, which by induction on $m$ is equivalent to the Segal condition $W_m\xrightarrow{\simeq}W_1\times_{W_0}\cdots\times_{W_0}W_1$.
+\end{proof}
+
+\begin{notation}[The restricted $\Theta_n$-nerve]
+\label[{Defines the restricted nerve functor $N_{\Theta_n}\colon\Catn{n}\to\PSh(\Theta_n)$.}]{not:nerve-theta-nerve}
+Let $n\geq0$.
+Using the full inclusion $\Theta_n\hookrightarrow\Catn{n}$ of \use{item:cells-basic-globular-sums-simplices}, define the \emph{restricted $\Theta_n$-nerve} by
+\[
+  N_{\Theta_n}\colon\Catn{n}\longrightarrow\PSh(\Theta_n),
+  \qquad N_{\Theta_n}(D)(u)=\Map(u,D).
+\]
+\end{notation}
+
+\begin{notation}[Segal reflection and univalent completion]
+\label[{Names the two Segal localization functors and the left adjoint of the $\Theta_n$-nerve.}]{not:nerve-theta-reflectors}
+For $n\geq0$, write
+\[
+  \Lseg_{\Theta_n}\colon\PSh(\Theta_n)\longrightarrow\Seg(\Theta_n),
+  \qquad
+  \Lseg_{\Delta^{\times n}}\colon\PSh(\Delta^{\times n})
+      \longrightarrow\Seg^{\mathrm{red}}(\Delta^{\times n})
+\]
+for the localization functors of \use{lem:nerve-theta-segal-localizations}.
+Write $\Luniv\colon\Seg(\Theta_n)\to\Catn{n}$ for the left adjoint of $N_{\Theta_n}$ (\use{src:nerve-theta-rigid-embedding}).
+\end{notation}
+
+\begin{proposition}[$\Seg(\Theta_n)\simeq\Seg^{\mathrm{red}}(\Delta^{\times n})$ along the grid functor]
+\label[{Proves without invoking completeness that restriction along the grid functor $\delta_n\colon\Delta^{\times n}\to\Theta_n$ induces an equivalence $\Seg(\Theta_n)\xrightarrow{\simeq}\Seg^{\mathrm{red}}(\Delta^{\times n})$ with left adjoint $\Lseg_{\Theta_n}\circ(\delta_n)_!$.}]{prop:nerve-precomplete-theta-segal}
+For every $n\geq0$, restriction along $\delta_n\colon\Delta^{\times n}\to\Theta_n$ (\use{con:nerve-theta-grid-models}) induces an equivalence of $\infty$-categories
+\[
+  \delta_n^*\colon\Seg(\Theta_n)\xrightarrow{\ \simeq\ }\Seg^{\mathrm{red}}(\Delta^{\times n})
+\]
+(\use{def:nerve-theta-segal}, \use{def:nerve-reduced-segal-generators}), with left adjoint $\Lseg_{\Theta_n}\circ(\delta_n)_!$ (\use{not:nerve-theta-reflectors}).
+\end{proposition}
+\begin{proof}[label={prf:nerve-precomplete-theta-segal}, proves={prop:nerve-precomplete-theta-segal}, description={Matches the Segal and constancy conditions and applies Haugseng's iterated restriction theorem.}]
+Apply \use{src:nerve-hau17-theta-iterated} with $(k,m)=(n,0)$, so $\tau_{n,0}=\delta_n$ by \use{con:nerve-theta-grid-models}.
+The spine equivalences and the binary-partition equivalences of \use{def:nerve-theta-segal} imply each other by iterated pullbacks.
+On $\Delta^{\times n}$, the outer and inner generators of \use{def:nerve-reduced-segal-generators} express the iterated spine conditions by the same pullback argument, and the globularity generators express constancy after a zero coordinate.
+This identifies the restriction equivalence with $\delta_n^*$.
+Its left adjoint is $\Lseg_{\Theta_n}\circ(\delta_n)_!$, by the adjunction $(\delta_n)_!\dashv\delta_n^*$ on presheaves and the adjunction of $\Lseg_{\Theta_n}$ with the inclusion $\Seg(\Theta_n)\hookrightarrow\PSh(\Theta_n)$ (\use{not:nerve-theta-reflectors}).
+\end{proof}
+
+\begin{lemma}[Globular sums are molecules]
+\label[{Proves that every suspended globular sum $\Sigma^s(u)$ in $\Theta_{k+s}$ is the underlying category of a $(k+s)$-molecule, identifies its $s=0$ structure as an iterated $0$-composite whose binary partitions are binary $0$-composites in $\Mol_k$, and identifies its $(s-1)$-faces as $c_{s-1}$ for $s\geq1$.}]{lem:nerve-globular-molecules}
+Let $n\geq0$.
+For every $0\leq j<n$ and $v\in\Theta_j$, let $0,1\colon c_0\to\Sigma(v)=([1];v)$ be the inclusions of the two $0$-cells.
+For every $0\leq k\leq n$, every $0\leq s\leq n-k$, and every $u\in\Theta_k$, the $s$-fold suspension $\Sigma^s(u)\in\Theta_{k+s}\hookrightarrow\Catn{n}$ (\use{not:cells-theta}, \use{src:nerve-rez10-gaunt-theta}) is the underlying category of a $(k+s)$-molecule in $\Mol_{k+s}$, with the following descriptions:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Binary $0$-composite structure of globular sums.}]{item:nerve-globular-molecules-zero-composites}
+  if $1\leq k\leq n$, $s=0$, and $u=([m];u_1,\ldots,u_m)\in\Theta_k$ with $m\geq1$, then its $k$-molecule structure is the iterated $0$-composite $\Sigma u_m\circ_0\cdots\circ_0\Sigma u_1$ with $0$-faces the outer vertices $0,m\colon c_0\inertto u$, and for every $0<r<m$ the binary partition
+  \[
+    (\{0,\ldots,r\};u_1,\ldots,u_r)\mathop{\amalg}_{c_0}(\{r,\ldots,m\};u_{r+1},\ldots,u_m)\xrightarrow{\ \simeq\ }u
+  \]
+  is a binary $0$-composite in $\Mol_k$;
+  \item\label[{Faces of suspended globular sums.}]{item:nerve-globular-molecules-suspended-faces}
+  if $s\geq1$, then its $(s-1)$-faces are $\partial_{s-1}^\pm\Sigma^s(u)\simeq c_{s-1}$, with inert inclusions
+  \[
+    \Sigma^{s-1}(0),\,\Sigma^{s-1}(1)\colon c_{s-1}\inertto\Sigma^s(u).
+  \]
+\end{enumerate}
+\end{lemma}
+\begin{proof}[label={prf:nerve-globular-molecules}, proves={lem:nerve-globular-molecules}, description={Builds each wreath object as an iterated $0$-composite of suspended molecules by induction on dimension, checks strict associativity of $0$-composition in gaunt categories for binary partitions, and iterates suspension to identify faces.}]
+First construct a $k$-molecule on each $u\in\Theta_k$ by induction on $k$.
+For $k=0$ the only object is $c_0$.
+For $k\geq1$, write $u=([m];u_1,\ldots,u_m)$ with $u_i\in\Theta_{k-1}$.
+If $m=0$, take the iterated identity extension of $c_0$ (\use{item:mola-descent-identity-extension}).
+Suppose $m\geq1$, so each $u_i$ underlies a $(k-1)$-molecule by induction.
+By \use{lem:opmol-suspension-globes}, categorical suspension agrees with wreath suspension on objects of $\Theta_{k-1}$ and sends $c_j$ to $c_{j+1}$, so \use{prop:opmol-suspension} equips each wreath factor $\Sigma u_i$ with a $k$-molecule structure whose two $0$-faces are the marked endpoints (\use{item:opmol-suspension-segal-reduced-complete-model}).
+The binary partitions of \use{def:nerve-theta-segal} identify the underlying category of $u$ with the string
+\[
+  \Sigma u_1\amalg_{c_0}\Sigma u_2\amalg_{c_0}\cdots\amalg_{c_0}\Sigma u_m.
+\]
+Applying $\Luniv\circ\Lseg_{\Theta_k}$ to each partition gives its pushout in $\Catn{k}$.
+Gluing consecutive endpoints by $0$-composition (\use{item:mola-descent-composition}) equips $u$ with the iterated $0$-composite $k$-molecule structure $\Sigma u_m\circ_0\cdots\circ_0\Sigma u_1$, whose $0$-faces are the outer vertices $0,m\colon c_0\inertto u$.
+All binary partitions give the same mark: because $u$ is gaunt, $\Map(c_k,u)$ is discrete (\use{src:nerve-rez10-gaunt-theta}), so $0$-composition in $u$ is strictly associative and every parenthesization composes the same string of cells (\use{item:cells-basic-globular-sums-simplices}).
+In particular, for every $0<r<m$, splitting the iterated $0$-composite at $r$ exhibits $(\{0,\ldots,r\};u_1,\ldots,u_r)\amalg_{c_0}(\{r,\ldots,m\};u_{r+1},\ldots,u_m)\xrightarrow{\simeq}u$ as the binary $0$-composite $(\Sigma u_m\circ_0\cdots\circ_0\Sigma u_{r+1})\circ_0(\Sigma u_r\circ_0\cdots\circ_0\Sigma u_1)$ in $\Mol_k$, proving \mention[short]{item:nerve-globular-molecules-zero-composites}.
+
+For $s\geq1$, categorical suspension agrees with wreath suspension on globular sums and sends $c_j$ to $c_{j+1}$ (\use{lem:opmol-suspension-globes}), so $s$-fold application of \use{prop:opmol-suspension} to the molecule $u\in\Mol_k$ gives $\Sigma^s u\in\Mol_{k+s}$.
+By the same proposition, $\partial_{s-1}^\pm\Sigma^s u\simeq\Sigma^{s-1}\partial_0^\pm(\Sigma u)$, and the $0$-faces of $\Sigma u$ are its marked endpoints $0,1\colon c_0\inertto\Sigma u$ (\use{item:opmol-suspension-segal-reduced-complete-model}); hence the $(s-1)$-faces of $\Sigma^s u$ are $\Sigma^{s-1}(0),\Sigma^{s-1}(1)\colon c_{s-1}\inertto\Sigma^s u$, proving \mention[short]{item:nerve-globular-molecules-suspended-faces}.
+\end{proof}
+
+\begin{definition}[Active and inert morphisms in $\Theta_n$]
+\label[{Defines $\Theta_n$-active and $\Theta_n$-inert morphisms recursively via the wreath presentation $\Theta_n=\Delta\wr\Theta_{n-1}$.}]{def:mocc-theta-active-inert}
+Recall from \use{not:cells-theta} that Joyal's category $\Theta_n$ satisfies $\Theta_0=\{\bullet\}$ and $\Theta_n=\Delta\wr\Theta_{n-1}$ for $n\geq1$.
+We use the active and inert classes of \cite[text={Example~3.5}, label={ex:Theta}]{CH21}.
+An object of $\Theta_n$ ($n\geq1$) has the form $T=[m](T_1,\dots,T_m)$ ($m\geq0$, $T_r\in\Theta_{n-1}$), and a morphism $f=(\phi;\{f_{r,s}\})\colon[m](T_1,\dots,T_m)\to[k](U_1,\dots,U_k)$ consists of $\phi\colon[m]\to[k]$ in $\Delta$ and $f_{r,s}\colon T_r\to U_s$ in $\Theta_{n-1}$ for $1\leq r\leq m$ and $\phi(r-1)<s\leq\phi(r)$.
+
+For $n=0$, call the unique identity morphism of $\{\bullet\}$ both \emph{$\Theta_0$-active} and \emph{$\Theta_0$-inert}.
+For $n\geq1$, recursively call $f=(\phi;\{f_{r,s}\})$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item\label[{Active morphisms in Joyal's category.}]{item:mocc-theta-active-inert-active} \emph{$\Theta_n$-active} if $\phi\in\Delta^{\Act}$ and every $f_{r,s}$ is $\Theta_{n-1}$-active;
+  \item\label[{Inert morphisms in Joyal's category.}]{item:mocc-theta-active-inert-inert} \emph{$\Theta_n$-inert} if $\phi\in\Delta^{\Inert}$, that is, $\phi(r)=t+r$ for some $t\geq0$ and all $0\leq r\leq m$, and every $f_{r,t+r}$ is $\Theta_{n-1}$-inert.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Globular molecules]
+\label[{Defines the globular $n$-molecules by generation under compositions along globes.}]{def:mocc-globular-molecules}
+Let $n\geq0$.
+An $n$-molecule is \emph{globular} if it lies in the smallest class of objects of $\Mol_n$ containing the globes $c_k$ ($0\leq k\leq n$, identity-extended to dimension~$n$) and closed under binary compositions $Q\circ_i P$ along globes $c_i$ ($0\leq i<n$).
+\end{definition}
+
+\begin{lemma}[Active--inert factorization in $\Theta_n$]
+\label[{Proves by wreath induction from \mention{prop:cells-active-inert-delta} that every morphism in $\Theta_n$ factors uniquely as a $\Theta_n$-active morphism followed by a $\Theta_n$-inert morphism.}]{lem:mocc-globular-theta}
+For every $n\geq0$, every morphism in $\Theta_n$ factors uniquely as a $\Theta_n$-active morphism followed by a $\Theta_n$-inert morphism (\use{def:mocc-theta-active-inert}).
+\end{lemma}
+\begin{proof}[label={prf:mocc-globular-theta}, proves={lem:mocc-globular-theta}, description={Inducts on $n\geq0$ using \mention{prop:cells-active-inert-delta} on the outer simplicial operator and the inductive factorization on the inner components.}]
+We induct on $n\geq0$.
+The base case $\Theta_0=\{\bullet\}$ has only the identity morphism.
+For $n\geq1$, let $f=(\phi;\{f_{r,s}\})\colon T=[m](T_1,\dots,T_m)\to U=[k](U_1,\dots,U_k)$ in $\Theta_n$.
+By \use{prop:cells-active-inert-delta}, $\phi\colon[m]\to[k]$ factors uniquely in $\Delta$ as $[m]\xactto[\alpha]{}[l]\xinertto[\iota]{}[k]$ with $\alpha(0)=0$, $\alpha(m)=l$, and $\iota(j)=t+j$ for a unique $0\leq t\leq k-l$.
+Because $\alpha$ is monotone with $\alpha(0)=0$ and $\alpha(m)=l$, each $j\in\{1,\dots,l\}$ lies in a unique interval $(\alpha(r(j)-1),\alpha(r(j))]$, and the pairs $(r,s)$ with $\phi(r-1)<s\leq\phi(r)$ are $(r(j),t+j)$ for $1\leq j\leq l$.
+By the induction hypothesis, each $f_{r(j),t+j}\colon T_{r(j)}\to U_{t+j}$ factors uniquely in $\Theta_{n-1}$ as $T_{r(j)}\xactto[a_j]V_j\xinertto[i_j]U_{t+j}$, yielding the factorization
+\[
+  T\xactto[(\alpha;\{a_j\})]{}[l](V_1,\dots,V_l)\xinertto[(\iota;\{i_j\})]U
+\]
+into a $\Theta_n$-active morphism followed by a $\Theta_n$-inert morphism.
+Conversely, composing a $\Theta_n$-active morphism $(\alpha';\{a'_j\})$ with a $\Theta_n$-inert morphism $(\iota';\{i'_j\})$ yields $\phi=\iota'\circ\alpha'$ and $f_{r(j),t'+j}=i'_j\circ a'_j$, so uniqueness in $\Delta$ and $\Theta_{n-1}$ gives uniqueness of the factorization in $\Theta_n$.
+\end{proof}
+
+\begin{lemma}[Marks and faces of globular sums]
+\label[{Computes the mark $q_T$ of every $T=[m](T_1,\dots,T_m)\in\Theta_n$ as the unique $\Theta_n$-active morphism $c_n\to T$, with components $q_{T_r}$, and the signed $i$-faces of $T$ for $0<i<n$ as $[m](\partial_{i-1}^\epsilon T_1,\dots,\partial_{i-1}^\epsilon T_m)$.}]{lem:nerve-globular-marks}
+Let $n\geq0$, let $T\in\Theta_n$, and let $q_T\colon c_n\actto T$ be the mark of the $n$-molecule $T$ (\use{lem:nerve-globular-molecules}).
+For $n\geq1$, write $T=[m](T_1,\dots,T_m)$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{The mark of a globular sum.}]{item:nerve-globular-marks-mark}
+  The mark $q_T$ is the unique $\Theta_n$-active morphism $c_n\to T$ (\use{def:mocc-theta-active-inert}).
+  For $n\geq1$, it is the morphism
+  \[
+    q_T\colon[1](c_{n-1})\longrightarrow[m](T_1,\dots,T_m),
+    \quad\ 0\longmapsto0,\quad 1\longmapsto m,\quad (q_T)_{1,r}=q_{T_r}\quad(1\leq r\leq m).
+  \]
+  \item\label[{The faces of a globular sum.}]{item:nerve-globular-marks-faces}
+  For $0<i<n$ and $\epsilon\in\{-,+\}$, the molecules $\partial_{i-1}^\epsilon T_1,\dots,\partial_{i-1}^\epsilon T_m$ lie in $\Theta_{i-1}$, and
+  \[
+    \partial_i^\epsilon T\simeq[m]\bigl(\partial_{i-1}^\epsilon T_1,\dots,\partial_{i-1}^\epsilon T_m\bigr)
+    \qquad\text{in }\Mol_i.
+  \]
+\end{enumerate}
+\end{lemma}
+\begin{proof}[label={prf:nerve-globular-marks}, proves={lem:nerve-globular-marks}, description={Projects the iterated $0$-composite of the cells $\Sigma q_{T_r}$ onto each summand $\Sigma T_r$, and computes faces from those of $0$-composites and suspensions.}]
+We induct on $n$.
+For $n=0$, $T=c_0$ and $q_T=\id_{c_0}$ (\use{lem:mola-dimension-zero}).
+Let $n\geq1$.
+
+\emph{Assertion~\mention[short]{item:nerve-globular-marks-mark}.}
+For $m=0$, $q_T$ is the unique morphism $c_n\to[0]()$.
+Let $m\geq1$.
+By \use{item:nerve-globular-molecules-zero-composites} and \use{item:mola-descent-composition}, $q_T$ is the $0$-composite in $T$ of the cells $\Sigma q_{T_1},\dots,\Sigma q_{T_m}$, and it sends $0,1$ to $0,m$.
+For $1\leq r\leq m$, let $\rho_r\colon T\to[1](T_r)$ be the morphism with
+\[
+  j\longmapsto0\quad(j<r),\qquad
+  j\longmapsto1\quad(j\geq r),\qquad
+  (\rho_r)_{r,1}=\id_{T_r}.
+\]
+Then $(\rho_r\circ q_T)_{1,1}=(q_T)_{1,r}$.
+The morphism $\rho_r$ restricts to the identity on $\Sigma T_r$ and factors through $c_0$ on $\Sigma T_s$ for $s\neq r$.
+Thus $\rho_r\circ q_T$ is the $0$-composite of $\Sigma q_{T_r}$ with iterated identities, and $\rho_r\circ q_T=\Sigma q_{T_r}$ by the unit laws (\use{item:cells-basic-retractions-globular-codiagonals}).
+Hence $(q_T)_{1,r}=q_{T_r}$.
+
+A morphism $[1](c_{n-1})\to T$ is $\Theta_n$-active if and only if it sends $0,1$ to $0,m$ and its components are $\Theta_{n-1}$-active (\use{item:cells-active-inert-delta-ordinal-maps}, \use{item:mocc-theta-active-inert-active}).
+By induction, $q_{T_r}$ is the unique $\Theta_{n-1}$-active morphism $c_{n-1}\to T_r$.
+Hence $q_T$ is the unique $\Theta_n$-active morphism $c_n\to T$.
+
+\emph{Assertion~\mention[short]{item:nerve-globular-marks-faces}.}
+The molecules $\partial_{i-1}^\epsilon T_r$ lie in $\Theta_{i-1}$ by \use{lem:mola-dimension-zero} for $i=1$ and by induction for $i\geq2$.
+For $m=0$, both sides of the formula are identity extensions of $c_0$ (\use{item:mola-faces-constructors-identity-extensions}).
+For $m\geq1$, \use{item:mola-faces-constructors-composite-above-gluing-dimension} and \use{prop:opmol-suspension} give
+\[
+  \partial_i^\epsilon T
+  \simeq\partial_i^\epsilon(\Sigma T_m)\circ_0\cdots\circ_0\partial_i^\epsilon(\Sigma T_1)
+  \simeq\Sigma(\partial_{i-1}^\epsilon T_m)\circ_0\cdots\circ_0\Sigma(\partial_{i-1}^\epsilon T_1),
+\]
+and the right-hand side is $[m](\partial_{i-1}^\epsilon T_1,\dots,\partial_{i-1}^\epsilon T_m)$ by \use{item:nerve-globular-molecules-zero-composites}.
+\end{proof}
+
+\begin{proposition}[Globular molecules are $\Theta_n^{\Act}$]
+\label[{Identifies the full subcategory of $\Mol_n$ on globular molecules with $\Theta_n^{\Act}$ via the rigid embedding $\Theta_n\hookrightarrow\Catn{n}$ and the unique $\Theta_n$-active marks $q_T\colon c_n\actto T$.}]{prop:mocc-globular-molecules-theta-act}
+For every $n\geq0$, under the rigid embedding $\Theta_n\hookrightarrow\Catn{n}$ (\use{src:nerve-theta-rigid-embedding}, \use{src:nerve-rez10-gaunt-theta}), every $T\in\Theta_n$ is a globular $n$-molecule (\use{def:mocc-globular-molecules}) with a unique $\Theta_n$-active mark $q_T\colon c_n\actto T$, and $T\mapsto(T,q_T)$ defines an equivalence from $\Theta_n^{\Act}$ onto the full subcategory of $\Mol_n$ on globular $n$-molecules.
+\end{proposition}
+\begin{proof}[label={prf:mocc-globular-molecules-theta-act}, proves={prop:mocc-globular-molecules-theta-act}, description={Builds every $T\in\Theta_n$ from globes by suspension and $0$-composition, closes $\Theta_n$ under composition along globes by comparing the numbers of objects of the faces, and reads $f\circ q_T=q_U$ componentwise.}]
+We induct on $n$.
+For $n=0$, both categories are trivial (\use{lem:mola-dimension-zero}).
+Let $n\geq1$.
+
+\emph{Step~1: every $T\in\Theta_n$ is globular with unique $\Theta_n$-active mark $q_T$.}
+The mark is computed in \use{item:nerve-globular-marks-mark}.
+Suspension sends $c_k$ to $c_{k+1}$, commutes with identity extension, and turns composition along $c_i$ into composition along $c_{i+1}$ (\use{lem:opmol-suspension-globes}, \use{prop:opmol-suspension}).
+It therefore carries globular $(n-1)$-molecules to globular $n$-molecules.
+Let $T=[m](T_1,\dots,T_m)$.
+For $m=0$, $T$ is the identity extension of $c_0$.
+For $m\geq1$, $T$ is the iterated composite along $c_0$ of $\Sigma T_1,\dots,\Sigma T_m$ (\use{item:nerve-globular-molecules-zero-composites}), which are globular by induction.
+
+\emph{Step~2: every globular $n$-molecule is equivalent to $(T,q_T)$ for some $T\in\Theta_n$.}
+The identity extension of $c_k$ to dimension $n$ is $[0]()$ for $k=0$, and the suspension of the identity extension of $c_{k-1}$ to dimension $n-1$ for $k\geq1$.
+By induction, it has the form $(T,q_T)$.
+It remains to show that the molecules of this form are closed under binary composition along $c_i$ for $0\leq i<n$.
+Let $P=[m](P_1,\dots,P_m)$ and $Q=[k](Q_1,\dots,Q_k)$ with $\partial_i^+P\simeq c_i\simeq\partial_i^-Q$ in $\Mol_i$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item If $i=0$, then $Q\circ_0P\simeq[m+k](P_1,\dots,P_m,Q_1,\dots,Q_k)$, by \use{item:nerve-globular-molecules-zero-composites} for $m,k\geq1$ and by the unit laws for $m=0$ or $k=0$.
+  \item If $i\geq1$, then $\partial_i^+P$ has $m+1$ objects and $\partial_i^-Q$ has $k+1$ objects (\use{item:nerve-globular-marks-faces}), whereas $c_i=[1](c_{i-1})$ has two.
+  Hence $m=k=1$, so $P=\Sigma P_1$ and $Q=\Sigma Q_1$.
+  Suspension is fully faithful on $\Mol_{i-1}$ (\use{prop:opmol-suspension-fully-faithful}), so the gluing of $P$ and $Q$ along $c_i$ is the suspension of a gluing of $P_1$ and $Q_1$ along $c_{i-1}$.
+  By \use{prop:opmol-suspension} and induction, $Q\circ_iP\simeq\Sigma(Q_1\circ_{i-1}P_1)$ with $Q_1\circ_{i-1}P_1\in\Theta_{n-1}$.
+\end{enumerate}
+
+\emph{Step~3: the functor $T\mapsto(T,q_T)$ is fully faithful on $\Theta_n^{\Act}$.}
+Let $T=[m](T_1,\dots,T_m)$ and $U=[k](U_1,\dots,U_k)$.
+Since $\Theta_n\hookrightarrow\Catn{n}$ is fully faithful (\use{src:nerve-theta-rigid-embedding}, \use{src:nerve-rez10-gaunt-theta}), the space of maps $(T,q_T)\to(U,q_U)$ in $\Mol_n$ is the set of morphisms $f=(\phi;\{f_{r,s}\})\colon T\to U$ of $\Theta_n$ with $f\circ q_T=q_U$ (\use{def:mola-molecules}).
+By \use{item:nerve-globular-marks-mark}, this equation says that
+\[
+  \phi(0)=0,\qquad \phi(m)=k,\qquad
+  f_{r,s}\circ q_{T_r}=q_{U_s}\quad\bigl(1\leq r\leq m,\ \phi(r-1)<s\leq\phi(r)\bigr).
+\]
+By induction, $f_{r,s}\circ q_{T_r}=q_{U_s}$ if and only if $f_{r,s}$ is $\Theta_{n-1}$-active.
+Hence $f\circ q_T=q_U$ if and only if $f$ is $\Theta_n$-active (\use{item:mocc-theta-active-inert-active}).
+\end{proof}
+
+\begin{lemma}[$\Theta_n$-Inert morphisms are inert in $\Catn{n}$]
+\label[{Proves that every $\Theta_n$-inert morphism realizes a computad map and is therefore inert in $\Catn{n}$.}]{lem:mocc-theta-inert-computad}
+For every $n\geq0$, every $\Theta_n$-inert morphism (\use{def:mocc-theta-active-inert}) realizes a computad map and is therefore inert in $\Catn{n}$.
+\end{lemma}
+\begin{proof}[label={prf:mocc-theta-inert-computad}, proves={lem:mocc-theta-inert-computad}, description={Verifies by wreath induction on the explicit generator spaces of $T=[m](T_1,\dots,T_m)$ that every $\Theta_n$-inert morphism sends generators to generators preserving attaching maps, and applies \mention{thm:past-synthesis-context-conduche}.}]
+For $n=0$, the unique morphism of $\{\bullet\}$ is the identity, hence inert.
+For $n\geq1$, the computad of $T=[m](T_1,\dots,T_m)$ has
+\[
+  \Gen_0(T)\simeq\{0,\dots,m\},
+  \qquad
+  \Gen_k(T)\simeq\coprod_{r=1}^m\Gen_{k-1}(T_r)\quad(1\leq k\leq n).
+\]
+For $m=0$ this is the computad of $c_0$.
+For $m\geq1$, $\Gen(T)$ is obtained from $\Gen(\Sigma T_1),\dots,\Gen(\Sigma T_m)$ by identifying successive endpoints (\use{item:nerve-globular-molecules-zero-composites}, \use{item:mola-descent-composition}, \use{lem:cpd-colimits}), and suspension shifts generators by one degree (\use{prop:opmol-suspension-free}).
+By induction on $n$, every $\Theta_n$-inert morphism sends generators to generators preserving attaching maps and hence realizes a computad map.
+By \use{thm:past-synthesis-context-conduche}, every realization of a computad map is inert in $\Catn{n}$.
+\end{proof}
+
+\begin{lemma}[Factorizations between globular molecules stay globular]
+\label[{Proves that the active--inert factorization in $\Catn{n}$ of every functor between globular $n$-molecules coincides with its $\Theta_n$-active/inert factorization, and specializes to intrinsic supports of $n$-cells.}]{lem:mocc-globular-factorizations}
+Let $n\geq0$.
+For every functor $f\colon T\to U$ in $\Catn{n}$ between globular $n$-molecules (\use{prop:mocc-globular-molecules-theta-act}), its active--inert factorization in $\Catn{n}$ coincides with its $\Theta_n$-active/inert factorization (\use{lem:mocc-globular-theta}) and factors through a globular $n$-molecule.
+In particular, for every globular $n$-molecule $Y$ and every $n$-cell $x\colon c_n\to Y$, the intrinsic support of $x$ is a globular $n$-molecule whose support map is the $\Theta_n$-inert factor of $x$.
+\end{lemma}
+\begin{proof}[label={prf:mocc-globular-factorizations}, proves={lem:mocc-globular-factorizations}, description={Identifies the $\Theta_n$-active/inert factorization with the active--inert factorization in $\Catn{n}$ via \mention{prop:mocc-globular-molecules-theta-act}, \mention{lem:mocc-theta-inert-computad}, and uniqueness of factorizations.}]
+Let $f\colon T\to U$ be a functor between globular $n$-molecules.
+By full faithfulness of $\Theta_n\hookrightarrow\Catn{n}$ (\use{src:nerve-theta-rigid-embedding}, \use{src:nerve-rez10-gaunt-theta}) and \use{lem:mocc-globular-theta}, $f$ factors in $\Theta_n$ as $T\xactto[a]V\xinertto[j]U$ with $a$ $\Theta_n$-active and $j$ $\Theta_n$-inert.
+By \use{prop:mocc-globular-molecules-theta-act}, $a\circ q_T=q_V$ for the active marks $q_T$ and $q_V$, so $a$ is active in $\Catn{n}$ (\use{item:cells-ofs-cancellation-factorization-classes}).
+By \use{lem:mocc-theta-inert-computad}, $j$ is inert in $\Catn{n}$.
+Hence $T\xactto[a]V\xinertto[j]U$ is the active--inert factorization of $f$ in $\Catn{n}$ by \use{item:cells-ofs-contractible-active-inert-factorizations}.
+Taking $T=c_n$ identifies the intrinsic support of every $n$-cell $x\colon c_n\to Y$.
+\end{proof}
+
+\begin{corollary}[Berger's active--inert classes on $\Theta_n$ are the restrictions of $\Act$ and $\Inert$]
+\label[{Proves as a direct corollary of \mention{lem:mocc-globular-factorizations} that under the rigid embedding $\Theta_n\hookrightarrow\Catn{n}$, a morphism in $\Theta_n$ is $\Theta_n$-active (resp.\ $\Theta_n$-inert) if and only if it is active (resp.\ inert) in $\Catn{n}$.}]{cor:mocc-theta-active-inert}
+Let $n\geq0$, and regard $\Theta_n\hookrightarrow\Catn{n}$ via the fully faithful rigid embedding (\use{src:nerve-theta-rigid-embedding}, \use{src:nerve-rez10-gaunt-theta}).
+For every morphism $f\colon T\to U$ in $\Theta_n$, with active and inert classes as in \use{def:mocc-theta-active-inert}:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Active morphisms in $\Theta_n$.}]{item:mocc-theta-active-inert-act-equiv}
+    $f$ is $\Theta_n$-active (\use{item:mocc-theta-active-inert-active}) if and only if $f$ is active in $\Catn{n}$ (\use{def:pasting-orthogonal-marks});
+  \item\label[{Inert morphisms in $\Theta_n$.}]{item:mocc-theta-active-inert-inert-equiv}
+    $f$ is $\Theta_n$-inert (\use{item:mocc-theta-active-inert-inert}) if and only if $f$ is inert in $\Catn{n}$ (\use{def:cells-conduche}).
+\end{enumerate}
+In particular, Berger's active--inert factorization system on $\Theta_n$ (\use{lem:mocc-globular-theta}, \cite[text={Example~3.5}, label={ex:Theta}]{CH21}) is the restriction of the active--inert orthogonal factorization system on $\Catn{n}$ (\use{prop:cells-ofs}).
+\end{corollary}
+\begin{proof}[
+  label={prf:mocc-theta-active-inert},
+  proves={cor:mocc-theta-active-inert},
+  description={Compares the $\Theta_n$-active/inert factorization of $f$ with the trivial factorization in $\Catn{n}$ using \mention{lem:mocc-globular-factorizations} and observes by wreath induction that every isomorphism in $\Theta_n$ is an identity.}
+]
+Every isomorphism in $\Theta_n$ is an identity: for $n=0$ this is trivial, and for $n\geq1$ an isomorphism $(\phi;\{f_{r,s}\})\colon[m](T_1,\dots,T_m)\to[k](U_1,\dots,U_k)$ in $\Theta_n=\Delta\wr\Theta_{n-1}$ has $\phi\colon[m]\to[k]$ an isomorphism in $\Delta$, hence $m=k$ and $\phi=\id_{[m]}$, and each $f_{r,r}\colon T_r\to U_r$ an isomorphism in $\Theta_{n-1}$, hence $T_r=U_r$ and $f_{r,r}=\id_{T_r}$ by induction.
+
+Now let $f\colon T\to U$ be a morphism in $\Theta_n$, and let $T\xactto[a]V\xinertto[j]U$ be its $\Theta_n$-active/inert factorization (\use{lem:mocc-globular-theta}).
+By \use{lem:mocc-globular-factorizations}, this factorization is also the active--inert factorization of $f$ in $\Catn{n}$.
+If $f$ is $\Theta_n$-active, then $f=a$ is active in $\Catn{n}$, and if $f$ is $\Theta_n$-inert, then $f=j$ is inert in $\Catn{n}$.
+Conversely, if $f$ is active in $\Catn{n}$, then $T\xactto[f]U\xinertto[\id_U]U$ is also an active--inert factorization of $f$ in $\Catn{n}$, so $j\colon V\to U$ is an equivalence in $\Catn{n}$ (\use{item:cells-ofs-contractible-active-inert-factorizations}); since $\Theta_n\hookrightarrow\Catn{n}$ is fully faithful (\use{src:nerve-theta-rigid-embedding}, \use{src:nerve-rez10-gaunt-theta}), $j$ is an isomorphism in $\Theta_n$, hence $j=\id_U$ and $f=a$ is $\Theta_n$-active.
+Dually, if $f$ is inert in $\Catn{n}$, then $T\xactto[\id_T]T\xinertto[f]U$ is also an active--inert factorization of $f$ in $\Catn{n}$, so $a\colon T\to V$ is an equivalence in $\Catn{n}$, hence an isomorphism in $\Theta_n$, giving $a=\id_T$ and $f=j$ is $\Theta_n$-inert.
+\end{proof}
+
+\begin{notation}[The globular inclusion]
+\label[{Defines the full inclusion $j_{\Theta}\colon\Theta_n\hookrightarrow\underline{\Mol}_n$ induced by \mention{lem:nerve-globular-molecules}.}]{not:nerve-globular-inclusion}
+Let $n\geq0$.
+By \use{lem:nerve-globular-molecules} at $k=n$ and $s=0$, together with \use{def:nerve-molecule-pattern} and \use{src:nerve-rez10-gaunt-theta}, the embedding $\Theta_n\hookrightarrow\Catn{n}$ factors through a full inclusion
+\[
+  j_{\Theta}\colon\Theta_n\hookrightarrow\underline{\Mol}_n.
+\]
+\end{notation}
+
+\begin{lemma}[Restriction to $\Theta_n$ preserves Segal presheaves]
+\label[{Proves that the underlying square in $\Theta_n\hookrightarrow\underline{\Mol}_n$ of every generator of $\mathrm{Segal}_{\Theta_n}$ is a binary composite cocone in $\underline{\Mol}_n$, and that $j_{\Theta}^*$ carries $\Seg(\underline{\Mol}_n)$ into $\Seg(\Theta_n)$.}]{lem:nerve-globular-segal-restriction}
+Let $n\geq0$, and let $j_{\Theta}\colon\Theta_n\hookrightarrow\underline{\Mol}_n$ be the full inclusion (\use{not:nerve-globular-inclusion}).
+For every generator of $\mathrm{Segal}_{\Theta_n}$ (\use{def:nerve-theta-segal}), the underlying square in $\Theta_n\hookrightarrow\underline{\Mol}_n$ is a binary composite cocone in $\underline{\Mol}_n$ (\use{def:nerve-molecule-cocones}).
+Consequently, $j_{\Theta}^*\colon\PSh(\underline{\Mol}_n)\to\PSh(\Theta_n)$ carries $\Seg(\underline{\Mol}_n)$ into $\Seg(\Theta_n)$.
+\end{lemma}
+\begin{proof}[label={prf:nerve-globular-segal-restriction}, proves={lem:nerve-globular-segal-restriction}, description={Applies the binary $0$-composite structure of globular sums and $s$-fold suspension to identify the underlying square of every $\mathrm{Segal}_{\Theta_n}$-generator with a binary $s$-composite cocone, then invokes the composite Segal criterion and the Yoneda lemma.}]
+Consider a generator of $\mathrm{Segal}_{\Theta_n}$ (\use{def:nerve-theta-segal}) indexed by $0\leq s<n$, $0<k<m$, and $u_1,\ldots,u_m\in\Theta_{n-s-1}$.
+The binary partition of $u=([m];u_1,\ldots,u_m)\in\Theta_{n-s}$ at $k$ is a binary $0$-composite cocone in $\underline{\Mol}_{n-s}$ (\use{item:nerve-globular-molecules-zero-composites}).
+Applying $\Sigma^s$ raises its composition direction to $s$ (\use{lem:opmol-suspension-globes}, \use{prop:opmol-suspension}), so the underlying square of the generator is a binary $s$-composite cocone in $\underline{\Mol}_n$ (\use{def:nerve-molecule-cocones}).
+Now let $F\in\Seg(\underline{\Mol}_n)$.
+By \use{thm:nerve-composite-segal}, $F$ sends every binary composite cocone to a pullback square in $\Spa$.
+By the Yoneda lemma, this means that $j_{\Theta}^*F$ is local with respect to every generator in $\mathrm{Segal}_{\Theta_n}$, so $j_{\Theta}^*F\in\Seg(\Theta_n)$ (\use{def:nerve-theta-segal}).
+\end{proof}
+
+\begin{lemma}[Restriction to a lower $\Theta_k$ preserves Segal colimits]
+\label[{For $k\leq n$, every binary-partition generator of $\Theta_n$ is free on a pushout of computads compatibly with truncation, restriction of representables to $\Theta_k$ is the restricted nerve of the truncation, and if $N_{\Theta_k}\circ\Free$ preserves pushouts (automatic for $k=n$) then restriction carries Segal presheaves to Segal presheaves and preserves their small colimits.}]{lem:nerve-theta-lower-restriction-joint}
+Let $0\leq k\leq n$, let $j_k\colon\Theta_k\hookrightarrow\Theta_n$ be the inclusion (\use{not:cells-theta}), and let $j_k^*\colon\PSh(\Theta_n)\to\PSh(\Theta_k)$ be restriction.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Each binary-partition generator is free on a pushout of computads, compatibly with truncation.}]{item:nerve-theta-lower-restriction-joint-free-pushout}
+    For every generator of $\mathrm{Segal}_{\Theta_n}$ (\use{def:nerve-theta-segal}), with underlying square $u'\leftarrow c_s\rightarrow u''$, $u',u''\to u$ in $\Theta_n\subseteq\Catn{n}$, there is a pushout square $\Gamma$ in $\Cpd_n$ with $\Free\Gamma$ equivalent to that square.
+    For every $0\leq k\leq n$, the truncated square $\Gamma_{\leq k}$ is a pushout in $\Cpd_k$, and applying $(-)_{\leq k}\colon\Catn{n}\to\Catn{k}$ to the underlying square gives a square naturally equivalent to $\Free(\Gamma_{\leq k})$; in particular it is a pushout in $\Catn{k}$.
+  \item\label[{Restricted representables are restricted nerves of truncations.}]{item:nerve-theta-lower-restriction-joint-representables}
+    There is an equivalence $j_k^*\yo_{\Theta_n}(u)\simeq N_{\Theta_k}(u_{\leq k})$, natural in $u\in\Theta_n$.
+  \item\label[{Conditional preservation of Segal presheaves and their colimits.}]{item:nerve-theta-lower-restriction-joint-colimits}
+    Suppose that $k=n$, or that $N_{\Theta_k}\circ\Free\colon\Cpd_k\to\Seg(\Theta_k)$ carries pushout squares of $\Cpd_k$ to pushout squares of $\Seg(\Theta_k)$.
+    Then $\Lseg_{\Theta_k}(j_k^*f)$ is an equivalence for every $f\in S_{\Theta_n}$; the functor $j_k^*$ carries $\Seg(\Theta_n)$ into $\Seg(\Theta_k)$; and the restricted functor $j_k^*\colon\Seg(\Theta_n)\to\Seg(\Theta_k)$ preserves small colimits.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[label={prf:nerve-theta-lower-restriction-joint}, proves={lem:nerve-theta-lower-restriction-joint}, description={The generator square is a binary composite of molecules, hence free on a pushout of computads; truncation of computads is a left adjoint commuting with the free functor; restriction of a representable is a nerve by the truncation adjunction; and the class of maps inverted after restriction and Segal reflection is strongly saturated and contains the generators, so it contains every local equivalence.}]
+\emph{Assertion~\mention[short]{item:nerve-theta-lower-restriction-joint-free-pushout}.}
+Fix the generator indexed by $0\leq s<n$, $0<r<m$ and $u_1,\ldots,u_m\in\Theta_{n-s-1}$, so that $u=\Sigma^s([m];u_1,\ldots,u_m)$, $u'=\Sigma^s(\{0,\ldots,r\};u_1,\ldots,u_r)$ and $u''=\Sigma^s(\{r,\ldots,m\};u_{r+1},\ldots,u_m)$.
+By \use{lem:nerve-globular-segal-restriction}, the underlying square is a binary $s$-composite cocone in $\underline{\Mol}_n$ (\use{def:nerve-molecule-cocones}), with $c_s$ the common $s$-face.
+By \use{item:mola-descent-composition}, its legs are inert, and the induced map $\Gen(u')\amalg_{\Gen(c_s)}\Gen(u'')\to\Gen(u)$ is an equivalence.
+Inert functors between free categories are free functors of computad maps (\use{thm:past-synthesis-context-conduche}), so the square is $\Free\Gamma$ for a square $\Gamma$ of computads, which is a pushout because its comparison map is the equivalence just displayed (\use{lem:cpd-colimits}).
+The truncation $(-)_{\leq k}\colon\Cpd_n\to\Cpd_k$ is a left adjoint (\use{lem:cpd-colimits}), so $\Gamma_{\leq k}$ is a pushout in $\Cpd_k$.
+The natural equivalence $(\Free X)_{\leq k}\simeq\Free(X_{\leq k})$ of \use{cor:pasting-context-truncation} identifies the truncated square with $\Free(\Gamma_{\leq k})$, and $\Free\colon\Cpd_k\to\Catn{k}$ preserves pushouts (\use{lem:cpd-colimits}).
+
+\emph{Assertion~\mention[short]{item:nerve-theta-lower-restriction-joint-representables}.}
+For $v\in\Theta_k$, the full inclusions $\Theta_k\subseteq\Catn{k}$ and $\Theta_n\subseteq\Catn{n}$ (\use{item:cells-basic-globular-sums-simplices}), their compatibility with $\iota_{k,n}$ (\use{item:cells-truncations-globes}), and the adjunction $\iota_{k,n}\dashv(-)_{\leq k}$ (\use{item:cells-basic-truncations}) give
+\[
+  (j_k^*\yo_{\Theta_n}u)(v)=\Map_{\Theta_n}(v,u)\simeq\Map_{\Catn{n}}(\iota_{k,n}v,u)\simeq\Map_{\Catn{k}}(v,u_{\leq k})=N_{\Theta_k}(u_{\leq k})(v),
+\]
+naturally in $u$ and $v$ (\use{not:nerve-theta-nerve}).
+
+\emph{Assertion~\mention[short]{item:nerve-theta-lower-restriction-joint-colimits}.}
+Let $W$ be the class of maps $f$ in $\PSh(\Theta_n)$ for which $\Lseg_{\Theta_k}(j_k^*f)$ is an equivalence (\use{not:nerve-theta-reflectors}).
+Since $\Lseg_{\Theta_k}\circ j_k^*$ preserves small colimits, $W$ contains the equivalences, satisfies two-out-of-three, and is closed under pushouts and small colimits in $\Fun([1],\PSh(\Theta_n))$; that is, $W$ is strongly saturated.
+We show that $W$ contains $\mathrm{Segal}_{\Theta_n}$.
+If $k=n$, then $j_n=\id$ and the generators are $\Lseg_{\Theta_n}$-equivalences by definition (\use{def:nerve-theta-segal}, \use{item:nerve-theta-segal-localizations-accessible}).
+If $k<n$, let $\sigma$ be the generator of~\mention[short]{item:nerve-theta-lower-restriction-joint-free-pushout}.
+Since $j_k^*$ preserves colimits of presheaves, \mention[short]{item:nerve-theta-lower-restriction-joint-representables} identifies $j_k^*\sigma$ with the map
+\[
+  N_{\Theta_k}(u'_{\leq k})\mathop{\amalg}^{\PSh}_{N_{\Theta_k}((c_s)_{\leq k})}N_{\Theta_k}(u''_{\leq k})\longrightarrow N_{\Theta_k}(u_{\leq k}),
+\]
+whose four corners lie in $\Seg(\Theta_k)$ (\use{src:nerve-theta-rigid-embedding}).
+Its image under $\Lseg_{\Theta_k}$ is therefore the comparison map from the pushout in $\Seg(\Theta_k)$ of $N_{\Theta_k}\Free$ of the span of $\Gamma_{\leq k}$ to $N_{\Theta_k}\Free$ of its pushout, by~\mention[short]{item:nerve-theta-lower-restriction-joint-free-pushout}; this is an equivalence by hypothesis.
+Hence $W$ contains $S_{\Theta_n}$, the strongly saturated class generated by $\mathrm{Segal}_{\Theta_n}$, which is the first claim.
+
+For $D\in\Seg(\Theta_n)$ and a generator $\sigma'\in\mathrm{Segal}_{\Theta_k}$, left Kan extension $(j_k)_!$ preserves colimits and representables, so it carries $\sigma'$ to the generator of $\mathrm{Segal}_{\Theta_n}$ with the same indices, $\Theta_{k-s-1}\subseteq\Theta_{n-s-1}$; the adjunction $(j_k)_!\dashv j_k^*$ then shows that $j_k^*D$ is $\sigma'$-local, so $j_k^*D\in\Seg(\Theta_k)$.
+Finally, let $D_\alpha$ be a small diagram in $\Seg(\Theta_n)$ and $P=\colim^{\PSh}_\alpha D_\alpha$.
+Its colimit in $\Seg(\Theta_n)$ is $\Lseg_{\Theta_n}P$, and the unit $P\to\Lseg_{\Theta_n}P$ lies in $S_{\Theta_n}$ (\cite[text={Theorem~9.5.7.1}, tag={06VH}]{Lur18}, \cite[text={Proposition~9.6.9.23}, tag={06XQ}]{Lur18}, \cite[text={Corollary~9.6.9.25}, tag={06XS}]{Lur18}), hence in $W$.
+As $j_k^*\Lseg_{\Theta_n}P$ is Segal,
+\[
+  j_k^*\Lseg_{\Theta_n}P\simeq\Lseg_{\Theta_k}j_k^*\Lseg_{\Theta_n}P\simeq\Lseg_{\Theta_k}j_k^*P\simeq\Lseg_{\Theta_k}\colim^{\PSh}_\alpha j_k^*D_\alpha,
+\]
+which is the colimit of the $j_k^*D_\alpha$ in $\Seg(\Theta_k)$.
+\end{proof}
+
+\begin{lemma}[Connectivity is computed on hom-categories]
+\label[{For $n\geq1$ and $1\leq i\leq n$, characterizes $i$-connectivity of a functor $u\colon C\to D$ in $\Catn{n}$ recursively by $0$-connectivity of $u$ and $(i-1)$-connectivity on all hom-categories, identifying $i$-connectivity with $(i-1)$-surjectivity in \texttt{LMGR+24}.}]{lem:unival-connective-recursive}
+Let $n\geq1$ and $1\leq i\leq n$.
+A functor $u\colon C\to D$ in $\Catn{n}$ is $i$-connective (\use{def:unival-connective}) if and only if $u$ is $0$-connective and for all $x,y\in C$, the induced functor
+\[
+  \Hom_C(x,y)\longrightarrow\Hom_D\bigl(u(x),u(y)\bigr)
+\]
+is $(i-1)$-connective in $\Catn{n-1}$.
+In particular, for every $n\geq0$ and every $0\leq i\leq n$, $i$-connectivity in $\Catn{n}$ coincides with $(i-1)$-surjectivity in the sense of \cite[text={Definition~5.3.1}, label={def:nsurj-and-nfaith}]{LMGR+24}.
+\end{lemma}
+\begin{proof}[label={prf:unival-connective-recursive}, proves={lem:unival-connective-recursive}, description={Identifies the fibre of $\Lift_k(u)$ over exterior endpoints $(x,y)$ with $\Lift_{k-1}(\Hom_C(x,y)\to\Hom_D(u(x),u(y)))$ via $\Sigma\dashv\Hom_{(-)}(-,+)$.}]
+Let $u\colon C\to D$ be a functor in $\Catn{n}$.
+For $k=0$, $\Lift_0(u)\colon\Map(c_0,C)\to\Map(c_0,D)$ is $\pi_0$-surjective if and only if $u$ is surjective on objects, which is $(-1)$-surjectivity in \cite[text={Definition~5.3.1}, label={def:nsurj-and-nfaith}]{LMGR+24}.
+For $n\geq1$ and $1\leq k\leq n$, fixing the exterior endpoints $(x,y)\in C_0\times C_0$ in $\Lift_k(u)$ applies $\Sigma\dashv\Hom_{(-)}(-,+)$ (\use{item:opmol-suspension-segal-internal-hom-reduced-complete-object}, \use{lem:opmol-suspension-globes}) to identify the fibre of $\Lift_k(u)$ over $(x,y)$ with
+\[
+  \Lift_{k-1}\Bigl(\Hom_C(x,y)\longrightarrow\Hom_D\bigl(u(x),u(y)\bigr)\Bigr).
+\]
+Hence $\Lift_k(u)$ is $\pi_0$-surjective for all $0\leq k\leq i$ if and only if $u$ is $0$-connective and $\Hom_C(x,y)\to\Hom_D(u(x),u(y))$ is $(i-1)$-connective for all $x,y\in C$.
+By induction on $i$, this matches the recursive definition of $(i-1)$-surjectivity in \cite[text={Definition~5.3.1}, label={def:nsurj-and-nfaith}]{LMGR+24}.
+\end{proof}
+
+\begin{corollary}[Connective functors form a left class]
+\label[{For every $0\leq i\leq n$, the $i$-connective functors in $\Catn{n}$ are the left class of the factorization system whose right class is the $(i-1)$-faithful functors, hence are closed under composition, pushouts, retracts, small colimits, and left cancellation.}]{cor:unival-connective-factorization}
+Let $n\geq0$ and $0\leq i\leq n$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{The connective--faithful factorization system.}]{item:unival-connective-factorization-ofs}
+    The $i$-connective functors (\use{def:unival-connective}) form the left class of a factorization system on $\Catn{n}$ whose right class consists of the $(i-1)$-faithful functors in the sense of \cite[text={Definition~5.3.1}, label={def:nsurj-and-nfaith}]{LMGR+24}.
+  \item\label[{Closure properties.}]{item:unival-connective-factorization-closure}
+    The $i$-connective functors are closed under composition, pushouts, retracts, small colimits in $\Fun([1],\Catn{n})$, and left cancellation: if $f$ and $g\circ f$ are $i$-connective, so is $g$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}[label={prf:unival-connective-factorization}, proves={cor:unival-connective-factorization}, description={Identifies $i$-connectivity with $(i-1)$-surjectivity and applies the surjective--faithful factorization system; the closure properties are those of a left orthogonal class.}]
+By \use{lem:unival-connective-recursive}, $i$-connective functors are the $(i-1)$-surjective ones, so~\mention[short]{item:unival-connective-factorization-ofs} is \use{src:unival-lmgr24-surjective-faithful} with $m=i-1$.
+The left class is the left orthogonal of the right class (\use{src:cells-htt-factorization-orthogonals}), which has the properties of~\mention[short]{item:unival-connective-factorization-closure} since $\Catn{n}$ is presentable (\use{conv:cells-theory-n-categories}, \use{src:cells-htt-orthogonal-classes}).
+\end{proof}
+
+\begin{definition}[First-coordinate nerve and reduced Segal simplicial categories]
+\label[{Defines $\Seg^{\mathrm{red}}(\Delta,\Catn{k})$, the first-coordinate nerve $R_k\colon\Catn{k+1}\hookrightarrow\Seg^{\mathrm{red}}(\Delta,\Catn{k})$ extracted from $N_{k+1}$, and its left adjoint $\Luniv_{k+1}$.}]{def:unival-first-coordinate-nerve}
+Let $k\geq0$.
+Write $\Seg^{\mathrm{red}}(\Delta,\Catn{k})\hookrightarrow\Fun(\Delta^{\op},\Catn{k})$ for the full subcategory spanned by the Segal simplicial objects $E_\bullet$ with $E_0\in\Spa\hookrightarrow\Catn{k}$ (\use{item:cells-basic-truncations}).
+Under the reduced complete Segal nerve $N_{k+1}\colon\Catn{k+1}\hookrightarrow\Fun(\Delta^{\op},\Fun((\Delta^{\op})^k,\Spa))$ (\use{conv:cells-segal-nerve}), each slice $(N_{k+1}C)_{m,\bullet}$ ($[m]\in\Delta^{\op}$) is a reduced complete $k$-fold Segal space, hence lies in the essential image of $N_k\colon\Catn{k}\hookrightarrow\Fun((\Delta^{\op})^k,\Spa)$ (\use{def:cells-complete-segal}, \use{src:cells-segal-model}).
+Define the \emph{first-coordinate nerve}
+\[
+  R_k\colon\Catn{k+1}\hookrightarrow\Seg^{\mathrm{red}}\bigl(\Delta,\Catn{k}\bigr)
+\]
+by $N_k(R_k(C)_m)\simeq(N_{k+1}C)_{m,\bullet}$ for every $[m]\in\Delta^{\op}$, so that $R_k(C)_0\simeq C_{\leq0}\in\Spa$.
+Via composition with $N_k$, $\Seg^{\mathrm{red}}(\Delta,\Catn{k})$ embeds fully faithfully into $\Seg^{\mathrm{red}}(\Delta^{\times(k+1)})\simeq\Seg(\Theta_{k+1})$ (\use{item:nerve-theta-segal-localizations-reduced}, \use{prop:nerve-precomplete-theta-segal}), carrying $R_k$ to $N_{\Theta_{k+1}}$ (\use{src:nerve-theta-rigid-embedding}); we write $\Luniv_{k+1}\colon\Seg^{\mathrm{red}}(\Delta,\Catn{k})\to\Catn{k+1}$ for the restricted left adjoint (\use{not:nerve-theta-reflectors}), with unit $E_\bullet\to R_k(\Luniv_{k+1}E_\bullet)$.
+\end{definition}
+
+\begin{proposition}[Completion of Segal spaces]
+\label[{Completion of Segal spaces inverts $f\colon U\to V$ if and only if every object of $V$ is isomorphic in the homotopy category to some $f(x)$ and $f$ induces equivalences on the fibres of $(d_1,d_0)$; the completion unit $U\to\widehat U$ has the second property, and $U_0\to\widehat U_0$ is surjective on $\pi_0$.}]{prop:unival-rezk-row-completion}
+Let $U\to\widehat U$ denote the reflection of a Segal space $U\in\Seg(\Delta)$ into complete Segal spaces (\use{src:cells-segal-model}).
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{The maps inverted by completion.}]{item:unival-rezk-row-completion-criterion}
+  For every map $f\colon U\to V$ in $\Seg(\Delta)$, the map $\widehat U\to\widehat V$ is an equivalence if and only if every object of $V$ is isomorphic in the homotopy category of $V$ to $f(x)$ for some $x\in U_0$, and $f$ induces an equivalence
+  \[
+    \fib_{(x,y)}\bigl((d_1,d_0)\colon U_1\longrightarrow U_0\times U_0\bigr)
+    \xrightarrow{\ \simeq\ }
+    \fib_{(f(x),f(y))}\bigl((d_1,d_0)\colon V_1\longrightarrow V_0\times V_0\bigr)
+  \]
+  for all $x,y\in U_0$.
+  \item\label[{The completion unit.}]{item:unival-rezk-row-completion-unit}
+  The map $U_0\to\widehat U_0$ is surjective on $\pi_0$, and $U\to\widehat U$ induces an equivalence on the fibres of $(d_1,d_0)$ over every pair of points of $U_0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[label={prf:unival-rezk-row-completion}, proves={prop:unival-rezk-row-completion}, description={Reads \textup{(i)} from Rezk's theorem on Dwyer--Kan equivalences, applies it to the completion unit, and identifies the isomorphism classes of objects of a complete Segal space with the components of its object space.}]
+The complete Segal spaces of \use{def:cells-complete-segal} are those of Rezk (\use{src:cpd-completeness-criterion}, \cite[text={Proposition~6.4(2)}, label={prop-charac-of-css}]{Rez00}).
+By \use{src:cpd-rezk-dk-css}, the map $\widehat U\to\widehat V$ is therefore an equivalence if and only if $f$ is a Dwyer--Kan equivalence: it induces an equivalence of homotopy categories and an equivalence on each fibre in \mention[short]{item:unival-rezk-row-completion-criterion}.
+Applying $\pi_0$ to the fibres gives full faithfulness on homotopy categories, so the two conditions in \mention[short]{item:unival-rezk-row-completion-criterion} characterize Dwyer--Kan equivalences.
+
+Completion inverts $U\to\widehat U$.
+By \mention[short]{item:unival-rezk-row-completion-criterion}, this unit induces equivalences on the fibres of $(d_1,d_0)$, and every object of $\widehat U$ is isomorphic to the image of a point of $U_0$.
+Isomorphic objects of the complete Segal space $\widehat U$ lie in the same component of $\widehat U_0$ \cite[text={Corollary~6.5}, label={cor-pi0-of-0-space}]{Rez00}, so $U_0\to\widehat U_0$ is surjective on $\pi_0$.
+\end{proof}
+
+\begin{lemma}[Completion in the first direction]
+\label[{For $E\in\Seg^{\mathrm{red}}(\Delta,\Catn{k})$ with completion unit $q\colon E\to R_k(D)$, $D=\Luniv_{k+1}(E)$, proves that $q_0\colon E_0\to D_{\leq0}$ is surjective on $\pi_0$ and that $\fib_{(x,y)}(E_1\to E_0\times E_0)\simeq\Hom_D(q_0x,q_0y)$ for all $x,y\in E_0$.}]{lem:unival-first-direction-completion}
+Let $k\geq0$, let $E\in\Seg^{\mathrm{red}}(\Delta,\Catn{k})$, put $D:=\Luniv_{k+1}(E)$, and let $q\colon E\to R_k(D)$ be the unit (\use{def:unival-first-coordinate-nerve}).
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Completion is surjective on objects.}]{item:unival-first-direction-completion-objects}
+  The map $q_0\colon E_0\to D_{\leq0}$ is surjective on $\pi_0$.
+  \item\label[{Completion preserves hom objects.}]{item:unival-first-direction-completion-homs}
+  For all $x,y\in E_0$, the functor $q_1$ induces an equivalence in $\Catn{k}$:
+  \[
+    \fib_{(x,y)}\bigl(E_1\longrightarrow E_0\times E_0\bigr)
+    \xrightarrow{\ \simeq\ }
+    \Hom_D(q_0x,q_0y).
+  \]
+\end{enumerate}
+\end{lemma}
+\begin{proof}[label={prf:unival-first-direction-completion}, proves={lem:unival-first-direction-completion}, description={Completes every row of $N_kE$ in the first direction, restricts the vertices of the completed rows to the objects of the initial row, and shows that the result is $N_{k+1}D$.}]
+Let $I:=(\Delta^{\op})^k$, with initial object $o:=([0],\ldots,[0])$, and write $\const(P)$ for the constant diagram $I\to\Spa$ at $P\in\Spa$.
+Put $K:=E_0$ and $X_{r,a}:=(N_kE_r)_a$ for $[r]\in\Delta^{\op}$ and $a\in I$.
+Then $X_{0,-}\simeq\const(K)$ (\use{item:cells-basic-truncations}), and every row $X_{\bullet,a}$ is a Segal space because $N_k$ preserves limits (\use{src:cells-segal-model}).
+
+\emph{Step~1: a diagram $B$ with constant objects.}
+Let $X_{\bullet,a}\to\widehat X_{\bullet,a}$ be the completion unit of the row at $a$, natural in $a\in I$, and put $S:=\widehat X_{0,o}$.
+Restrict the vertices of $\widehat X_{\bullet,a}$ along the map $S\to\widehat X_{0,a}$ induced by $o\to a$:
+\[
+  B_{r,a}:=\widehat X_{r,a}\mathop{\times}_{(\widehat X_{0,a})^{r+1}}S^{r+1}
+  \qquad\bigl([r]\in\Delta^{\op},\ a\in I\bigr).
+\]
+Then $B_{0,-}=\const(S)$, every row $B_{\bullet,a}$ is a Segal space, and the completion units induce a map $X\to B$, given on objects by a map $K\to S$.
+The map $K\to S$ is surjective on $\pi_0$ (\use{item:unival-rezk-row-completion-unit}).
+
+\emph{Step~2: $X$ is the base change of $B$ along $K\to S$, and completion inverts $X_{\bullet,a}\to B_{\bullet,a}$ for every $a\in I$.}
+By \use{item:unival-rezk-row-completion-unit} and the definition of $B$, the map $X_{1,a}\to B_{1,a}$ induces equivalences from the fibres over points of $K\times K$ to the fibres over their images in $S\times S$.
+With the Segal condition, this gives
+\[
+  X_{r,-}\xrightarrow{\ \simeq\ }B_{r,-}\mathop{\times}_{\const(S^{r+1})}\const(K^{r+1})
+  \qquad(r\geq0).
+\]
+A path in $S$ transports the identity of its source to an isomorphism between its endpoints in the homotopy category of $B_{\bullet,a}$.
+Since $K\to S$ is surjective on $\pi_0$, \use{item:unival-rezk-row-completion-criterion} applies to $X_{\bullet,a}\to B_{\bullet,a}$.
+
+\emph{Step~3: $B$ is a reduced complete $(k+1)$-fold Segal space.}
+In the first direction, $B_{0,-}$ is constant, the rows $B_{\bullet,a}$ are Segal, and $B_{\bullet,o}=\widehat X_{\bullet,o}$ is complete.
+It remains to show that $B_{r,-}$ lies in the essential image of $N_k$ for every $r\geq0$.
+Every point of $S^{r+1}$ lies in the component of the image of a point of $K^{r+1}$.
+By Step~2, every fibre of $B_{r,-}\to\const(S^{r+1})$ is therefore a fibre of $N_k(E_r)\to N_k(K^{r+1})$, so it lies in the essential image of $N_k$.
+Each condition of \use{def:cells-complete-segal} requires a map between limits of values to be an equivalence (\use{src:cpd-completeness-criterion}).
+For $\const(S^{r+1})\simeq N_k(S^{r+1})$, both limits are $S^{r+1}$.
+Hence the corresponding map for $B_{r,-}$ is a map over $S^{r+1}$ that is an equivalence on every fibre.
+
+\emph{Step~4: $X\to B$ is the nerve of $q$.}
+Let $Z$ be a reduced complete $(k+1)$-fold Segal space, and let $Z\to B(Z)\to\widehat Z$ be the diagrams of Step~1 formed from $Z$ instead of $X$.
+Since $Z_{\bullet,o}$ is complete, $Z_{0,o}\to\widehat Z_{0,o}$ is an equivalence, and Step~2 gives $Z\xrightarrow{\simeq}B(Z)$.
+Let $T$ be a $(k+1)$-fold simplicial space with $T_{0,-}$ constant.
+Since $[r]\mapsto A^{r+1}$ is the right Kan extension of $A$ along $\{[0]\}\hookrightarrow\Delta^{\op}$,
+\[
+  \Map(T,B(Z))\simeq
+  \Map(T,\widehat Z)\mathop{\times}_{\Map(T_{0,-},\widehat Z_{0,-})}\Map\bigl(T_{0,-},\const(\widehat Z_{0,o})\bigr).
+\]
+Maps from a constant diagram to $\widehat Z_{0,-}$ factor uniquely through its limit $\widehat Z_{0,o}$, so $\Map(T,Z)\xrightarrow{\simeq}\Map(T,\widehat Z)$.
+Taking $T=B$ and $T=X$ gives
+\[
+  \Map(B,Z)\simeq\Map(B,\widehat Z)\xrightarrow{\ \simeq\ }\Map(X,\widehat Z)\simeq\Map(X,Z),
+\]
+where the middle map is an equivalence because the rows of $\widehat Z$ are complete and completion inverts $X\to B$ in every row.
+By Step~3, $X\to B$ is the reflection of $X$ into reduced complete $(k+1)$-fold Segal spaces.
+Under $N_{k+1}$, it is the nerve of $q$ (\use{src:cells-segal-model}, \use{def:unival-first-coordinate-nerve}).
+
+\emph{Step~5: $q_0$ is surjective on $\pi_0$, and $q_1$ induces equivalences on hom objects.}
+The map $q_0$ is $K\to S$, which is surjective on $\pi_0$ by Step~1.
+Since $\Hom_D(q_0x,q_0y)$ is the fibre of $R_k(D)_1\to D_{\leq0}\times D_{\leq0}$ over $(q_0x,q_0y)$ (\use{item:opmol-suspension-segal-internal-hom-reduced-complete-object}), Step~2 for $r=1$ proves \mention[short]{item:unival-first-direction-completion-homs}.
+\end{proof}
+
+\begin{lemma}[Connective functors are pullback-stable and detected on truncations]
+\label[{Proves that $i$-connective functors are stable under pullback, and that a functor $C\to D$ from $C\in\Catn{i}$ is $i$-connective if and only if its factorization $C\to D_{\leq i}$ is $i$-connective.}]{lem:unival-flag-core-connectivity}
+For every $0\leq i\leq n$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Pullback stability of connective functors.}]{item:unival-flag-core-connectivity-pullback-stability-connective-functors} $i$-connective functors in $\Catn{n}$ are stable under pullback;
+  \item\label[{Connectivity through the appropriate truncation.}]{item:unival-flag-core-connectivity-appropriate-truncation} for $C\in\Catn{i}$, a functor $C\to D$ in $\Catn{n}$ is $i$-connective if and only if its factorization $C\to D_{\leq i}$ is $i$-connective.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[label={prf:unival-flag-core-connectivity}, proves={lem:unival-flag-core-connectivity}, description={Base change preserves pullbacks of relative globe lifting maps and $\pi_0$-surjectivity is pullback-stable in $\Spa$; for $C\in\Catn{i}$, maps from $c_k,\partial c_k\in\Catn{i}$ factor through $D_{\leq i}$.}]
+For a pullback $u'\colon X\times_Y Y'\to Y'$ of $u\colon X\to Y$ and each $0\leq k\leq i$, preservation of pullbacks by $\Map(c_k,-)$ and $\Map(\partial c_k,-)$ identifies $\Lift_k(u')$ as a pullback of $\Lift_k(u)$ in $\Spa$.
+Since $\pi_0$-surjections ($0$-connective morphisms) in $\Spa$ are stable under pullback \cite[text={Corollary~7.6.3.11}, tag={05E5}]{Lur18}, $u'$ is $i$-connective (\use{def:unival-connective}), proving \mention[short]{item:unival-flag-core-connectivity-pullback-stability-connective-functors}.
+For \mention[short]{item:unival-flag-core-connectivity-appropriate-truncation}, $c_k,\partial c_k\in\Catn{i}$ ($k\leq i$) and $\iota_i\dashv(-)_{\leq i}$ (\use{item:cells-basic-truncations}, \use{item:cells-lower-objects-dimensional-inclusion-preserves-globular-structure}) identify $\Lift_k(C\to D_{\leq i})\simeq\Lift_k(C\to D)$.
+\end{proof}
+
+\begin{lemma}[Pullbacks of flags over spaces]
+\label[{Proves that pullbacks $A_\bullet\times_PB_\bullet$ in $\fCatn{n}$ over the constant flag at a space $P$ are computed levelwise.}]{lem:unival-flag-pullbacks}
+Let $n\geq0$, and regard a space $P\in\Spa$ as the constant flag $P\to\cdots\to P$ in $\fCatn{n}$ (\use{def:unival-flagged-categories}).
+For all maps $A_\bullet\to P\leftarrow B_\bullet$ in $\fCatn{n}$, the pullback $A_\bullet\times_PB_\bullet$ in $\fCatn{n}$ exists and has levels $A_k\times_PB_k$ for $0\leq k\leq n$.
+\end{lemma}
+\begin{proof}[label={prf:unival-flag-pullbacks}, proves={lem:unival-flag-pullbacks}, description={Factors each transition of the levelwise pullback into two base changes of connective functors.}]
+It suffices to show that the levelwise pullback lies in the full subcategory $\fCatn{n}\subseteq\Fun([n],\Catn{n})$.
+Its levels satisfy $A_k\times_PB_k\in\Catn{k}$ (\use{item:cells-lower-objects-dimensional-inclusion-preserves-limits-colimits}).
+For $i\leq j$, its transition is the composite
+\[
+  A_i\mathop{\times}_PB_i\longrightarrow A_j\mathop{\times}_PB_i\longrightarrow A_j\mathop{\times}_PB_j
+\]
+of base changes of the $i$-connective functors $A_i\to A_j$ and $B_i\to B_j$, so it is $i$-connective (\use{item:unival-flag-core-connectivity-pullback-stability-connective-functors}, \use{item:unival-connective-factorization-closure}).
+\end{proof}
+
+\begin{lemma}[Hom flags]
+\label[{For $C_\bullet\in\fCatn{m+1}$ and $x,y\in C_0$, proves that $\Hom_C(x,y)_\bullet=(\Hom_{C_1}(x,y)\to\cdots\to\Hom_{C_{m+1}}(x,y))$ lies in $\fCatn{m}$, and that a map of flags is an equivalence if and only if it is one on $C_0$ and on all hom flags.}]{lem:unival-hom-flags}
+Let $m\geq0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Hom categories form a flag.}]{item:unival-hom-flags-flag}
+  For every $C_\bullet\in\fCatn{m+1}$ and all $x,y\in C_0$, the sequence
+  \[
+    \Hom_C(x,y)_\bullet:=\bigl(\Hom_{C_1}(x,y)\longrightarrow\cdots\longrightarrow\Hom_{C_{m+1}}(x,y)\bigr)
+  \]
+  is a flagged $(\infty,m)$-category, with $\Hom_C(x,y)_k=\Hom_{C_{k+1}}(x,y)$ for $0\leq k\leq m$.
+  \item\label[{Equivalences of flags are detected on objects and hom flags.}]{item:unival-hom-flags-detection}
+  A map $f\colon A_\bullet\to B_\bullet$ in $\fCatn{m+1}$ is an equivalence if and only if $f_0\colon A_0\to B_0$ is an equivalence and $\Hom_A(x,y)_\bullet\to\Hom_B(f_0x,f_0y)_\bullet$ is an equivalence for all $x,y\in A_0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[label={prf:unival-hom-flags}, proves={lem:unival-hom-flags}, description={Reads \textup{(i)} from the recursive characterization of connectivity, and shows in \textup{(ii)} that every $f_i$ is both $0$-connective and $(-1)$-faithful.}]
+\emph{Assertion~\mention[short]{item:unival-hom-flags-flag}.}
+The category $\Hom_{C_{k+1}}(x,y)$ lies in $\Catn{k}$ (\use{item:opmol-suspension-segal-internal-hom-reduced-complete-object}).
+For $k\leq l$, the functor $C_{k+1}\to C_{l+1}$ is $(k+1)$-connective, so $\Hom_{C_{k+1}}(x,y)\to\Hom_{C_{l+1}}(x,y)$ is $k$-connective (\use{lem:unival-connective-recursive}).
+
+\emph{Assertion~\mention[short]{item:unival-hom-flags-detection}.}
+Suppose that $f_0$ and all maps of hom flags are equivalences, and let $1\leq i\leq m+1$.
+The functors $A_0\to A_i$ and $B_0\to B_i$ are $0$-connective (\use{def:unival-flagged-categories}).
+By left cancellation along $A_0\to A_i\to B_i$, the functor $f_i$ is $0$-connective (\use{item:unival-connective-factorization-closure}).
+Every object of $A_i$ is equivalent to the image of an object of $A_0$, so the equivalences in level $i-1$ of the hom flags show that $f_i$ induces equivalences on all hom categories.
+Thus $f_i$ is $(-1)$-faithful in the sense of \cite[text={Definition~5.3.1}, label={def:nsurj-and-nfaith}]{LMGR+24}.
+It lies in both classes of the factorization system \use{item:unival-connective-factorization-ofs} at $i=0$, so it is an equivalence.
+The converse holds by functoriality.
+\end{proof}
+
+\begin{theorem}[The Flagged--Segal Equivalence]
+\label[{Left Kan extension of $u\mapsto u_{\leq\bullet}$ along $\Theta_n\hookrightarrow\Seg(\Theta_n)$ is an equivalence $\Flag\colon\Seg(\Theta_n)\simeq\fCatn{n}$ with levels $\Flag(D)_k\simeq\Luniv_k(j_k^*D)$ and inverse $\check{\mathbf c}$ satisfying $\check{\mathbf c}(C_{\leq\bullet})\simeq N_{\Theta_n}(C)$, and $N_{\Theta_n}\circ\Free\colon\Cpd_n\to\Seg(\Theta_n)$ preserves small colimits.}]{thm:unival-flagged-segal}
+Let $n\geq0$, with $\fCatn{n}$ and $\ev_k$ as in \use{def:unival-flagged-categories} and the canonical flag functor $(-)_{\leq\bullet}$ of \use{lem:unival-canonical-flag-functor}.
+For $0\leq k\leq n$, let $j_k\colon\Theta_k\hookrightarrow\Theta_n$ be the inclusion.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{The flagged--Segal adjoint equivalence.}]{item:unival-flagged-segal-joint-equivalence}
+    Left Kan extension of $u\mapsto u_{\leq\bullet}$ along $\yo_{\Theta_n}\colon\Theta_n\hookrightarrow\Seg(\Theta_n)$ is an equivalence $\Flag$ with inverse $\check{\mathbf c}$:
+    \begin{gather*}
+      \Flag\colon\Seg(\Theta_n)\;\rightleftarrows\;\fCatn{n}\colon\check{\mathbf c},
+      \\
+      \Flag(\yo_{\Theta_n}u)\simeq u_{\leq\bullet},
+      \qquad
+      \check{\mathbf c}(C_\bullet)(u)\simeq\Map_{\fCatn{n}}(u_{\leq\bullet},C_\bullet).
+    \end{gather*}
+  \item\label[{Levels of the flag and restriction to lower dimensions.}]{item:unival-flagged-segal-joint-levels}
+    For $0\leq k\leq n$, restriction along $j_k$ defines a functor $j_k^*\colon\Seg(\Theta_n)\to\Seg(\Theta_k)$ that preserves small colimits, and there are equivalences
+    \[
+      \Flag(D)_k\simeq\Luniv_k(j_k^*D),
+      \qquad
+      j_k^*\bigl(\check{\mathbf c}(C_\bullet)\bigr)\simeq\check{\mathbf c}^{(k)}(C_0\to\cdots\to C_k),
+    \]
+    natural in $D\in\Seg(\Theta_n)$ and $C_\bullet\in\fCatn{n}$, where $\Luniv_k$ and $\check{\mathbf c}^{(k)}$ denote $\Luniv$ and $\check{\mathbf c}$ in dimension $k$.
+    In particular, $\ev_n\circ\Flag\simeq\Luniv$.
+  \item\label[{Compatibility with the restricted nerve.}]{item:unival-flagged-segal-joint-nerve}
+    For every $C\in\Catn{n}$, there is a natural equivalence $\check{\mathbf c}(C_{\leq\bullet})\simeq N_{\Theta_n}(C)$.
+  \item\label[{The restricted nerve of the free functor preserves small colimits.}]{item:nerve-theta-nerve-free-colimits-joint}
+    The composite $N_{\Theta_n}\circ\Free\colon\Cpd_n\to\Seg(\Theta_n)$ preserves small colimits.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[label={prf:unival-flagged-segal}, proves={thm:unival-flagged-segal}, description={Inducts on $n$: constructs $\Flag\dashv\check{\mathbf c}$ from the pushouts of truncated globular sums, computes its levels on representables, identifies the unit on hom objects with completion in the first direction, detects the counit on objects and hom flags, and transports the colimits of canonical flags of free categories along the equivalence.}]
+We induct on $n$ and assume all four assertions in every dimension less than $n$.
+
+\emph{Step~1: there is an adjunction $\Flag\dashv\check{\mathbf c}$, and Assertion~\mention[short]{item:unival-flagged-segal-joint-nerve} holds.}
+The full subcategory $\fCatn{n}\subseteq\Fun([n],\Catn{n})$ is closed under small colimits, computed levelwise (\use{item:cells-basic-truncations}, \use{item:unival-connective-factorization-closure}).
+By \use{item:nerve-theta-lower-restriction-joint-free-pushout}, $u\mapsto u_{\leq\bullet}$ carries the underlying square of every generator of $\mathrm{Segal}_{\Theta_n}$ to a levelwise pushout, hence a pushout in $\fCatn{n}$.
+Its colimit-preserving extension $\PSh(\Theta_n)\to\fCatn{n}$ \cite[text={Theorem~8.4.0.3}, tag={03W9}]{Lur18} therefore inverts the strongly saturated class $S_{\Theta_n}$ and factors through a colimit-preserving functor $\Flag\colon\Seg(\Theta_n)\to\fCatn{n}$ with $\Flag(\yo_{\Theta_n}u)\simeq u_{\leq\bullet}$ \cite[text={Corollary~9.6.3.12}, tag={06XT}]{Lur18}.
+Put $\check{\mathbf c}(C_\bullet)(u)=\Map_{\fCatn{n}}(u_{\leq\bullet},C_\bullet)$; it carries the generator squares to pullbacks, so it lies in $\Seg(\Theta_n)$ (\use{def:nerve-theta-segal}).
+The equivalence $\Map(\Flag D,C_\bullet)\simeq\Map(D,\check{\mathbf c}C_\bullet)$ holds for representable $D$ by Yoneda.
+Both sides carry colimits in $D$ to limits, and every object of $\Seg(\Theta_n)$ is a small colimit of representables, so $\Flag\dashv\check{\mathbf c}$.
+Write $\eta$ and $\varepsilon$ for the unit and the counit.
+For $C\in\Catn{n}$, full faithfulness of $(-)_{\leq\bullet}$ (\use{item:unival-canonical-flag-functor-adjoint}) gives
+\[
+  \check{\mathbf c}(C_{\leq\bullet})(u)\simeq\Map(u_{\leq\bullet},C_{\leq\bullet})\simeq\Map(u,C)=N_{\Theta_n}(C)(u),
+\]
+naturally in $u\in\Theta_n$ and $C$.
+
+\emph{Step~2: Assertion~\mention[short]{item:unival-flagged-segal-joint-levels} holds, and $\eta$ induces its first equivalence.}
+Let $0\leq k\leq n$.
+For $k<n$, Assertion~\mention[short]{item:nerve-theta-nerve-free-colimits-joint} in dimension $k$ gives the hypothesis of \use{item:nerve-theta-lower-restriction-joint-colimits}; for $k=n$ no hypothesis is needed.
+Hence $j_k^*\colon\Seg(\Theta_n)\to\Seg(\Theta_k)$ is defined and preserves small colimits.
+
+For $v\in\Theta_k$ we have $v_{\leq i}=v$ for $i\geq k$ (\use{item:cells-basic-truncations}), so $v_{\leq\bullet}\in\Fun([n],\Catn{n})$ is left Kan extended from $[k]$.
+Therefore $\Map_{\fCatn{n}}(v_{\leq\bullet},C_\bullet)\simeq\Map_{\fCatn{k}}(v_{\leq\bullet},(C_0\to\cdots\to C_k))$, which is the second equivalence of \mention[short]{item:unival-flagged-segal-joint-levels}.
+Evaluation at level $k$ defines a map
+\[
+  p_{k,C}\colon j_k^*\bigl(\check{\mathbf c}(C_\bullet)\bigr)\longrightarrow N_{\Theta_k}(C_k),
+  \qquad
+  \bigl(v_{\leq\bullet}\to C_\bullet\bigr)\longmapsto\bigl(v\to C_k\bigr),
+\]
+natural in $C_\bullet\in\fCatn{n}$.
+For $Y\in\Seg(\Theta_n)$, let
+\[
+  b_{k,Y}\colon\Luniv_k(j_k^*Y)\longrightarrow\Flag(Y)_k
+\]
+be the transpose of $p_{k,\Flag(Y)}\circ j_k^*\eta_Y$ under $\Luniv_k\dashv N_{\Theta_k}$ (\use{not:nerve-theta-reflectors}).
+For $Y=\yo_{\Theta_n}u$, the map $p_{k,\Flag(Y)}\circ j_k^*\eta_Y$ sends $v\to u$ to the induced functor $v\to u_{\leq k}$, so it is the equivalence of \use{item:nerve-theta-lower-restriction-joint-representables}, and $b_{k,Y}$ is an equivalence because $N_{\Theta_k}$ is fully faithful (\use{src:nerve-theta-rigid-embedding}).
+Since $\Luniv_k\circ j_k^*$ and $\ev_k\circ\Flag$ preserve small colimits, $b_{k,Y}$ is an equivalence for every $Y$, which is the first equivalence of \mention[short]{item:unival-flagged-segal-joint-levels}.
+
+Let $h\colon Y\to\check{\mathbf c}(C_\bullet)$ be a map with transpose $g\colon\Flag(Y)\to C_\bullet$.
+By naturality of $p_k$,
+\begin{equation}\label{eq:unival-flagged-segal-transpose}
+  p_{k,C}\circ j_k^*h\simeq N_{\Theta_k}(g_k)\circ p_{k,\Flag(Y)}\circ j_k^*\eta_Y,
+  \qquad\text{with transpose }g_k\circ b_{k,Y}.
+\end{equation}
+
+\emph{Step~3: for $n=m+1$, the functor $\check{\mathbf c}$ carries hom flags to hom objects.}
+By \use{src:nerve-hau17-theta-iterated}, every $Y\in\Seg(\Theta_{m+1})$ is a Segal simplicial object $[r]\mapsto Y_r:=Y([r];-,\ldots,-)$ in $\Seg(\Theta_m)$, with $Y_0$ constant at the space $Y(c_0)$.
+For $x,y\in Y(c_0)$, put
+\[
+  \Hom^{\mathrm h}_Y(x,y):=\fib_{(x,y)}(Y_1\longrightarrow Y_0\times Y_0)\in\Seg(\Theta_m),
+\]
+with $Y_1(a)=Y(\Sigma a)$ for $a\in\Theta_m$.
+We construct, for every $C_\bullet\in\fCatn{m+1}$ and all $x,y\in C_0$, a natural equivalence
+\begin{equation}\label{eq:unival-flagged-segal-homs}
+  \Hom^{\mathrm h}_{\check{\mathbf c}(C_\bullet)}(x,y)
+  \;\simeq\;
+  \check{\mathbf c}^{(m)}\bigl(\Hom_C(x,y)_\bullet\bigr)
+\end{equation}
+(\use{item:unival-hom-flags-flag}) under which $p_{k+1,C}$ induces $p_{k,\Hom_C(x,y)}$ for $0\leq k\leq m$.
+For $a\in\Theta_m$, we have $(\Sigma a)_{\leq0}=\partial c_1$ and $(\Sigma a)_{\leq k+1}=\Sigma(a_{\leq k})$ (\use{item:opmol-suspension-segal-reduced-complete-model}, \use{lem:opmol-suspension-globes}).
+The left-hand side at $a$ is the space of maps of flags $(\Sigma a)_{\leq\bullet}\to C_\bullet$ that restrict to $(x,y)$ at level $0$.
+Since the constant diagram at $\partial c_1$ is left Kan extended from level $0$, these are the maps $\Sigma(a_{\leq\bullet})\to(C_1\to\cdots\to C_{m+1})$ of diagrams under $\partial c_1$.
+By the adjunction $\Sigma\dashv\Hom_{(-)}(-,+)$ (\use{item:opmol-suspension-segal-internal-hom-reduced-complete-object}), they are the maps $a_{\leq\bullet}\to\Hom_C(x,y)_\bullet$ in $\fCatn{m}$, and evaluation at level $k+1$ becomes evaluation at level $k$.
+
+\emph{Step~4: for $n=m+1$, the unit $\eta_Y$ is an equivalence for every $Y\in\Seg(\Theta_{m+1})$.}
+Put $C_\bullet:=\Flag(Y)$.
+Since $p_{0,C}$ and $b_{0,Y}$ are equivalences, $\eta_Y$ is an equivalence at $c_0$, and we identify $K:=Y(c_0)$ with $C_0$.
+Let $x,y\in K$, and put $H:=\Hom^{\mathrm h}_Y(x,y)$ and $M_\bullet:=\Hom_C(x,y)_\bullet$.
+By \mention{eq:unival-flagged-segal-homs}, $\eta_Y$ induces a map
+\[
+  h\colon H\longrightarrow\check{\mathbf c}^{(m)}(M_\bullet),
+  \qquad\text{with transpose }\phi\colon\Flag^{(m)}(H)\longrightarrow M_\bullet.
+\]
+We show that $\phi_k$ is an equivalence for $0\leq k\leq m$.
+By \mention{eq:unival-flagged-segal-transpose} in dimension $m$, $\phi_k\circ b_{k,H}$ is the transpose of $p_{k,M}\circ j_k^*h$.
+By Step~3, $p_{k,M}\circ j_k^*h$ is the map induced on hom objects over $(x,y)$ by
+\begin{equation}\label{eq:unival-flagged-segal-unit}
+  p_{k+1,C}\circ j_{k+1}^*\eta_Y\colon j_{k+1}^*Y\longrightarrow N_{\Theta_{k+1}}(C_{k+1}).
+\end{equation}
+Its transpose is the equivalence $b_{k+1,Y}$, so it is the unit of $\Luniv_{k+1}\dashv N_{\Theta_{k+1}}$ at $j_{k+1}^*Y$.
+By \use{src:nerve-hau17-theta-iterated}, we can compute this unit in rows, where $j_{k+1}^*Y$ has the rows $j_k^*Y_r$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Put $W_r:=\Luniv_k(j_k^*Y_r)\simeq\Flag^{(m)}(Y_r)_k$.
+  The equivalence $\Flag^{(m)}$ preserves limits.
+  The constant presheaf at a space $P$ is $N_{\Theta_m}(P)$ (\use{item:cells-basic-truncations}, \use{src:nerve-theta-rigid-embedding}), so $\Flag^{(m)}$ carries it to the constant flag at $P$ by \mention[short]{item:unival-flagged-segal-joint-nerve} in dimension $m$.
+  Since pullbacks over constant flags are computed levelwise (\use{lem:unival-flag-pullbacks}), $W\in\Seg^{\mathrm{red}}(\Delta,\Catn{k})$ with $W_0\simeq K$, and
+  \[
+    \Luniv_k(j_k^*H)\xrightarrow{\ \simeq\ }\fib_{(x,y)}(W_1\longrightarrow K\times K).
+  \]
+  \item For $D\in\Catn{k+1}$, the rows of $N_{\Theta_{k+1}}(D)$ are $N_{\Theta_k}(R_k(D)_r)$, since both restrict to $(N_{k+1}D)_{r,\bullet}$ along $\delta_k$ (\use{prop:nerve-precomplete-theta-segal}, \use{src:nerve-theta-rigid-embedding}, \use{def:unival-first-coordinate-nerve}).
+  Applying $\Luniv_k\dashv N_{\Theta_k}$ in every degree $r$ gives
+  \[
+    \Map_{\Seg(\Theta_{k+1})}\bigl(j_{k+1}^*Y,N_{\Theta_{k+1}}(D)\bigr)
+    \simeq\Map_{\Seg^{\mathrm{red}}(\Delta,\Catn{k})}\bigl(W,R_k(D)\bigr),
+  \]
+  naturally in $D$.
+  Hence $C_{k+1}\simeq\Luniv_{k+1}(W)$, and the unit \mention{eq:unival-flagged-segal-unit} is in degree $r$ the composite
+  \[
+    j_k^*Y_r\longrightarrow N_{\Theta_k}(W_r)\xrightarrow{\ N_{\Theta_k}(q_r)\ }N_{\Theta_k}\bigl(R_k(C_{k+1})_r\bigr)
+  \]
+  of the unit of $\Luniv_k\dashv N_{\Theta_k}$ and the nerve of the unit $q\colon W\to R_k(\Luniv_{k+1}W)$.
+\end{enumerate}
+On the fibres over $(x,y)$ in degree $1$, the first map transposes to the equivalence in \textup{(a)}, and $q_1$ induces an equivalence $\fib_{(x,y)}(W_1\to K\times K)\simeq\Hom_{C_{k+1}}(x,y)=M_k$ (\use{item:unival-first-direction-completion-homs}).
+The transpose $\phi_k\circ b_{k,H}$ of the composite is the composite of these two equivalences.
+Since $b_{k,H}$ is an equivalence, so is $\phi_k$.
+
+By the induction hypothesis, $h\simeq\check{\mathbf c}^{(m)}(\phi)\circ\eta^{(m)}_H$ is an equivalence.
+Hence $\eta_Y$ is an equivalence at $c_0$ and at $\Sigma a$ for every $a\in\Theta_m$, and the Segal condition makes it an equivalence.
+
+\emph{Step~5: Assertion~\mention[short]{item:unival-flagged-segal-joint-equivalence} holds.}
+For $n=0$, the adjunction is the identity of $\Spa$.
+Let $n=m+1$.
+By Step~4 and the triangle identity $\check{\mathbf c}(\varepsilon_C)\circ\eta_{\check{\mathbf c}(C_\bullet)}\simeq\id$, $\check{\mathbf c}(\varepsilon_C)$ is an equivalence for every $C_\bullet\in\fCatn{m+1}$.
+It remains to show that $\check{\mathbf c}$ detects equivalences.
+Let $f\colon A_\bullet\to B_\bullet$ be a map such that $\check{\mathbf c}(f)$ is an equivalence.
+Its value at $c_0$ is $f_0$.
+By \mention{eq:unival-flagged-segal-homs}, $\check{\mathbf c}^{(m)}$ carries $\Hom_A(x,y)_\bullet\to\Hom_B(f_0x,f_0y)_\bullet$ to an equivalence for all $x,y\in A_0$, so this map of hom flags is an equivalence by the induction hypothesis.
+Hence $f$ is an equivalence (\use{item:unival-hom-flags-detection}).
+
+\emph{Step~6: Assertion~\mention[short]{item:nerve-theta-nerve-free-colimits-joint} holds.}
+By Step~1, $N_{\Theta_n}\circ\Free\simeq\check{\mathbf c}\circ(-)_{\leq\bullet}\circ\Free$.
+The functor $(-)_{\leq\bullet}\circ\Free\colon\Cpd_n\to\fCatn{n}$ preserves small colimits (\use{item:cpd-canonical-flags-free}), and $\check{\mathbf c}$ is an equivalence by Step~5.
+\end{proof}
+
+\section{The algebraic nerve theorem}\label{sec:nerve-algebraic}
+
+\begin{theorem}[Algebraic nerve theorem]
+\label[{Establishes the three-part algebraic nerve theorem: (i) monadicity $\Seg(\underline{\Mol}_n)\xrightarrow{\simeq}\Alg_{\Tmon{n}}(\Cpd_n)$ over $\Cpd_n$, (ii) $\Theta_n$-density $j_{\Theta}^*\colon\Seg(\underline{\Mol}_n)\xrightarrow{\simeq}\Seg(\Theta_n)$ with inverse $\Ran_{\Theta_n}$, and (iii) univalence identifying $\kappa_n\colon\Catn{n}\to\Alg_{\Tmon{n}}(\Cpd_n)$ with $N_{\Theta_n}\colon\Catn{n}\hookrightarrow\Seg(\Theta_n)$ and left adjoint $\Luniv$.}]{thm:nerve-algebraic}
+Let $n\geq0$, with $\Free\dashv U_n\colon\Cpd_n\rightleftarrows\Catn{n}$ (\use{prop:past-synthesis-realization-right-adjoint}), free-category monad $\Tmon{n}=U_n\Free$ (\use{not:cpd-monad}), and comparison functor $\kappa_n\colon\Catn{n}\to\Alg_{\Tmon{n}}(\Cpd_n)$ (\use{not:nerve-comparison-functor}).
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Monadicity.}]{item:nerve-algebraic-monadicity}
+  The functor $\Phi_{\cO}$ of \use{prop:nerve-segal-algebras} is an equivalence of $\infty$-categories over $\Cpd_n$,
+  \[
+    \Phi_{\cO}\colon\Seg(\underline{\Mol}_n)\xrightarrow{\ \simeq\ }\Alg_{\Tmon{n}}(\Cpd_n).
+  \]
+  \item\label[{Density of the globular category.}]{item:nerve-algebraic-density-globular-category}
+  Restriction along $j_{\Theta}\colon\Theta_n\hookrightarrow\underline{\Mol}_n$ (\use{not:nerve-globular-inclusion}) and right Kan extension define an adjoint equivalence
+  \[
+    j_{\Theta}^*\colon\Seg(\underline{\Mol}_n)\;\rightleftarrows\;\Seg(\Theta_n)\colon\Ran_{\Theta_n}.
+  \]
+  \item\label[{Univalence.}]{item:nerve-algebraic-univalence-free-algebras}
+  Under $\Alg_{\Tmon{n}}(\Cpd_n)\simeq\Seg(\underline{\Mol}_n)\simeq\Seg(\Theta_n)$, the comparison functor $\kappa_n$ is fully faithful with left adjoint $\Luniv\colon\Alg_{\Tmon{n}}(\Cpd_n)\to\Catn{n}$ (\use{not:nerve-theta-reflectors}) and corresponds to the reflective full embedding
+  \[
+    N_{\Theta_n}\colon\Catn{n}\hookrightarrow\Seg(\Theta_n).
+  \]
+\end{enumerate}
+\end{theorem}
+\begin{proof}[label={prf:nerve-algebraic}, proves={thm:nerve-algebraic}, description={Reads (i) from \mention{prop:nerve-segal-algebras}, proves $\Theta_n$-density in (ii) by computing right Kan extension through the Yoneda lemma and using the collar theorem on atoms and the defining atomic Segal limits on all molecules, and deduces (iii) from the matching $\kappa_n\leftrightarrow N_{\underline{\Mol}_n}$ composed with (ii).}]
+\emph{Assertion~\mention[short]{item:nerve-algebraic-monadicity}.}
+This is \use{item:nerve-segal-algebras-equivalence}.
+
+\emph{Assertion~\mention[short]{item:nerve-algebraic-density-globular-category}.}
+Right Kan extension $\Ran_{\Theta_n}$ along $j_{\Theta}^{\op}$ is right adjoint to $j_{\Theta}^*$ on presheaves (dual of \cite[text={Corollary~7.3.6.3}, tag={030B}]{Lur18}).
+
+\emph{Step~1: $\Ran_{\Theta_n}$ preserves Segal presheaves.}
+Let $G\in\Seg(\Theta_n)$ and $P\in\underline{\Mol}_n$.
+By the Yoneda lemma, this adjunction, and $j_{\Theta}^*\yo(P)=N_{\Theta_n}(P)$ (\use{def:nerve-molecule-pattern}, \use{not:nerve-theta-nerve}), which lies in $\Seg(\Theta_n)$,
+\[
+  (\Ran_{\Theta_n}G)(P)\simeq\Map_{\PSh(\Theta_n)}\bigl(N_{\Theta_n}(P),G\bigr)=\Map_{\Seg(\Theta_n)}\bigl(N_{\Theta_n}(P),G\bigr).
+\]
+By \use{cor:mola-atom-density} and \use{item:nerve-theta-nerve-free-colimits-joint}, $N_{\Theta_n}(P)\simeq\colim^{\Seg(\Theta_n)}_{(\Atom_n)_{/\Gen(P)}}N_{\Theta_n}(A)$ in $\Seg(\Theta_n)$.
+Applying $\Map_{\Seg(\Theta_n)}(-,G)$ gives $(\Ran_{\Theta_n}G)(P)\xrightarrow{\simeq}\lim_{((\Atom_n)_{/\Gen(P)})^{\op}}(\Ran_{\Theta_n}G)(A)$, so $\Ran_{\Theta_n}G\in\Seg(\underline{\Mol}_n)$ (\use{def:nerve-molecule-segal}).
+
+\emph{Step~2: the unit is an equivalence.}
+By \use{lem:nerve-globular-segal-restriction} and Step~1, the adjunction restricts to $j_{\Theta}^*\dashv\Ran_{\Theta_n}\colon\Seg(\underline{\Mol}_n)\rightleftarrows\Seg(\Theta_n)$, whose counit $j_{\Theta}^*\Ran_{\Theta_n}\xrightarrow{\simeq}\id_{\Seg(\Theta_n)}$ is an equivalence because $j_{\Theta}$ is fully faithful (dual of \cite[text={Corollary~7.3.6.15}, tag={030S}]{Lur18}).
+Fix $F\in\Seg(\underline{\Mol}_n)$, put $G:=\Ran_{\Theta_n}(j_{\Theta}^*F)\in\Seg(\underline{\Mol}_n)$, and let $\eta\colon F\to G$ be the unit.
+By the triangle identity, $j_{\Theta}^*\eta$ is an equivalence, so $\eta_{c_k}$ is an equivalence for every $0\leq k\leq n$.
+We prove by induction on $k$ that $\eta_P$ is an equivalence for every $P\in\Mol_k$, viewed in $\underline{\Mol}_n$ via \use{item:nerve-molecule-pattern-properties-objects-dimensional-closure}.
+For $k=0$, $\Mol_0\simeq\ast$ (\use{lem:mola-dimension-zero}), so $P\simeq c_0$ and $\eta_P=\eta_{c_0}$ is an equivalence.
+For a $k$-atom $\At(B)$ with $k>0$, by \use{thm:nerve-collar}, naturally in $F$, $F(\At B)\simeq R_B(F)$; hence $\eta_{\At(B)}$ is the map $R_B(F)\to R_B(G)$ induced by $\eta$.
+In the pullback defining $R_B$ (\use{item:nerve-corep-cocone-properties-mapping-spaces-corepresenting-cocones}), the globe terms are equivalences by $j_{\Theta}^*\eta$, and the face terms $\eta_{B_j^\epsilon}$ are equivalences by induction since $j<k$, so $\eta_{\At(B)}$ is an equivalence.
+Now let $P\in\Mol_k$.
+In the defining Segal limit for $P$ (\use{def:nerve-molecule-segal}), each indexing computad map $\Gen(A)\to\Gen(P)$ sends the generator of its atom to a generator of $P$ in the same dimension (\use{item:mola-boundary-supports-generator-fibres-profile}).
+Since $\Gen(P)$ has no generators above $k$ (\use{lem:mola-dimension-change}, \use{cor:cpd-free-dimension}), each such $A$ has dimension at most $k$.
+Thus $\eta_P$ is a limit of equivalences, completing the induction.
+At $k=n$ this proves that the unit is an equivalence, hence that $j_{\Theta}^*\dashv\Ran_{\Theta_n}$ is an adjoint equivalence.
+
+\emph{Assertion~\mention[short]{item:nerve-algebraic-univalence-free-algebras}.}
+Under \mention[short]{item:nerve-algebraic-monadicity} (\use{item:nerve-segal-algebras-equivalence}), the functor $\kappa_n\colon\Catn{n}\to\Alg_{\Tmon{n}}(\Cpd_n)$ corresponds to the restricted nerve $N_{\underline{\Mol}_n}\colon\Catn{n}\to\Seg(\underline{\Mol}_n)$.
+Composing with \mention[short]{item:nerve-algebraic-density-globular-category} carries $N_{\underline{\Mol}_n}$ to $j_{\Theta}^*\circ N_{\underline{\Mol}_n}=N_{\Theta_n}\colon\Catn{n}\hookrightarrow\Seg(\Theta_n)$ (\use{not:nerve-theta-nerve}, \use{src:nerve-rez10-gaunt-theta}), which is a reflective full embedding with left adjoint $\Luniv$ (\use{src:nerve-theta-rigid-embedding}, \use{not:nerve-theta-reflectors}).
+\end{proof}
+
+\begin{corollary}[Free $\Tmon{n}$-algebras come from $(\infty,n)$-categories]
+\label[{Proves that for every computad $X\in\Cpd_n$, the canonical $\Tmon{n}$-algebra map $\Free_{\Tmon{n}}X\to\kappa_n(\Free X)$ is an equivalence.}]{cor:nerve-free-algebras-in-image}
+Let $n\geq0$.
+For every $X\in\Cpd_n$, the canonical algebra map
+\[
+  \Free_{\Tmon{n}}X\xrightarrow{\ \simeq\ }\kappa_n(\Free X)
+\]
+is an equivalence in $\Alg_{\Tmon{n}}(\Cpd_n)$ (\use{not:nerve-comparison-functor}).
+\end{corollary}
+\begin{proof}[label={prf:nerve-free-algebras-in-image}, proves={cor:nerve-free-algebras-in-image}, description={Applies the equivalence $\Phi_{\cO}\colon\Seg(\underline{\Mol}_n)\xrightarrow{\simeq}\Alg_{\Tmon{n}}(\Cpd_n)$ over $\Cpd_n$ to the natural equivalence $\alpha_X\colon\Free_{\cO}X\xrightarrow{\simeq}N_{\underline{\Mol}_n}(\Free X)$ of \mention{lem:nerve-molecular-pattern-saturated}.}]
+Applying the equivalence $\Phi_{\cO}\colon\Seg(\underline{\Mol}_n)\xrightarrow{\simeq}\Alg_{\Tmon{n}}(\Cpd_n)$ over $\Cpd_n$ (\use{item:nerve-segal-algebras-equivalence}) to the natural equivalence $\alpha_X\colon\Free_{\cO}X\xrightarrow{\simeq}N_{\underline{\Mol}_n}(\Free X)$ (\use{lem:nerve-molecular-pattern-saturated}) yields
+\[
+  \Free_{\Tmon{n}}X\simeq\Phi_{\cO}(\Free_{\cO}X)\xrightarrow[\;\simeq\;]{\;\Phi_{\cO}(\alpha_X)\;}\Phi_{\cO}\bigl(N_{\underline{\Mol}_n}(\Free X)\bigr)\simeq\kappa_n(\Free X).
+\]
+\end{proof}
+
+\begin{remark}[Relation to the literature]
+\label[{Situates the algebraic nerve theorem relative to Chu--Haugseng, Berger--Melli\`es--Weber, Ayala--Francis's and Loubaton's flagged $(\infty,n)$-categories, and the proof of the Flagged--Segal Equivalence \mention{thm:unival-flagged-segal}.}]{rem:nerve-literature}
+\mention{item:nerve-algebraic-monadicity} applies Chu--Haugseng's theory of algebraic patterns and polynomial monads \cite{CH21}, extending the $1$-categorical monads-with-arities framework of Berger--Melli\`es--Weber \cite{BMW12}, to the free $(\infty,n)$-category monad $\Tmon{n}$.
+\mention{item:nerve-algebraic-density-globular-category} shows that $\Theta_n$ is dense inside $\underline{\Mol}_n$ for Segal presheaves.
+In the terminology of Ayala--Francis \cite[text={Theorem~0.26}, label={main.result.1}]{AF18} (cf.\ Loubaton \cite[text={Theorem~3.5.5}, label={theo:eff of nm dcat}]{Lou25}), objects of $\Seg(\Theta_n)$ are \emph{flagged $(\infty,n)$-categories}.
+The proof of the Flagged--Segal Equivalence $\Seg(\Theta_n)\simeq\fCatn{n}$ (\mention{thm:unival-flagged-segal}) uses Rezk's criterion for completion (\mention{prop:unival-rezk-row-completion}), the connective--faithful factorization system (\mention{cor:unival-connective-factorization}), and Haugseng's comparison of Segal presheaves on $\Theta_n$ with iterated simplicial objects (\mention{src:nerve-hau17-theta-iterated}).
+\end{remark}
+
+\end{document}

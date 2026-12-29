@@ -1,0 +1,50 @@
+#!/bin/sh
+# Shared pre-commit hook for every tool and session in this repository.
+# Enabled per clone with: git config core.hooksPath .githooks
+#   a) Refuse staged changes under draft/ unless the owner unlocked the manuscript.
+#   b) Run `semantex check` when staged TeX, Markdown or workflow registries change.
+# Bypass a refusal with `git commit --no-verify`.
+# Testing: SEMANTEX_HOOK_STAGED (newline-separated paths) replaces the staged list.
+
+root=$(git rev-parse --show-toplevel) || exit 1
+cd "$root" || exit 1
+
+if [ -n "${SEMANTEX_HOOK_STAGED+set}" ]; then
+  staged=$SEMANTEX_HOOK_STAGED
+else
+  # --no-renames lists both sides of a rename, so moves out of draft/ count too.
+  staged=$(git diff --cached --name-only --no-renames)
+fi
+[ -n "$staged" ] || exit 0
+
+# a) draft/ lock.
+if printf '%s\n' "$staged" | grep -q '^draft/' &&
+   [ ! -e "$root/.draft-unlocked" ] && [ "${SEMANTEX_DRAFT_OK:-}" != 1 ]; then
+  echo "pre-commit: draft/ is locked: manuscript edits need the owner's approval." >&2
+  echo "If approved, create .draft-unlocked (gitignored) or set SEMANTEX_DRAFT_OK=1." >&2
+  echo "Staged draft files:" >&2
+  printf '%s\n' "$staged" | grep '^draft/' | sed 's/^/  /' >&2
+  echo "(Bypass: git commit --no-verify.)" >&2
+  exit 1
+fi
+
+# b) SemanTeX check, only when something it reads is staged.
+printf '%s\n' "$staged" |
+  grep -Eq '\.(tex|md)$|^workflow/[^/]*\.json$|^workflow/semantex-exclude\.txt$' || exit 0
+
+if command -v semantex >/dev/null 2>&1; then
+  set -- semantex
+else
+  set -- python3 "$root/scripts/semantex"
+fi
+log=$(mktemp "${TMPDIR:-/tmp}/semantex-precommit.XXXXXX") || exit 1
+# The check reads the working tree, not the index.
+if SEMANTEX_ONESHOT=1 "$@" --root "$root" check >"$log" 2>&1; then
+  rm -f "$log"
+  exit 0
+fi
+echo "pre-commit: 'semantex check' failed; last 20 lines:" >&2
+tail -n 20 "$log" >&2
+rm -f "$log"
+echo "Fix the errors above, or bypass with git commit --no-verify." >&2
+exit 1

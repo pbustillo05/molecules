@@ -1,0 +1,7 @@
+{
+  "content_type": "application/x-bibtex",
+  "doi": "10.1017/cbo9780511978111",
+  "requested_url": "https://doi.org/10.1017/cbo9780511978111",
+  "resolved_url": "https://api.crossref.org/v1/works/10.1017%2Fcbo9780511978111/transform",
+  "sha256": "9bde9233def7a27770b837c3e0d81ec7eaa9590878b2193971efd88c3bac102d"
+}

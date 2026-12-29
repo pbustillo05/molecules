@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the book as below."
+type: software
+title: "Molecules: the moduli of pasting diagrams"
+authors:
+  - given-names: Pablo
+    family-names: Bustillo Vazquez
+    affiliation: Northwestern University
+repository-code: "https://github.com/pbustillo05/molecules"
+license:
+  - CC-BY-4.0
+  - MIT
+preferred-citation:
+  type: unpublished
+  title: "The Moduli of Pasting Diagrams for (∞,n)-Categories"
+  authors:
+    - given-names: Pablo
+      family-names: Bustillo Vazquez
+      affiliation: Northwestern University
+  year: 2026
+  url: "https://github.com/pbustillo05/molecules"

@@ -1,0 +1,258 @@
+% USER-OWNED: AI agents are not allowed to modify, even wit manuscript edits unlocked.
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\SemanTeXContext{ctx:376f9048f18f44e38bb2de2d2beb16dd}
+
+\section*{AI methodology}
+\label[{The author describes the origin of the conjecture, how AI agents and SemanTeX were used to prove it and write the manuscript, with a dated chronology, the resources, the roles of the models, the state of verification and the lessons learned.}]{sec:intro-ai-methodology}
+
+Every line of this book was written solely by AI, this section and ``Future Work and Collaboration'' being the only exceptions: they were manually edited by me, the author, and intentionally represent my views.
+In these few words, I'd like to share, in as much detail as I can, how this manuscript came to be.
+In particular, I hope this section clarifies my personal contribution.
+To cut a long story short, I defined molecules, pastings, and many other core definitions.
+I formulated as conjectures most of the main theorems, sometimes gave proof sketches and ideas, but wrote none of the technical steps.
+I also acted as a research project director, deciding what directions to explore as the theory was developed, making judgement calls on taste and elegance.
+
+Between 11 September and 25 December 2026, I sent 1{,}081 prompts, totaling 109{,}314 words, to seven models from three companies - the equivalent of a book of 300 to 400 pages.
+The agents processed about 24.8 billion tokens, launched 3{,}446 subagents and made 925 commits.
+They wrote this book of 1{,}022 pages, in 70{,}378 lines of \LaTeX{}, and 234{,}797 lines of current research notes, 174{,}300 in \LaTeX{} and 60{,}497 in Markdown, not counting archives and superseded versions.
+No human, including me, has checked the proofs line by line: validity is only guaranteed by the many rounds of AI-assisted proof-checking, the largest of which was a line-by-line audit by GPT-6.3 Astra on 16--17 December. It ran in Codex for 17.4 hours, with 1{,}649 subagents and 2.1 billion tokens, and used 190\% of the weekly allowance of a premium seat on OpenAI's business plan (\$125 a month).
+
+\subsection*{My motivation}
+
+I learned category theory in early 2020, as the COVID-19 pandemic started, and was quickly interested in making sense of the obscure definitions of bicategories and tricategories.
+I then started working on higher category theory, and learned about the many models of $(\infty,n)$-categories.
+They are known to present equivalent theories \cite[text={Unicity Theorem}, label={theorem:unicity}]{BSP21}, and each makes some constructions easy and others laborious.
+Segalification has a formula for $n$-fold simplicial spaces, albeit an iterated one, but other definitions don't.
+Univalent completion has no easy formula for $n \geq 2$.
+The Gray tensor product is still relatively inconvenient to define except for cubical models.
+But the true flaw of these definitions goes beyond their inability to provide a useful calculus: they simply feel somewhat arbitrary.
+Like many others, I was interested in a \textbf{canonical} collection of shapes to define higher categories.
+
+The mathematical principle inspiring this book precedes any of its definitions: an algebraic structure is presented by a few operations (generators) and axioms (relations), but what it \emph{is} is everything they generate, organized into a single structure.
+The Introduction explains this idea in more detail, in its comparison with Lawvere theories\hiddenmention{sec:intro-generated}.
+I wanted the same for higher categories: the space of all ways to compose cells at every level, computed rather than imposed by coherence axioms.
+In this book it is a space of \textit{pasting diagrams} of $\mathbb{R}^n$ (\mention{thm:cmod-compact-moduli}).
+In dimension one it consists of configurations of points on a line (\mention{ex:cdict-compact-line}), and for $n\geq2$ its component containing a composite of $k$ copies of the walking scalar $n$-cell is the unordered configuration space $\mathrm{Conf}_k(\mathbb{R}^n)/\Sigma_k$ (\mention{prop:cdict-scalar-composites}).
+
+Around 2023 I tried to define $\PastR{n}$ as a ``moduli space of all pasting shapes'', inspired by the $\Bun$ of Ayala, Francis and Rozenblyum \cite{AFR18b}, without finding a convincing formulation.
+I knew $\PastR{n}$ ought to be equivalent to some canonical algebraic structure, but I didn't yet have the idea for $\Mol_n$, which could validate or invalidate a candidate geometry.
+In July 2026 I found a first definition of $\Mol_n$, through the inductive characterization of \mention{thm:mola-atoms-generate}, and on 5 August 2026 I formulated a first precise smooth version of \mention{thm:cmod-compact-moduli} as the \textit{Moduli Conjecture}.
+
+\subsection*{From the conjecture to the book}
+
+In 2026, the work went through four stages: the conjecture was tested and corrected in September and October; its central step, the Segal condition, was proved at the end of October; the first complete proof was assembled on 10--13 November; and from 17 November the proof was rewritten into this book.
+\mention{tab:aimeth-timeline} lists the main events, and \mention{fig:aimeth-scale} shows the growth of the manuscript and of the notes.
+Until 13 November three models from OpenAI did all of the work; from 15 November models from three companies worked side by side (\mention{tab:aimeth-cast}).
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}p{0.17\linewidth}p{0.65\linewidth}r@{}}
+\hline
+Date & Event & Pages\\
+\hline
+Early 2020 & The question: the shapes of composition in higher categories. & \\
+2023 & First attempt at a moduli space of pasting shapes. & \\
+Mar 2026 & Pasting shapes for one-step Segalification, a dead end; the idea of \SemanTeX{} explored. & \\
+Jul 2026 & First definition of $\Mol_n$. & \\
+5 Aug 2026 & First statement of the Moduli Conjecture. & \\
+11 Sep--23 Oct 2026 & Testing: Astra's runs find no proof; Pro's counterexample (12 Oct); piecewise-linear topology replaces smoothness (22--23 Oct). & \\
+25 Oct--1 Nov 2026 & The Segal condition: a 477-page dossier proves the binary case; my strategy; Pro's 31-page proof. & 83\\
+5 Nov 2026 & Pro's obstruction; the flag condition. & \\
+10--13 Nov 2026 & The first proof: Astra builds it, Pro supplies the key step, Sol completes it. & 226\\
+17--18 Nov 2026 & Opus's outline; migration to this repository; Carbon's rewrite. & 208\\
+20 Nov 2026 & Neon proves the Escape Moduli Theorem. & \\
+23 Nov--1 Dec 2026 & Blueprint and ballot; Neon's second edition; compression; Gray tensor product and univalent completion. & 489\\
+3--7 Dec 2026 & Book-wide style pass. & 712\\
+8--11 Dec 2026 & Cross-vendor audit; a gap found and repaired. & 933\\
+13--19 Dec 2026 & Consolidation; line-by-line audit; repairs. & 1{,}020\\
+\hline
+\end{tabular}
+\caption{Chronology of the project, 2020 -- 19 December 2026. Pages: a measured page count of the working draft during or just after the period; from 4 December 2026 the page layout is that of this book. Pro is ChatGPT-6 Pro; Astra and Sol are GPT-6 Astra and GPT-6.1 Sol; Carbon and Neon are Gemini~4 Carbon and Gemini~4 Neon; Fable and Opus are Claude Fable 5.2 and Claude Opus 5.5 (\mention{tab:aimeth-cast}).}
+\label[{Dated chronology of the project with page counts of the working draft.}]{tab:aimeth-timeline}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{\subfix{../figures/ai-methodology/scale.pdf}}
+\caption{Growth of the manuscript (top) and of the research notes (bottom), 13 October -- 25 December 2026. Circles are measured page counts; lines are estimates from \LaTeX{} line counts. Before 18 November (solid rule), the manuscript curve adds up the parallel drafts of the first repository; the circle on 17 November is the 241-page draft that preceded Carbon's. The jump of the notes at the migration is imported history, not new writing. The page layout changed on 4 December.}
+\label[{Growth of the manuscript and of the research notes over the project.}]{fig:aimeth-scale}
+\end{figure}
+
+\emph{Testing the conjecture, 11 September -- 23 October.}
+In September I shared a \$200 monthly OpenAI subscription with friends, who generously let me run very long jobs on it.
+I discussed the conjecture with ChatGPT-6 Pro (``Pro'') in the ChatGPT web interface, and gave it to GPT-6 Astra (``Astra'') in the goal mode of OpenAI's Codex, in which an agent pursues a stated goal for hours and delegates parts of it to subagents; \emph{goal time} below is the time measured by its goal timer.
+From 14 September to 12 October, nine such goals ran for 30.5 hours of goal time and used 1.24 billion tokens without producing a proof; the longest, on 2--3 October, ran for 18.7 hours of total goal time.
+On 12 October, when asked for a proof, Pro returned a counterexample in dimension~20 within two hours using rational homotopy theory.
+Examining it exposed difficulties in the smooth setting I had chosen, and on 22--23 October I abandoned smoothness for piecewise-linear topology.
+I defined conically-PL stratified spaces and spent much effort on a definition of PL constructible bundles to organize them as an $(\infty,1)$-category $\Bun^{\mathsf{PL}}$ - these definitions are my main geometric contribution.
+At the time, building such a PL theory was more important to me than proving the Moduli Conjecture, and I was using the latter merely as a test of these notions.
+Ironically, the final theorems of this manuscript need neither as a hypothesis: conicality, for instance, became a theorem (\mention{thm:flfam-across-rows-frontier}).
+These first weeks set a strong pattern for the project: \emph{the models were better adversaries than provers}.
+They are exceptionally useful to design definitions meant to satisfy some conjecture, as they can find very niche counterexamples in minutes, allowing for fast iteration.
+I wouldn't say they can autonomously fix the definitions with taste unless very clear requirements can be written for them, like a spec sheet (it's otherwise very difficult to prevent goalpost shifting and definition hacking).
+From then on almost every change to the definitions answered a counterexample, and the dependency graph of the project now records more than 170 of them.
+
+\emph{The Segal condition, 25 October -- 1 November.}
+As a first step towards the conjecture, and as a test of my definitions, I first focused on proving the Segal condition for a compact moduli space $\cBun^{\mathsf{PL}}$.
+From 25 to 29 October Pro, Astra and GPT-6.1 Sol (``Sol'') worked on it without a strategy from me: three Codex runs took 13.6 hours of goal time, about 780 million tokens and 29 subagents, and Pro worked in threads spanning more than a day.
+They produced a dossier of 477 pages that proved only the binary case, and on 29 October their status file still recorded the step as open.
+After reading their proof strategy, I found it very unnatural and I suggested a new approach, refined with Astra over an hour, and on 30 October sent it to Pro as a 162-word prompt.
+Within five and a half hours Pro returned a proof of 31 pages with no conditional hypotheses, fifteen times shorter than the dossier; it entered the draft on 1 November.
+
+\emph{The first proof of the Conjecture, 5 -- 13 November.}
+On 5 November Pro found an obstruction to the conjecture, which I answered by fixing the flag condition to an open neighbourhood of the strata, following our usual dance of counterexamples and fixes.
+The conjecture then had two halves: that the moduli space is a complete Segal space, and that it is then equivalent to the $\infty$-category of molecules.
+From 10 to 13 November the three OpenAI models worked on both together.
+Pro had no access to the repository, so I carried files between it and the others.
+A single Astra session built the proof in the repository: over 52 hours it ran for 27 hours of goal time with 243 subagents, used 1.5 billion tokens and grew the draft from 91 to 226 pages.
+Overnight on 11--12 November Pro wrote a proof that the first half implies the second.
+On the morning of 12 November Astra's audit found errors in it, and Pro repaired them within an hour and a half; at 13:18 Astra claimed a complete proof, but by 17:33 it had found gaps, recorded them as three hypotheses, and downgraded its claim to a proof conditional on them.
+On 13 November Pro found errors in these hypotheses and revised its argument, while I started a run of Sol at maximal effort.
+Sol found gaps in Pro's revision, completed the argument and claimed a complete proof at 15:09; after I questioned the claim, it confirmed it at 16:52.
+This was the first proof, with no conditional hypotheses, of what is now \mention{thm:cmod-compact-moduli}.
+The Sol run took 11.2 hours of goal time, 1.3 billion tokens and 53 subagents; in all, from 14 September to 13 November, Codex's goal mode ran for 111 hours of goal time, with 7 billion tokens and 551 subagents.
+
+\emph{From a proof to a book, 17 November -- 19 December.}
+The first proof was a patchwork in a repository that had grown out of control: agents could no longer find what was already proved, and proved it again or contradicted it.
+On 17 November I asked Claude Opus 5.5 (``Opus'') to rewrite Astra's tentative outline into a more elegant one; it returned a 16-page outline after sixteen minutes, and Astra closed its gaps in an hour and a half, correcting some of Opus's claims.
+The same afternoon, with a new design of \SemanTeX{} as explained below, Astra began moving everything this book needs into a fresh repository built on it.
+On 18 November Gemini~4 Carbon (``Carbon'') replaced the chaotic, patchwork 241-page draft, in five hours, by a cohesive 13-chapter manuscript of 208 pages following the new outline.
+The proof printed in this book descends from that rewriting, not from the proof of 13 November.
+Two days later Gemini~4 Neon (``Neon'') proved the Escape Moduli Theorem (\mention{thm:emod-escape-moduli}).
+
+Pro remained the adversary: on 17 November, without access to the repository, it found a purely algebraic counterexample to one-step Segalification in every dimension $n\geq3$; Neon verified it the next day, and it turned a formula into a theorem identifying where the formula holds (\mention{thm:actnec-exact-locus}).
+The following four weeks shaped the book: a blueprint by Claude Fable 5.2 (``Fable''), Opus and Neon, which I settled on a ballot of 122 cards (an \texttt{HTML} questionnaire written by the AI and responded to by me); a second edition of 552 pages, written by Neon in an afternoon on 26 November; a compression to 451 pages; a research burst from 29 November that added the Gray tensor product and univalent completion; a book-wide style pass that inserted and resolved 2{,}214 annotations; the cross-vendor audit of 8--11 December, described below, which found a gap that Pro repaired; a consolidation; and, from 15 to 19 December, a line-by-line audit and a last round of repairs.
+In December Neon and I also found the cube totality behind the uniqueness of the Gray tensor product (\mention{thm:ctot-cubes-total}).
+The book reached 933 pages on 11 December, shrank to 892 in the consolidation, and has 1{,}022 pages today, after the repairs.
+Measured by the last edit of each line, 44\% of the present manuscript was written by remote Antigravity sessions (almost all Neon), 34\% by Opus, which merged the repairs of December, 15\% by Astra in the cloud, and 7\% by local Codex and Antigravity sessions.
+
+\subsection*{\SemanTeX}
+
+\SemanTeX{} is the tool that made this volume of mathematics navigable, and I consider it the most important methodological choice of the project.
+I started designing it back in March 2026.
+The goal is to add semantics to \LaTeX{} through hidden commands (meaning, they don't appear in the rendered \texttt{PDF}) which make it easy to navigate by CLI, the dependency graph of all nodes (definitions, results or proofs), but also allow for hybrid semantic and lexicographic search of units.
+In this project it began on 14 October and was rebuilt on 16--18 November.
+It now has about 7{,}700 lines of Python and 28 commands.
+\begin{itemize}
+    \item \textbf{Units.} Every definition, result and proof is a unit with a \LaTeX{} label and a one-sentence description of its content.
+
+    \item \textbf{References.} Units cite each other with \texttt{\textbackslash use} for a logical dependency or with \texttt{\textbackslash mention} otherwise; hidden variants of both are omitted from the PDF. 
+    A statement with several proofs selects one.
+
+    \item \textbf{The graph.} The tool reads these references as a directed acyclic graph and answers the questions an agent needs answered: what this proof uses, what depends on this lemma, where an idea already appears.
+\end{itemize}
+The graph has about 81{,}000 nodes and 47{,}000 direct logical dependencies.
+The 203 papers of the literature whose sources are kept contribute 11{,}241 statements and 5{,}943 proofs; our own units include 16{,}844 statements and 10{,}315 proofs.
+The manuscript has 2{,}262 statements, 1{,}325 proofs and 17{,}222 explicit premises (\mention{fig:aimeth-graph}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{\subfix{../figures/ai-methodology/graph.pdf}}
+\caption{The manuscript in the \SemanTeX{} graph: its statements by kind on 25 December (left), and the number of explicit logical premises it records, from the move to the present repository to 25 December (right).}
+\label[{The SemanTeX units of the manuscript by kind, and the growth of its recorded logical premises.}]{fig:aimeth-graph}
+\end{figure}
+
+Its effect on the agents was large and measurable.
+Agents called \SemanTeX{} 720 times in the five weeks before the migration and 22{,}458 times in the four weeks after it, mostly to read units by label, while Codex agents' searches through raw \LaTeX{} files fell from 4{,}396 in the week before the migration to a handful a week.
+The manuscript went from 3.4 recorded premises per proof on 18 November to 13.0 today, partly because the style rules of 3--7 December demanded it.
+I could ask what a theorem really depends on and get an answer read off the recorded premises, and a referee could be handed an exact list of units and premises instead of a chapter.
+
+\subsection*{The cast and the cost}
+
+Until 13 November 2026 I relied on the shared OpenAI subscription.
+On that date Northwestern University gave me a premium seat on its OpenAI business plan, and a friend and colleague shared half of a premium seat on a Claude Team plan with me. On 17 November 2026 I was admitted to Google's program giving up to 10{,}000 scientists six months of Antigravity's highest tier.
+At monthly list prices this access is worth \$387.50 a month (\$125 for the OpenAI seat, \$62.50 for half of the Claude seat, \$200 for the equivalent Google plan), and I used it almost always to its limits.
+At per-token API prices, the Codex and Claude Code work alone would have cost about \$12{,}900; the Antigravity and ChatGPT usage is not included, for lack of prices or records.
+Of the 24.8 billion tokens, about 170 million were output, some 1{,}600 output tokens for every word of my prompts; the rest was mostly context read again from the cache.
+Everything ran from one laptop with 8~GB of memory, which nearly crashed on 9 December with all three vendors running.
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}llrrrrr@{}}
+\hline
+Interface & Models & Prompts & Words & Sessions & Tokens (billions) & Subagents\\
+\hline
+ChatGPT (web) & ChatGPT-6 Pro & 178 & 25{,}431 & 60 & -- & --\\
+Codex & GPT-6 Astra, Sol & 584 & 50{,}227 & 98 & 14.56 & 2{,}512\\
+Antigravity & Gemini~4 Carbon, Neon & 161 & 17{,}364 & 43 & 2.45 & 222\\
+Claude Code & Claude Fable 5.2, Opus 5.5, 5.6 & 158 & 16{,}292 & 28 & 7.80 & 712\\
+\hline
+Total & seven models & 1{,}081 & 109{,}314 & 229 & 24.81 & 3{,}446\\
+\hline
+\end{tabular}
+\caption{The interfaces and models, with my prompts and the agents' recorded tokens and subagents, 11 September -- 25 December 2026. Astra ran as versions 6 to 6.3 and Sol as versions 6.1 and 6.2. Four prompts to two other models are omitted. Codex and Antigravity ran both locally and in the cloud. ChatGPT records no token counts. Pro had no access to the repository and received files as attachments; the other interfaces worked directly in it.}
+\label[{The interfaces and AI models used, with prompts, tokens and subagents per interface.}]{tab:aimeth-cast}
+\end{table}
+
+The roles in \mention{tab:aimeth-cast} followed availability and price as much as ability; they are not rankings.
+\begin{itemize}
+\item \textbf{Pro} was the most inventive: it found most of the counterexamples that changed the definitions, proved key steps and was the harshest referee. Its safety filter blocked six of my requests on 4--7 December, five to simplify chapters of this book and one to audit two of them.
+\item \textbf{Astra} ran the long autonomous sessions that built, checked and integrated. \textbf{Sol} ran the decisive session of 13 November and later became the default subagent, because it is cheaper.
+\item \textbf{Carbon} wrote the 208-page draft in a day. \textbf{Neon} wrote the largest share of the present text, proved theorems and found real gaps, but was also the quickest to declare work verified.
+\item \textbf{Fable}, used in only six sessions because of its price, brought the most ideas per session of the two Claude models. \textbf{Opus} designed outlines and blueprints, wrote the style rules with me, adjudicated disputes and coordinated the audit, at a cost of about \$3{,}600 at API prices.
+\end{itemize}
+All of the models shared many habits that cost me much time: inventing vague descriptive terminology that I could not decode without their private reasoning or large amounts of raw notes, constantly renaming established objects with single letters,\dots
+I designed with Opus a series of stylistic instructions to help control such behavior.
+
+No other person took part in the research or the writing.
+Until late October 2026 I worked on the project part-time, alongside other research projects: I only sent 325 prompts on 32 of the 51 days from 11 September to 31 October.
+From November I worked on this project full-time, except Thanksgiving week and the weekends around it, when I prompted only lightly: 756 prompts on 46 of the 55 days to 25 December.
+My busiest day was 17 November, with 63 prompts between 7:40 and 21:44.
+My median prompt was 55 words long and the longest 1{,}303; about an eighth of the words were pasted rather than typed (\mention{fig:aimeth-prompts}).
+In September about half of my messages asked for proofs, counterexamples or checks; in December about a quarter did, although their number did not fall.
+The rest organized the work or took decisions: I answered 392 cards on nine ballots.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{\subfix{../figures/ai-methodology/prompts.pdf}}
+\caption{Words of my prompts per week, by interface (pasted text included), and my prompts by hour of the day. ChatGPT is the web interface (mostly Pro); Codex runs Astra and Sol; Antigravity runs Carbon and Neon; Claude Code runs Fable and Opus.}
+\label[{The owner's prompting volume per week and per tool.}]{fig:aimeth-prompts}
+\end{figure}
+
+\subsection*{How far it is checked}
+
+I know the definitions, statements and main proof strategies of this book, some of which I designed, but I do not know the technical details inside most lemmas.
+Pro audited every chapter on 7 December 2026, and in the audit of 8--11 December, described below, every chapter was read by Opus reviewers, mostly checking text written by models of other companies.
+The Compact Moduli Theorem \mention{thm:cmod-compact-moduli} rests, through recorded premises, on 687 statements of the manuscript, 61 of them are results quoted from the literature; the Escape Moduli Theorem \mention{thm:emod-escape-moduli} rests on 969, 69 of them quoted.
+Formalization in the Lean proof assistant was attempted twice and set aside for now as the cost was prohibitive.
+
+The audit of 8--11 December shows both the strength and the limits of this checking.
+On 23 November Fable had demoted the one-step Segalification theorem in its blueprint; I asked Neon, which named the one proposition the theorem still relied on; I judged that reliance acceptable and kept the theorem.
+The step then survived 48 commits to its chapter and five passes declared clean or verified, the last on 7 December, until Opus's audit found the gap again on 8 December.
+Seventeen Opus reviewers read the manuscript's 57{,}700 lines in chunks, 5 more read across chapters and 5 rechecked every finding. Pro received the whole manuscript in a single file and 10 self-contained prompts written by Opus; Neon, Astra and Sol wrote and cross-checked repairs.
+Pro proposed the repair on 10 December; it passed two independent reviews and entered the manuscript on 11 December.
+The audit found no false endpoint statement among the 7 main theorems, 10 gaps, all true statements with a missing step, and about 40 slips. Of 64 repair items, 44 had passed a second check by 9 December.
+The one substantial gap lay outside the premises of the two Moduli Theorems.
+
+The largest check came next. On 16 and 17 December Astra 6.3 audited the book line by line in Codex's goal mode, following a plan prepared with Opus, until it ran out of allowance: it had used the 90\% left that week and a full reset, hence 190\%.
+It ran for 17.4 hours of goal time, with 1{,}649 subagents, seven at a time, and about 2.1 billion tokens.
+Everything the two Moduli Theorems rest on was read three times independently, the introduction and the rest of the book twice, and a judge ruled on every reported problem.
+Both Moduli Theorems stand: no problem was confirmed in their statements or in their printed proofs.
+But 129 statements of the book were false or meaningless as printed, mostly because of a missing hypothesis, a degenerate case or a wrong index, and 216 proofs had a wrong or missing step; 122 of the affected results are used by the Moduli Theorems.
+Of the 302 repairs, 301 were accepted by another agent, including those of all these 122 results.
+The run has two limits: the allowance ended before the third reading of the rest of the book could start, and a single model read, judged, repaired and refereed.
+So after Opus had put the repairs and 1{,}944 minor corrections into the text, Neon refereed 305 statements and proofs, including every repair that changes a statement behind the Moduli Theorems, and read the proofs of both theorems from end to end: both proofs passed, but 37 of the 305 needed repair again, 15 of them for a real mathematical defect.
+All were repaired by 19 December.
+
+I intend to read most of the book closely over the coming months, but I see no reason to hold back its release until then: it should be public, so that anyone can read and check it.
+The project has a public repository: \repositorylink.
+I am personally convinced that AI models are significantly better than mathematicians at finding errors - this project for example exposed many errors in published peer reviewed mathematical papers.
+I thus have a great level of confidence in the validity of these results.
+
+\subsection*{What I learned}
+
+\begin{itemize}
+\item \textbf{Use models as adversaries first.} A counterexample is usually cheaper to check than a proof, though not always right: the first one in this project was an artifact. Keep every counterexample.
+\item \textbf{Never let the finder verify.} On 1 October I added as a rule that the model instance that finds an idea should never be the one that verifies it. The record supports a stronger rule: the checks that caught real errors paired different models, most often from different companies, while five earlier passes had declared the Segalification step sound.
+\item \textbf{When possible, tell the models how to prove.} A strategy of 162 words did in five hours what five days of autonomous runs and 780 million tokens had not done.
+\item \textbf{Navigation is the real problem.} Past a few hundred thousand lines, notes are useful to agents only if they form a graph that the agents can query.
+\item \textbf{AI needs the opposite writing advice from humans.} Mathematicians are told to write more prose. AI agents write stories that evoke a proof, so my style rules push them towards symbols: never describe in words a step that can be written with symbols.
+\item \textbf{Shorter is not simpler, but length must be measured.} Every wave of simplification by every model grew the text, by up to a hundred pages: a request to simplify without a length target is in effect a request for more explanation.
+\end{itemize}
+
+\subsection*{Acknowledgments}
+
+I thank Google, Northwestern University and a friend and colleague who prefers to remain anonymous for access to these tools, and Naruki Masuda for helpful conversations and for his interest in the idea.
+
+\end{document}

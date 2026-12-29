@@ -1,0 +1,17 @@
+{
+  "corrections": [
+    {
+      "authority": "Provider metadata may be corrected where it is wrong, with recorded evidence.",
+      "evidence": [
+        "references/AL20/article.tex (lines 84-86) and references/AL20/macros.tex (line 125, \\newcommand\\oo[1]{$\\omega$\\=/}): title is 'The folk model category structure on strict \\oo-categories is monoidal', i.e. strict $\\omega$-categories.",
+        "Theory and Applications of Categories 35(21) (2020), pp. 745-808 (DOI 10.70930/tac/9m63jzkf) and arXiv:1909.13564: published title is 'The folk model category structure on strict $\\omega$-categories is monoidal'."
+      ],
+      "field": "title",
+      "provider": "The folk model category structure on strict-categories is monoidal",
+      "reason": "The Crossref/TAC metadata dropped the symbol $\\omega$ (and the preceding space) from 'strict $\\omega$-categories', leaving 'strict-categories'.",
+      "recorded": "2026-12-11",
+      "value": "The folk model category structure on strict $\\omega$-categories is monoidal"
+    }
+  ],
+  "schema_version": 1
+}

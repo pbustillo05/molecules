@@ -1,0 +1,7 @@
+{
+  "doi": "10.1515/9781400881505",
+  "requested_url": "https://doi.org/10.1515/9781400881505",
+  "resolved_url": "https://api.crossref.org/v1/works/10.1515%2F9781400881505/transform",
+  "content_type": "application/x-bibtex",
+  "sha256": "2bd38a660d3815deb7bdb4855336b603b94483eec5e522075f88a88abc024d82"
+}

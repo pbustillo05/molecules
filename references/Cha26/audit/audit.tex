@@ -1,0 +1,263 @@
+\documentclass[../../../draft/main.tex]{subfiles}
+\usepackage{longtable}
+\begin{document}
+\SemanTeXContext{ctx:a274e735fd594daf8b16a9d1381d10c7}
+\section*{Audit of \emph{A strengthened $(\infty,n)$-categorical pasting theorem}}
+
+by Cl\'emence Chanavat
+
+This is an audit of \cite{Cha26}. We read \href{https://arxiv.org/abs/2603.22242v2}{arXiv:2603.22242v2} (17 April 2026), the latest version on arXiv. We know of no published version. Result numbers are those of v2. We write $\mathbb G_k$ for the $k$-globe and $\mathrm{Mol}(X)$ for the strict $\omega$-category of pasting diagrams in $X$.
+The checking was done by AI models. No person has verified it.
+The verdicts are explained in \texttt{references/AUDITS.md}.
+
+\textbf{Summary.} The pasting theorem for directed complexes with frame-acyclic molecules (Theorem 3.17) is not refuted. The printed proof uses Lemma 2.49(1), on the monotonicity of a construction on subdivisions, which has a counterexample in dimension two. All later results on homotopy pushouts rest on this lemma. Proposition 3.28, on the preservation of all colimits, is false as stated; Theorem 3.29 on Gray products uses it and is not refuted. Lemma 1.45 and the first sentence of Remark 3.2 are also false as printed. The remaining findings are slips, missing hypotheses and short gaps.
+
+\textbf{Not checked.} The external results on which Theorem 1.66 rests, in particular those of Henry and those on stricter $n$-categories; the comparison of Gray tensor products in the proof of Theorem 3.29, and the comment after it on joins; parts of the introduction.
+
+\begin{longtable}{>{\raggedright}p{0.32\textwidth}>{\raggedright}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}}
+\hline
+\textbf{Result} & \textbf{Verdict} & \textbf{Reason}\\
+\hline\noalign{\smallskip}
+\endhead
+Definitions 1.36 and 1.38, Proposition 1.42 & caveat & Active part; compatibility of the colimit cocones\\
+Lemma 1.45 & disproved & Collapse of the interval\\
+Lemma 1.46 & caveat & Cites Lemma 1.45, which it does not need\\
+Definitions 1.50 and 1.51 & caveat & Boundaries in two formulas; range of $k$\\
+Remarks 2.5 and 2.11 & caveat & Maximal elements; hold in the frame-acyclic range\\
+Definitions 2.7, 2.8, 2.10 and 2.15 & caveat & Dimension of faces; range of $k$; frame dimension\\
+Definition 2.27, adjunction & caveat & Holds for the posets of subdivisions, not for all functors\\
+Proposition 2.30 & caveat & A citation\\
+Lemma 2.34, Proposition 2.35 & caveat & Step for composite cells\\
+Definitions 2.26 and 2.43, Remark 2.39 & caveat & Range of $k$; equal dimensions\\
+Proposition 2.44 & caveat & An edge of the flow graph\\
+Lemma 2.49(1) & disproved & Two orders of two independent cells\\
+Lemma 2.50, Corollary 2.51, Theorem 2.52 & argument broken & Rest on Lemma 2.49(1)\\
+Remark 3.2, first sentence & disproved & A path shared by two cells\\
+Definition 3.11, Remark 3.12 & caveat & Image of the spine; a fact on embeddings of thetas\\
+Proposition 3.13 & argument broken & Rests on Theorem 2.52; sections of the spine; a pushout\\
+Theorem 3.15 & argument broken & Rests on Proposition 3.13; a square for shapes of lower dimension\\
+Theorem 3.17 & argument broken & Rests on Theorem 3.15; passage from atoms to globes\\
+Corollaries 3.18 and 3.19 & argument broken & Rest on Theorem 3.15; a map of spines\\
+Corollary 3.27 & argument broken & Rests on Theorem 3.17\\
+Proposition 3.28 & disproved & Two identity maps of the point\\
+Theorem 3.29 & argument broken & Rests on Proposition 3.28\\
+Theorem 3.35, Corollary 3.36 & argument broken & Rest on Corollary 3.27; Corollary 3.36 is well known\\
+Theorem 3.37, Corollaries 3.38 and 3.39 & argument broken & Rest on Theorem 3.17\\
+\hline
+\end{longtable}
+
+\subsection*{Findings}
+
+\subsubsection*{Definitions 1.36 and 1.38, Proposition 1.42: the active part}
+\textbf{As printed.} The active part $\hat F$ of a strict functor $F$ is the restriction of $F$ along its principal diagram $\langle F\rangle$. The proof of uniqueness in Proposition 1.42 uses the identity $G(x)=\langle G|_x\rangle$.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} The active part should be the restriction of $F$ along $\mathrm{id}_X$, where $X$ is the source; the principal diagram has the wrong source for this. In the proof of uniqueness the left side is a map to the target of $G$ and the right side is an identity. One should compare instead the legs of two colimit cocones on the diagram of the shapes $F(U)$, for the cells $U\to X$. Lemma 1.41 identifies the restrictions of the two active functors to each cell. The compatibility of the inclusions in Definition 1.36 should also be stated.
+
+\textbf{Unaffected.} The factorization of Proposition 1.42 holds with these corrections.
+
+\subsubsection*{Lemmas 1.45 and 1.46: images of embeddings}
+\textbf{As printed.} Lemma 1.45: a quotient-free strict functor of directed complexes sends embeddings to embeddings. Lemma 1.46 uses it for submolecules.
+
+\textbf{Verdict:} disproved for Lemma 1.45, caveat for Lemma 1.46.
+
+\textbf{Counterexample.} See \mention{cex:cha26-interval-collapse}. The canonical map of colimits in the proof is called an embedding without a reason.
+
+\textbf{Unaffected.} Lemma 1.46 holds. The induction in its proof does not need Lemma 1.45.
+
+\subsubsection*{Definitions 1.50 and 1.51: polyplexes}
+\textbf{As printed.} In Definition 1.51 the gluing term of the comparison map is $\partial^-_{k-1}\underline u\amalg\partial^+_k\underline u$, and $k$ ranges over all natural numbers.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} The gluing term should be $\partial^-_{k-1}\underline u\amalg\partial^+_{k-1}\underline u$, and the range should be $0\le k<\dim\underline u$. This agrees with the criterion of Lemma 1.55. If $k\geq\dim\underline u$ is allowed, a point fails the condition at $k=0$. In the pushout square of Definition 1.50 the upper left corner should be $\partial^+_k\underline u\cong\partial^-_k\underline v$.
+
+\subsubsection*{Remarks 2.5 and 2.11: maximal elements}
+\textbf{As printed.} The $k$-layerings of a molecule are just the maximal $k$-pre-layerings, and the $k$-orderings are just the maximal $k$-pre-orderings.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} Layerings and orderings are maximal, but the converse needs a hypothesis. For $U=\mathbb G_2\#_1\mathbb G_2$ and $k=0$ the trivial pre-layering is the only one, because $U$ has only two points. It is not a layering, since $U$ has two maximal elements of dimension two. For orderings the flow graph has to be acyclic. The molecule $\overline V$ of \cite[text={Example~8.2.20}, label={exm:not_frame_acyclic}]{Had24} has a maximal $2$-flow graph with two vertices and an edge in each direction. Its only pre-ordering has one block, and it has no ordering.
+
+\textbf{Unaffected.} Both remarks hold for a frame-acyclic molecule $U$ and $\mathrm{frdim}\,U\le k\le\dim U-1$, by Lemma 2.17 and Proposition 2.18. The later arguments are in this range.
+
+\subsubsection*{Definitions 2.7, 2.8, 2.10 and 2.15: flow graphs}
+\textbf{As printed.} Definition 2.7 defines the $k$-dimensional faces $\Delta^\alpha_kx$ without a condition on the dimension of a face. Definition 2.15 uses the frame dimension of $U$ for every submolecule $V$ of $U$.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} The elements of $\Delta^\alpha_kx$ should have dimension $k$. Otherwise, for $U=\mathbb G_2\#_0\mathbb G_2$ and $k=1$, the common point of the two $2$-cells gives an edge of the maximal flow graph. In Definition 2.10 the range should be $k\ge-1$. In Definition 2.15 one should take $r=\mathrm{frdim}\,V$.
+
+\textbf{Unaffected.} The later uses are the intended ones.
+
+\subsubsection*{Definition 2.27: the adjunction between categories of thetas}
+\textbf{As printed.} For an initial segment $S$ of $T$, the inclusion of the $S$-thetas into the $T$-thetas, with all strict functors as maps, has a right adjoint.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} For all strict functors this fails; see \mention{cex:cha26-three-points}. The same applies to Observation 4.6 of \cite{Cam23c}, which the definition cites. In the definition the inclusion of the two categories is printed the wrong way round, and the index $r$ of the recursion should be $k$.
+
+\textbf{Unaffected.} The paper uses the adjunction only for the posets of subdivisions of a molecule, in Definition 2.42. There all maps are active, and the adjunction holds.
+
+\subsubsection*{Proposition 2.30: a citation}
+\textbf{As printed.} The proof cites Lemma 9.1.2 of Hadzihasanovic's book for the step that a local embedding into a theta is an embedding.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} That lemma concerns globes. The acyclicity of a general theta is \cite[text={Lemma~9.1.16}, label={lem:thetas_basic_properties}]{Had24}.
+
+\subsubsection*{Lemma 2.34 and Proposition 2.35: nondegenerate sections}
+\textbf{As printed.} Proposition 2.35: a nondegenerate quotient-free strict functor $u\colon\theta\to\mathrm{Mol}(U)$ is a monomorphism. The proof applies Lemma 2.34(2) to two submolecules of $\theta$ that have the same image under $u$.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} Lemma 2.34(2) concerns only the submolecules generated by one element, and the submolecules in the proof can be composites. In the proof of Lemma 2.34, two inclusions into boundary globes of dimension $k$ are said to be equalities. This needs $\ell=k$ in the notation of the proof. It follows from the choice of $i$ and $j$, because the elements of dimension less than $k$ lie in every layer.
+
+\textbf{Unaffected.} Both statements hold. For the proposition one argues by induction along the canonical decomposition of $\theta$ and recovers each factor of a composite cell from its image.
+
+\subsubsection*{Definitions 2.26 and 2.43, Remark 2.39: ranges}
+\textbf{As printed.} Remark 2.39: $F\circ\mu_U=\mu_V$ for all active strict functors $F\colon\mathrm{Mol}(U)\to\mathrm{Mol}(V)$, where $\mu$ denotes the big cell.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} The formula needs $\dim U=\dim V$; it fails for $\mathbb G_1\to\mathbb G_0$. In Definitions 2.26 and 2.43 the index $k$ should be less than the dimension of the theta or molecule. For the point and $k=0$ there is no decomposition into pieces of positive dimension.
+
+\subsubsection*{Proposition 2.44: an edge of the flow graph}
+\textbf{As printed.} If $U$ is not an atom and $r$ is its frame dimension, the maximal $r$-flow graph has an edge ``by definition of the frame dimension''.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} The definition gives two maximal elements whose closures meet in dimension $r$. That the common element lies in opposite boundaries follows from \cite[text={Proposition~4.4.8}, label={prop:intersection_of_maximal_elements}]{Had24}. The proof also uses \cite[text={Corollary~3.4}, label={cor:non-disc-contr}]{Cam23c}, which holds for finite preorders after small corrections.
+
+\subsubsection*{Lemma 2.49(1): monotonicity}
+\textbf{As printed.} Let $L$ be a $k$-pre-layering of a frame-acyclic molecule $U$, where $\mathrm{frdim}\,U\le k\le\dim U-1$. Let $\hat u$ be the refinement by $L$ of a subdivision $u$ that uses only compositions up to $k$. If $u\le v$, then $\hat u\le\hat v$.
+
+\textbf{Verdict:} disproved.
+
+\textbf{Counterexample.} See \mention{cex:cha26-two-orders}. The proof claims that the restrictions of $L$ to the pieces of $v$ refine its restriction to a piece of $u$. This fails if $v$ cuts that piece in an order different from the order of $L$. The claim that the image of a maximal globe is a $\{k\}$-theta also fails: take $u=\mu_U$ and $v=\mathrm{id}$ for $U=\mathbb G_2\#_0\mathbb G_2$ and $k=1$.
+
+\textbf{Unaffected.} Lemma 2.49(2) is not affected.
+
+\subsubsection*{Lemma 2.50, Corollary 2.51 and Theorem 2.52: subdivisions}
+\textbf{As printed.} The projections between posets of subdivisions of a frame-acyclic molecule are cocartesian fibrations, and the poset of proper subdivisions is contractible if the molecule is not an atom.
+
+\textbf{Verdict:} argument broken.
+
+\textbf{Failing step.} The proof of Lemma 2.50 uses Lemma 2.49(1), and the two other results use Lemma 2.50.
+
+\textbf{Unaffected.} None of the three results is refuted. For the base case in the proof of Lemma 2.50 two weaker statements would suffice: $\mu_L\le\hat v$ if $v$ uses only compositions below $k$, and $\hat u\le v$ if $u\le v$ and $\mu_L\le v$. The counterexample does not affect them.
+
+\subsubsection*{Remark 3.2: the fundamental spine}
+\textbf{As printed.} The fundamental spine, defined as a colimit of presheaves over the elements of $U$, is a subobject of $\mathrm{Mol}(U)$. It is also a left Kan extension from the atoms.
+
+\textbf{Verdict:} disproved (the first sentence).
+
+\textbf{Counterexample.} See \mention{cex:cha26-common-path}.
+
+\textbf{Unaffected.} The first sentence holds for the image of the spine in $\mathrm{Mol}(U)$. This image is in general not the left Kan extension of the second sentence, so one has to say which of the two is meant.
+
+\subsubsection*{Definition 3.11 and Remark 3.12: quotient-free sections}
+\textbf{As printed.} The quotient-free sections, together with the spine, form a subobject of $\mathrm{Mol}(U)$.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} The spine has to be read as its image in $\mathrm{Mol}(U)$, because of Remark 3.2. One also needs that every embedding of thetas is the inclusion of a submolecule, so that Lemma 1.46 applies. Comment 3.16 mentions this fact and leaves it unproved. It is true, by induction on the tree that describes the theta.
+
+\subsubsection*{Proposition 3.13: attaching the active sections}
+\textbf{As printed.} For a frame-acyclic molecule $U$, the inclusion of the smaller presheaf $\mathrm{Qfr}_<U$ into $\mathrm{Qfr}\,U$ is a flagged equivalence. The proof considers nondegenerate sections $u$ of this presheaf, each ``hence a monomorphism by Proposition 2.35''.
+
+\textbf{Verdict:} argument broken.
+
+\textbf{Failing step.} The proof uses Theorem 2.52. There are four smaller points. Proposition 2.35 does not apply to sections of the spine that are not quotient-free; see \mention{cex:cha26-opposite-inner-edges}. The target of the projection $\gamma$ should be $\mathrm{Qfr}\,U$. The condition $u\ne\mu_V$ should be omitted if $V$ is not a molecule. The pushout that defines the auxiliary presheaf should be taken along the inverse image of $\mathrm{Qfr}_<U$, as for Definition 5.6 of \cite{Cam23c}. For $U=[2]$, a vertex factored through the identity of $[2]$ lies over $\mathrm{Qfr}_<U$ and does not come from a proper closed subset.
+
+\textbf{Unaffected.} The proposition is not refuted.
+
+\subsubsection*{Theorem 3.15: cellular extensions}
+\textbf{As printed.} The attachment of the $d$-dimensional atoms of a directed complex with frame-acyclic molecules is a homotopy pushout. The proof attaches $\mathrm{Qfr}\,U$ along $\mathrm{Qfr}_<U$ for every pasting diagram $f\colon U\to X$ that is not an atom.
+
+\textbf{Verdict:} argument broken.
+
+\textbf{Failing step.} The proof uses Proposition 3.13. In addition, the square is not a pushout if $\dim f<d$. For $n=d=2$, $X$ a path of two edges and $f=\mathrm{id}$, the lower map is an identity, while $\mathrm{Qfr}_<U\to\mathrm{Qfr}\,U$ is not. This second point is harmless, since the inclusion $\iota_f$ is an equality if $\dim f<d$, as the paper notes.
+
+\textbf{Unaffected.} The theorem is not refuted.
+
+\subsubsection*{Theorem 3.17: the pasting theorem}
+\textbf{As printed.} For a directed complex $X$ with frame-acyclic molecules, $\mathrm{Mol}(X)$ is a polygraph and a homotopy polygraph.
+
+\textbf{Verdict:} argument broken.
+
+\textbf{Failing step.} The proof uses Theorem 3.15. It also omits a short step: Theorem 3.15 attaches atoms, and Definition 3.10 asks for the attachment of globes. For this one uses that, for an atom $U$ of dimension $d$, $\mathrm{Mol}(U)$ is the pushout of $\mathrm{Mol}(\partial U)$ and $\mathbb G_d$ over $\partial\mathbb G_d$ already as a presheaf on thetas. This holds because the big cell is the only nondegenerate active section of $\mathrm{Mol}(U)$.
+
+\textbf{Unaffected.} The theorem is not refuted.
+
+\subsubsection*{Proposition 3.28: colimits and homotopy colimits}
+\textbf{As printed.} The functor $X\mapsto\mathrm{Mol}(X)$ from directed complexes with acyclic atoms to flagged $(\infty,\omega)$-categories sends colimits to homotopy colimits.
+
+\textbf{Verdict:} disproved.
+
+\textbf{Counterexample.} See \mention{cex:cha26-parallel-identities}. The proof uses that the functor is the left Kan extension of its restriction to the acyclic atoms. This gives a functor that preserves colimits of space-valued presheaves, and a colimit of set-valued presheaves need not be one.
+
+\textbf{Unaffected.} The example does not concern colimits that are also colimits of space-valued presheaves, such as disjoint unions and pushouts along monomorphisms. For these the statement rests on Corollary 3.27.
+
+\subsubsection*{Corollaries 3.18 to 3.39: further consequences}
+\textbf{As printed.} The results concern the spine inclusion of a regular directed complex, directed complexes with acyclic atoms, Gray tensor products, semi-simplicial sets, graphs, and directed complexes and regular polygraphs of dimension at most three.
+
+\textbf{Verdict:} argument broken (Corollaries 3.18, 3.19 and 3.27, Theorems 3.29, 3.35 and 3.37, Corollaries 3.36, 3.38 and 3.39).
+
+\textbf{Failing step.} All these proofs use Theorem 3.15 or Theorem 3.17, directly or through an earlier result. The proof of Corollary 3.18 also uses that the spine of $\partial V$ is a subobject of the spine of an atom $V$. This fails for the $3$-atom from the molecule of \mention{cex:cha26-common-path} to a $2$-globe: the two copies of the composite become equal in the spine of the atom. Theorem 3.29 uses Proposition 3.28, and in addition \cite[text={Corollary~3.5}, label={cor:day-refl}]{Cam23b}, whose proof has a gap of its own according to our audit of that paper. Corollary 3.38 uses in addition Theorem 1.66.
+
+\textbf{Unaffected.} None of these results is refuted. Corollary 3.36 is well known, as the paper says. Lemma 3.26 is not affected.
+
+\subsection*{Counterexamples}
+
+\begin{counterexample}[{The collapse of the interval}]
+\label[{The collapse of the interval to a point is an active strict functor that sends the inclusion of the two end points to a map that is not injective.}]{cex:cha26-interval-collapse}
+Let $F\colon\mathrm{Mol}(\mathbb G_1)\to\mathrm{Mol}(\mathbb G_0)$ be the collapse. Its principal diagram is the identity of $\mathbb G_0$, so $F$ is active and in particular quotient-free. The inclusion $\partial\mathbb G_1\hookrightarrow\mathbb G_1$ of the two end points is an embedding. Its image under $F$ is the fold map $\mathbb G_0\amalg\mathbb G_0\to\mathbb G_0$, which is not an embedding.
+\end{counterexample}
+
+\begin{counterexample}[{Three points}]
+\label[{The inclusion of the globes of dimension at most one into the finite ordinals has no right adjoint, since the ordinal with three elements has three points.}]{cex:cha26-three-points}
+Let $n=1$, $S=\emptyset$ and $T=\{0\}$. The $S$-thetas are $[0]$ and $[1]$, and the $T$-thetas are all $[m]$. A right adjoint $R$ of the inclusion, with all functors as maps, would give a bijection between the maps $[0]\to R([2])$ and the three maps $[0]\to[2]$. But $[0]$ has one point and $[1]$ has two.
+\end{counterexample}
+
+\begin{counterexample}[{Two independent cells in two orders}]
+\label[{For two horizontally composable globes of dimension two, refining the trivial subdivision and the subdivision with one vertical order by the layering with the other order does not preserve the order of subdivisions.}]{cex:cha26-two-orders}
+Let $U=\mathbb G_2\#_0\mathbb G_2$, with $2$-cells $A\colon a\Rightarrow a'$ and $B\colon b\Rightarrow b'$, and write $ab$ for the composite of $a$ and then $b$. The molecule $U$ is frame-acyclic with frame dimension $0$. Take $k=1$, and let $L$ be the $1$-layering in which $B$ comes first and $A$ second. Let $u=\mu_U$ be the trivial subdivision, and let $v\colon\mathbb G_2\#_1\mathbb G_2\to\mathrm{Mol}(U)$ be the subdivision in which $A$ comes first and $B$ second. Then $u\le v$.
+
+The refinement of $u$ by $L$ is $\hat u=\mu_L$, whose $1$-cells are $ab$, $ab'$ and $a'b'$. Each piece of $v$ contains only one $2$-cell, so $\hat v=v$, whose $1$-cells of the same source and target are $ab$, $a'b$ and $a'b'$. An inequality $\hat u\le\hat v$ would factor $\hat u$ through $v$, and $ab'$ would be in the image of $v$. It is not.
+\end{counterexample}
+
+\begin{counterexample}[{A path shared by two cells}]
+\label[{If two atoms of dimension two are pasted along a path of two edges, the composite of the path has two copies in the colimit of the atoms.}]{cex:cha26-common-path}
+Let $P$ be a path of two edges. Let $U=A\#_1B$, where $A$ is a $2$-atom from one edge to $P$ and $B$ is a $2$-atom from $P$ to one edge. The composite of $P$ is a section of $\mathrm{Mol}(A)$ and of $\mathrm{Mol}(B)$. The elements of $U$ below both $2$-cells are the two edges and the three points of $P$, and none of them supports the composite. So the two sections are different in the colimit over the elements of $U$. They have the same image in $\mathrm{Mol}(U)$, so the spine inclusion is not a monomorphism.
+\end{counterexample}
+
+\begin{counterexample}[{Two inner edges in opposite directions}]
+\label[{A three-dimensional atom whose input and output have inner edges in opposite directions has a nondegenerate section of its spine that is not a monomorphism.}]{cex:cha26-opposite-inner-edges}
+Consider the paths $0\to p\to1$ and $0\to q\to1$. There are two round $2$-molecules from the first to the second.
+\begin{itemize}
+\item In the first there is an inner edge $p\to q$. A $2$-cell replaces $p\to1$ by $p\to q\to1$, and a second one replaces $0\to p\to q$ by $0\to q$.
+\item In the second there is an inner edge $q\to p$. A $2$-cell replaces $0\to p$ by $0\to q\to p$, and a second one replaces $q\to p\to1$ by $q\to1$.
+\end{itemize}
+Let $U$ be the $3$-atom from the first molecule to the second. Its boundary contains the path $p\to q\to p$. This path gives a nondegenerate section $[2]\to\mathrm{Mol}(U)$ that identifies the objects $0$ and $2$ of $[2]$. Since $U$ is an atom, the section belongs to the spine of $U$.
+\end{counterexample}
+
+\begin{counterexample}[{Two identity maps of the point}]
+\label[{The coequalizer of two identity maps of the point is the point, but the homotopy coequalizer in flagged higher categories is not, since maps from it to a space are free loops.}]{cex:cha26-parallel-identities}
+Consider the diagram $\mathbb G_0\rightrightarrows\mathbb G_0$ of directed complexes in which both maps are the identity. Its coequalizer is $\mathbb G_0$. Let $H$ be the homotopy coequalizer of its image in flagged $(\infty,\omega)$-categories. A space $K$ gives a constant presheaf on thetas. This presheaf is a flagged $(\infty,\omega)$-category, because maps to it from a theta and from the spine of the theta are both given by the points of $K$. Maps from $H$ to $K$ form the free loop space of $K$, and maps from $\mathbb G_0$ to $K$ form $K$. For $K=S^1$ the first space has infinitely many components and the second is connected. So $H$ is not $\mathrm{Mol}(\mathbb G_0)$.
+\end{counterexample}
+
+\subsection*{Misprints}
+\begin{itemize}
+\item A stray ``te'' stands after Definition 1.56.
+\item Remark 1.57: $x\le y$ should mean that $x$ factors through $y$.
+\item Definition 1.62: the orientation should be defined for $y$ covering $x$.
+\item Proposition 1.63: ``polyplex'' should be ``regular polyplex''.
+\item Proof of Proposition 2.13: the source and the target of the injection $f$ are interchanged.
+\item Proof of Proposition 2.18: the last end point $j_p=m+1$ is not defined.
+\item Proof of Lemma 2.34: the factorization of a degenerate section should be $u=v\circ\mathrm{Mol}(f)$.
+\item Proof of Lemma 2.50: ``cartesian lift'' should be ``cocartesian lift''.
+\end{itemize}
+
+\end{document}

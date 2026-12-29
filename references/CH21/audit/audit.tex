@@ -1,0 +1,164 @@
+\documentclass[../../../draft/main.tex]{subfiles}
+\usepackage{longtable}
+\begin{document}
+\SemanTeXContext{ctx:a45eefb9ab4e4b9dab07257b83729721}
+\section*{Audit of \emph{Homotopy-coherent algebra via Segal conditions}}
+
+by Hongyi Chu and Rune Haugseng
+
+This is an audit of \cite{CH21}. We read \href{https://arxiv.org/abs/1907.03977v3}{arXiv:1907.03977v3} (6 March 2021), the latest version on arXiv. We could not read the published article (\href{https://doi.org/10.1016/j.aim.2021.107733}{Advances in Mathematics 385}). Page numbers are those of v3.
+The checking was done by AI models. No person has verified it.
+The verdicts are explained in \texttt{references/AUDITS.md}.
+
+\textbf{Summary.} The main findings are in \S8 and \S13. The pattern $W(T)$ of a polynomial monad need not be extendable, so the parts of Theorems 1.3(ii) and 1.4(i) that assert this fail for general $T$. For complete monads they hold. The equivalence between saturated patterns and complete polynomial monads (Theorem 1.4(iii), Theorem 15.8) holds as stated, after a repair of its proof that is given below. The nerve theorem (Theorem 11.15) does not use \S8 or \S13.
+
+\textbf{Not checked.} Sections not named here, and Proposition 9.15.
+
+\begin{longtable}{>{\raggedright}p{0.32\textwidth}>{\raggedright}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}}
+\hline
+\textbf{Result} & \textbf{Verdict} & \textbf{Reason}\\
+\hline\noalign{\smallskip}
+\endhead
+Proposition 8.1(i) & disproved & Eleven-map pattern\\
+Proposition 8.1(ii) & disproved & Fourteen-map pattern\\
+Corollary 13.3 & disproved & Index category not idempotent complete\\
+Corollaries 13.4, 13.5 and 13.6 & caveat & True; the proofs need coinitiality in place of Corollary 13.3\\
+Proposition 13.7, Corollary 13.8 & disproved & $T=C_2\times-$\\
+Corollary 13.9, Theorem 13.11, Variant 13.12 & disproved & A monad with labels $1,-1,0$ and an operation of arity $S^1$; true for complete monads\\
+Corollary 13.10 & argument broken & Rests on Corollary 13.8\\
+Last sentence of Remark 14.12, Lemma 14.17 & disproved & Assert that $W(T)$ is extendable; true for complete monads\\
+Proposition 14.14, Corollary 14.19 & caveat & True; use Lemma 14.17 for complete monads only\\
+Proposition 15.3, $(1)\Leftrightarrow(2)$ and $(1)\Rightarrow(3)$ & caveat & True; repaired without Lemma 14.17\\
+Remark 15.6, Theorem 15.8 & caveat & True; use the repaired Proposition 15.3\\
+Corollary 15.7 & argument broken & Uses Corollary 13.10 for general monads\\
+Theorem 1.3(ii), that $W(T)$ is extendable; Theorem 1.4(i), that $W(T)$ is saturated & disproved & Announce Corollary 13.9 and Lemma 14.17\\
+Theorem 1.4(ii), on all polynomial monads & argument broken & Announces Corollary 15.7\\
+Theorem 1.4(iii) & caveat & Is Theorem 15.8\\
+Example 3.5, Definition 5.1, Remark 7.6, Example 8.10(iii), Corollaries 8.11 and 8.12, Corollary 14.8(iii), proof of Proposition 10.10 & caveat & Small corrections, listed at the end\\
+\hline
+\end{longtable}
+
+\subsection*{Findings}
+
+\subsubsection*{Proposition 8.1(i): detecting Segal objects}
+\textbf{As printed.} For an essentially surjective Segal morphism $f\colon\mathcal O\to\mathcal P$, a functor $F$ on $\mathcal P$ is a Segal object if and only if $f^*F$ is one (pp.~21--22).
+
+\textbf{Verdict:} disproved.
+
+\textbf{Counterexample.} See \mention{cex:ch21-eleven}. In the proof, ``the second morphism is an equivalence since $f$ is a Segal morphism'' uses the property for a functor not yet known to be Segal.
+
+\textbf{Unaffected.} Corollary 8.2 applies Proposition 8.1 to the inclusion of the inert subcategory, where the comparison of elementary slices is an identity; the counterexample does not arise there.
+
+\subsubsection*{Proposition 8.1(ii): monadicity}
+\textbf{As printed.} Restriction along an essentially surjective Segal morphism is monadic (pp.~21--22).
+
+\textbf{Verdict:} disproved.
+
+\textbf{Counterexample.} See \mention{cex:ch21-fourteen}. The proof uses part~(i).
+
+\textbf{Correction.} Both parts hold if the comparison of elementary slices is required to be coinitial. This is the case in Corollary 8.2, the only place where the proposition is used.
+
+\subsubsection*{Corollary 13.3: elementary slices}
+\textbf{As printed.} For a polynomial monad $T$ on $\mathcal S^{\mathcal I}$ and $X\in U(T)$, the functor $F_X$ restricts to an equivalence $\mathcal I_{X/}\simeq W(T)^{\mathrm{el}}_{F_TX/}$ (p.~52).
+
+\textbf{Verdict:} disproved.
+
+\textbf{Counterexample.} See \mention{cex:ch21-idempotent}.
+
+\textbf{Unaffected.} The counterexample uses that $\mathcal I$ is not idempotent complete. It does not concern the proposition before the corollary, from which the corollary is deduced.
+
+\subsubsection*{Corollaries 13.4, 13.5 and 13.6}
+\textbf{As printed.} The proof of Corollary 13.4 compares two limits over the slices of Corollary 13.3: ``Since this functor is an equivalence by Corollary 13.3, the mate transformation is indeed an equivalence.'' The proof of Corollary 13.5 uses Corollary 13.4, and that of Corollary 13.6 uses Corollary 13.5 (pp.~52--53).
+
+\textbf{Verdict:} caveat.
+
+\textbf{Gap and repair.} The functor between the slices is not an equivalence in general; see \mention{cex:ch21-idempotent}. The proofs need only that $\mathcal I_{X/}\to W(T)^{\mathrm{el}}_{F_TX/}$ is coinitial, and it is. By Proposition 13.2, an object of the target is a map $Y\to X$ with $F_TY\simeq F_Ti$ for a representable $i$, and $\mathcal S^{\mathcal I}_{/Y}\simeq\mathcal S^{\mathcal I}_{/i}$. Hence $\mathrm{id}_Y$ is completely compact, so it is a retract of a map $i'\to Y$ with $i'$ representable. Every object of the target is therefore a retract of an object of the source, which gives coinitiality. The rest of the three proofs applies unchanged.
+
+\subsubsection*{Proposition 13.7 and Corollary 13.8}
+\textbf{As printed.} Proposition 13.7: $U(T)_{X/}\to U(T)_{F_TX/}$ is coinitial. Corollary 13.8 deduces $\mathrm{id}\simeq u_*u^*$, $u_!u^*\simeq\mathrm{id}$ and $j_!u^*\simeq j'_!$ (pp.~53--54).
+
+\textbf{Verdict:} disproved (all four statements).
+
+\textbf{Counterexample.} See \mention{cex:ch21-group}.
+
+\textbf{Unaffected.} For complete monads the functor $u$ is an equivalence by Proposition 15.3, and then all four statements hold.
+
+\subsubsection*{Corollary 13.9 and Lemma 14.17: extendability of $W(T)$}
+\textbf{As printed.} Corollary 13.9: the pattern $W(T)$ is extendable for every polynomial monad $T$. Theorem 13.11 and Variant 13.12 state that $\mathfrak P$ takes values in extendable patterns. The last sentence of Remark 14.12 and Lemma 14.17 repeat the claim; Lemma 14.17 deduces that $W(T)$ is saturated.
+
+\textbf{Verdict:} disproved.
+
+\textbf{Counterexample.} See \mention{cex:ch21-extendable}. The proof rewrites $j'_!\Phi\simeq j_!u^*\Phi$, which is part of Corollary 13.8.
+
+\textbf{Correction.} The claims hold for complete $T$; see Proposition 15.3 below. The other half of Lemma 14.17, that the representable functors on $W(T)^{\mathrm{int}}$ are Segal objects, holds for every $T$.
+
+\textbf{Consequences.} The proofs of Corollaries 13.10 and 15.7, and of the corresponding part of Theorem 1.4(ii), use these results for all polynomial monads. They are argument broken and not refuted.
+
+\subsubsection*{Proposition 15.3: complete monads}
+\textbf{As printed.} Five conditions on a polynomial monad $T$ are equivalent. The proof of $(1)\Leftrightarrow(2)$ uses Corollary 13.10, and that of $(1)\Rightarrow(3)$ uses Corollary 13.4 and Lemma 14.17.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Gap and repair.} For $(1)\Rightarrow(3)$ it suffices that the representable functors on $W(T)^{\mathrm{int}}$ are Segal objects. This holds for every polynomial monad. Indeed $\mathrm{Map}(F_TY,F_TX)\simeq\lim_{i\to Y}\mathrm{Map}(F_Ti,F_TX)$, and if all composites $F_Ti\to F_TY\to F_TX$ are inert, then the active part of $F_TY\to F_TX$ is a colimit of equivalences, so $F_TY\to F_TX$ is inert. With Corollary 13.4 the printed argument then gives $(1)\Rightarrow(3)$. If (3) holds, then $j_!u^*\simeq j'_!$, and the printed proof of Corollary 13.9 shows that $W(T)$ is extendable. So for complete $T$ the pattern $W(T)$ is extendable, slim and saturated, and $\tau_T$ is defined and is an equivalence. For general $T$ one should read $\tau_T$ in (2) as the commutative square of Corollary 13.10, which is an equivalence if and only if $e$ is.
+
+\textbf{Unaffected.} The equivalence of (3), (4) and (5), the implication $(3)\Rightarrow(1)$, and Proposition 15.4, that $T_{\mathcal O}$ is complete for slim extendable $\mathcal O$, do not use \S13.
+
+\subsubsection*{Proposition 14.14, Corollary 14.19, Remark 15.6 and Theorem 15.8}
+\textbf{Verdict:} caveat.
+
+\textbf{Gap and repair.} The proofs use that $W(T)$ is extendable or saturated for every polynomial monad $T$. Only complete monads are needed. In Proposition 14.14, Corollary 14.19 and Remark 15.6 these are the monads $T_{\mathcal O}$ of slim extendable patterns, which are complete by Proposition 15.4. Theorem 15.8, which is Theorem 1.4(iii), concerns only complete monads. With the repaired Proposition 15.3 in place of Lemma 14.17, the printed proofs apply. Corollary 14.18 follows from Corollary 14.8 and Proposition 14.16 and is not affected.
+
+In our manuscript, \mention{src:nerve-ch21-saturation-natural} and \mention{src:nerve-ch21-saturation} prove the saturation properties needed there directly from Corollary~14.8, Remark~14.13, Proposition~14.16 and Proposition~15.4, without using \S13 or Lemma~14.17.
+
+\subsection*{Counterexamples}
+
+\begin{counterexample}[{A pattern with two objects and eleven maps}]
+\label[{An algebraic pattern with two objects and eleven maps has an essentially surjective Segal morphism into it along which a functor that is not a Segal object restricts to a Segal object.}]{cex:ch21-eleven}
+Let $E=\{0,1\}$ and $X=E^3$. Let $\mathcal P$ consist of the functions $1_E,1_X$, the projections $p,q,r\colon X\to E$, the diagonal $t$, the maps $h_p(x,y,z)=(x,x,z)$ and $h_q(x,y,z)=(y,y,z)$, and $tp,tq,tr$. These are closed under composition. Take $E$ elementary, inert maps $\{1_E,1_X,p,q\}$ and active maps $\{1_E,1_X,r,t,h_p,h_q,tr\}$; this is an algebraic pattern. Let $\mathcal O$ be the subcategory $\{1_E,1_X,p\}$. For a Segal $\mathcal P$-space $G$ with $A=G(E)$ one has $G(X)\simeq A\times A$ via $(G(p),G(q))$. The relations $ph_p=p=ptp$ and $qh_p=p=qtp$ imply $G(h_p)\simeq G(tp)$, and similarly $ph_q=q=ptq$ and $qh_q=q=qtq$ imply $G(h_q)\simeq G(tq)$. Composing with $G(r)$ and using $rh_p=r=rh_q$, $rtp=p$ and $rtq=q$ gives $G(p)\simeq G(r)\simeq G(q)$, so the two projections $\mathrm{pr}_1,\mathrm{pr}_2\colon A\times A\to A$ are homotopic, and $A$ is empty or contractible. Hence the inclusion is a Segal morphism. The constant functor $F$ at two points restricts to a Segal $\mathcal O$-space, but its Segal map at $X$ is the diagonal $S^0\to S^0\times S^0$.
+\end{counterexample}
+
+\begin{counterexample}[{A pattern with three objects and fourteen maps}]
+\label[{An algebraic pattern with three objects and fourteen maps has an essentially surjective Segal morphism into it along which restriction of Segal spaces is not monadic.}]{cex:ch21-fourteen}
+Add to the category $\mathcal P$ of \mention{cex:ch21-eleven} a terminal object $D$, with the maps $1_D$, $s\colon E\to D$ and $u\colon X\to D$. Let $E$ and $D$ be elementary, let $s$ and $u$ be inert, and keep the other classes; this is an algebraic pattern $\mathcal P'$ with fourteen maps. Let $\mathcal O'$ have the same objects, the same elementary objects, and only the map $p$ besides the identities. For a Segal $\mathcal P'$-space $G$ one has $G(X)\simeq G(E)\times_{G(D)}G(E)$ via $(G(p),G(q))$. The argument of \mention{cex:ch21-eleven}, carried out over $G(D)$, shows that the two projections of this fibre product are homotopic over $G(D)$. So $G(E)\to G(D)$ is a monomorphism and $G(p)$ is an equivalence. In particular the inclusion $\mathcal O'\to\mathcal P'$ is a Segal morphism. Hence $\mathrm{Seg}_{\mathcal P'}(\mathcal S)$ is the category of monomorphisms $A\hookrightarrow B$ of spaces, $\mathrm{Seg}_{\mathcal O'}(\mathcal S)\simeq\mathcal S^2$, and restriction forgets the monomorphism. Its left adjoint sends $(A,B)$ to $A\hookrightarrow A\amalg B$, so the induced monad is $(A,B)\mapsto(A,A\amalg B)$. The algebras of this monad are all maps $A\to B$, and not only the monomorphisms.
+\end{counterexample}
+
+\begin{counterexample}[{An index category that is not idempotent complete}]
+\label[{For a polynomial monad on presheaves over a category that is not idempotent complete, an elementary object of the canonical pattern does not come from an object of the index category.}]{cex:ch21-idempotent}
+Let $k=\mathbb F_2$, let $\mathcal D$ be the full subcategory of pairs of $k$-vector spaces on $a=(k,0)$, $b=(k,k)$, $c=(0,k)$, and let $\mathcal I^{\mathrm{op}}$ be the full subcategory on $a,b$; $c$ is a retract of $b$, so $\mathrm{PSh}(\mathcal D)\simeq\mathcal S^{\mathcal I}$. Let $\mathcal E=\mathcal D\rtimes C_2$ for the swap $\sigma$ of the coordinates and $T=q^*q_!$ for $q\colon\mathcal D\to\mathcal E$, so $TZ=Z\amalg\sigma^*Z$. This is a polynomial monad. In $\mathcal E$ the objects $c$ and $a$ are isomorphic, so $F_Ty_c$ is elementary and $y_c\in U(T)$. The identity of $F_Ty_c$ corresponds to $1_{y_c}$, and $y_c$ is equivalent to neither $y_a$ nor $y_b$.
+\end{counterexample}
+
+\begin{counterexample}[{The group of order two}]
+\label[{For the monad $X\mapsto C_2\times X$ on spaces, the comparison of slices is not coinitial, and the three adjunction formulas deduced from it fail on a two-point space.}]{cex:ch21-group}
+Let $\mathcal I=*$ and $T(X)=C_2\times X$ on spaces. Then $U(T)=*$, $W(T)\simeq BC_2$ and $u\colon *\to BC_2$ is the basepoint. At $X=*$ the functor of Proposition 13.7 is $\{1\}\to C_2$, whose slice over the other element is empty. For $A=S^0$ with trivial action, $u_*u^*A$, $u_!u^*A$ and $j_!u^*A$ have four points and $A$ and $j'_!A$ have two.
+\end{counterexample}
+
+\begin{counterexample}[{A canonical pattern that is not extendable}]
+\label[{A polynomial monad on pairs of spaces, with labels in the monoid of the numbers 1, -1 and 0 and one operation of arity the circle, whose canonical pattern is not extendable.}]{cex:ch21-extendable}
+Let $M=\{1,-1,0\}$ under multiplication, $K=S^1$, and $T(A,B)=(M\times A,\;B\amalg A^K)$ on $\mathcal S^2$. The unit is $a\mapsto(1,a)$ together with the inclusion of $B$. The multiplication multiplies labels and discards the labels on the inputs of the operation of arity $K$. This is a polynomial monad, and $X=(K,\varnothing)$ is an object of $U(T)$, so $F_TX\in W(T)$. An active map into $F_TX$ is a labelling $K\to M$, up to labellings in $\{1,-1\}$. Hence $\mathrm{Act}(F_TX)\simeq M/\!/C_2\simeq *\amalg BC_2$, which has two components. The limit over the elementary slice at $F_TX$ is $\mathrm{Map}(S^1,*\amalg BC_2)$, which has three components. So $W(T)$ is not extendable.
+\end{counterexample}
+
+\subsection*{Small corrections}
+\begin{itemize}
+\item Example 3.5: in the morphisms of the wreath product, the component maps should go $C_i\to C'_j$.
+\item Definition 5.1: the evaluation condition should be read on the full subcategories of $\mathrm{Fun}(\Delta^1,\mathcal C)$ spanned by $\mathcal C_L$ and $\mathcal C_R$. Read literally it fails for $\mathcal C=[1]$ with $\mathcal C_L$ the identities. Proposition 5.2 holds with this reading.
+\item Remark 7.6: a morphism in the fibre product over $\mathcal X^{\mathrm{int}}$ need not have an inert component in the source, so the functoriality described there needs this restriction. For the inclusion $j_{\mathcal O}$ there is no difference.
+\item Example 8.10(iii), Corollaries 8.11 and 8.12: ``$\mathcal O$-admissible'' should include the existence of the colimits that define $j_{\mathcal O,!}$, as in Definition 7.11. Without it, finite sets would be admissible for the pattern $B\mathbb N$ with all maps active, although there is no free finite set with an endomorphism on one generator. The case of spaces is not affected.
+\item Corollary 14.8(iii): a morphism of $\overline{\mathcal O}$ is active if and only if it is equivalent to the image of an active morphism of $\mathcal O$. Two objects of $\mathcal O$ can become equivalent in $\overline{\mathcal O}$ without being equivalent in $\mathcal O$.
+\item Proof of Proposition 10.10: it uses that $f^{\mathrm{int}}$ preserves Segal objects, which is not part of the definition of a Segal morphism. It holds because $\mathcal P$ is extendable: for $F$ on $\mathcal P^{\mathrm{el}}$, the right Kan extension $i_*F$ is the pullback of $j_!i_*F\to\mathrm{Act}_{\mathcal P}$ along the unit $*\to\mathrm{Act}_{\mathcal P}$, and both of these functors are Segal $\mathcal P$-spaces.
+\end{itemize}
+
+\subsection*{Misprints}
+\begin{itemize}
+\item p.~28, proof of Lemma 9.14: in the cube, $\mathrm{Act}_{\mathcal O}(X)$ and $\mathrm{Act}_{\mathcal O}(\alpha_!X)$ should be $\mathrm{Act}_{\mathcal O}(O)$ and $\mathrm{Act}_{\mathcal O}(E)$. For $\mathcal O=[1]$, all maps active, the printed faces are not cartesian.
+\item p.~10, Proposition 4.7: $\mathcal O$ and $\mathcal P$ are interchanged.
+\item p.~21: $\Phi\colon\mathcal O\to\mathcal C$ should be $\Phi\colon\mathcal P\to\mathcal C$.
+\item pp.~39--40, Proposition 11.17(iii)--(iv): the directions of the functors in the inline functor declarations of (iii) and (iv) are reversed.
+\item p.~54, proof of Corollary 13.8: ``Corollary 13.7'' is Proposition 13.7.
+\item Proof of Proposition 10.6: in the computation of the multiplication, one occurrence of $F$ should be $T_{\mathcal O}F$.
+\item Proof of Corollary 13.6, last diagram: $i_*$ should be $i'_*$.
+\item Proofs of Lemma 14.4 and Proposition 15.4: since $\Lambda X$ represents evaluation at $X$, one has $\mathrm{Map}(\Lambda X,\Lambda Y)\simeq(\Lambda Y)(X)$; the arguments are interchanged in the two displays.
+\item Proof of Proposition 15.3, $(1)\Rightarrow(3)$: the localization lands in $\mathrm{Seg}_{W(T)^{\mathrm{int}}}$.
+\item p.~61, Proposition 14.16(2): the cone should be over the elementary slice, not the inert slice.
+\end{itemize}
+
+\end{document}

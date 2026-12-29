@@ -1,0 +1,29 @@
+{
+  "acyclic.tex": {
+    "lines": 1805,
+    "sha256": "0c4a33200b1bc0e00a99bffaedc9681c7424180d5705f38a82728c4643ea35e6"
+  },
+  "constructions.tex": {
+    "lines": 2913,
+    "sha256": "bf207f810e2606d3af32f8dd7b8ede85bdc242f72a8f02d5f1bbc0fdf25514f0"
+  },
+  "layerings.tex": {
+    "lines": 1646,
+    "sha256": "c74afe09ee64bcc18e1c3673c8ed2b27014691132301c7af99ad2573158857ad"
+  },
+  "metadata/source.archive": {
+    "sha256": "f395f99f5d56a40110b9572c1efbe3486a883b3e2c43e4929cdd59d3f94b3b01"
+  },
+  "molecules.tex": {
+    "lines": 1101,
+    "sha256": "a94839df9319f883de0b444396a3f40e6016a860f6e7057bbdd8dab95d9997fc"
+  },
+  "special.tex": {
+    "lines": 1529,
+    "sha256": "cad95e952241de41f13d2ec63467c84d483f8d198f6b32d92286191fab07b7cd"
+  },
+  "steiner.tex": {
+    "lines": 852,
+    "sha256": "5184b031cbb1358ed19a1f3f118da9948b5bdbb8bd47c26dfda2416708419636"
+  }
+}

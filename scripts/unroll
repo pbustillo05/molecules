@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+"""Export the manuscript from the nearest Molecules checkout."""
+import os
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from semantex_cli import discover_root
+
+if __name__ == "__main__":
+    exporter = discover_root(Path.cwd()) / "scripts/export_draft.py"
+    os.execv(sys.executable, [sys.executable, str(exporter), *sys.argv[1:]])

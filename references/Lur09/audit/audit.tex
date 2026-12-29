@@ -1,0 +1,230 @@
+\documentclass[../../../draft/main.tex]{subfiles}
+\usepackage{longtable}
+\begin{document}
+\SemanTeXContext{ctx:19b9899a30d5439da24dff678f8c2c97}
+\section*{Audit of \emph{Higher Topos Theory}}
+
+by Jacob Lurie
+
+This is an audit of \cite{Lur09}. We read the author's revision dated 9 April 2017, as posted on \href{https://www.math.ias.edu/~lurie/papers/HTT.pdf}{the author's page} and retrieved on 24 October 2026. Numbers and page numbers are the printed ones of that text. Points of the earlier arXiv text that this revision corrects are left out. We did not see the 2009 printed book.
+The checking was done by AI models. No person has verified it.
+The verdicts are explained in \texttt{references/AUDITS.md}.
+
+\textbf{Summary.} Four statements have the verdict \emph{disproved}: the Reedy model structure, for the class of categories allowed by Definition A.2.9.1; the criterion for simplicial model categories, Proposition A.3.1.7; Proposition 2.4.1.7 on compositions of Cartesian edges, over a base that is not an $\infty$-category; and Proposition 2.1.2.11 on left anodyne sections. Each becomes correct with one more hypothesis, which holds in the applications that we looked at. The printed proofs of Propositions A.3.6.15 and 6.1.2.6 and of Lemma 3.1.3.6 have gaps, for which we give repairs. The other findings are points of detail. We found no counterexample to the main theorems, in particular to the straightening equivalences (Theorems 2.2.1.2 and 3.2.0.1). We did not trace the effect of these findings on all later results of the book.
+
+\textbf{Not checked.} Everything except the passages named below and their immediate surroundings. This is not a check of the book.
+
+\begin{longtable}{>{\raggedright}p{0.32\textwidth}>{\raggedright}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}}
+\hline
+\textbf{Result} & \textbf{Verdict} & \textbf{Reason}\\
+\hline\noalign{\smallskip}
+\endhead
+Definition A.2.9.1, Proposition A.2.9.19 & disproved & Endomorphisms in a factor class\\
+Proposition A.3.1.7 & disproved & One condition missing\\
+Proposition 2.4.1.7 & disproved & True if the base is an $\infty$-category\\
+Proposition 2.1.2.11 & disproved & Homotopy should be constant on the section\\
+Proof of Proposition A.3.6.15 & argument broken & Wrong variance; repaired below\\
+Proof of Lemma 3.1.3.6 & argument broken & True; repaired below\\
+Proof of Proposition 6.1.2.6, $(3)\Rightarrow(1)$ & argument broken & True; repaired below\\
+Propositions 2.1.2.5, 3.1.1.5, 3.1.3.5, 3.2.1.11, 5.2.4.6, A.3.1.10, the definition before Proposition A.2.4.4, Corollary 3.2.1.16, Lemmas 6.1.3.13, 6.1.3.14, A.3.6.17, Remark 3.2.5.10(3), proofs of Theorems 2.2.1.2, 3.2.0.1 and 4.2.4.1 & caveat & Small corrections, listed at the end\\
+Proofs of 4.1.1.8, 4.2.3.14, 4.2.4.8 & caveat & Circular citations, which can be avoided\\
+Proof of Corollary 4.2.4.8 & caveat & Diagram should be projectively cofibrant\\
+Proof of Lemma 5.2.8.22 & caveat & Top row should contain the edge $\Delta^{\{0,3\}}$\\
+Lemma 5.5.5.10, first assertion & caveat & The word ``strongly''\\
+Lemma 5.2.8.22, direction of $\theta$ & caveat & Map constructed backwards\\
+Proof of Lemma 4.4.2.1 & caveat & Wrong subdiagram\\
+\hline
+\end{longtable}
+
+\subsection*{Findings}
+
+\subsubsection*{Definition A.2.9.1 and Proposition A.2.9.19: endomorphisms in the two classes}
+\textbf{As printed.} Definition A.2.9.1 (p.~835) asks that isomorphisms be identities and that there be no infinite descending chain for the relation given by the two classes, where consecutive objects of a chain are \emph{distinct}. Proposition A.2.9.19 (p.~841) gives a Reedy model structure for every such category.
+
+\textbf{Verdict:} disproved.
+
+\textbf{Counterexample.} See \mention{cex:lur09-reedy-endomorphism}.
+
+\textbf{Unaffected.} The example has a nonidentity endomorphism in $\mathcal J^R$. The proposition holds under the usual condition that $\mathcal J^L$ and $\mathcal J^R$ contain no nonidentity endomorphisms: then every nonidentity map of either class joins distinct objects, and the second condition of the definition gives an ordinal degree, as in the usual notion of a Reedy category. So the example does not apply to categories in which the two classes contain no such endomorphism, such as the simplex category, nor to Corollary A.2.9.24, which our manuscript uses in \mention{src:ehres-injective-matching}.
+
+\subsubsection*{Proposition A.3.1.7: a criterion for simplicial model categories}
+\textbf{As printed.} For a simplicial category that is tensored and cotensored, in which every object is cofibrant and weak equivalences are stable under filtered colimits, conditions (1) to (3) give a simplicial model structure.
+
+\textbf{Verdict:} disproved.
+
+\textbf{Counterexample.} See \mention{cex:lur09-sections}. The proof says that the cofibration half of the pushout-product axiom ``follows immediately from (2)''.
+
+\textbf{Unaffected.} The proposition becomes correct if condition (2) also requires the map in question to be a trivial fibration whenever the given fibration is trivial. This holds in the application to the covariant model structure, Proposition 2.1.4.8, where the cofibrations are the monomorphisms.
+
+\subsubsection*{Proposition 2.4.1.7: composition of Cartesian edges}
+\textbf{As printed.} For an inner fibration between simplicial sets and a $2$-simplex whose edge $g$ is Cartesian, $f$ is Cartesian if and only if the composite $h$ is.
+
+\textbf{Verdict:} disproved.
+
+\textbf{Counterexample.} See \mention{cex:lur09-glued-triangles}.
+
+\textbf{Unaffected.} The printed proof is correct if the base is an $\infty$-category, because the two projections of slices are then surjective on objects. The applications that we looked at reduce to a simplex as base.
+
+\subsubsection*{Proposition 2.1.2.11: sections that are left anodyne}
+\textbf{As printed.} A section $s$ of $p\colon X\to S$ is left anodyne if there is a fibrewise homotopy $h$ from $s\circ p$ to $\mathrm{id}_X$.
+
+\textbf{Verdict:} disproved.
+
+\textbf{Counterexample.} See \mention{cex:lur09-absorbing}.
+
+\textbf{Unaffected.} The square in the proof commutes if the homotopy is constant on the section, that is, $h(s(u),t)=s(u)$. With this hypothesis the proof is correct. The homotopies in the applications in Sections 4.1 and 6.1 satisfy it.
+
+\subsubsection*{Proof of Proposition A.3.6.15: the diagram $G''$}
+\textbf{As printed.} The object $G''(a,b)$ is defined as a fibre product, for $a\geq b$.
+
+\textbf{Verdict:} argument broken.
+
+\textbf{Failing step.} The fibre product uses a map $W(a)\to Z(a)\times Y(b)$ for $a\geq b$, whereas the data give maps $Y(b)\to Y(a)$.
+
+\textbf{Repair.} Choose a projectively cofibrant replacement $H\to G$ on $A^{op}$ and lift the maps $H(a)\otimes W(b)\to Z(a)\times Y(b)$ through $P$, which is possible because this diagram is projectively cofibrant on $B$. Composing with $P\to X$ gives, on the diagonal, maps $H(a)\to G'(a)$ that are natural in $a$ and are equivalences by (ii). The rest of the printed proof then applies.
+
+\textbf{Unaffected.} The proposition enters the printed proofs of Theorems 2.2.1.2 and 3.2.0.1. With the repair, they stand; both theorems also have other published proofs.
+
+\subsubsection*{Proof of Lemma 3.1.3.6: anodyne and marked anodyne maps}
+\textbf{As printed.} The proof uses that $A^\sharp\subseteq B^\sharp$ is marked anodyne for every anodyne inclusion $A\subseteq B$.
+
+\textbf{Verdict:} argument broken.
+
+\textbf{Failing step.} This fails for $\{0\}\subset\Delta^1$: the inclusion $\{0\}\to\Delta^1$ is a right fibration, and the identity square has no lift.
+
+\textbf{Repair.} For right horns, $(\Lambda^n_i)^\sharp\subseteq(\Delta^n)^\sharp$ with $0<i\leq n$ is marked anodyne, so the printed argument shows that $p$ is a right fibration. Its target is a Kan complex, and a right fibration over a Kan complex is a Kan fibration.
+
+\subsubsection*{Proof of Proposition 6.1.2.6: from (3) to (1)}
+\textbf{As printed.} The proof uses that $g\circ h=h'\circ f$ is a cofibration.
+
+\textbf{Verdict:} argument broken.
+
+\textbf{Failing step.} This fails if $f$ is not a monomorphism. An example is $\Delta^2/\Delta^{\{0,1\}}\to\Delta^1$, a weak homotopy equivalence that is bijective on vertices and identifies two edges.
+
+\textbf{Repair.} For monomorphisms the argument is correct, so it proves (2). For (1), the trivial fibration $g$ has a section, which is a monomorphism, a weak homotopy equivalence and bijective on vertices. The section belongs to the class $A$ of the proof by the case already proved, then $g$ belongs to $A$ by two-out-of-three, and then so does $f$.
+
+\subsubsection*{Proof of Corollary 4.2.4.8: the colimit of an injectively fibrant diagram}
+\textbf{As printed.} One takes $p$ to be the nerve of an injectively fibrant diagram $p'\colon\mathcal I\to\mathbf A^{\circ}$, lets $\overline p'$ be a colimit of $p'$, ``so that $\overline p'$ is a homotopy colimit diagram'', and then replaces $\overline p'$ by a cofibrant diagram (p.~260).
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} Injective fibrancy does not make a strict colimit a homotopy colimit; see \mention{cex:lur09-coequalizer}. The printed sentence is the one for limits. For colimits one takes $p'$ projectively cofibrant, which Remark 4.2.4.5 allows. Then the strict colimit is a homotopy colimit, and one replaces $\overline p'$ by a fibrant diagram instead of a cofibrant one.
+
+\textbf{Unaffected.} With this correction the argument for colimits is complete, apart from the citation discussed next.
+
+\subsubsection*{Corollary 4.2.4.8, Proposition 4.2.3.14 and Proposition 4.1.1.8: a circle of citations}
+\textbf{As printed.} The proof of Corollary 4.2.4.8 (p.~260) begins with the cofinal map of Proposition 4.2.3.14. The proof of the latter (p.~255) shows that the retraction is cofinal by the criterion of Proposition 4.1.1.8. The proof of that criterion returns from (2) to (1) through $(3)\Rightarrow(1)$, which uses Corollary 4.2.4.8 (p.~227).
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} Each of the three proofs relies, through this chain, on itself. There is no counterexample to give: the defect is in the order of the argument.
+
+\textbf{Unaffected.} None of the three statements is refuted. The circle can be opened at Proposition 4.1.1.8. The printed proof of $(3)\Rightarrow(1)$ also gives $(2)\Rightarrow(1)$: apply (2) to $\mathcal C=\mathcal S^{op}$ and the classifying map $p$, and compare the fibres over $y$ directly. This needs no colimit of $p$, and so no use of Corollary 4.2.4.8. Kerodon also proves, up to duality, that (1) and (2) are equivalent, and does not use Corollary 4.2.4.8 there \cite[text={Proposition~7.2.2.1}, tag={02NR}]{Lur18}. The proof of Proposition 4.2.3.14 needs only this equivalence, and the proof of Corollary 4.2.4.8 then follows.
+
+\subsubsection*{Proof of Lemma 5.2.8.22: the homotopy pushout squares}
+\textbf{As printed.} To show that the bottom square of a diagram is a homotopy pushout for every simplicial set $K$, ``we need only verify that the top and outer squares are homotopy pushout diagrams'' (p.~376). The top row of the diagram is $K\times(\Delta^{\{0\}}\amalg\Delta^{\{3\}})\to\Delta^{\{0\}}\amalg\Delta^{\{3\}}$.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} As printed, the top and outer squares are not homotopy pushouts for every $K$; the simplest case is \mention{cex:lur09-empty}. The defect is not special to the empty simplicial set: for $K$ two points, the homotopy pushout of either corner has two inequivalent arrows from the first vertex to the last, while in the fourth vertex of the square, a join, the first vertex is initial and there is only one.
+
+In the top row, $\Delta^{\{0\}}\amalg\Delta^{\{3\}}$ should be the edge $\Delta^{\{0,3\}}$, which lies in $Q$. Then the top and outer squares are homotopy pushouts for every $K$, by repeated use of Lemma 5.2.8.20 and its dual, and so the bottom square is one.
+
+\textbf{Unaffected.} With this correction the proof gives the lemma, up to the direction of $\theta$ discussed below.
+
+\subsubsection*{Lemma 5.5.5.10: the word ``strongly''}
+\textbf{As printed.} For $S$ saturated in a presentable $\infty$-category $\mathcal C$ and $X\in\mathcal C$, ``each $S_X$ is strongly saturated in $\mathcal C_{/X}$'' (p.~489). Strong saturation (Definition 5.5.4.5) includes two-out-of-three; saturation (Definition 5.5.5.1) does not.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} Two-out-of-three need not pass to $S_X$, since $S$ need not have it; see \mention{cex:lur09-three-chain}.
+
+\textbf{Unaffected.} The example does not refute the assertion on small generation, nor Proposition 5.5.5.7, whose proof uses $S_X$.
+
+\subsubsection*{Lemma 5.2.8.22: the direction of the comparison}
+\textbf{As printed.} The lemma gives a canonical categorical equivalence $\theta$ from $\mathrm{Fun}(\Delta^3,\mathcal C)\times_{\mathrm{Fun}(Q,\mathcal C)}\{\sigma\}$ to $\mathrm{Map}_{\mathcal C_{A/\,/Y}}(B,X)$.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} The natural transformation $K\times\Delta^3\to\Delta^0\star(K\times\Delta^1)\star\Delta^0$ of the proof induces, by precomposition, a map in the opposite direction.
+
+\textbf{Unaffected.} Both sides are asserted to be Kan complexes, so an equivalence in one direction yields one in the other, up to homotopy.
+
+\subsubsection*{Proof of Lemma 4.4.2.1: the target of the second restriction}
+\textbf{As printed.} The proof uses $\psi\colon\mathcal C_{\sigma(\{x,y,z,x',y'\})/}\to\mathcal C_{\sigma(\{x,y,x'\})/}$ and calls it a trivial fibration because $D(\{x,y,x'\})\subseteq D(\{x,y,z,x',y'\})$ is left anodyne; it then speaks of $\psi(\tilde\sigma)$ as an object under $\sigma(\{y,z,y'\})$ (p.~295).
+
+\textbf{Verdict:} caveat. The lemma holds and the last line names the intended subdiagram, whose inclusion $D(\{y,z,y'\})\subseteq D(\{x,y,z,x',y'\})$ is right anodyne (rather than left anodyne).
+
+\textbf{Counterexample} to the assertion on $\psi$. See \mention{cex:lur09-two-element-chain}.
+
+\subsection*{Counterexamples}
+
+\begin{counterexample}[{One object and the natural numbers}]
+\label[{A category with one object and endomorphism monoid $(\mathbb N,+)$ satisfies the printed definition of a Reedy category, and the lifting axiom fails for its diagrams of simplicial sets.}]{cex:lur09-reedy-endomorphism}
+Let $\mathcal J$ have one object and endomorphism monoid $(\mathbb N,+)$ with generator $t$, let $\mathcal J^L$ consist of the identity and $\mathcal J^R$ of all maps. This is a factorization system, and both conditions of Definition A.2.9.1 hold. Let $A$ be the nerve of the groupoid with two objects and one arrow between any two, with $t$ exchanging the objects. Matching objects are points, so $A\to\ast$ satisfies (F) and (W). The map $\varnothing\to\ast$ satisfies (C): its relative latching map is $\varnothing\to\ast$ or an identity, according to whether the latching index excludes all endomorphisms or only the identity. A lift of $\varnothing\to\ast$ against $A\to\ast$ would be a vertex of $A$ fixed by $t$, and there is none.
+\end{counterexample}
+
+\begin{counterexample}[{Fibrations with a section}]
+\label[{A model structure on simplicial sets in which every map is a weak equivalence satisfies the printed criterion for simplicial model categories and violates the pushout-product axiom.}]{cex:lur09-sections}
+On simplicial sets with the usual enrichment, let every map be a weak equivalence, let the fibrations be the Kan fibrations that admit a section, and define the cofibrations by the left lifting property. The factorizations $A\to A\amalg B\to E\to B$, with $A\amalg B\to E$ anodyne and $E\to B$ a Kan fibration, make this a model structure in which every object is cofibrant and every cofibration is a monomorphism. Conditions (1) to (3) of Proposition A.3.1.7 hold. The inclusion $\partial\Delta^1\subset\Delta^1$ is the pushout-product of $\varnothing\to\ast$ with $\partial\Delta^1\subset\Delta^1$. It is not a cofibration: it has no lift against $\{0,1\}\to\ast$, which has a section.
+\end{counterexample}
+
+\begin{counterexample}[{Two triangles with a common edge}]
+\label[{In a simplicial set glued from two triangles, an inner fibration has a 2-simplex whose two short edges are Cartesian and whose long edge is not.}]{cex:lur09-glued-triangles}
+Let $D=\Delta^{\{0,1,2\}}\amalg_{\Delta^{\{0,2\}}}\Delta^{\{v,0,2\}}$, and let $C\subset D$ be the union of $\Delta^{\{0,1,2\}}$ and the edge from $v$ to $2$. The inclusion $C\to D$ is an inner fibration, and the edges $01$ and $12$ are Cartesian. The edge $02$ is not Cartesian: the outer horn of $\Delta^{\{v,0,2\}}$ formed by the edges $v2$ and $02$ lies in $C$, and the triangle does not. If instead a triangle $\Delta^{\{v,0,1\}}$ is glued along $01$ and $C$ contains the edge from $v$ to $1$, then $12$ and $02$ are Cartesian and $01$ is not.
+\end{counterexample}
+
+\begin{counterexample}[{A monoid with an absorbing element}]
+\label[{In the nerve of the multiplicative monoid with elements 1 and 0, the vertex is a section with a homotopy to the identity and is not left anodyne.}]{cex:lur09-absorbing}
+Let $M=\{1,0\}$ be the multiplicative monoid, viewed as a category with one object, let $X=\mathrm N(M)$ and $S=\ast$, and let $s$ be the vertex. The element $0$ is a natural transformation from the constant functor to the identity, so it gives a homotopy as in Proposition 2.1.2.11. But $s$ is not left anodyne. Otherwise the vertex $1$ of the left fibration $X_{\ast/}\to X$ would extend to a section. Its value on the arrow $0$ would give $0\cdot1=1$.
+\end{counterexample}
+
+\begin{counterexample}[{A chain of three elements}]
+\label[{In a chain of three elements, the identities and the arrows with target the maximum form a saturated class that does not have the two-out-of-three property.}]{cex:lur09-three-chain}
+Let $\mathcal C=\mathrm N(0<1<2)$, and let $S$ consist of the identities and the arrows with target $2$. It is saturated and of small generation. Take $X=2$, so that $\mathcal C_{/X}\simeq\mathcal C$ and $S_X=S$. In $0\to1\to2$ the arrow $1\to2$ and the composite belong to $S_X$, but $0\to1$ does not.
+\end{counterexample}
+
+\begin{counterexample}[{A coequalizer of points}]
+\label[{The constant diagram at a point on a pair of parallel arrows is injectively fibrant, and its colimit is a point while its homotopy colimit is a circle.}]{cex:lur09-coequalizer}
+Let $\mathbf A$ be simplicial sets with the Kan model structure, $\mathcal I$ the category $a\rightrightarrows b$, and $p'$ the constant point. It is terminal, hence injectively fibrant, with fibrant and cofibrant values. Its colimit is a point, while its homotopy colimit is a circle.
+\end{counterexample}
+
+\begin{counterexample}[{The empty simplicial set}]
+\label[{For the empty simplicial set, the top and outer squares in the proof compare two points with an interval, and are not homotopy pushouts as printed.}]{cex:lur09-empty}
+For $K=\varnothing$ the pushout of the top or outer corner, as printed, is $\Delta^{\{0\}}\amalg\Delta^{\{3\}}$, two points. The corresponding fourth vertex of the square is $\Delta^0\star(\varnothing\times T)\star\Delta^0=\Delta^1$, with $T=\partial\Delta^1$ or $\Delta^1$. The comparison map is not a categorical equivalence.
+\end{counterexample}
+
+\begin{counterexample}[{A diagram in a two-element chain}]
+\label[{In the chain $0<1$, a pushout square and an adjacent square give a map between categories of cocones that is not surjective on vertices.}]{cex:lur09-two-element-chain}
+Let $\mathcal C=\mathrm N(0<1)$, let both rows of $\sigma$ be $0\to0\to1$, and let the vertical maps be identities. The left square is a pushout. The cocones under $\{x,y,x'\}$ form all of $\mathcal C$, while those under $\{x,y,z,x',y'\}$ form the vertex $1$. So $\psi$ is not surjective on vertices.
+\end{counterexample}
+
+\subsection*{Small corrections}
+\begin{itemize}
+\item Proposition 2.1.2.5: the second alternative should read ``$i$ is anodyne and $\pi$ is a left fibration''. This is the case that the proof treats. As printed it fails for $T=\ast$, $S=\{0,1\}$, $A=\varnothing$ and $B=\Delta^0$.
+\item Proofs of Theorems 2.2.1.2 and 3.2.0.1, the pushout step: the map $g$ is restriction along $X\to X'$, which need not be a monomorphism, so the lemma quoted does not make it a Kan fibration. It does apply to the right vertical map, and one fibration is enough.
+\item Proof of Proposition 3.1.1.5: the map $j$ sends a marked edge to an unmarked one, so the diagram is not a retract of marked simplicial sets. The conclusion follows by a lifting argument with the same maps: solve the lifting problem on the prism and restrict the solution along $j$.
+\item Proposition 3.1.3.5: the equivalence with (3) needs that $p$ carries Cartesian edges to Cartesian edges, which (1) presupposes. Without it, take the monoid $(\mathbb N,+)$ as a category $M$ with one object, $X=Y=\mathrm N([1]\times M)$ over $\Delta^1$, and for $p$ the identity on the fibres and $r\mapsto r+1$ on the arrows from $0$ to $1$.
+\item Proof of Proposition 3.2.1.11: in case (3) the diagonal of the square is not marked; the map is still an equivalence by the preceding lemma and two-out-of-three. In case (4) not every edge of $X_v$ has the stated form, but the marked edges of the target do, and only they need to be inverted. In cases (1) and (2), $v_n$ should be $v_0$.
+\item Proof of Corollary 3.2.1.16: the displayed composite is the straightening of the projection $N\times K^\sharp\to N$, not of $h$. It is an equivalence, and the inclusions at two vertices are sections of the projection, so they have the same straightening in the homotopy category. This gives the claim.
+\item Remark 3.2.5.10(3): the value of the straightening at $p$ is a quotient of the nerve of the poset of finite chains with largest element $p$, because composites in $P$ are identified. The map that sends a chain to its smallest element respects these identifications.
+\item Proof of Theorem 4.2.4.1: Proposition 4.2.4.4 is applied to an index category that is only assumed fibrant. One should first replace it by a cofibrant one and use Proposition A.3.3.8. Also, a constant diagram need not be injectively fibrant; it is injectively cofibrant, and this suffices.
+\item Proof of Proposition 5.2.4.6: the reference to the extension property in model categories should be to the criterion for Cartesian fibrations between nerves of simplicial categories, whose hypotheses the proof verifies.
+\item Proof of Lemma 6.1.3.13: with the conventions of the simplicial nerve, the endpoints $\{0\}$ and $\{1\}$ in the definition of the path space should be exchanged.
+\item Proof of Lemma 6.1.3.14(2): Lemma 6.1.3.12 concerns a strict pushout with one leg a cofibration. One first replaces the span of arrows by one of this form and compares by Theorem 4.2.4.1.
+\item Definition of a homotopy pushout before Proposition A.2.4.4: the vertical maps should be required to be weak equivalences, as the words ``cofibrant resolution'' indicate.
+\item Proposition A.3.1.10: the map $\beta_{X,S}$ is written in the wrong direction. The enrichment of $G$ gives $F(S\otimes X)\to S\otimes F(X)$, and with this direction the proof is correct.
+\item Proof of Lemma A.3.6.17: the functor $F$ should be a cofibrant replacement, not a fibrant one. The definition of a chunk provides it.
+\end{itemize}
+
+\subsection*{Misprints}
+\begin{itemize}
+\item Remark A.2.9.10: ``matching object'' should be ``latching object''.
+\item Proposition A.2.9.19: before (WF) ``a fibration'' should be ``a trivial fibration''; in $(i')$ and $(ii')$ of the proof the words ``fibration'' and ``cofibration'' are interchanged.
+\item Proof of Theorem 4.2.4.1: the references to conditions (1) and (2) are interchanged.
+\item Proof of Proposition 5.2.8.17: in $(*)$, $s_L(f)$ should be $s_R(f)$.
+\item Proof of Lemma 5.5.5.9: the labels $g$ and $h$ in the triangle for stability under composition are interchanged.
+\item Proof of Lemma A.3.4.15: $v''$ should be a trivial fibration, not an ``injective trivial cofibration''.
+\end{itemize}
+
+\end{document}

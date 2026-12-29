@@ -1,0 +1,7 @@
+{
+  "doi": "10.1007/978-3-642-81735-9",
+  "requested_url": "https://doi.org/10.1007/978-3-642-81735-9",
+  "resolved_url": "https://api.crossref.org/v1/works/10.1007%2F978-3-642-81735-9/transform",
+  "content_type": "application/x-bibtex",
+  "sha256": "05b9290503d07308d4ca4ba73c80a6b430dc90568d7f175faad49e48877b5b14"
+}

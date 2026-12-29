@@ -1,0 +1,1378 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\SemanTeXContext{ctx:6c59bbd8eafe4cb2a0c22d356194d66a}
+
+
+\chapter{Active and inert functors}\label{chap:cells}
+
+Inert functors are the functors right orthogonal to the units $\walkingid$ and walking compositions $\nabla_{i,k}$ of globes (\mention{def:cells-conduche}), and active functors are their left orthogonals.
+Together they form a factorization system $(\Act,\Inert)$ on $\Catn{n}$ (\mention{prop:cells-ofs}).
+Inertness is detected by the $n$ top-dimensional walking compositions $\nabla_{i,n}$ alone (\mention{prop:cells-top-binary-tests}).
+The factorization of a functor $x$ is its support $X\actto\Supp(x)\inertto C$, unique up to contractible choice (\mention{def:cells-support}).
+If $C$ is a space, the support of $x$ is $X\actto\abs{X}\inertto C$ (\mention{prop:cells-supports-into-spaces}).
+On $\Delta$, the support is the factorization into an endpoint-preserving map followed by an interval inclusion (\mention{prop:cells-active-inert-delta}).
+An $(\infty,1)$-functor is inert if and only if its Segal nerve is cartesian on endpoint-preserving maps (\mention{prop:cells-inert-culf}).
+In arbitrary dimension, inert functors agree with Loubaton's discrete Conduch\'e functors (\mention{prop:cells-loubaton-comparison}).
+
+This chapter relies on \mention{sec:anchor-infty-categories} and \mention{sec:anchor-models} of the literature appendix.
+The results that we need on orthogonality and factorization systems are stated in \mention{sec:cells-factorization}.
+
+\section{Higher categories and globes}\label{sec:cells-globes}
+
+\begin{convention}[Universes and $\infty$-categories]
+\label[{Fixes three Grothendieck universes, small/large/very large terminology, and the $(\infty,1)$-categorical convention.}]{conv:cells-universes}
+Fix three Grothendieck universes $\mathcal U_0\in\mathcal U_1\in\mathcal U_2$.
+A set is \emph{small} if it belongs to $\mathcal U_0$, \emph{large} if it belongs to $\mathcal U_1$, and \emph{very large} if it belongs to $\mathcal U_2$.
+The term \emph{$\infty$-category} means $(\infty,1)$-category; all limits, colimits, mapping spaces, functor categories, slices, and adjunctions are taken in this sense.
+\end{convention}
+
+\begin{notation}[Categories of $\infty$-categories and spaces]
+\label[{Fixes notation for $\infty$-categories of $\infty$-categories, spaces, presheaves, terminal objects, simplices, functor categories, maximal subgroupoids, and $k$-simplices.}]{not:pasting-categories}
+Write $\CatInf$ for the large $\infty$-category of small $\infty$-categories and $\widehat{\Cat}_\infty$ for the very large $\infty$-category of large $\infty$-categories (\use{conv:cells-universes}).
+Write $\Spa$ for the large $\infty$-category of small spaces and $\widehat{\Spa}$ for the very large $\infty$-category of large spaces, identifying $\Spa\hookrightarrow\widehat{\Spa}$ with the full subcategory of essentially small spaces.
+For a large $\infty$-category $\cC$, its presheaf $\infty$-category is $\Fun(\cC^{\op},\widehat{\Spa})$.
+For an essentially small $\infty$-category $\cC$, write $\PSh(\cC)=\Fun(\cC^{\op},\Spa)$.
+Write $\ast$ for a terminal space in $\Spa$, $\{\bullet\}$ for a terminal object of $\Catn{n}$, $[m]=\{0<\cdots<m\}$, $\Fun(\cC,\cD)$ for the functor $\infty$-category, $\cC^{\simeq}$ for the maximal subgroupoid of $\cC$, and $\cC_k=\Fun([k],\cC)^{\simeq}$.
+\end{notation}
+
+\begin{notation}[Fibres, components, and images of spaces]
+\label[{Fixes notation for points of fibre products of spaces, homotopy fibres, unions of path components, and images of maps of spaces.}]{not:cells-spaces}
+A point of a fibre product of spaces $A\times_SA'$ is a triple $(a,a',p)$ with $p$ a path in $S$ from the image of $a$ to the image of $a'$.
+For a map of spaces $f\colon A\to X$ and a point $x\in X$, write $\fib_x(f)=A\times_X\{x\}$.
+A \emph{union of components} of $X\in\Spa$ is the full subspace on a subset of $\pi_0X$, and $\im(f)\subseteq X$ denotes the union of the components meeting $f(A)$.
+\end{notation}
+
+\begin{definition}[Monomorphisms]
+\label[{Defines a monomorphism in an $\infty$-category as a $(-1)$-truncated morphism.}]{def:cells-monomorphism}
+A \emph{monomorphism} in an $\infty$-category is a $(-1)$-truncated morphism in the sense of \cite[text={Definition~4.7.2.1}, tag={05F9}]{Lur18}.
+\end{definition}
+
+\begin{lemma}[Monomorphisms of spaces]
+\label[{Characterizes monomorphisms of spaces by empty or contractible fibres, equivalently as equivalences onto unions of path components.}]{lem:cells-space-monomorphisms}
+A map of spaces $f\colon A\to X$ is a monomorphism (\use{def:cells-monomorphism}) if and only if for every $x\in X$, the fibre $\fib_x(f)$ is empty or contractible, equivalently if and only if $f$ is an equivalence onto a union of components of $X$ (\use{not:cells-spaces}).
+\end{lemma}
+\begin{proof}[
+  label={prf:cells-space-monomorphisms},
+  proves={lem:cells-space-monomorphisms},
+  description={Applies Lurie's fibrewise characterization of $(-1)$-truncated maps of spaces and decomposes the target into components with empty or contractible fibre.}
+]
+By \cite[text={Corollary~7.6.2.27}, tag={05FT}]{Lur18} and \cite[text={Corollary~3.5.9.12}, tag={056B}]{Lur18}, $f\colon A\to X$ is $(-1)$-truncated if and only if its diagonal $A\to A\times_X A$ is an equivalence, equivalently if and only if for every $x\in X$ the fibre $\fib_x(f)$ is $(-1)$-truncated, meaning empty or contractible.
+Because $\fib_x(f)$ depends up to equivalence only on the path component of $x\in X$, this holds if and only if $f$ induces an equivalence onto the union of components of $X$ whose fibres are contractible \cite[text={Corollary~5.1.6.4}, tag={01VE}]{Lur18}.
+\end{proof}
+
+\begin{lemma}[Pushouts of discrete spaces along injections]
+\label[{A pushout of sets along an injection computes the pushout in the $\infty$-category of spaces.}]{lem:cells-discrete-pushouts}
+Let $i\colon K\hookrightarrow L$ be an injection of sets and let $f\colon K\to M$ be a map of sets.
+Regard sets as discrete spaces in $\Spa$.
+Then the set-theoretic pushout $L\amalg_K M$ is a pushout in $\Spa$.
+\end{lemma}
+\begin{proof}[
+  label={prf:cells-discrete-pushouts},
+  proves={lem:cells-discrete-pushouts},
+  description={Decomposes $L\cong K\amalg(L\setminus i(K))$ as a coproduct of discrete spaces and verifies the pushout mapping-space universal property by Yoneda.}
+]
+Set $L'=L\setminus i(K)$, so that $L\cong K\amalg L'$ and $L\amalg_K M\cong M\amalg L'$ in $\Set$.
+Because a set $S$ viewed as a discrete space in $\Spa$ is the coproduct $\coprod_{s\in S}\ast$, these decompositions hold as coproducts in $\Spa$.
+For every space $T\in\Spa$, we obtain the natural equivalences
+\begin{equations*}[rL]
+  \Map_{\Spa}(M,T)\mathop{\times}_{\Map_{\Spa}(K,T)}\Map_{\Spa}(K\amalg L',T)
+  &\simeq\Map_{\Spa}(M,T)\mathop{\times}_{\Map_{\Spa}(K,T)}\bigl(\Map_{\Spa}(K,T)\times\Map_{\Spa}(L',T)\bigr)\\
+  &\simeq\Map_{\Spa}(M\amalg L',T).
+\end{equations*}
+By Yoneda \cite[text={Theorem~8.3.3.13}, tag={03NJ}]{Lur18}, $M\amalg L'\cong L\amalg_K M$ is the pushout of $i$ along $f$ in $\Spa$.
+\end{proof}
+
+\begin{convention}[A theory of $(\infty,n)$-categories]
+\label[{Fixes the $\infty$-category $\Catn{n}$ underlying a theory of $(\infty,n)$-categories in the sense of Barwick--Schommer-Pries, with terminology for objects, morphisms, and mapping spaces.}]{conv:cells-theory-n-categories}
+For $n\geq0$, let $\Catn{n}$ be the $\infty$-category underlying a theory of $(\infty,n)$-categories in the sense of \cite[text={\S7}, label={sect:axioms}]{BSP21}, with $\Catn{0}=\Spa$.
+In particular, $\Catn{n}$ is large and presentable, and it comes with a fully faithful functor from compact gaunt strict $n$-categories.
+In the axioms, the family $D$ of \cite[text={Notation~6.5 and \S7}, label={Note:FundPushouts}]{BSP21} is indexed by $0\leq k<n$, the range in which the $k$-fold suspension of $[3]$ is a strict $n$-category.
+Objects of $\Catn{n}$ are \emph{categories}, morphisms are \emph{functors}, and $\Map(C,D)$ is the mapping space in $\Catn{n}$.
+\end{convention}
+
+\begin{notation}[Tensors by spaces]
+\label[{Defines the tensor $E\times A$ of an $(\infty,n)$-category by a space as a constant-diagram colimit.}]{not:cells-space-tensors}
+For $E\in\Spa$ and $A\in\Catn{n}$, write $E\times A\in\Catn{n}$ for the colimit of the constant diagram $E\to\Catn{n}$ with value $A$.
+\end{notation}
+
+\begin{lemma}[Tensors by spaces are left adjoint to mapping spaces]
+\label[{Establishes the adjunction $(-)\times A\dashv\Map(A,-)$ between spaces and $\Catn{n}$.}]{lem:cells-space-tensor-adjunction}
+For every $A\in\Catn{n}$, the functor $(-)\times A\colon\Spa\to\Catn{n}$ of \use{not:cells-space-tensors} is left adjoint to $\Map(A,-)\colon\Catn{n}\to\Spa$; for all $E\in\Spa$ and $D\in\Catn{n}$, there is a natural equivalence
+\[
+  \Map(E\times A,D)\simeq\Map_{\Spa}\bigl(E,\Map(A,D)\bigr).
+\]
+\end{lemma}
+\begin{proof}[
+  label={prf:cells-space-tensor-adjunction},
+  proves={lem:cells-space-tensor-adjunction},
+  description={Applies Lurie's characterization of constant-diagram colimits indexed by a space.}
+]
+By \cite[text={Definition~7.1.2.1}, tag={03EY}]{Lur18} and \cite[text={Remark~7.1.2.6}, tag={03F3}]{Lur18}, mapping out of the colimit of the constant diagram $E\to\Catn{n}$ with value $A$ yields the natural equivalence $\Map(E\times A,D)\simeq\Map_{\Spa}(E,\Map(A,D))$, which gives the adjunction $(-)\times A\dashv\Map(A,-)$ by \cite[text={dual of Corollary~6.2.6.2}, tag={02J9}]{Lur18}.
+\end{proof}
+
+\begin{notation}[Strict globes and their structure maps]
+\label[{Defines strict globes, their source, target, unit, and walking composition maps, the retractions of binary globular sums, and the strict suspension functor $\Sigma$.}]{not:pasting-globes}
+Let $n\geq0$.
+For $0\leq k\leq n$, let $c_k$ be the \emph{$k$-globe}: the strict $k$-category $C_k$ of \cite[text={Example~2.5}, label={Ex:Strictncats}]{BSP21}, regarded as a strict $n$-category.
+A $j$-cell of a strict $n$-category $A$ is a strict functor $c_j\to A$.
+For $0\leq i<k\leq n$, let
+\[
+  \sigma_i^-,\sigma_i^+\colon c_i\longrightarrow c_k
+\]
+be the $i$-dimensional source and target of $\id_{c_k}$.
+For $1\leq k\leq n$, let $\walkingid\colon c_k\to c_{k-1}$ be the \emph{unit}, the identity $k$-cell of $\id_{c_{k-1}}$.
+For $0\leq\ell\leq k\leq n$, let $\walkingid^{\ell}\colon c_k\to c_{k-\ell}$ be its $\ell$-fold composite, with $\walkingid^{0}=\id_{c_k}$.
+For $0\leq i<k\leq n$, let $c_k\amalg_{c_i}c_k$ be the pushout of strict $n$-categories
+\[
+  \begin{tikzcd}
+    c_i \arrow[r,"\sigma_i^-"] \arrow[d,"\sigma_i^+"'] \arrow[dr, po] & c_k \arrow[d,"\mathrm{in}_2"] \\
+    c_k \arrow[r,"\mathrm{in}_1"'] & c_k\amalg_{c_i}c_k,
+  \end{tikzcd}
+\]
+let $\nabla_{i,k}\colon c_k\to c_k\amalg_{c_i}c_k$ be the \emph{walking $i$-composition} $\mathrm{in}_2\circ_i\mathrm{in}_1$, and define the retractions
+\[
+  r_{i,k}^+=(\id_{c_k},\,\sigma_i^+\walkingid^{k-i}),
+  \qquad
+  r_{i,k}^-=(\sigma_i^-\walkingid^{k-i},\,\id_{c_k})\colon
+  c_k\amalg_{c_i}c_k\longrightarrow c_k.
+\]
+For $n\geq1$ and a strict $(n-1)$-category $B$, write $\Sigma(B)$ for the \emph{strict suspension} of $B$ \cite[text={Example~2.5 and Notation~2.6}, label={Ex:Strictncats}]{BSP21}, the strict $n$-category with object set $\ob(\Sigma(B))=\{0,1\}$ and hom-categories
+\[
+  \Hom_{\Sigma(B)}(0,1)=B,\qquad
+  \Hom_{\Sigma(B)}(1,0)=\varnothing,\qquad
+  \Hom_{\Sigma(B)}(0,0)=\Hom_{\Sigma(B)}(1,1)=c_0.
+\]
+\end{notation}
+
+\begin{definition}[Gaunt strict $n$-categories]
+\label[{Defines gaunt strict $n$-categories and the full subcategory $\Gaunt_n\hookrightarrow\StrCat_n$.}]{def:cells-gaunt}
+Let $n\geq0$, and write $\StrCat_n$ for the ordinary category of small strict $n$-categories.
+A strict $n$-category is \emph{gaunt} if for every $1\leq k\leq n$, its only invertible $k$-cells are identities.
+Write $\Gaunt_n\hookrightarrow\StrCat_n$ for the full subcategory of gaunt strict $n$-categories.
+\end{definition}
+
+\begin{notation}[Joyal's category $\Theta_n$]
+\label[{Introduces Joyal's category $\Theta_n$ of globular sums, its wreath presentation, and its suspension functor.}]{not:cells-theta}
+Let $\Theta_n$ be Joyal's category, regarded as a full subcategory of gaunt strict $n$-categories \cite[text={\S6}, label={sect:Upsilon}]{BSP21}; its objects are \emph{globular sums}.
+By \use{src:edict-bsp21-wreath-recursion}, $\Theta_0=\ast$, $\Theta_1=\Delta$, and $\Theta_n=\Delta\wr\Theta_{n-1}$ for $n\geq1$, with fully faithful inclusions $\Theta_k\hookrightarrow\Theta_n$ for $0\leq k\leq n$.
+For $n\geq1$, the \emph{suspension} on $\Theta$ is the functor
+\[
+  \Sigma\colon\Theta_{n-1}\longrightarrow\Theta_n,\qquad u\longmapsto([1];u).
+\]
+\end{notation}
+
+\subsection{The complete Segal model}
+\label[{Introduces the reduced complete Segal model and computes the strict nerves of globes and suspensions.}]{subsec:cells-segal-model}
+
+This subsection fixes the reduced complete $n$-fold Segal model of $\Catn{n}$ and computes the strict nerves of globes and suspensions.
+It supplies the model used in \mention{prop:cells-globular-sums}, \mention{lem:cells-nerve-operators}, \mention{prop:cells-truncations}, \mention{lem:cells-boundary-nerve}, and \mention{prop:cells-basic}.
+The attachment calculus in \mention{chap:contexts} also uses this model.
+
+\begin{definition}[Reduced complete $n$-fold Segal spaces]
+\label[{Defines reduced, Segal, and complete $n$-fold simplicial spaces.}]{def:cells-complete-segal}
+Let $n\geq0$.
+An $n$-fold simplicial space $X\colon(\Delta^{\op})^n\to\Spa$ is \emph{reduced} if for every $1\leq i<n$, its restriction to $m_i=0$ is constant in $m_{i+1},\ldots,m_n$.
+It is \emph{Segal} if every one-variable simplicial row of $X$ is a Segal space.
+A reduced Segal $n$-fold simplicial space $X$ is \emph{complete} if for every $1\leq i\leq n$ and all $m_1,\ldots,m_{i-1}\geq0$, the row $[m]\mapsto X_{m_1,\ldots,m_{i-1},m,0,\ldots,0}$ is a complete Segal space.
+\end{definition}
+
+\begin{remark}[Recursive formulation of complete $n$-fold Segal spaces]
+\label[{Notes that the rowwise reduced complete Segal conditions unwind the recursive definition of Barwick--Schommer-Pries.}]{rem:cells-complete-segal-unwind}
+Since $([0],\ldots,[0])$ is initial in $(\Delta^{\op})^r$, the conditions of \mention{def:cells-complete-segal} unwind the recursive definition of $n$-fold complete Segal spaces in \cite[text={Definition~14.1}, file={unicity-FINAL.tex}, line=2482]{BSP21}.
+\end{remark}
+
+\begin{definition}[Strict $n$-fold nerves]
+\label[{Defines the strict $n$-fold nerve $\nu(A)$ of a strict $n$-category recursively on $n$, with $\nu(A)_{\bullet,\mathbf m'}$ the ordinary nerve of the category with hom-sets $\nu(\Hom_A(x,y))_{\mathbf m'}$.}]{def:cells-strict-nerve}
+For a strict $n$-category $A$, its \emph{strict $n$-fold nerve} $\nu(A)\colon(\Delta^{\op})^n\to\Set$ is defined recursively on $n\geq0$, as a product-preserving functor of $A$.
+For $n=0$, $\nu(A)=A$.
+For $n\geq1$ and fixed $\mathbf m'$, the simplicial set $\nu(A)_{\bullet,\mathbf m'}$ is the nerve of the ordinary category with object set $\ob(A)$ and hom-sets $\nu(\Hom_A(x,y))_{\mathbf m'}$, whose units and composition are obtained by applying $\nu(-)_{\mathbf m'}$ to those of $A$.
+That is, $\nu(A)_{0,\mathbf m'}=\ob(A)$ and
+\[
+  \nu(A)_{m_1,\mathbf m'}
+  =\coprod_{x_0,\ldots,x_{m_1}\in\ob(A)}\prod_{s=1}^{m_1}\nu\bigl(\Hom_A(x_{s-1},x_s)\bigr)_{\mathbf m'}
+  \qquad(m_1\geq1).
+\]
+By recursion, the operators in $\mathbf m'$ act on the hom-sets and fix the objects, and strict functors act on both.
+\end{definition}
+
+\begin{convention}[The reduced complete Segal nerve]
+\label[{Fixes one choice of reduced complete Segal nerve $N_n$ for every $n\geq0$.}]{conv:cells-segal-nerve}
+For every $n\geq0$, we fix a fully faithful nerve functor $N_n\colon\Catn{n}\hookrightarrow\Fun((\Delta^{\op})^n,\Spa)$ as in \use{src:cells-segal-model}.
+\end{convention}
+
+\begin{notation}[Multisimplicial sets and external products]
+\label[{Defines the categories $\sSet_d$ of $d$-fold simplicial sets, external products $\boxtimes$, and pushout-products $\square$.}]{not:cells-multisimplicial-sets}
+For every integer $d\geq0$, write $\sSet_d=\Fun((\Delta^{\op})^d,\Set)$, with $\sSet_0=\Set$ and $\sSet_1=\sSet$.
+For $p,q\geq0$, $X\in\sSet_p$, and $Y\in\sSet_q$, their \emph{external product} $X\boxtimes Y\in\sSet_{p+q}$ is defined by $(X\boxtimes Y)_{\mathbf a,\mathbf b}=X_{\mathbf a}\times Y_{\mathbf b}$.
+For morphisms $f\colon X\to X'$ in $\sSet_p$ and $g\colon Y\to Y'$ in $\sSet_q$, their \emph{pushout-product} in $\sSet_{p+q}$ is the induced map
+\[
+  f\mathbin{\square} g\colon
+  (X'\boxtimes Y)\mathop{\amalg}_{X\boxtimes Y}(X\boxtimes Y')
+  \longrightarrow X'\boxtimes Y'.
+\]
+\end{notation}
+
+\begin{definition}[Simplicial suspension]
+\label[{Defines the boundary inclusion $\partial_1^\square\colon\partial\Delta^1\hookrightarrow\Delta^1$, the step simplices $\mathrm{st}_r$, and simplicial suspension as a pointwise pushout of multisimplicial spaces that restricts to multisimplicial sets.}]{def:cells-simplicial-suspension}
+Let $\partial_1^\square\colon\partial\Delta^1\hookrightarrow\Delta^1$ be the inclusion of the constant simplicial set $\partial\Delta^1=\{\const_0,\const_1\}$ into $\Delta^1=\Hom_\Delta(-,[1])$.
+For every $m\geq0$ and every $1\leq r\leq m$, write $\mathrm{st}_r\colon[m]\twoheadrightarrow[1]$ for the surjection defined by $\mathrm{st}_r(a)=0$ for $a<r$ and $\mathrm{st}_r(a)=1$ for $a\geq r$.
+For every $d\geq1$, the \emph{simplicial suspension} of a $(d-1)$-fold simplicial space $X$ is the $d$-fold simplicial space $\Sigma^\Delta(X)$ given by the pointwise pushout
+\begin{equation}\label[{Pointwise pushout defining the simplicial suspension functor.}]{eq:cpd-suspension-pushout}
+  \begin{tikzcd}[column sep=3.4em]
+    \partial\Delta^1\boxtimes X \arrow[r,"\id\boxtimes !"] \arrow[d,"\partial_1^\square\boxtimes\id_X"'] \arrow[dr, po] &
+    \partial\Delta^1\boxtimes\ast \arrow[d] \\
+    \Delta^1\boxtimes X \arrow[r] & \Sigma^\Delta(X),
+  \end{tikzcd}
+\end{equation}
+where $\ast$ is the terminal $(d-1)$-fold simplicial space and the external products are taken degreewise.
+For $X\in\sSet_{d-1}$ viewed as a discrete simplicial space (\use{not:cells-multisimplicial-sets}), this pushout is computed in sets (\use{lem:cells-discrete-pushouts}).
+Thus $\Sigma^\Delta$ also defines a functor $\sSet_{d-1}\to\sSet_d$.
+\end{definition}
+
+\begin{lemma}[Nerve of a strict suspension]
+\label[{Computes the simplicial action on $\Delta^1$ and identifies the strict $n$-fold nerve of a strict categorical suspension $\Sigma(B)$ with the simplicial suspension $\Sigma^\Delta(\nu(B))$.}]{lem:cells-strict-suspension-nerve}
+Let $n\geq1$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Simplicial action on $\Delta^1$.}]{item:cells-strict-suspension-nerve-delta1}
+    For every $m\geq0$, $\Delta^1_m=\partial\Delta^1_m\amalg\{\mathrm{st}_1,\ldots,\mathrm{st}_m\}$ (\use{def:cells-simplicial-suspension}).
+    For every morphism $\theta\colon[a]\to[b]$ in $\Delta$, $\theta^*$ fixes $\const_0$ and $\const_1$, and for every $1\leq r\leq b$,
+    \begin{equation}\label[{Simplicial operator action on the non-constant simplices of $\Delta^1$.}]{eq:cpd-delta1-action}
+      \theta^*(\mathrm{st}_r)=
+      \left\{\begin{equations*}[l'l][t]
+        \mathrm{st}_t, & \text{if }\theta(t-1)<r\leq\theta(t)\text{ for the unique }t\in\{1,\ldots,a\},\\
+        \const_1, & \text{if }r\leq\theta(0),\\
+        \const_0, & \text{if }r>\theta(a).
+      \end{equations*}\right.
+    \end{equation}
+  \item\label[{Strict suspension nerve equals simplicial suspension.}]{item:cells-strict-suspension-nerve-iso}
+    For every $X\in\sSet_{n-1}$ and every $([m_1],\mathbf m')\in\Delta^{\op}\times(\Delta^{\op})^{n-1}$, there is a bijection, natural in $X$ and $\mathbf m'$,
+    \[
+      \Sigma^\Delta(X)_{m_1,\mathbf m'}
+      \cong\{0,1\}\amalg\coprod_{r=1}^{m_1}X_{\mathbf m'}.
+    \]
+    For every strict $(n-1)$-category $B$ with strict suspension $\Sigma(B)$ (\use{not:pasting-globes}), there is an isomorphism in $\sSet_n$, natural in $B$,
+    \[
+      \nu\bigl(\Sigma(B)\bigr)\cong\Sigma^\Delta\bigl(\nu(B)\bigr).
+    \]
+\end{enumerate}
+\end{lemma}
+\begin{proof}[
+  label={prf:cells-strict-suspension-nerve},
+  proves={lem:cells-strict-suspension-nerve},
+  description={Computes the simplicial action on step maps of $\Delta^1$, evaluates the suspension pushout levelwise, and compares it with the recursive strict nerve of $\Sigma(B)$ by vanishing of $\Hom_{\Sigma(B)}(1,0)$ and terminality of endomorphism categories.}
+]
+\emph{Assertion~\mention[short]{item:cells-strict-suspension-nerve-delta1}.}
+A monotone map $x\colon[m]\to[1]$ is either constant ($\const_0$ or $\const_1$) or jumps from $0$ to $1$ at a unique $r\in\{1,\ldots,m\}$, in which case $x=\mathrm{st}_r$.
+Let $\theta\colon[a]\to[b]$ in $\Delta$.
+Precomposition fixes $\const_0$ and $\const_1$.
+For every $1\leq r\leq b$ and every $i\in[a]$, we have $(\mathrm{st}_r\circ\theta)(i)=0$ if and only if $\theta(i)<r$, which yields \mention{eq:cpd-delta1-action}.
+
+\emph{Assertion~\mention[short]{item:cells-strict-suspension-nerve-iso}.}
+Evaluating the pointwise pushout \mention{eq:cpd-suspension-pushout} at $([m_1],\mathbf m')\in\Delta^{\op}\times(\Delta^{\op})^{n-1}$ collapses $(\const_0,u)$ to $0$ and $(\const_1,u)$ to $1$ for every $u\in X_{\mathbf m'}$.
+Together with~\mention[short]{item:cells-strict-suspension-nerve-delta1}, this gives the displayed bijection $\Sigma^\Delta(X)_{m_1,\mathbf m'}\cong\{0,1\}\amalg\coprod_{r=1}^{m_1}X_{\mathbf m'}$, natural in $X$ and $\mathbf m'$.
+Under this bijection, for every $\theta_1\colon[a_1]\to[b_1]$ in $\Delta$, the map $\theta_1^*$ fixes $0,1$ and sends $(r,u)$ (with $1\leq r\leq b_1$ and $u\in X_{\mathbf m'}$) to $(t,u)$ if $\theta_1^*(\mathrm{st}_r)=\mathrm{st}_t$, to $1$ if $\theta_1^*(\mathrm{st}_r)=\const_1$, and to $0$ if $\theta_1^*(\mathrm{st}_r)=\const_0$.
+
+Now let $B$ be a strict $(n-1)$-category; by \use{not:pasting-globes}, $\ob(\Sigma(B))=\{0,1\}$, $\Hom_{\Sigma(B)}(0,1)=B$, $\Hom_{\Sigma(B)}(1,0)=\varnothing$, and $\Hom_{\Sigma(B)}(0,0)=\Hom_{\Sigma(B)}(1,1)=c_0$.
+For $m_1=0$, $\nu(\Sigma(B))_{0,\mathbf m'}=\ob(\Sigma(B))=\{0,1\}$ agrees with $\Sigma^\Delta(\nu(B))_{0,\mathbf m'}$ (\use{def:cells-strict-nerve}).
+For $m_1\geq1$, nonmonotone tuples $(x_0,\ldots,x_{m_1})\in\{0,1\}^{m_1+1}$ have empty summand in $\nu(\Sigma(B))_{m_1,\mathbf m'}$ because $\Hom_{\Sigma(B)}(1,0)=\varnothing$.
+For monotone tuples $x\in\Delta^1_{m_1}$, since $\nu(c_0)_{\mathbf m'}=\ast$, the constant tuples $\const_0$ and $\const_1$ each contribute $\ast$, and each $\mathrm{st}_r$ ($1\leq r\leq m_1$) contributes $\nu(\Hom_{\Sigma(B)}(0,1))_{\mathbf m'}=\nu(B)_{\mathbf m'}$ from the factor $s=r$ and $\ast$ from the remaining factors.
+This yields a levelwise bijection $\nu(\Sigma(B))_{m_1,\mathbf m'}\cong\Sigma^\Delta(\nu(B))_{m_1,\mathbf m'}$.
+For every strict functor $h\colon B\to B'$, $\Sigma(h)$ fixes $\{0,1\}$ and acts on $\Hom_{\Sigma(B)}(0,1)=B$ by $h$, and simplicial operators in the last $n-1$ coordinates fix $\{0,1\}$ and act through $\nu(B)$.
+
+Let $\theta_1\colon[a_1]\to[b_1]$ in $\Delta$.
+Pulling back a constant tuple $\const_x$ ($x\in\{0,1\}$) along $\theta_1$ yields $\const_x$, so $\theta_1^*$ fixes $0,1\in\{0,1\}$.
+Let $1\leq r\leq b_1$ and $u\in\nu(B)_{\mathbf m'}$, corresponding to $\mathrm{st}_r\in\Delta^1_{b_1}$, and set $y_i=\mathrm{st}_r(\theta_1(i))$ ($0\leq i\leq a_1$).
+\begin{itemize}
+  \item If $r\leq\theta_1(0)$, then $\theta_1(i)\geq r$ and hence $y_i=1$ for every $0\leq i\leq a_1$, so $\theta_1^*(r,u)=1$.
+  \item If $r>\theta_1(a_1)$, then $\theta_1(i)<r$ and hence $y_i=0$ for every $0\leq i\leq a_1$, so $\theta_1^*(r,u)=0$.
+  \item If $\theta_1(0)<r\leq\theta_1(a_1)$, then monotonicity of $\theta_1$ yields a unique $t\in\{1,\ldots,a_1\}$ with $\theta_1(t-1)<r\leq\theta_1(t)$.
+  Then $y_i=0$ for $i<t$ and $y_i=1$ for $i\geq t$.
+  The $t$-th morphism of $(y_0,\ldots,y_{a_1})$ is the composite of $u$ with identities of $\Hom_{\Sigma(B)}(0,0)$ and $\Hom_{\Sigma(B)}(1,1)$, which is $u$.
+  Hence $\theta_1^*(r,u)=(t,u)$.
+\end{itemize}
+Comparing with \mention{eq:cpd-delta1-action} shows that the levelwise bijections assemble into an isomorphism $\nu(\Sigma(B))\cong\Sigma^\Delta(\nu(B))$ in $\sSet_n$, natural in $B$.
+\end{proof}
+
+\subsection{Globular sums and truncations}
+\label[{Records the globular sums, truncation adjunctions, and boundary calculations used for cells.}]{subsec:cells-globular-sums-truncations}
+
+\begin{lemma}[Globular sums are compact]
+\label[{The globes $c_0,\ldots,c_n$, the finite colimits of compact objects, and hence the objects of $\Theta_n$ are compact in $\Gaunt_n$.}]{lem:cells-globular-sums-compact}
+Let $n\geq0$.
+The globes $c_0,\ldots,c_n$ are compact objects of $\Gaunt_n$ (\use{def:cells-gaunt}), and every finite colimit of compact objects of $\Gaunt_n$ is compact.
+In particular, every object of $\Theta_n$ (\use{not:cells-theta}) is compact in $\Gaunt_n$.
+\end{lemma}
+\begin{proof}[
+  label={prf:cells-globular-sums-compact},
+  proves={lem:cells-globular-sums-compact},
+  description={Computes filtered colimits of gaunt strict $n$-categories on sets of cells, closes compact objects under finite colimits, and builds globular sums from globes by the wreath recursion.}
+]
+A strict $n$-category $A$ is given by its sets of cells $\Hom(c_k,A)$ ($0\leq k\leq n$) and by operations and equations on finite limits of these sets (\use{not:pasting-globes}).
+Filtered colimits of sets commute with finite limits, so filtered colimits in $\StrCat_n$ are computed on the sets of cells.
+Let $A=\colim_jA_j$ be such a colimit with every $A_j$ gaunt.
+Every invertible $k$-cell of $A$, together with its inverse and the two equations between them, comes from some $A_j$, where the cell is an identity.
+Hence $A$ is gaunt, and $\Hom(c_k,-)\colon\Gaunt_n\to\Set$ preserves filtered colimits for every $0\leq k\leq n$.
+If $X=\colim_sX_s$ is a finite colimit of compact objects of $\Gaunt_n$, then $\Hom(X,-)\cong\lim_s\Hom(X_s,-)$ also preserves filtered colimits.
+This proves the first assertion.
+
+For $n\geq1$ and $m\geq0$, the object $([m];T_1,\ldots,T_m)$ of $\Theta_n$ (\use{src:edict-bsp21-wreath-recursion}) is the iterated pushout
+\[
+  \Sigma(T_1)\mathop{\amalg}_{c_0}\cdots\mathop{\amalg}_{c_0}\Sigma(T_m),
+\]
+read as $c_0$ for $m=0$, by the embedding formula following \cite[text={Definition~6.1}, label={dfn:wreathproduct}]{BSP21}\hiddenuse{BSP21:auto:5a1018611088:equation-:19}.
+Since $\Sigma$ preserves pushouts and $\Sigma(c_{k-1})=c_k$ for $1\leq k\leq n$, induction on $n$ shows that every object of $\Theta_n$ is an iterated pushout of globes.
+\end{proof}
+
+\begin{proposition}[Globular sums and simplices]
+\label[{Establishes full faithfulness of $\Theta_n\hookrightarrow\Catn{n}$ and preservation of binary globular pushouts and ordinal pushouts.}]{prop:cells-globular-sums}
+Let $n\geq0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Globular sums and simplices.}]{item:cells-basic-globular-sums-simplices}
+    The functor from compact gaunt strict $n$-categories restricts to a fully faithful functor $\Theta_n\hookrightarrow\Catn{n}$ preserving the binary globular pushouts $c_k\amalg_{c_i}c_k$ ($0\leq i<k\leq n$).
+  \item\label[{Ordinal pushouts in $\Catn{1}$.}]{item:cells-globular-sums-ordinals}
+    For $n=1$ and $0\leq q\leq r$, the embedding $\Delta=\Theta_1\hookrightarrow\Catn{1}$ preserves the ordinal pushout
+    \[
+      \begin{tikzcd}
+        {[0]} \arrow[r,"0"] \arrow[d,"q"'] \arrow[dr, po] & {[r-q]} \arrow[d,"j\mapsto q+j"] \\
+        {[q]} \arrow[r,"j\mapsto j"'] & {[r]}.
+      \end{tikzcd}
+    \]
+    In particular, $[m]\simeq[1]\amalg_{[0]}\cdots\amalg_{[0]}[1]$ for every $m\geq1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[
+  label={prf:cells-globular-sums},
+  proves={prop:cells-globular-sums},
+  description={Restricts full faithfulness and binary globular pushouts from compact gaunt strict $n$-categories, and deduces ordinal pushouts in $\Catn{1}$ from the Segal condition by Yoneda.}
+]
+The objects of $\Theta_n$ are compact gaunt strict $n$-categories (\use{lem:cells-globular-sums-compact}).
+Hence full faithfulness of $\Theta_n\hookrightarrow\Catn{n}$ and preservation of $c_k\amalg_{c_i}c_k$ are given by \use{item:cells-gaunt-nerves-pushouts}.
+For $n=1$ and $0\leq q\leq r$, the Segal condition (\use{src:cells-segal-model}) gives natural equivalences
+\[
+  \Map([r],C)
+  \simeq(N_1C)_r
+  \simeq(N_1C)_q\mathop{\times}_{(N_1C)_0}(N_1C)_{r-q}
+  \simeq\Map\bigl([q]\amalg_{[0]}[r-q],C\bigr)
+\]
+for every $C\in\Catn{1}$.
+By Yoneda \cite[text={Theorem~8.3.3.13}, tag={03NJ}]{Lur18}, $[q]\amalg_{[0]}[r-q]\xrightarrow{\simeq}[r]$ in $\Catn{1}$.
+Iterating gives $[m]\simeq[1]\amalg_{[0]}\cdots\amalg_{[0]}[1]$ for every $m\geq1$.
+\end{proof}
+
+\begin{definition}[Cells and composition]
+\label[{Defines $k$-cells, their faces and iterated identities, composable pairs, composition in direction $i$, and closure of component unions under composition in an $(\infty,n)$-category.}]{def:cells-composition}
+Objects and morphisms of $\Theta_n$ and their images under $\Theta_n\hookrightarrow\Catn{n}$ (\use{prop:cells-globular-sums}) are denoted identically.
+For $C\in\Catn{n}$ and $0\leq k\leq n$, a \emph{$k$-cell} of $C$ is a point $x\in\Map(c_k,C)$, with
+\[
+  x\sigma_i^\epsilon=x\circ\sigma_i^\epsilon\in\Map(c_i,C)\quad(i<k),
+  \qquad
+  1^{\ell}_x=x\circ\walkingid^{\ell}\in\Map(c_{k+\ell},C)\quad(k+\ell\leq n),
+\]
+and $1_x=1^{1}_x$.
+For $0\leq i<k\leq n$, the space of \emph{composable pairs of $k$-cells in direction $i$} is $\Map(c_k,C)\times_{\Map(c_i,C)}\Map(c_k,C)$, formed along $(\sigma_i^+)^*$ and $(\sigma_i^-)^*$.
+Its points are triples $(y,z,p)$ with $p$ a path $y\sigma_i^+\simeq z\sigma_i^-$; we omit $p$ when it is understood.
+Under the identification with $\Map(c_k\amalg_{c_i}c_k,C)$ via $(\mathrm{in}_1,\mathrm{in}_2)$ (\use{item:cells-basic-globular-sums-simplices}), \emph{composition in direction $i$} is
+\[
+  \nabla_{i,k}^*\colon\Map(c_k,C)\mathop{\times}_{\Map(c_i,C)}\Map(c_k,C)\longrightarrow\Map(c_k,C),
+  \qquad (y,z,p)\longmapsto z\circ_iy.
+\]
+A union of components $U\subseteq\Map(c_k,C)$ is \emph{closed under $\circ_i$} if $z\circ_iy\in U$ whenever $(y,z,p)$ is composable in direction $i$ with $y,z\in U$.
+\end{definition}
+
+\begin{lemma}[Units and compositions on nerves]
+\label[{Identifies the nerve operators $s_0$ and $d_1$ with precomposition by the unit $\walkingid$ and walking composition $\nabla_{i,k}$.}]{lem:cells-nerve-operators}
+Let $n\geq0$ and let $C\in\Catn{n}$.
+For $0\leq i<k\leq n$, there is an equivalence
+\[
+  \Map(c_k\amalg_{c_i}c_k,C)\simeq(N_nC)_{1^i,2,1^{k-i-1},0^{n-k}},
+\]
+natural in $C$.
+Under this equivalence and $\Map(c_j,C)\simeq(N_nC)_{1^j0^{n-j}}$ (\use{src:cells-segal-model}), the following hold naturally in $C$:
+\begin{equations*}[rL1l]
+  \walkingid^* &\simeq s_0\colon(N_nC)_{1^{k-1},0,0^{n-k}}\longrightarrow(N_nC)_{1^{k-1},1,0^{n-k}} & \text{(coordinate $k$, $1\leq k\leq n$)},\\
+  \nabla_{i,k}^* &\simeq d_1\colon(N_nC)_{1^i,2,1^{k-i-1},0^{n-k}}\longrightarrow(N_nC)_{1^i,1,1^{k-i-1},0^{n-k}} & \text{(coordinate $i+1$, $0\leq i<k\leq n$)}.
+\end{equations*}
+\end{lemma}
+\begin{proof}[
+  label={prf:cells-nerve-operators},
+  proves={lem:cells-nerve-operators},
+  description={Applies the Segal condition and reducedness at $(1^i,2,1^{k-i-1},0^{n-k})$ and evaluates the simplicial operators on the representables $c_{k-1}$ and $c_k\amalg_{c_i}c_k$ via Yoneda.}
+]
+For $C\in\Catn{n}$ and $0\leq i<k\leq n$, applying the Segal condition in coordinate $i+1$ at $(1^i,\bullet,1^{k-i-1},0^{n-k})$ and reducedness at $m_{i+1}=0$ (\use{src:cells-segal-model}) gives natural equivalences
+\[
+  (N_nC)_{1^i,2,1^{k-i-1},0^{n-k}}
+  \simeq\Map(c_k,C)\mathop{\times}_{\Map(c_i,C)}\Map(c_k,C)
+  \simeq\Map(c_k\amalg_{c_i}c_k,C)
+\]
+(\use{item:cells-basic-globular-sums-simplices}).
+Since $N_n$ agrees with $\nu$ on compact gaunt strict $n$-categories (\use{src:cells-segal-model}), evaluating the nerve operators on $c_{k-1}$ and on $c_k\amalg_{c_i}c_k$ gives by Yoneda \cite[text={Theorem~8.3.3.13}, tag={03NJ}]{Lur18} the identifications
+\begin{equations*}[rL1l]
+  s_0 &= \walkingid^* & \text{(coordinate $k$ at $(1^{k-1},\bullet,0^{n-k})$)},\\
+  (d_2,d_1,d_0) &= (\mathrm{in}_1^*,\nabla_{i,k}^*,\mathrm{in}_2^*) & \text{(coordinate $i+1$ at $(1^i,\bullet,1^{k-i-1},0^{n-k})$)}.\qedhere
+\end{equations*}
+\end{proof}
+
+\begin{proposition}[Truncation adjoints and nerves]
+\label[{Constructs the fully faithful dimension inclusion $\iota$ and its left and right adjoints $\tau_{\leq k}\dashv\iota\dashv(-)_{\leq k}$ from constant extension and zero evaluation on reduced complete Segal nerves, and computes their values on globes and $\Theta_k$.}]{prop:cells-truncations}
+Let $n\geq0$ and let $0\leq k\leq n$.
+Let $\pi\colon(\Delta^{\op})^n\to(\Delta^{\op})^k$ drop the last $n-k$ coordinates, and let $z\colon(\Delta^{\op})^k\to(\Delta^{\op})^n$ insert $0^{n-k}$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Truncations.}]{item:cells-basic-truncations}
+    Under $N_n$ (\use{conv:cells-segal-nerve}), constant extension $\pi^*$ and zero evaluation $z^*$ restrict to a fully faithful functor $\iota_{k,n}\colon\Catn{k}\hookrightarrow\Catn{n}$ and a right adjoint $(-)_{\leq k}\colon\Catn{n}\to\Catn{k}$, and $\iota_{k,n}$ admits a left adjoint $\tau_{\leq k}\colon\Catn{n}\to\Catn{k}$:
+    \[
+      \tau_{\leq k}\dashv\iota_{k,n}\dashv(-)_{\leq k}.
+    \]
+  \item\label[{Compatibility of truncations with composition, $\Theta_k$, and globes.}]{item:cells-truncations-globes}
+    For $0\leq m\leq k\leq n$, we have $\iota_{k,n}\circ\iota_{m,k}\simeq\iota_{m,n}$, and the square
+    \[
+      \begin{tikzcd}
+        \Theta_k \arrow[r,hook] \arrow[d,hook] & \Theta_n \arrow[d,hook] \\
+        \Catn{k} \arrow[r,hook,"\iota_{k,n}"'] & \Catn{n}
+      \end{tikzcd}
+    \]
+    commutes up to equivalence, where the vertical functors are the embeddings of \use{prop:cells-globular-sums}.
+    Moreover, $\tau_{\leq k}(c_j)\simeq c_{\min(j,k)}$ for every $0\leq j\leq n$, and $\tau_{\leq k}(\walkingid)\colon\tau_{\leq k}(c_r)\to\tau_{\leq k}(c_{r-1})$ is an equivalence for every $k<r\leq n$.
+\end{enumerate}
+\end{proposition}
+
+Loubaton constructs a left and a right adjoint to the inclusion of $(\infty,n)$-categories into $(\infty,\omega)$-categories \cite[text={\S2.2.1}, label={auto:00e9c565064e:construction:9}]{Lou24}\hiddenmention{Lou24:auto:00e9c565064e:construction:10}.
+They restrict to the adjoints above (\mention{lem:cells-loubaton-truncations}), which we compute here using the Segal nerve.
+\begin{proof}[
+  label={prf:cells-truncations},
+  proves={prop:cells-truncations},
+  description={Restricts $\pi^*\dashv z^*$ to reduced complete Segal spaces, supplies $\tau_{\leq k}$ by the adjoint functor theorem, and computes $\tau_{\leq k}$ on globes and units via Yoneda and \mention{lem:cells-nerve-operators}.}
+]
+\emph{Assertion~\mention[short]{item:cells-basic-truncations}.}
+Since adjunctions compose, it suffices to treat $k=n-1$ with $n\geq1$.
+Because $[0]$ is initial in $\Delta^{\op}$, we have $z\dashv\pi$ with $\pi z=\id$, so $\pi^*\dashv z^*$ has invertible unit $\id\xrightarrow{\simeq}z^*\pi^*$, and $\pi^*$ is fully faithful.
+Constant simplicial spaces are complete Segal spaces.
+Hence both $\pi^*$ and $z^*$ preserve reducedness, the Segal condition, and completeness (\use{def:cells-complete-segal}), restricting to an adjunction $\iota_{n-1,n}\dashv(-)_{\leq n-1}$ with $\iota_{n-1,n}$ fully faithful.
+As a left adjoint, $\iota_{n-1,n}$ preserves small colimits \cite[text={Corollary~7.1.4.28}, tag={02KE}]{Lur18}; in particular, it is accessible.
+Since $\Catn{m}\hookrightarrow\Fun((\Delta^{\op})^m,\Spa)$ is reflective (\use{src:cells-segal-model}) and $\pi^*$ preserves small limits, $\iota_{n-1,n}$ preserves small limits.
+By the adjoint functor theorem \cite[text={Theorem~9.5.2.1}, tag={06Q5}]{Lur18}, $\iota_{n-1,n}$ admits a left adjoint $\tau_{\leq n-1}$.
+Composing these adjunctions along $\Catn{k}\hookrightarrow\Catn{k+1}\hookrightarrow\cdots\hookrightarrow\Catn{n}$ gives $\tau_{\leq k}\dashv\iota_{k,n}\dashv(-)_{\leq k}$.
+
+\emph{Assertion~\mention[short]{item:cells-truncations-globes}.}
+Because $\iota_{k,n}$ is given on nerves by constant extension $\pi^*$ in the last $n-k$ coordinates, we have $\iota_{k,n}\circ\iota_{m,k}\simeq\iota_{m,n}$.
+Since strict $n$-fold nerves of objects of $\Theta_k$ are constant in the last $n-k$ coordinates (\use{def:cells-strict-nerve}), the displayed square commutes up to equivalence.
+For every $D\in\Catn{k}$ and every $0\leq j\leq n$, the natural equivalences
+\[
+  \Map_{\Catn{k}}(\tau_{\leq k}c_j,D)
+  \simeq(N_n(\iota_{k,n} D))_{1^j0^{n-j}}
+  \simeq(N_kD)_{1^{\min(j,k)}0^{k-\min(j,k)}}
+  \simeq\Map_{\Catn{k}}(c_{\min(j,k)},D)
+\]
+yield $\tau_{\leq k}(c_j)\simeq c_{\min(j,k)}$ by Yoneda \cite[text={Theorem~8.3.3.13}, tag={03NJ}]{Lur18}.
+Finally, for $D\in\Catn{k}$ and $k<r\leq n$, constancy of $N_n(\iota_{k,n}D)=\pi^*N_kD$ in coordinate $r>k$ makes $s_0$ in coordinate $r$ an equivalence.
+By \use{lem:cells-nerve-operators}, $\walkingid^*\colon\Map(c_{r-1},\iota_{k,n}D)\to\Map(c_r,\iota_{k,n}D)$ is an equivalence naturally in $D$.
+By $\tau_{\leq k}\dashv\iota_{k,n}$ and Yoneda \cite[text={Theorem~8.3.3.13}, tag={03NJ}]{Lur18}, $\tau_{\leq k}(\walkingid)$ is an equivalence.
+\end{proof}
+
+\begin{notation}[Truncation functors]
+\label[{Fixes the symbols $\iota$, $\tau_{\leq k}$, and $(-)_{\leq k}$ for the truncation adjoints of \mention{prop:cells-truncations}.}]{not:cells-truncations}
+For $0\leq k\leq n$, the functors of \use{prop:cells-truncations} are denoted $\iota\colon\Catn{k}\hookrightarrow\Catn{n}$ (written $\iota_{k,n}$ when the dimensions need emphasis), $\tau_{\leq k}\colon\Catn{n}\to\Catn{k}$, and $(-)_{\leq k}\colon\Catn{n}\to\Catn{k}$.
+\end{notation}
+
+\begin{notation}[Globular boundaries]
+\label[{Defines the face poset $\Face_k$, its hemispheres $\Face_k^\pm$, the globular boundary $\partial c_k$ as a colimit in $\Catn{n}$ with structure maps $\sigma_i^\epsilon\colon c_i\to\partial c_k$, boundary inclusions, and spheres.}]{not:globular-boundaries}
+For $k\geq0$, let $\Face_k=\{(i,\epsilon):0\leq i<k,\ \epsilon\in\{-,+\}\}$ ordered by $(i,\epsilon)<(j,\delta)\Leftrightarrow i<j$.
+For $1\leq k\leq n+1$, write $\Face_k^\pm=\Face_{k-1}\cup\{(k-1,\pm)\}\subseteq\Face_k$.
+For $0\leq k\leq n+1$, let $\Face_k\to\Theta_n$ be the functor $(i,\epsilon)\mapsto c_i$ sending $(i,\epsilon)<(j,\delta)$ to $\sigma_i^\epsilon\colon c_i\to c_j$; this is well defined by the strict globular identity $\sigma_j^\delta\sigma_i^\epsilon=\sigma_i^\epsilon\colon c_i\to c_r$ for $0\leq i<j<r\leq n$ and $\epsilon,\delta\in\{-,+\}$ (\use{not:pasting-globes}).
+The \emph{boundary of the $k$-globe} is the colimit in $\Catn{n}$
+\[
+  \partial c_k=\colim_{(i,\epsilon)\in\Face_k}c_i,
+  \qquad \partial c_0=\varnothing.
+\]
+For $(i,\epsilon)\in\Face_k$, write $\sigma_i^\epsilon\colon c_i\to\partial c_k$ for the structure map of this colimit at $(i,\epsilon)$.
+For $0\leq k\leq n$, the cocone $(\sigma_i^\epsilon\colon c_i\to c_k)$ induces the \emph{boundary inclusion} $\partial c_k\to c_k$.
+A functor $\partial c_k\to C$ is a \emph{$(k-1)$-sphere} of $C$.
+\end{notation}
+
+\begin{lemma}[Nerves and pushouts of globe boundaries]
+\label[{Exhibits each globular boundary as a pushout of two lower globes in $\Catn{n}$ and pointwise on nerves, identifies its nerve with the strict nerve of the compact gaunt boundary, and proves degreewise injectivity of $N_n\partial c_k\to N_nc_k$.}]{lem:cells-boundary-nerve}
+Let $n\geq0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Boundary pushouts in $\Catn{n}$.}]{item:cells-boundary-nerve-pushout}
+    For every $1\leq k\leq n+1$, the globular boundary $\partial c_k$ of \use{not:globular-boundaries} fits into a pushout square in $\Catn{n}$:
+    \[
+      \begin{tikzcd}
+        \partial c_{k-1} \arrow[r] \arrow[d] \arrow[dr, po] & c_{k-1} \arrow[d,"\sigma_{k-1}^+"] \\
+        c_{k-1} \arrow[r,"\sigma_{k-1}^-"'] & \partial c_k.
+      \end{tikzcd}
+    \]
+  \item\label[{Nerves of globe boundaries.}]{item:cells-boundary-nerve-strict}
+    For every $0\leq k\leq n+1$, write $\partial c_k^{\mathrm{str}}$ for the strict $n$-category $\varnothing$ if $k=0$ and $\Sigma^{k-1}(\{0,1\})$ if $1\leq k\leq n+1$.
+    Then $\partial c_k^{\mathrm{str}}$ is compact gaunt and $N_n\partial c_k\simeq\nu(\partial c_k^{\mathrm{str}})$, where $\partial c_k$ is the colimit of \use{not:globular-boundaries}.
+    For $1\leq k\leq n+1$, $N_n\partial c_k\simeq N_nc_{k-1}\amalg_{N_n\partial c_{k-1}}N_nc_{k-1}$ pointwise in $\Fun((\Delta^{\op})^n,\Spa)$.
+    For $0\leq k\leq n$, the map $N_n\partial c_k\to N_nc_k$ is a degreewise injection of set-valued functors.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[
+  label={prf:cells-boundary-nerve},
+  proves={lem:cells-boundary-nerve},
+  description={Decomposes the face poset $\Face_k$ into its hemispheres $\Face_k^\pm$ for the categorical pushout, identifies the strict boundary as an iterated suspension $\Sigma^{k-1}(\{0,1\})$, and deduces degreewise injectivity and pointwise pushouts from \mention{lem:cells-strict-suspension-nerve} and \mention{lem:cells-discrete-pushouts}.}
+]
+\emph{Assertion~\mention[short]{item:cells-boundary-nerve-pushout}.}
+For $1\leq k\leq n+1$, the subposets $\Face_k^\pm=\Face_{k-1}\cup\{(k-1,\pm)\}\subseteq\Face_k$ cover every chain of $\Face_k$ with intersection $\Face_{k-1}$ and have maxima $(k-1,\pm)$.
+Hence their colimits are $c_{k-1}$ by \use{item:unival-lur09-cofinality-final} and \cite[text={dual of Corollary~7.2.2.3}, tag={02XR}]{Lur18}.
+Applying \use{src:mocc-pushout-colimits} yields the displayed pushout square in $\Catn{n}$.
+
+\emph{Assertion~\mention[short]{item:cells-boundary-nerve-strict}.}
+For $n\geq1$, the strict suspension $\Sigma$ of \use{not:pasting-globes} agrees on $\Theta_{n-1}$ with the wreath suspension $\Sigma$ of \use{not:cells-theta} by the embedding formula following \cite[text={Definition~6.1}, label={dfn:wreathproduct}]{BSP21}\hiddenuse{BSP21:auto:5a1018611088:equation-:19}.
+In strict $n$-categories, define $\partial c_0^{\mathrm{str}}=\varnothing$, $c_k=\Sigma^k(c_0)$ for $0\leq k\leq n$, and
+\[
+  \partial c_k^{\mathrm{str}}=\Sigma^{k-1}(\{0,1\})\cong c_{k-1}\amalg_{\partial c_{k-1}^{\mathrm{str}}}c_{k-1}
+  \qquad(1\leq k\leq n+1),
+\]
+where $\{0,1\}$ is regarded as a discrete strict $(n-k+1)$-category; for $1\leq k\leq n$, $\Sigma(\varnothing)=\{0,1\}$ so $\partial c_k^{\mathrm{str}}=\Sigma^k(\varnothing)$, and $\partial c_k^{\mathrm{str}}\to c_k$ equals $\Sigma^k(\varnothing\to c_0)$ for $0\leq k\leq n$.
+Each $\partial c_k^{\mathrm{str}}$ ($0\leq k\leq n+1$) is gaunt, and it is compact by induction on $k$ along the displayed pushouts (\use{lem:cells-globular-sums-compact}).
+Hence $N_n\partial c_k^{\mathrm{str}}\simeq\nu(\partial c_k^{\mathrm{str}})$ by \use{src:cells-segal-model} and \use{item:cells-gaunt-nerves-local}, with $\nu(\varnothing)=\varnothing$ initial.
+
+By \use{lem:cells-strict-suspension-nerve} applied $k$ times to the injection $\nu(\varnothing)=\varnothing\hookrightarrow\ast=\nu(c_0)$ in dimension $n-k$, the map $\nu(\partial c_k^{\mathrm{str}})\to\nu(c_k)$ is degreewise injective for every $0\leq k\leq n$.
+We next show by induction on $k\geq1$, simultaneously for all ambient dimensions $n\geq k-1$, that in $\sSet_n$ we have $\nu(\partial c_k^{\mathrm{str}})\cong\nu(c_{k-1})\amalg_{\nu(\partial c_{k-1}^{\mathrm{str}})}\nu(c_{k-1})$ degreewise in $\Set$.
+For $k=1$ and every $n\geq0$, $\nu(\partial c_1^{\mathrm{str}})=\{0,1\}=\nu(c_0)\amalg_\varnothing\nu(c_0)$ degreewise.
+For $k\geq2$ and $n\geq k-1$, the summand formula of \use{item:cells-strict-suspension-nerve-iso} shows that $\Sigma^\Delta\colon\sSet_{n-1}\to\sSet_n$ preserves degreewise pushouts in $\Set$, because coproducts commute with pushouts in $\Set$ and $\{0,1\}\amalg_{\{0,1\}}\{0,1\}\cong\{0,1\}$.
+Applying $\Sigma^\Delta$ to the inductive pushout for $k-1$ in ambient dimension $n-1$ yields the degreewise pushout for $k$ in ambient dimension $n$.
+
+For every $1\leq k\leq n+1$, the map $\nu(\partial c_{k-1}^{\mathrm{str}})\to\nu(c_{k-1})$ is degreewise injective because $k-1\leq n$.
+By \use{lem:cells-discrete-pushouts} applied degreewise, the square of strict nerves with corners $\nu(\partial c_{k-1}^{\mathrm{str}})$, $\nu(c_{k-1})$, $\nu(c_{k-1})$, and $\nu(\partial c_k^{\mathrm{str}})$ is a pushout in $\Fun((\Delta^{\op})^n,\Spa)$, and hence in the reflective subcategory $\Catn{n}$ (\use{src:cells-segal-model}).
+Induction on $0\leq k\leq n+1$ using~\mention[short]{item:cells-boundary-nerve-pushout} therefore identifies the colimit $\partial c_k$ of \use{not:globular-boundaries} with $\partial c_k^{\mathrm{str}}$ in $\Catn{n}$, yielding $N_n\partial c_k\simeq\nu(\partial c_k^{\mathrm{str}})$ and all assertions of~\mention[short]{item:cells-boundary-nerve-strict}.
+\end{proof}
+
+\begin{proposition}[Basic properties of cells and globes]
+\label[{Establishes monomorphicity of identity maps, cell spaces of spaces, and strict globular identities in $\Theta_n$ and $\Catn{n}$.}]{prop:cells-basic}
+Let $n\geq0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Identities.}]{item:cells-basic-identities}
+    For every $C\in\Catn{n}$ and every $1\leq k\leq n$, $\walkingid^*\colon\Map(c_{k-1},C)\to\Map(c_k,C)$ is a monomorphism.
+  \item\label[{Spaces.}]{item:cells-basic-spaces}
+    For every $0\leq k\leq n$ and every $X\in\Spa=\Catn{0}$ viewed in $\Catn{n}$ via \use{not:cells-truncations}, $\Map(c_0,X)\simeq X$ and $(\walkingid^{k})^*\colon\Map(c_0,X)\to\Map(c_k,X)$ is an equivalence.
+  \item\label[{Globular identities.}]{item:cells-basic-globular-identities}
+    For all signs $\epsilon,\delta\in\{-,+\}$, the following identities hold in $\Theta_n$, and hence in $\Catn{n}$:
+    \begin{enumerate}[label=\textup{(\alph*)}]
+      \item\label[{Composition of globular face inclusions.}]{item:cells-basic-composition-globular-face-inclusions}
+        $\sigma_j^\delta\sigma_i^\epsilon=\sigma_i^\epsilon\colon c_i\to c_k$ for $0\leq i<j<k\leq n$;
+      \item\label[{Identity collapse and globular faces.}]{item:cells-basic-identity-collapse-globular-faces}
+        $\walkingid\,\sigma_{k-1}^\epsilon=\id_{c_{k-1}}$ for $1\leq k\leq n$, and $\walkingid\,\sigma_i^\epsilon=\sigma_i^\epsilon\colon c_i\to c_{k-1}$ for $0\leq i<k-1<n$;
+      \item\label[{Codiagonals and globular faces.}]{item:cells-basic-codiagonals-globular-faces}
+        $\nabla_{i,k}\,\sigma_j^\epsilon=(\sigma_j^\epsilon\amalg_{c_i}\sigma_j^\epsilon)\,\nabla_{i,j}$ for $0\leq i<j<k\leq n$, and $\nabla_{i,k}\,\sigma_i^-=\mathrm{in}_1\sigma_i^-$, $\nabla_{i,k}\,\sigma_i^+=\mathrm{in}_2\sigma_i^+$;
+      \item\label[{Retractions of globular codiagonals.}]{item:cells-basic-retractions-globular-codiagonals}
+        $r_{i,k}^+\nabla_{i,k}=\id_{c_k}=r_{i,k}^-\nabla_{i,k}$ for $0\leq i<k\leq n$;
+      \item\label[{Identity collapse and globular codiagonals.}]{item:cells-basic-identity-collapse-globular-codiagonals}
+        $(\walkingid\amalg_{c_i}\walkingid)\,\nabla_{i,k}=\nabla_{i,k-1}\,\walkingid$ for $0\leq i<k-1<n$;
+      \item\label[{Iterated identity collapse and globular codiagonals.}]{item:cells-basic-iterated-identity-codiagonals}
+        $(\walkingid^{\ell}\amalg_{c_i}\walkingid^{\ell})\,\nabla_{i,k}=\nabla_{i,k-\ell}\,\walkingid^{\ell}$ for $0\leq i<k\leq n$ and $0\leq\ell<k-i$.
+    \end{enumerate}
+\end{enumerate}
+\end{proposition}
+\begin{proof}[
+  label={prf:cells-basic},
+  proves={prop:cells-basic},
+  description={Deduces identity monomorphisms from complete Segal degeneracies, evaluates constant nerves on spaces, and transports strict globular identities along $\Theta_n\hookrightarrow\Catn{n}$.}
+]
+\emph{Assertion~\mention[short]{item:cells-basic-identities}.}
+By \use{lem:cells-nerve-operators}, $\walkingid^*\colon\Map(c_{k-1},C)\to\Map(c_k,C)$ is $s_0\colon W_0\to W_1$ for the complete Segal space $W_\bullet=(N_nC)_{1^{k-1},\bullet,0^{n-k}}$ (\use{def:cells-complete-segal}, \use{conv:cells-segal-nerve}).
+By \use{src:cells-complete-segal-degeneracy} and \use{lem:cells-space-monomorphisms}, $s_0$ is an equivalence onto a union of components of $W_1$, hence a monomorphism.
+
+\emph{Assertion~\mention[short]{item:cells-basic-spaces}.}
+By \use{item:cells-basic-truncations}, $N_n(\iota_{0,n}X)$ is constant at $X$.
+Hence $\Map(c_0,X)\simeq X$, and by \use{lem:cells-nerve-operators}, $(\walkingid^k)^*$ is equivalent to $\id_X$.
+
+\emph{Assertion~\mention[short]{item:cells-basic-globular-identities}.}
+Identities~\mention[short]{item:cells-basic-composition-globular-face-inclusions}--\mention[short]{item:cells-basic-identity-collapse-globular-codiagonals} hold in strict $n$-categories, and iterating~\mention[short]{item:cells-basic-identity-collapse-globular-codiagonals} yields~\mention[short]{item:cells-basic-iterated-identity-codiagonals}.
+Passing along $\Theta_n\hookrightarrow\Catn{n}$ (\use{item:cells-basic-globular-sums-simplices}) transports them to $\Catn{n}$.
+\end{proof}
+
+\begin{lemma}[Lower-dimensional objects]
+\label[{For $k\leq n$, the inclusion of $(\infty,k)$-categories preserves small limits, small colimits, and the named globular objects and maps; its right-adjoint counit is monic and induces equivalences on maps from lower-dimensional objects, its unit is an equivalence, and $c_0$ is terminal.}]{lem:cells-lower-objects}
+Let $0\leq k\leq n$ and let $\iota\colon\Catn{k}\hookrightarrow\Catn{n}$ be the functor of \use{not:cells-truncations}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Lower-dimensional inclusion preserves limits and colimits.}]{item:cells-lower-objects-dimensional-inclusion-preserves-limits-colimits}
+    The functor $\iota$ preserves small limits and small colimits.
+  \item\label[{Lower-dimensional inclusion preserves globular structure.}]{item:cells-lower-objects-dimensional-inclusion-preserves-globular-structure}
+    We have $\iota(c_j)\simeq c_j$ for $0\leq j\leq k$, $\iota(c_j\amalg_{c_i}c_j)\simeq c_j\amalg_{c_i}c_j$ for $0\leq i<j\leq k$, and $\iota(\partial c_j)\simeq\partial c_j$ for $0\leq j\leq k+1$; under these equivalences, $\iota$ sends $\sigma_i^\epsilon$, $\walkingid$, $\nabla_{i,j}$, $r_{i,j}^\pm$, and the boundary inclusions to the maps of the same names.
+  \item\label[{Mapping spaces and the truncation counit.}]{item:cells-lower-objects-mapping-spaces-truncation-counit}
+    For $A\in\Catn{k}$ and $C\in\Catn{n}$, composition with the counit $\iota(C_{\leq k})\to C$ is an equivalence $\Map(\iota A,\iota(C_{\leq k}))\xrightarrow{\simeq}\Map(\iota A,C)$, and the unit $A\to(\iota A)_{\leq k}$ is an equivalence.
+  \item\label[{The truncation counit is a monomorphism.}]{item:cells-lower-objects-truncation-counit-monomorphism}
+    The counit $\iota(C_{\leq k})\to C$ is a monomorphism in $\Catn{n}$.
+  \item\label[{Terminality of the $0$-globe.}]{item:cells-lower-objects-terminal}
+    The $0$-globe $c_0\simeq\iota_{0,n}(\ast)$ is terminal in $\Catn{n}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[
+  label={prf:cells-lower-objects},
+  proves={lem:cells-lower-objects},
+  description={Uses the two adjoints for preservation of limits and colimits, compatibility on globular sums for the named maps, full faithfulness for the unit, naturality against iterated units to test the diagonal of the counit on globes, and limit preservation for terminality of $c_0$.}
+]
+\emph{Assertion~\mention[short]{item:cells-lower-objects-dimensional-inclusion-preserves-limits-colimits}.}
+The functor $\iota$ is both a left and a right adjoint (\use{item:cells-basic-truncations}), hence preserves small limits and small colimits \cite[text={Corollary~7.1.4.28}, tag={02KE}]{Lur18}.
+
+\emph{Assertion~\mention[short]{item:cells-lower-objects-dimensional-inclusion-preserves-globular-structure}.}
+Compatibility with $\Theta_k\hookrightarrow\Theta_n$ (\use{item:cells-truncations-globes}) gives the equivalences on globular sums and their structure maps, and preservation of small colimits (\mention[short]{item:cells-lower-objects-dimensional-inclusion-preserves-limits-colimits}) gives the equivalences on the boundary colimits $\partial c_j$ of \use{not:globular-boundaries}.
+
+\emph{Assertion~\mention[short]{item:cells-lower-objects-mapping-spaces-truncation-counit}.}
+Full faithfulness of $\iota$ (\use{item:cells-basic-truncations}) makes the first factor of the adjunction equivalence $\Map(A,C_{\leq k})\to\Map(\iota A,\iota(C_{\leq k}))\to\Map(\iota A,C)$ an equivalence, hence also the second.
+Likewise, $\Map(A',A)\to\Map(A',(\iota A)_{\leq k})\simeq\Map(\iota A',\iota A)$ is an equivalence for every $A'\in\Catn{k}$, so the unit $A\to(\iota A)_{\leq k}$ is an equivalence by Yoneda \cite[text={Theorem~8.3.3.13}, tag={03NJ}]{Lur18}.
+
+\emph{Assertion~\mention[short]{item:cells-lower-objects-truncation-counit-monomorphism}.}
+By \cite[text={Corollary~7.6.2.27}, tag={05FT}]{Lur18}, the counit $\iota(C_{\leq k})\to C$ is a monomorphism if and only if its diagonal is an equivalence.
+Since $\Map(c_r,-)$ preserves pullbacks, by \use{item:cells-gaunt-nerves-detect} it suffices to show that $\Map(c_r,-)$ sends the counit to a monomorphism of spaces for every $0\leq r\leq n$.
+For $r\leq k$, it induces an equivalence by~\mention[short]{item:cells-lower-objects-mapping-spaces-truncation-counit}.
+For $r>k$, consider the naturality square for $\walkingid^{r-k}\colon c_r\to c_k$:
+\[
+  \begin{tikzcd}[column sep=3.4em]
+    \Map\bigl(c_k,\iota(C_{\leq k})\bigr) \arrow[r] \arrow[d,"(\walkingid^{r-k})^*"'] &
+    \Map(c_k,C) \arrow[d,"(\walkingid^{r-k})^*"] \\
+    \Map\bigl(c_r,\iota(C_{\leq k})\bigr) \arrow[r] &
+    \Map(c_r,C).
+  \end{tikzcd}
+\]
+The top map is an equivalence by~\mention[short]{item:cells-lower-objects-mapping-spaces-truncation-counit}, and the left map is an equivalence by \use{item:cells-truncations-globes} and $\tau_{\leq k}\dashv\iota$.
+Hence the bottom map is equivalent to the right map, which is a composite of monomorphisms of spaces by \use{item:cells-basic-identities} and therefore a monomorphism.
+
+\emph{Assertion~\mention[short]{item:cells-lower-objects-terminal}.}
+Since $\ast$ is terminal in $\Catn{0}=\Spa$ and $\iota_{0,n}\colon\Catn{0}\hookrightarrow\Catn{n}$ preserves small limits by~\mention[short]{item:cells-lower-objects-dimensional-inclusion-preserves-limits-colimits}, $c_0\simeq\iota_{0,n}(\ast)$ is terminal in $\Catn{n}$.
+\end{proof}
+
+\begin{convention}[Suppressing dimension inclusions]
+\label[{Suppresses dimension inclusions $\iota\colon\Catn{k}\hookrightarrow\Catn{n}$ from the notation.}]{conv:cells-inclusions-groupoid}
+From now on, $\iota$ (\use{lem:cells-lower-objects}) is omitted from the notation: for $0\leq k\leq n$, $\Catn{k}\hookrightarrow\Catn{n}$ is treated as a full subcategory closed under small limits and colimits and containing $c_j$ for $j\leq k$, $c_j\amalg_{c_i}c_j$ for $i<j\leq k$, and $\partial c_j$ for $j\leq k+1$.
+\end{convention}
+
+\begin{notation}[Groupoid completion]
+\label[{Fixes notation $\abs{-}=\tau_{\leq0}\colon\Catn{n}\to\Spa$ for groupoid completion and $\eta_X\colon X\to\abs{X}$ for its unit.}]{not:cells-groupoid-completion}
+Write $\abs{-}=\tau_{\leq0}\colon\Catn{n}\to\Spa$ for \emph{groupoid completion}, the left adjoint to $\Spa=\Catn{0}\hookrightarrow\Catn{n}$ (\use{not:cells-truncations}), and write $\eta_X\colon X\to\abs{X}$ for its unit at $X\in\Catn{n}$.
+\end{notation}
+
+\begin{lemma}[Cells above the dimension are iterated identities]
+\label[{For $C\in\Catn{k}$ and $k\leq i\leq j\leq n$, iterated identity induces an equivalence from $i$-cells to $j$-cells of $C$, with either $i$-face map as inverse when $i<j$.}]{lem:cells-truncation-globes}
+Let $0\leq k\leq i\leq j\leq n$ and let $C\in\Catn{k}$.
+Then
+\[
+  (\walkingid^{j-i})^*\colon\Map(c_i,C)\longrightarrow\Map(c_j,C)
+\]
+is an equivalence, and if $i<j$ its inverse is $(\sigma_i^\epsilon)^*$ for either sign $\epsilon\in\{-,+\}$.
+\end{lemma}
+\begin{proof}[
+  label={prf:cells-truncation-globes},
+  proves={lem:cells-truncation-globes},
+  description={Transposes $(\walkingid^{j-i})^*$ across the left-truncation adjunction $\tau_{\leq k}\dashv\iota$ where $\tau_{\leq k}(\walkingid)$ is invertible above dimension $k$, then identifies its inverse from the globular face-unit identity.}
+]
+By \use{item:cells-truncations-globes}, $\tau_{\leq k}(\walkingid)\colon\tau_{\leq k}(c_r)\to\tau_{\leq k}(c_{r-1})$ is an equivalence for every $i<r\leq j$, so their composite $\tau_{\leq k}(\walkingid^{j-i})$ is an equivalence (trivially for $i=j$).
+Under $\tau_{\leq k}\dashv\iota$ (\use{item:cells-basic-truncations}), $(\walkingid^{j-i})^*$ identifies with the equivalence $\Map_{\Catn{k}}(\tau_{\leq k}c_i,C)\xrightarrow{\simeq}\Map_{\Catn{k}}(\tau_{\leq k}c_j,C)$.
+If $i<j$, then $\walkingid^{j-i}\sigma_i^\epsilon=\id_{c_i}$ by \use{item:cells-basic-identity-collapse-globular-faces}, so $(\sigma_i^\epsilon)^*$ is a left inverse, and hence the inverse, of $(\walkingid^{j-i})^*$.
+\end{proof}
+
+\begin{lemma}[Identity cells are units for composition]
+\label[{For a composable pair of $k$-cells in direction $i<k$, if either factor lies in the image of $(k-i)$-fold identity, the composite is equivalent to the other factor.}]{lem:cells-unit-decompositions}
+Let $C\in\Catn{n}$, let $0\leq i<k\leq n$, and let $(y,z,p)$ be a composable pair of $k$-cells of $C$ in direction $i$ (\use{def:cells-composition}).
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Left composition with an identity cell.}]{item:cells-unit-decompositions-left-composition-identity-cell}
+    If $z\in\im\bigl((\walkingid^{k-i})^*\bigr)$, then $z\circ_iy\simeq y$.
+  \item\label[{Right composition with an identity cell.}]{item:cells-unit-decompositions-right-composition-identity-cell}
+    If $y\in\im\bigl((\walkingid^{k-i})^*\bigr)$, then $z\circ_iy\simeq z$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[
+  label={prf:cells-unit-decompositions},
+  proves={lem:cells-unit-decompositions},
+  description={Pastes the globular-sum pushout with the retraction $r_{i,k}^+$ in $\Catn{n}$ so that $\Map(-,C)$ identifies pairs with an identity factor as the image of $(r_{i,k}^+)^*$, then applies $r_{i,k}^+\nabla_{i,k}=\id_{c_k}$.}
+]
+We prove~\mention[short]{item:cells-unit-decompositions-left-composition-identity-cell}; the proof of~\mention[short]{item:cells-unit-decompositions-right-composition-identity-cell} follows by exchanging $\mathrm{in}_1$ with $\mathrm{in}_2$, $\sigma_i^-$ with $\sigma_i^+$, and $r_{i,k}^+$ with $r_{i,k}^-$.
+Consider the commutative diagram in $\Catn{n}$
+\[
+  \begin{tikzcd}[column sep=3.2em]
+    c_i \arrow[r,"\sigma_i^-"] \arrow[d,"\sigma_i^+"'] \arrow[dr, po] &
+    c_k \arrow[r,"\walkingid^{k-i}"] \arrow[d,"\mathrm{in}_2"] &
+    c_i \arrow[d,"\sigma_i^+"] \\
+    c_k \arrow[r,"\mathrm{in}_1"'] &
+    c_k\amalg_{c_i}c_k \arrow[r,"r_{i,k}^+"'] &
+    c_k.
+  \end{tikzcd}
+\]
+The left square is a pushout (\use{item:cells-basic-globular-sums-simplices}), and the outer rectangle has horizontal composites $\walkingid^{k-i}\sigma_i^-=\id_{c_i}$ (\use{item:cells-basic-identity-collapse-globular-faces}) and $r_{i,k}^+\mathrm{in}_1=\id_{c_k}$ (\use{not:pasting-globes}), hence is also a pushout.
+By pushout cancellation \cite[text={Proposition~7.6.2.40}, tag={03FZ}]{Lur18}, the right square is a pushout in $\Catn{n}$, so applying $\Map(-,C)$ exhibits $\Map(c_k,C)$ via $(r_{i,k}^+)^*$ as the pullback of $\mathrm{in}_2^*\colon\Map(c_k\amalg_{c_i}c_k,C)\to\Map(c_k,C)$ along $(\walkingid^{k-i})^*$.
+Thus every composable pair $(y,z,p)$ with $z\in\im((\walkingid^{k-i})^*)$ lifts to some $y'\in\Map(c_k,C)$ with $(y,z,p)\simeq(r_{i,k}^+)^*y'$.
+Applying $\mathrm{in}_1^*$ gives $y\simeq(r_{i,k}^+\mathrm{in}_1)^*y'=y'$, and applying $\nabla_{i,k}^*$ gives $z\circ_iy\simeq(r_{i,k}^+\nabla_{i,k})^*y'=y'\simeq y$ by \use{item:cells-basic-retractions-globular-codiagonals}.
+\end{proof}
+
+
+\section{The factorization system}\label{sec:cells-factorization}
+
+\begin{definition}[Orthogonality, factorization systems, and saturated classes]
+\label[{Introduces left and right orthogonality, orthogonal classes $S^\perp$ and ${}^\perp S$, factorization systems, and saturated classes of morphisms.}]{def:cells-orthogonality}
+Let $\cC$ be an $\infty$-category and let $S$ be a collection of morphisms of $\cC$.
+Write $a\perp b$ when a morphism $a$ is \emph{left orthogonal} to $b$ (and $b$ is \emph{right orthogonal} to $a$) in the sense of \cite[text={Definition~9.6.6.1}, tag={04NN}]{Lur18}, and write ${}^\perp S$ and $S^\perp$ for the collections of morphisms left and right orthogonal to $S$.
+A \emph{factorization system} on $\cC$ is a pair $(S_L,S_R)$ of collections of morphisms in the sense of \cite[text={Definition~9.6.8.1}, tag={04PD}]{Lur18}.
+If $\cC$ is presentable, a class of morphisms of $\cC$ is \emph{saturated} if it contains all equivalences and is closed under composition, cobase change, and small colimits in $\Fun([1],\cC)$ (\cite[text={Definition~9.6.9.2}, tag={06X4}]{Lur18}, \cite[text={Remark~9.6.9.7}, tag={06X9}]{Lur18}).
+\end{definition}
+
+\begin{proposition}[Orthogonal classes]
+\label[{Records Kerodon's Subsection 9.6.6 closure properties: orthogonal classes contain the equivalences and are closed under retracts and composition, with right and left cancellation, base and cobase change, and closure under the limits, respectively colimits, that exist in the ambient category.}]{src:cells-htt-orthogonal-classes}
+Let $\cC$ be an $\infty$-category and let $S$ be a collection of morphisms of $\cC$ (\use{def:cells-orthogonality}).
+The classes $S^\perp$ and ${}^\perp S$ contain all equivalences (\cite[text={Remark~9.6.6.9}, tag={06WA}]{Lur18}) and are closed under retracts (\cite[text={Corollary~9.6.6.13}, tag={04P3}]{Lur18}) and composition (\cite[text={Proposition~9.6.6.10}, tag={06WB}]{Lur18}).
+If $g\in S^\perp$, then $f\in S^\perp$ if and only if $gf\in S^\perp$; if $f\in{}^\perp S$, then $g\in{}^\perp S$ if and only if $gf\in{}^\perp S$ (\cite[text={Remark~9.6.6.3}, tag={04NQ}]{Lur18}, \cite[text={Proposition~9.6.6.10}, tag={06WB}]{Lur18}).
+The class $S^\perp$ is closed under base change and under $K$-indexed limits in $\Fun([1],\cC)$ whenever $\cC$ admits $K$-indexed limits; dually (\cite[text={Remark~9.6.6.3}, tag={04NQ}]{Lur18}), ${}^\perp S$ is closed under cobase change (\cite[text={Corollary~9.6.6.14}, tag={04P4}]{Lur18}) and under $K$-indexed colimits in $\Fun([1],\cC)$ whenever $\cC$ admits $K$-indexed colimits (\cite[text={Proposition~9.6.6.12}, tag={06WC}]{Lur18}).
+\end{proposition}
+
+\begin{proposition}[{Orthogonality across adjunctions \cite[text={Remark~5.2.8.7}, label={smule}]{Lur09}}]
+\label[{Records Lurie's Remark 5.2.8.7: for an adjunction $F\dashv G$, $f\perp G(g)$ if and only if $F(f)\perp g$.}]{src:cells-htt-adjoint-orthogonality}
+For an adjunction $F\dashv G$ between $\infty$-categories, a morphism $f$ of the source of $F$ and a morphism $g$ of the source of $G$ satisfy $f\perp G(g)$ if and only if $F(f)\perp g$ (\use{def:cells-orthogonality}).
+\end{proposition}
+
+\begin{proposition}[{Factorization classes are orthogonals \cite[text={Proposition~9.6.8.13}, tag={04PJ}]{Lur18} and \cite[text={Remark~9.6.8.2}, tag={04PE}]{Lur18}}]
+\label[{Records Kerodon's Proposition 9.6.8.13 and Remark 9.6.8.2: each class of a factorization system is the orthogonal of the other.}]{src:cells-htt-factorization-orthogonals}
+If $(S_L,S_R)$ is a factorization system on an $\infty$-category $\cC$ (\use{def:cells-orthogonality}), then $S_L={}^\perp S_R$ and $S_R=S_L^\perp$.
+\end{proposition}
+
+\begin{proposition}[{Factorizations form a trivial fibration \cite[text={Proposition~9.6.8.8}, tag={04QD}]{Lur18}}]
+\label[{Records Kerodon's Proposition 9.6.8.8: for a factorization system whose classes are equivalence-stable and contain the equivalences, restricting composable pairs in the two classes to their composite is a trivial Kan fibration.}]{src:cells-htt-factorization-fibration}
+Let $(S_L,S_R)$ be a factorization system on an $\infty$-category $\cC$ (\use{def:cells-orthogonality}) whose classes are stable under equivalence in $\Fun([1],\cC)$ and contain every equivalence.
+Let $\Fun'([2],\cC)\hookrightarrow\Fun([2],\cC)$ be the full subcategory of composable pairs $(a,m)$ with $a\in S_L$ and $m\in S_R$.
+Then restriction along $d^1\colon[1]\to[2]$ ($0\mapsto0$, $1\mapsto2$) is a trivial Kan fibration $\Fun'([2],\cC)\xrightarrow{\simeq}\Fun([1],\cC)$.
+\end{proposition}
+
+\begin{proposition}[{Left orthogonals are saturated \cite[text={Example~9.6.9.3}, tag={06X5}]{Lur18}}]
+\label[{Records Kerodon's Example 9.6.9.3: in a presentable infinity-category every left orthogonal class is saturated.}]{src:cells-htt-saturated-orthogonals}
+If $\cC$ is a presentable $\infty$-category, then ${}^\perp S$ is saturated (\use{def:cells-orthogonality}) for every collection $S$ of morphisms of $\cC$.
+\end{proposition}
+
+\begin{proposition}[{Saturated classes of small generation \cite[text={Theorem~9.6.9.8}, tag={04PN}]{Lur18} and \cite[text={Remark~9.6.9.6}, tag={06X8}]{Lur18}}]
+\label[{Records Kerodon's Theorem 9.6.9.8 and Remark 9.6.9.6 for the saturated class generated by a small set: it is the left class of a factorization system with right class its right orthogonal.}]{src:cells-htt-small-generation}
+Let $\cC$ be a presentable $\infty$-category, let $S$ be a small set of morphisms of $\cC$, and let $\overline S$ be the smallest saturated class containing $S$ (\use{def:cells-orthogonality}).
+Then $(\overline S,\overline S^\perp)$ is a factorization system on $\cC$.
+\end{proposition}
+
+\begin{proposition}[{The right class is reflective \cite[text={Lemma~5.2.8.19}, label={prefukt}]{Lur09}}]
+\label[{Records Lurie's Lemma 5.2.8.19: the right class of a factorization system spans a reflective full subcategory of the arrow category, with units having source component in the left class and target component an equivalence.}]{src:cells-htt-right-class-reflective}
+For a factorization system $(S_L,S_R)$ on an $\infty$-category $\cC$ (\use{def:cells-orthogonality}), the full subcategory of $\Fun([1],\cC)$ spanned by $S_R$ is reflective, and a morphism $h\to g$ of $\Fun([1],\cC)$ with $g\in S_R$ is a reflection unit exactly when its source component lies in $S_L$ and its target component is an equivalence.
+\end{proposition}
+
+\begin{corollary}[The left class is coreflective]
+\label[{The left class of a factorization system spans a coreflective full subcategory of the arrow category, with counits having source component an equivalence and target component in the right class.}]{cor:cells-left-class-coreflective}
+For a factorization system $(S_L,S_R)$ on an $\infty$-category $\cC$, the full subcategory of $\Fun([1],\cC)$ spanned by $S_L$ is coreflective with counits having source component an equivalence and target component in $S_R$.
+\end{corollary}
+\begin{proof}[label={prf:cells-left-class-coreflective}, proves={cor:cells-left-class-coreflective}, description={Applies the reflectivity of the right class to the opposite factorization system.}]
+The axioms of \use{def:cells-orthogonality} are self-dual, so $(S_R,S_L)$ is a factorization system on $\cC^{\op}$; apply \use{src:cells-htt-right-class-reflective} to it.
+\end{proof}
+
+\begin{lemma}[Orthogonality and mapping spaces]
+\label[{For two morphisms in an $\infty$-category, their mapping-space square is cartesian exactly when the first is left orthogonal to the second; in that case composition with the second induces equivalences on the indicated undercategory mapping spaces.}]{lem:cells-orthogonality}
+Let $a\colon A\to P$ and $b\colon B\to Q$ be morphisms of an $\infty$-category $\cC$, and consider the naturality square of mapping spaces
+\begin{equation}\label{eq:cells-orthogonality}
+  \begin{tikzcd}
+    \Map(P,B) \arrow[r,"a^*"] \arrow[d,"b_*"'] & \Map(A,B) \arrow[d,"b_*"] \\
+    \Map(P,Q) \arrow[r,"a^*"'] & \Map(A,Q).
+  \end{tikzcd}
+\end{equation}
+The square \mention{eq:cells-orthogonality} is cartesian if and only if $a\perp b$ (\use{def:cells-orthogonality}).
+In this case, for every $u\colon A\to B$, postcomposition with $b$ is an equivalence
+\[
+  \Map_{\cC_{A/}}\bigl((P,a),(B,u)\bigr)\xrightarrow{\ \simeq\ }\Map_{\cC_{A/}}\bigl((P,a),(Q,bu)\bigr).
+\]
+\end{lemma}
+\begin{proof}[
+  label={prf:cells-orthogonality},
+  proves={lem:cells-orthogonality},
+  description={Tests the mapping-space comparison on fibres over each map from the source and identifies these fibres with undercategory mapping spaces, giving the cited characterization of orthogonality.}
+]
+\mention{eq:cells-orthogonality} is cartesian if and only if $\Map(P,B)\to\Map(A,B)\times_{\Map(A,Q)}\Map(P,Q)$ is an equivalence on fibres over every $u\in\Map(A,B)$.
+These fibres are naturally $\Map_{\cC_{A/}}((P,a),(B,u))$ and $\Map_{\cC_{A/}}((P,a),(Q,bu))$ with the induced map given by postcomposition with $b$.
+Equivalence for every $u$ is the reformulation of $a\perp b$ in \cite[text={dual of Corollary~9.6.6.25}, tag={04NY}]{Lur18}.
+\end{proof}
+
+\begin{definition}[Inert functors]
+\label[{Defines the finite generating set $S_n$ of units and walking compositions in dimensions at most $n$, defines inert functors by right orthogonality to $S_n$, and fixes the class $\Inert$, the arrow $C\inertto D$, the full inert overcategory $(\Catn{n})^{\Inert}_{/D}$, and wide inert subcategories $\cA^{\Inert}$.}]{def:cells-conduche}
+Let $n\geq0$, and let $S_n$ be the finite set of morphisms of $\Catn{n}$
+\[
+  S_n=\{\walkingid\colon c_k\to c_{k-1}\ :\ 1\leq k\leq n\}
+  \cup\{\nabla_{i,k}\colon c_k\to c_k\amalg_{c_i}c_k\ :\ 0\leq i<k\leq n\}
+\]
+of \use{not:pasting-globes}.
+A functor $f\colon C\to D$ in $\Catn{n}$ is \emph{inert} if $s\perp f$ for every $s\in S_n$ (\use{def:cells-orthogonality}), that is, $\Inert=S_n^\perp$.
+Write $C\inertto D$ for an inert functor and $(\Catn{n})^{\Inert}_{/D}\hookrightarrow(\Catn{n})_{/D}$ for the full subcategory spanned by the inert functors $C\inertto D$.
+For every full subcategory $\cA\hookrightarrow\Catn{n}$, write $\cA^{\Inert}\to\cA$ for the wide subcategory spanned by the inert functors in $\cA$ (\cite[text={Corollary~4.1.2.12}, tag={01CR}]{Lur18}, \cite[text={Definition~4.1.2.13}, tag={01CS}]{Lur18}).
+\end{definition}
+
+\begin{notation}[Inert mapping spaces]
+\label[{Fixes the notation for the components of a mapping space represented by inert functors.}]{not:cells-inert-mapping-spaces}
+For $C,D\in\Catn{n}$, write $\Map^{\Inert}(C,D)\subseteq\Map(C,D)$ for the union of components consisting of inert functors (\use{def:cells-conduche}).
+\end{notation}
+
+\begin{definition}[Active functors]
+\label[{Defines an active functor as one left orthogonal to every inert functor, and fixes the class $\Act$, the arrow $A\actto P$, and the full active undercategory $(\Catn{n})^{\Act}_{A/}$.}]{def:pasting-orthogonal-marks}
+A functor $a\colon A\to P$ in $\Catn{n}$ is \emph{active} if $a\perp b$ for every inert functor $b\colon B\inertto Q$ (\use{def:cells-conduche}), that is, $\Act={}^\perp\Inert$.
+Write $A\actto P$ for an active functor and $(\Catn{n})^{\Act}_{A/}\hookrightarrow(\Catn{n})_{A/}$ for the full subcategory spanned by the active functors $A\actto P$.
+\end{definition}
+
+To test whether a functor $f$ is inert, it suffices to test the top-dimensional walking compositions $\nabla_{i,n}$ (\mention{prop:cells-top-binary-tests}).
+For $i<k<n$, the walking composition $\nabla_{i,k}$ is a retract of $\nabla_{i,n}$, so $\nabla_{i,n}\perp f$ implies $\nabla_{i,k}\perp f$.
+For $1\leq k\leq n$, the unit $\walkingid\colon c_k\to c_{k-1}$ is a retract of $r^-_{k-1,k}$, and $\nabla_{k-1,k}\perp f$ implies $r^-_{k-1,k}\perp f$ by left cancellation in $r^-_{k-1,k}\nabla_{k-1,k}=\id_{c_k}$.
+
+\needspace{6\baselineskip}
+\begin{proposition}[Top-dimensional walking compositions detect inert functors]
+\label[{A functor of $(\infty,n)$-categories is inert if and only if its mapping-space square is cartesian on the top-dimensional walking compositions $\nabla_{i,n}$ for $0\leq i<n$.}]{prop:cells-top-binary-tests}
+Let $n\geq0$.
+A functor $f\colon C\to D$ in $\Catn{n}$ is inert (\use{def:cells-conduche}) if and only if for every $0\leq i<n$, \mention{eq:cells-orthogonality} is cartesian for $a=\nabla_{i,n}$ and $b=f$.
+\end{proposition}
+\begin{proof}[
+  label={prf:cells-top-binary-tests},
+  proves={prop:cells-top-binary-tests},
+  description={Retracts every lower walking composition $\nabla_{i,k}$ from $\nabla_{i,n}$ in $\Theta_n$, cancels $\nabla_{k-1,k}$ from $r_{k-1,k}^-\nabla_{k-1,k}=\id_{c_k}$, and exhibits each unit $\walkingid\colon c_k\to c_{k-1}$ as a retract of $r_{k-1,k}^-$ by a commutative diagram in $\Theta_n$.}
+]
+Necessity holds because $\{\nabla_{i,n}\ :\ 0\leq i<n\}\subseteq S_n$ (\use{def:cells-conduche}).
+For $n=0$, both sets are empty and sufficiency is vacuous.
+Assume $n\geq1$ and suppose that for every $0\leq i<n$, $\nabla_{i,n}\perp f$ (\use{lem:cells-orthogonality}).
+
+\emph{Step~1: lower walking compositions lie in ${}^\perp\{f\}$.}
+Fix $0\leq i<k<n$, and put $s=\sigma_k^-\colon c_k\to c_n$ and $p=\walkingid^{n-k}\colon c_n\to c_k$ in $\Theta_n$ (\use{not:pasting-globes}).
+By \use{item:cells-basic-composition-globular-face-inclusions} and \use{item:cells-basic-identity-collapse-globular-faces}, we have $ps=\id_{c_k}$, and for each $\epsilon\in\{-,+\}$, $s\sigma_i^\epsilon=\sigma_i^\epsilon$ and $p\sigma_i^\epsilon=\sigma_i^\epsilon$.
+By \use{item:cells-basic-codiagonals-globular-faces} and \use{item:cells-basic-iterated-identity-codiagonals}, the diagram
+\[
+  \begin{tikzcd}[column sep=3.4em]
+    c_k \arrow[r,"s"] \arrow[d,"\nabla_{i,k}"'] &
+    c_n \arrow[r,"p"] \arrow[d,"\nabla_{i,n}"] &
+    c_k \arrow[d,"\nabla_{i,k}"] \\
+    c_k\amalg_{c_i}c_k \arrow[r,"s\amalg_{c_i}s"'] &
+    c_n\amalg_{c_i}c_n \arrow[r,"p\amalg_{c_i}p"'] &
+    c_k\amalg_{c_i}c_k
+  \end{tikzcd}
+\]
+commutes in the ordinary $1$-category $\Theta_n$, with horizontal composites $\id_{c_k}$ and $\id_{c_k\amalg_{c_i}c_k}$.
+Passing along $\Theta_n\hookrightarrow\Catn{n}$ (\use{item:cells-basic-globular-sums-simplices}) exhibits $\nabla_{i,k}$ as a retract of $\nabla_{i,n}$ in $\Fun([1],\Catn{n})$.
+Because ${}^\perp\{f\}$ is closed under retracts (\use{src:cells-htt-orthogonal-classes}), we obtain $\nabla_{i,k}\perp f$.
+
+\emph{Step~2: units lie in ${}^\perp\{f\}$.}
+Fix $1\leq k\leq n$.
+By hypothesis when $k=n$ and by Step~1 when $k<n$, we have $\nabla_{k-1,k}\in{}^\perp\{f\}$.
+Since $r_{k-1,k}^-\circ\nabla_{k-1,k}=\id_{c_k}\in{}^\perp\{f\}$ (\use{item:cells-basic-retractions-globular-codiagonals}), left cancellation of ${}^\perp\{f\}$ (\use{src:cells-htt-orthogonal-classes}) gives $r_{k-1,k}^-\in{}^\perp\{f\}$.
+Consider the diagram in the ordinary $1$-category $\Theta_n$:
+\[
+  \begin{tikzcd}[column sep=3.6em]
+    c_k \arrow[r,"\mathrm{in}_1"] \arrow[d,"\walkingid"'] &
+    c_k\amalg_{c_{k-1}}c_k \arrow[r,"r_{k-1,k}^+"] \arrow[d,"r_{k-1,k}^-"] &
+    c_k \arrow[d,"\walkingid"] \\
+    c_{k-1} \arrow[r,"\sigma_{k-1}^-"'] &
+    c_k \arrow[r,"\walkingid"'] &
+    c_{k-1}.
+  \end{tikzcd}
+\]
+By \use{not:pasting-globes} and \use{item:cells-basic-identity-collapse-globular-faces}, the horizontal composites are $r_{k-1,k}^+\circ\mathrm{in}_1=\id_{c_k}$ and $\walkingid\circ\sigma_{k-1}^-=\id_{c_{k-1}}$, and the left square commutes because $r_{k-1,k}^-\circ\mathrm{in}_1=\sigma_{k-1}^-\circ\walkingid$.
+The right square commutes on both pushout summands of $c_k\amalg_{c_{k-1}}c_k$:
+\begin{equations*}[rL1rL]
+  \walkingid\circ r_{k-1,k}^+\circ\mathrm{in}_1&=\walkingid, &
+  \walkingid\circ r_{k-1,k}^-\circ\mathrm{in}_1&=\walkingid\circ\sigma_{k-1}^-\circ\walkingid=\walkingid,\\
+  \walkingid\circ r_{k-1,k}^+\circ\mathrm{in}_2&=\walkingid\circ\sigma_{k-1}^+\circ\walkingid=\walkingid, &
+  \walkingid\circ r_{k-1,k}^-\circ\mathrm{in}_2&=\walkingid.
+\end{equations*}
+Passing along $\Theta_n\hookrightarrow\Catn{n}$ (\use{item:cells-basic-globular-sums-simplices}) exhibits $\walkingid\colon c_k\to c_{k-1}$ as a retract of $r_{k-1,k}^-$ in $\Fun([1],\Catn{n})$.
+Closure of ${}^\perp\{f\}$ under retracts (\use{src:cells-htt-orthogonal-classes}) gives $\walkingid\in{}^\perp\{f\}$.
+
+Combining the hypothesis with Steps~1 and~2 shows that $S_n\subseteq{}^\perp\{f\}$, so $f$ is inert (\use{def:cells-conduche}, \use{lem:cells-orthogonality}).
+\end{proof}
+
+\begin{proposition}[The active--inert factorization system]
+\label[{Active and inert functors form a functorial factorization system on $\Catn{n}$ with contractible spaces of factorizations; the active class is generated by $S_n$ under saturation, and the two classes satisfy the stated closure, cancellation, and intersection properties.}]{prop:cells-ofs}
+Let $n\geq0$.
+The pair $(\Act,\Inert)$ of \use{def:pasting-orthogonal-marks} and~\use{def:cells-conduche} is a factorization system on $\Catn{n}$ in the sense of \use{def:cells-orthogonality}: every functor $f$ admits a factorization $f\simeq m\circ a$ with $a$ active and $m$ inert.
+Moreover:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Generation of the active class.}]{item:cells-ofs-generation-active-class}
+    $\Act$ is the smallest class of morphisms of $\Catn{n}$ containing $S_n$ and all equivalences and closed under composition, small colimits in $\Fun([1],\Catn{n})$, and cobase change.
+  \item\label[{Composition, retracts, and equivalence closure.}]{item:cells-ofs-composition-retracts-equivalence-closure}
+    $\Act$ and $\Inert$ contain all equivalences and are closed under composition, retracts, and equivalence in $\Fun([1],\Catn{n})$.
+  \item\label[{Limits and base change preserve inert maps.}]{item:cells-ofs-limits-base-change-preserve-inert-maps}
+    $\Inert$ is closed under small limits in $\Fun([1],\Catn{n})$ and under base change.
+  \item\label[{Cancellation in the factorization classes.}]{item:cells-ofs-cancellation-factorization-classes}
+    Let $f\colon X\to Y$ and $g\colon Y\to Z$ be functors: if $f,gf\in\Act$ then $g\in\Act$, and if $g,gf\in\Inert$ then $f\in\Inert$.
+  \item\label[{Simultaneously active and inert maps are equivalences.}]{item:cells-ofs-simultaneously-active-inert-maps-equivalences}
+    A functor is both active and inert if and only if it is an equivalence.
+  \item\label[{Contractible active-inert factorizations.}]{item:cells-ofs-contractible-active-inert-factorizations}
+    Let $\Fun'([2],\Catn{n})\hookrightarrow\Fun([2],\Catn{n})$ be the full subcategory of diagrams $X\xactto[a]Y\xinertto[m]Z$ with $a\in\Act$ and $m\in\Inert$.
+    Restriction along $d^1\colon[1]\to[2]$ ($0\mapsto0$, $1\mapsto2$) is a trivial Kan fibration
+    \[
+      d^1\colon\Fun'([2],\Catn{n})\xrightarrow{\ \simeq\ }\Fun([1],\Catn{n}).
+    \]
+    In particular, the space of sections of $d^1$ is contractible; choosing a section
+    \[
+      \Fun([1],\Catn{n})\longrightarrow\Fun'([2],\Catn{n})
+    \]
+    fixes a globally functorial active--inert factorization of every arrow, unique up to contractible choice.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[
+  label={prf:cells-ofs},
+  proves={prop:cells-ofs},
+  description={Applies presentable-category factorization to the saturated class generated by the finite set $S_n$, identifies its orthogonals, deduces closure and functoriality from Lurie's factorization-system results, and uses self-orthogonality to show that the intersection consists of equivalences.}
+]
+By \use{def:cells-conduche} and \use{def:pasting-orthogonal-marks}, $\Inert=S_n^\perp$ and $\Act={}^\perp(S_n^\perp)$.
+Let $\overline S$ be the smallest saturated class in the presentable $\infty$-category $\Catn{n}$ (\use{conv:cells-theory-n-categories}) containing the finite set $S_n$.
+By \use{src:cells-htt-saturated-orthogonals} and \use{src:cells-htt-small-generation}, $(\overline S,\overline S^\perp)$ is a factorization system and ${}^\perp(S_n^\perp)$ is saturated.
+Since $S_n\subseteq\overline S\subseteq{}^\perp(S_n^\perp)$, taking right orthogonals gives $\overline S^\perp=S_n^\perp=\Inert$, and \use{src:cells-htt-factorization-orthogonals} gives $\overline S={}^\perp(\overline S^\perp)=\Act$, proving the first assertion and~\mention[short]{item:cells-ofs-generation-active-class}.
+Assertions~\mention[short]{item:cells-ofs-composition-retracts-equivalence-closure}--\mention[short]{item:cells-ofs-cancellation-factorization-classes} and~\mention[short]{item:cells-ofs-contractible-active-inert-factorizations} follow from \use{src:cells-htt-orthogonal-classes}, \use{src:cells-htt-factorization-orthogonals} and \use{src:cells-htt-factorization-fibration}.
+For~\mention[short]{item:cells-ofs-composition-retracts-equivalence-closure}, note that equivalent arrows of $\Fun([1],\Catn{n})$ are retracts of each other.
+For~\mention[short]{item:cells-ofs-contractible-active-inert-factorizations}, the space of sections of the trivial Kan fibration $d^1\colon\Fun'([2],\Catn{n})\xrightarrow{\simeq}\Fun([1],\Catn{n})$ of \use{src:cells-htt-factorization-fibration} is contractible, and choosing one section fixes the globally functorial active--inert factorization.
+For~\mention[short]{item:cells-ofs-simultaneously-active-inert-maps-equivalences}, equivalences lie in $\Act\cap\Inert$ by~\mention[short]{item:cells-ofs-composition-retracts-equivalence-closure}; conversely, if $f\colon X\to Y$ lies in $\Act\cap\Inert$, cartesianness of \mention{eq:cells-orthogonality} for $a=b=f$ (\use{lem:cells-orthogonality}) lifts $(\id_X,\id_Y)$ (with constant path at $f$) to an inverse $r\colon Y\to X$ with $rf\simeq\id_X$ and $fr\simeq\id_Y$.
+\end{proof}
+
+\begin{corollary}[Closure properties of active functors]
+\label[{Records closure of active functors under composition, small arrow-category colimits, and cobase change, and activity of globular generators and iterated units.}]{cor:cells-active-closure}
+Let $n\geq0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Active maps are closed under colimits and cobase change.}]{item:pasting-orthogonal-marks-active-maps-closed-colimits-cobase-change}
+    Active functors of $\Catn{n}$ are closed under composition, small colimits in $\Fun([1],\Catn{n})$, and cobase change.
+  \item\label[{Globular identity collapses are active.}]{item:pasting-orthogonal-marks-globular-identity-collapses-active}
+    The elements of $S_n$ and their composites are active; in particular, $\walkingid^{\ell}\colon c_j\actto c_{j-\ell}$ is active for $0\leq\ell\leq j\leq n$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}[
+  label={prf:cells-active-closure},
+  proves={cor:cells-active-closure},
+  description={Reads closure and generator activity directly from the saturation characterization of the active class.}
+]
+Both assertions are contained in \use{prop:cells-ofs}\mention[short]{item:cells-ofs-generation-active-class}--\mention[short]{item:cells-ofs-composition-retracts-equivalence-closure}.
+\end{proof}
+
+\begin{lemma}[Change of dimension for inert functors]
+\label[{Right truncation preserves inert functors, and a functor of $(\infty,k)$-categories is inert there exactly when it is so among $(\infty,n)$-categories; in particular every map of spaces is inert.}]{lem:cells-dimension}
+Let $0\leq k\leq n$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Truncation preserves inert maps.}]{item:cells-dimension-truncation-preserves-inert-maps}
+    If $f$ is an inert functor of $\Catn{n}$, then $f_{\leq k}$ is an inert functor of $\Catn{k}$.
+  \item\label[{Inertness is independent of ambient dimension.}]{item:cells-dimension-inertness-independent-ambient}
+    A functor of $\Catn{k}$ is inert in $\Catn{k}$ if and only if it is inert in $\Catn{n}$.
+  \item\label[{Maps of spaces are inert.}]{item:cells-dimension-maps-spaces-inert}
+    Every map of spaces is an inert functor of $\Catn{n}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[
+  label={prf:cells-dimension},
+  proves={lem:cells-dimension},
+  description={Transfers inertness along $\iota\dashv(-)_{\leq k}$, tests $\tau_{\leq k}\dashv\iota$ solely on top walking compositions $\nabla_{i,n}$ in the two regimes $k\leq i<n$ and $0\leq i<k$, and specializes to $k=0$.}
+]
+Write $\iota\colon\Catn{k}\hookrightarrow\Catn{n}$ for the inclusion with $\tau_{\leq k}\dashv\iota\dashv(-)_{\leq k}$ (\use{item:cells-basic-truncations}), so $\tau_{\leq k}\iota\simeq\id_{\Catn{k}}$ and $(\iota(-))_{\leq k}\simeq\id_{\Catn{k}}$ (\use{item:cells-lower-objects-mapping-spaces-truncation-counit}).
+For every $s\in S_k$, the arrow $\iota(s)$ is equivalent in $\Fun([1],\Catn{n})$ to an element of $S_n$ (\use{item:cells-lower-objects-dimensional-inclusion-preserves-globular-structure}).
+
+\emph{Assertion~\mention[short]{item:cells-dimension-truncation-preserves-inert-maps}.}
+If $f$ is inert in $\Catn{n}$, then for every $s\in S_k$ we have $\iota(s)\perp f$ (\use{def:cells-conduche}, \use{src:cells-htt-orthogonal-classes}), so $s\perp f_{\leq k}$ by \use{src:cells-htt-adjoint-orthogonality}.
+Hence $f_{\leq k}$ is inert in $\Catn{k}$.
+
+\emph{Assertion~\mention[short]{item:cells-dimension-inertness-independent-ambient}.}
+Let $f$ be a morphism of $\Catn{k}$.
+If $\iota(f)$ is inert in $\Catn{n}$, then $f\simeq(\iota f)_{\leq k}$ is inert in $\Catn{k}$ by~\mention[short]{item:cells-dimension-truncation-preserves-inert-maps}.
+Conversely, assume $f$ is inert in $\Catn{k}$.
+If $n=0$, then $k=0$ and $\iota=\id_{\Spa}$, so there is nothing to prove.
+Assume $n\geq1$.
+By \use{prop:cells-top-binary-tests}, \use{lem:cells-orthogonality}, and \use{src:cells-htt-adjoint-orthogonality}, $\iota(f)$ is inert in $\Catn{n}$ if and only if for every $0\leq i<n$, $\tau_{\leq k}(\nabla_{i,n})\perp f$.
+Fix $0\leq i<n$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item
+    Suppose $k\leq i<n$.
+    Then $\tau_{\leq k}(\walkingid^{n-i})$ is an equivalence (\use{item:cells-truncations-globes}), so the identities $\walkingid^{n-i}\sigma_i^\epsilon=\id_{c_i}$ ($\epsilon\in\{-,+\}$, \use{item:cells-basic-identity-collapse-globular-faces}) imply that $\tau_{\leq k}(\sigma_i^-)$ and $\tau_{\leq k}(\sigma_i^+)$ are equivalences.
+    Because the left adjoint $\tau_{\leq k}$ preserves the pushout $c_n\amalg_{c_i}c_n$ (\use{item:cells-basic-globular-sums-simplices}, \cite[text={Corollary~7.1.4.28}, tag={02KE}]{Lur18}), $\tau_{\leq k}(\mathrm{in}_1)$ is a cobase change of $\tau_{\leq k}(\sigma_i^-)$ and hence an equivalence.
+    The identities $r_{i,n}^+\mathrm{in}_1=\id_{c_n}$ (\use{not:pasting-globes}) and $r_{i,n}^+\nabla_{i,n}=\id_{c_n}$ (\use{item:cells-basic-retractions-globular-codiagonals}) therefore show that $\tau_{\leq k}(r_{i,n}^+)$ and $\tau_{\leq k}(\nabla_{i,n})$ are equivalences, so $\tau_{\leq k}(\nabla_{i,n})\perp f$ (\use{src:cells-htt-orthogonal-classes}).
+  \item
+    Suppose $0\leq i<k$.
+    Then $0\leq n-k<n-i$, so \use{item:cells-basic-iterated-identity-codiagonals} gives $(\walkingid^{n-k}\amalg_{c_i}\walkingid^{n-k})\nabla_{i,n}=\nabla_{i,k}\walkingid^{n-k}$ in $\Theta_n$.
+    Applying the colimit-preserving functor $\tau_{\leq k}$ yields a commutative square in $\Catn{k}$ whose vertical arrows $\tau_{\leq k}(\walkingid^{n-k})$ and $\tau_{\leq k}(\walkingid^{n-k})\amalg_{\id_{c_i}}\tau_{\leq k}(\walkingid^{n-k})$ are equivalences (\use{item:cells-truncations-globes}).
+    Therefore $\tau_{\leq k}(\nabla_{i,n})\simeq\tau_{\leq k}(\iota\nabla_{i,k})\simeq\nabla_{i,k}\in S_k$ in $\Fun([1],\Catn{k})$, so $\tau_{\leq k}(\nabla_{i,n})\perp f$ (\use{src:cells-htt-orthogonal-classes}).
+\end{enumerate}
+Hence $\iota(f)$ is inert in $\Catn{n}$.
+
+\emph{Assertion~\mention[short]{item:cells-dimension-maps-spaces-inert}.}
+Because $S_0=\varnothing$, every map in $\Catn{0}=\Spa$ is inert in $\Catn{0}$, and hence inert in $\Catn{n}$ by~\mention[short]{item:cells-dimension-inertness-independent-ambient} at $k=0$.
+\end{proof}
+
+\begin{lemma}[Change of dimension for active functors]
+\label[{Activity is unchanged on passing from $(\infty,k)$-categories to $(\infty,n)$-categories and is preserved by left truncation.}]{lem:pasting-orthogonal-marks}
+Let $0\leq k\leq n$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Activeness is independent of ambient dimension.}]{item:pasting-orthogonal-marks-activeness-independent-ambient-dimension}
+    A functor of $\Catn{k}$ is active in $\Catn{k}$ if and only if it is active in $\Catn{n}$.
+  \item\label[{Truncation preserves active maps.}]{item:pasting-orthogonal-marks-truncation-preserves-active-maps}
+    If $a$ is an active functor of $\Catn{n}$, then $\tau_{\leq k}(a)$ is an active functor of $\Catn{k}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[
+  label={prf:pasting-orthogonal-marks},
+  proves={lem:pasting-orthogonal-marks},
+  description={Transfers orthogonality along the left and right truncation adjunctions via adjoint orthogonality and dimension invariance of inert functors.}
+]
+Write $\iota\colon\Catn{k}\hookrightarrow\Catn{n}$ for the inclusion with $\tau_{\leq k}\dashv\iota\dashv(-)_{\leq k}$ (\use{item:cells-basic-truncations}).
+
+\emph{Assertion~\mention[short]{item:pasting-orthogonal-marks-activeness-independent-ambient-dimension}.}
+Let $a$ be active in $\Catn{k}$ and let $b$ be inert in $\Catn{n}$.
+By \use{src:cells-htt-adjoint-orthogonality}, $\iota(a)\perp b$ if and only if $a\perp b_{\leq k}$, which holds since $b_{\leq k}$ is inert by \use{item:cells-dimension-truncation-preserves-inert-maps}.
+Hence $\iota(a)$ is active in $\Catn{n}$.
+Conversely, let $\iota(a)$ be active in $\Catn{n}$ and let $b$ be inert in $\Catn{k}$.
+Then $\iota(b)$ is inert in $\Catn{n}$ (\use{item:cells-dimension-inertness-independent-ambient}), so $\iota(a)\perp\iota(b)$, and hence $a\perp b$ by full faithfulness of $\iota$.
+Thus $a$ is active in $\Catn{k}$.
+
+\emph{Assertion~\mention[short]{item:pasting-orthogonal-marks-truncation-preserves-active-maps}.}
+Let $a$ be active in $\Catn{n}$ and let $b$ be inert in $\Catn{k}$.
+Then $\iota(b)$ is inert in $\Catn{n}$ (\use{item:cells-dimension-inertness-independent-ambient}), so $a\perp\iota(b)$, and hence $\tau_{\leq k}(a)\perp b$ by \use{src:cells-htt-adjoint-orthogonality}.
+Thus $\tau_{\leq k}(a)$ is active in $\Catn{k}$.
+\end{proof}
+
+
+\section{Supports and low dimensions}\label{sec:cells-supports}
+
+\begin{definition}[Supports]
+\label[{Defines a support of a functor $x$ as its active--inert factorization; for a cell, calls the middle object with its active map the marked support.}]{def:cells-support}
+Let $x\colon X\to C$ be a functor in $\Catn{n}$.
+A \emph{support} of $x$ is a factorization
+\[
+  X\xactto[s_x]\Supp(x)\xinertto[j_x]C,
+  \qquad j_x\circ s_x\simeq x,
+\]
+with $s_x$ active and $j_x$ inert.
+For a $k$-cell $x\colon c_k\to C$, the pair $(\Supp(x),s_x)$ is the \emph{marked support} of $x$ and $s_x$ is its \emph{mark}.
+\end{definition}
+
+\begin{notation}[Functorial supports]
+\label[{Fixes globally functorial supports by choosing one section of the trivial Kan fibration $d^1\colon\Fun'([2],\Catn{n})\xrightarrow{\simeq}\Fun([1],\Catn{n})$ and denotes the middle object by $\Supp(x)$.}]{not:cells-support-object}
+Choosing one section of the trivial Kan fibration $d^1\colon\Fun'([2],\Catn{n})\xrightarrow{\simeq}\Fun([1],\Catn{n})$ of \use{item:cells-ofs-contractible-active-inert-factorizations} assigns to every functor $x\colon X\to C$ a support $X\xactto[s_x]\Supp(x)\xinertto[j_x]C$ (\use{def:cells-support}), globally functorial in $x$ and unique up to contractible choice; write $\Supp(x)$ for its middle object.
+\end{notation}
+
+\begin{lemma}[Functorial inert images]
+\label[{Proves that for every $\infty$-category $\cC$ with a factorization system $(\Act,\Inert)$ and every $Z\in\cC$, $(\cC^{\Inert})_{/Z}\hookrightarrow\cC_{/Z}$ is a reflective full subcategory whose reflection units lie in $\Act$, globally functorial once a section of $d^1\colon\Fun'([2],\cC)\xrightarrow{\simeq}\Fun([1],\cC)$ is chosen.}]{lem:cells-functorial-inert-images}
+Let $\cC$ be an $\infty$-category equipped with a factorization system $(\Act,\Inert)$ in the sense of \use{def:cells-orthogonality}, and let $Z\in\cC$.
+Then $(\cC^{\Inert})_{/Z}\hookrightarrow\cC_{/Z}$ is a reflective full subcategory whose reflection units lie in $\Act$.
+Moreover, choosing one section of the trivial Kan fibration $d^1\colon\Fun'([2],\cC)\xrightarrow{\simeq}\Fun([1],\cC)$ of \use{src:cells-htt-factorization-fibration} restricts over $Z$ to a reflection functor with active units, unique up to contractible choice and globally functorial in arrows of $\cC$.
+\end{lemma}
+\begin{proof}[
+  label={prf:cells-functorial-inert-images},
+  proves={lem:cells-functorial-inert-images},
+  description={Uses right cancellation for fullness, takes vertical fibres in the orthogonality square to establish the reflection universal property, and restricts a section of the factorization trivial Kan fibration over $Z$.}
+]
+This reflection is the fibre over $Z$ of \mention{src:cells-htt-right-class-reflective}.
+By right cancellation (\use{src:cells-htt-orthogonal-classes}), every arrow in $\cC_{/Z}$ between objects in $\Inert$ lies in $\Inert$, so $(\cC^{\Inert})_{/Z}\hookrightarrow\cC_{/Z}$ is full.
+Let $f\colon X\to Z$ be an object of $\cC_{/Z}$ with factorization $X\xactto[a_f]Y\xinertto[m]Z$, and let $(W,r)\in(\cC^{\Inert})_{/Z}$.
+Taking vertical fibres over $m$ in the square \mention{eq:cells-orthogonality} for $a_f\perp r$ (\use{lem:cells-orthogonality}) shows that the map
+\[
+  a_f^*\colon\Map_{\cC_{/Z}}\bigl((Y,m),(W,r)\bigr)\longrightarrow\Map_{\cC_{/Z}}\bigl((X,f),(W,r)\bigr)
+\]
+is an equivalence.
+By \cite[text={Proposition~6.2.2.19}, tag={02FA}]{Lur18}, $(\cC^{\Inert})_{/Z}\hookrightarrow\cC_{/Z}$ admits a left adjoint whose unit components are active.
+Since $\Act$ and $\Inert$ are orthogonals, they contain the equivalences and are stable under equivalence (\use{src:cells-htt-factorization-orthogonals}, \use{src:cells-htt-orthogonal-classes}); so a section of the trivial Kan fibration $d^1\colon\Fun'([2],\cC)\xrightarrow{\simeq}\Fun([1],\cC)$ of \use{src:cells-htt-factorization-fibration} restricts on target-$Z$ fibres $\Fun'([2],\cC)_Z\xrightarrow{\simeq}\cC_{/Z}$ to this reflection functor with active units, fixing global functoriality uniquely up to contractible choice.
+\end{proof}
+
+\begin{notation}[The inert-image functor]
+\label[{Fixes notation $\im_Z\colon\cC_{/Z}\to(\cC^{\Inert})_{/Z}$ and $a_f\colon(X,f)\to\im_Z(f)$ for the reflection functor and active unit of \mention{lem:cells-functorial-inert-images}.}]{not:cells-inert-image}
+In the setting of \use{lem:cells-functorial-inert-images}, fix a section of $d^1\colon\Fun'([2],\cC)\xrightarrow{\simeq}\Fun([1],\cC)$, and write
+\[
+  \im_Z\colon\cC_{/Z}\longrightarrow(\cC^{\Inert})_{/Z}
+\]
+for the resulting reflection functor and $a_f\colon(X,f)\to\im_Z(f)$ for its active unit at $(X,f)\in\cC_{/Z}$.
+For $\cC=\Catn{n}$ we use the section fixed in \use{not:cells-support-object}, so that $\im_Z(f)=(\Supp(f),j_f)$ and $a_f=s_f$.
+\end{notation}
+
+\begin{lemma}[Supports under composition]
+\label[{Precomposing a functor by an active functor or postcomposing it by an inert functor preserves its support object.}]{lem:cells-support-composition}
+Let $x\colon X\to C$ be a functor in $\Catn{n}$ with support $X\xactto[s_x]\Supp(x)\xinertto[j_x]C$ (\use{def:cells-support}).
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Support under active precomposition.}]{item:cells-support-composition-active-precomposition}
+    For every active functor $a\colon X'\actto X$, $X'\xactto[s_xa]\Supp(x)\xinertto[j_x]C$ is a support of $xa$.
+  \item\label[{Support under inert postcomposition.}]{item:cells-support-composition-inert-postcomposition}
+    For every inert functor $m\colon C\inertto D$, $X\xactto[s_x]\Supp(x)\xinertto[mj_x]D$ is a support of $mx$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[
+  label={prf:cells-support-composition},
+  proves={lem:cells-support-composition},
+  description={Uses composition closure of active and inert functors to retain the support factorization.}
+]
+For~\mention[short]{item:cells-support-composition-active-precomposition}, $s_xa$ is active by \use{item:cells-ofs-composition-retracts-equivalence-closure} and $j_x(s_xa)\simeq xa$.
+For~\mention[short]{item:cells-support-composition-inert-postcomposition}, $mj_x$ is inert by the same clause and $(mj_x)s_x\simeq mx$.
+\end{proof}
+
+\needspace{4\baselineskip}
+\begin{proposition}[Supports into spaces]
+\label[{A functor into a space is inert if and only if its source is a space; the unit of groupoid completion is active, the support of a functor into a space is its groupoid-completion factorization, and groupoid completion inverts every active functor.}]{prop:cells-supports-into-spaces}
+Let $n\geq0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Inert maps into spaces.}]{item:cells-supports-into-spaces-inert-maps}
+    A functor $x\colon X\to W$ in $\Catn{n}$ with target $W\in\Spa\hookrightarrow\Catn{n}$ is inert if and only if $X\in\Spa$.
+  \item\label[{The groupoid-completion unit is active.}]{item:cells-supports-into-spaces-groupoid-completion-unit-active}
+    For every $X\in\Catn{n}$, the unit $\eta_X\colon X\actto\abs{X}$ of groupoid completion (\use{not:cells-groupoid-completion}) is active.
+  \item\label[{Support into a space via groupoid completion.}]{item:cells-supports-into-spaces-support-space-via-groupoid-completion}
+    For every $x\colon X\to W$ with $W\in\Spa$, let $\abs{x}\colon\abs{X}\to W$ be the map of spaces adjoint to $x$.
+    Then the factorization $X\xactto[\eta_X]\abs{X}\xinertto[\abs{x}]W$ is a support of $x$.
+  \item\label[{Active maps induce equivalences of classifying spaces.}]{item:cells-supports-into-spaces-active-maps-induce-equivalences-classifying}
+    Every active functor $a\colon X\actto Y$ in $\Catn{n}$ induces an equivalence $\abs{a}\colon\abs{X}\xrightarrow{\simeq}\abs{Y}$ in $\Spa$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[
+  label={prf:cells-supports-into-spaces},
+  proves={prop:cells-supports-into-spaces},
+  description={Detects space domains by the unit squares and identifies the active factor of a map into a space by its universal mapping property.}
+]
+\emph{Assertion~\mention[short]{item:cells-supports-into-spaces-inert-maps}.}
+Every map between spaces is inert by \use{item:cells-dimension-maps-spaces-inert}.
+Conversely, suppose $x\colon X\inertto W$ is inert with $W\in\Spa$.
+For every $1\leq k\leq n$, since $x$ is inert, the square \mention{eq:cells-orthogonality} for $a=\walkingid\colon c_k\to c_{k-1}$ and $b=x$ is cartesian (\use{def:cells-conduche}, \use{lem:cells-orthogonality}).
+Its bottom map $\walkingid^*\colon\Map(c_{k-1},W)\to\Map(c_k,W)$ is an equivalence by \use{lem:cells-truncation-globes}, hence so is its top map $\walkingid^*\colon\Map(c_{k-1},X)\to\Map(c_k,X)$.
+Composing shows that $(\walkingid^k)^*\colon\Map(c_0,X)\to\Map(c_k,X)$ is an equivalence for every $0\leq k\leq n$.
+The map $(\walkingid^k)^*$ is also an equivalence for the space $X_{\leq0}$, by \use{item:cells-basic-spaces}, and the counit $X_{\leq0}\to X$ induces an equivalence on $0$-cells by \use{item:cells-lower-objects-mapping-spaces-truncation-counit}.
+By naturality, the counit induces equivalences on $\Map(c_k,-)$ for all $0\leq k\leq n$, hence is an equivalence by \use{item:cells-gaunt-nerves-detect}.
+Thus $X\in\Spa$.
+
+\emph{Assertion~\mention[short]{item:cells-supports-into-spaces-active-maps-induce-equivalences-classifying}.}
+Let $a\colon X\actto Y$ be active and let $Z\in\Spa$.
+The terminal map $Z\to\{\bullet\}$ is inert by \use{item:cells-dimension-maps-spaces-inert}.
+Orthogonality (\use{def:pasting-orthogonal-marks}, \use{lem:cells-orthogonality}) gives the natural equivalences
+\[
+  \Map(\abs{Y},Z)\simeq\Map(Y,Z)\xrightarrow[\simeq]{a^*}\Map(X,Z)\simeq\Map(\abs{X},Z).
+\]
+By Yoneda \cite[text={Theorem~8.3.3.13}, tag={03NJ}]{Lur18}, $\abs{a}\colon\abs{X}\to\abs{Y}$ is an equivalence.
+
+\emph{Assertions~\mention[short]{item:cells-supports-into-spaces-support-space-via-groupoid-completion} and~\mention[short]{item:cells-supports-into-spaces-groupoid-completion-unit-active}.}
+Let $x\colon X\to W$ be a functor with $W\in\Spa$, and take its support $X\xactto[s]S\xinertto[j]W$ (\use{def:cells-support}).
+By~\mention[short]{item:cells-supports-into-spaces-inert-maps}, we have $S\in\Spa$.
+Let $e\colon\abs{X}\to S$ be the map of spaces adjoint to $s$, so that $e\eta_X\simeq s$ (\use{not:cells-groupoid-completion}).
+Under $\abs{S}\simeq S$ it is the map $\abs{s}$, hence an equivalence by~\mention[short]{item:cells-supports-into-spaces-active-maps-induce-equivalences-classifying}.
+By adjunction, the equivalence $js\simeq x$ corresponds to an equivalence $je\simeq\abs{x}$.
+Thus $e$ identifies the factorizations
+\[
+  X\xrightarrow{\ \eta_X\ }\abs{X}\xrightarrow{\ \abs{x}\ }W
+  \qquad\text{and}\qquad
+  X\xactto[s]S\xinertto[j]W
+\]
+in the fibre over $x$ of the restriction $d^1\colon\Fun([2],\Catn{n})\to\Fun([1],\Catn{n})$.
+By \use{item:cells-ofs-composition-retracts-equivalence-closure}, $\eta_X$ is active and $\abs{x}$ is inert.
+This proves~\mention[short]{item:cells-supports-into-spaces-support-space-via-groupoid-completion}.
+Taking $W=\{\bullet\}$ proves~\mention[short]{item:cells-supports-into-spaces-groupoid-completion-unit-active}.
+\end{proof}
+
+\begin{construction}[Interval extensions of endpoint-preserving maps]
+\label[{Defines the interval extension $u_{a,b}\colon[a+m+b]\to[a+m'+b]$ of an endpoint-preserving map $u\colon[m]\to[m']$ in $\Delta$.}]{con:cells-interval-extension}
+Let $u\colon[m]\to[m']$ be an endpoint-preserving map in $\Delta$ ($u(0)=0$ and $u(m)=m'$), and let $a,b\geq0$.
+Define the endpoint-preserving map $u_{a,b}\colon[a+m+b]\to[a+m'+b]$ in $\Delta$ by
+\[
+  u_{a,b}(t)=
+  \left\{\begin{equations*}[l'l][t]
+    t, & 0\leq t\leq a,\\
+    a+u(t-a), & a\leq t\leq a+m,\\
+    t+m'-m, & a+m\leq t\leq a+m+b.
+  \end{equations*}\right.
+\]
+\end{construction}
+
+\begin{lemma}[Interval extensions as cobase changes and Segal pullbacks]
+\label[{Identifies inner cofaces and codegeneracies as interval extensions of $d^1$ and $s^0$, computes $u_{a,b}^*$ on Segal spaces via interval fibre products, and exhibits $u_{a,b}$ as a two-step cobase change of $u$ in $\Catn{1}$.}]{lem:cells-interval-extension}
+Let $u\colon[m]\to[m']$ be an endpoint-preserving map in $\Delta$ and let $a,b\geq0$, with interval extension $u_{a,b}\colon[a+m+b]\to[a+m'+b]$ (\use{con:cells-interval-extension}).
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Inner cofaces and codegeneracies as interval extensions.}]{item:cells-interval-extension-generators}
+    For $u=d^1\colon[1]\to[2]$, $u_{a,b}$ is the inner coface $d^{a+1}\colon[a+1+b]\to[a+2+b]$.
+    For $u=s^0\colon[1]\to[0]$, $u_{a,b}$ is the codegeneracy $s^a\colon[a+1+b]\to[a+b]$.
+  \item\label[{Interval extension on Segal spaces.}]{item:cells-interval-extension-segal}
+    For every Segal space $Z\in\Fun(\Delta^{\op},\Spa)$, the interval restriction equivalences
+    \[
+      Z_{a+r+b}\xrightarrow{\ \simeq\ }Z_a\mathop{\times}_{Z_0}Z_r\mathop{\times}_{Z_0}Z_b
+      \qquad(r\in\{m,m'\})
+    \]
+    identify $u_{a,b}^*\colon Z_{a+m'+b}\to Z_{a+m+b}$ with $\id_{Z_a}\times_{\id_{Z_0}}u^*\times_{\id_{Z_0}}\id_{Z_b}$.
+  \item\label[{Interval extension as a cobase change in $\Catn{1}$.}]{item:cells-interval-extension-cobase}
+    In $\Catn{1}$, $u_{a,b}$ is a two-step cobase change of $u$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[
+  label={prf:cells-interval-extension},
+  proves={lem:cells-interval-extension},
+  description={Evaluates $u_{a,b}$ on $d^1$ and $s^0$, restricts $u_{a,b}$ to the three interval subsimplices for Segal spaces, and applies pushout cancellation to two ordinal pushout rectangles in $\Catn{1}$.}
+]
+\emph{Assertion~\mention[short]{item:cells-interval-extension-generators}.}
+At $u=d^1$ ($m=1$, $m'=2$, $u(0)=0$, $u(1)=2$), the formula of \use{con:cells-interval-extension} gives $u_{a,b}(t)=t$ for $0\leq t\leq a$ and $u_{a,b}(t)=t+1$ for $a+1\leq t\leq a+1+b$, which is $d^{a+1}$.
+At $u=s^0$ ($m=1$, $m'=0$, $u(0)=u(1)=0$), the formula gives $u_{a,b}(t)=t$ for $0\leq t\leq a$ and $u_{a,b}(t)=t-1$ for $a+1\leq t\leq a+1+b$, which is $s^a$.
+
+\emph{Assertion~\mention[short]{item:cells-interval-extension-segal}.}
+For $r\geq0$, let $\lambda_a^{(r)}\colon[a]\to[a+r+b]$ ($i\mapsto i$), $\mu_r\colon[r]\to[a+r+b]$ ($i\mapsto a+i$), and $\rho_b^{(r)}\colon[b]\to[a+r+b]$ ($i\mapsto a+r+i$) be the three interval inclusions.
+By \use{con:cells-interval-extension}, $u_{a,b}\circ\lambda_a^{(m)}=\lambda_a^{(m')}$, $u_{a,b}\circ\mu_m=\mu_{m'}\circ u$, and $u_{a,b}\circ\rho_b^{(m)}=\rho_b^{(m')}$, matching the shared endpoints $a$ and $a+m$ with $a$ and $a+m'$.
+Evaluating a Segal space $Z$ on these identities yields the identification of $u_{a,b}^*$ with $\id_{Z_a}\times_{\id_{Z_0}}u^*\times_{\id_{Z_0}}\id_{Z_b}$.
+
+\emph{Assertion~\mention[short]{item:cells-interval-extension-cobase}.}
+Consider the two pasted diagrams in $\Catn{1}$:
+\[
+  \begin{tikzcd}[column sep=2.6em]
+    {[0]} \arrow[r,"0"] \arrow[d,"a"'] & {[m]} \arrow[r,"u"] \arrow[d] & {[m']} \arrow[d] \\
+    {[a]} \arrow[r] & {[a+m]} \arrow[r,"u_{a,0}"'] & {[a+m']},
+  \end{tikzcd}
+  \qquad
+  \begin{tikzcd}[column sep=2.6em]
+    {[0]} \arrow[r,"a+m"] \arrow[d,"0"'] & {[a+m]} \arrow[r,"u_{a,0}"] \arrow[d] & {[a+m']} \arrow[d] \\
+    {[b]} \arrow[r] & {[a+m+b]} \arrow[r,"u_{a,b}"'] & {[a+m'+b]}.
+  \end{tikzcd}
+\]
+By \use{item:cells-globular-sums-ordinals}, each left square and each outer rectangle is an ordinal pushout along $[0]$.
+When $m'=0$, the left outer rectangle has horizontal identities on $[0]$ and $[a]$.
+By pushout cancellation \cite[text={Proposition~7.6.2.40}, tag={03FZ}]{Lur18}, $u_{a,b}$ is a cobase change of $u_{a,0}$, which is a cobase change of $u$.
+\end{proof}
+
+\begin{proposition}[Active and inert maps of simplices]
+\label[{Identifies the active maps of $\Delta=\Theta_1\hookrightarrow\Catn{1}$ with endpoint-preserving maps and the inert maps with interval inclusions, factors every endpoint-preserving map into codegeneracies and inner cofaces, and computes supports of simplex maps.}]{prop:cells-active-inert-delta}
+Regard $\Delta=\Theta_1\hookrightarrow\Catn{1}$ via \use{item:cells-basic-globular-sums-simplices}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label[{Active and inert ordinal maps.}]{item:cells-active-inert-delta-ordinal-maps}
+    A map $\alpha\colon[m]\to[m']$ in $\Delta$ is active in $\Catn{1}$ if and only if $\alpha(0)=0$ and $\alpha(m)=m'$, and $\alpha$ is inert in $\Catn{1}$ if and only if for every $0\leq i\leq m$, $\alpha(i)=\alpha(0)+i$.
+  \item\label[{Factorization of endpoint-preserving ordinal maps.}]{item:cells-active-inert-delta-endpoint-factorization}
+    Every endpoint-preserving map $\beta\colon[m]\to[p]$ in $\Delta$ factors as a composite of codegeneracies followed by a composite of inner cofaces.
+  \item\label[{The active-inert factorization of an ordinal map.}]{item:cells-active-inert-delta-factorization-ordinal-map}
+    The support of $\alpha\colon[m]\to[m']$ in $\Catn{1}$ is
+    \[
+      [m]\xactto[\beta]{[\alpha(m)-\alpha(0)]}\xinertto[\mu]{[m']},
+      \qquad \beta(i)=\alpha(i)-\alpha(0),\quad \mu(j)=\alpha(0)+j.
+    \]
+    In particular, $(\Act,\Inert)$ restricts to the active--inert factorization system on $\Delta$ whose active maps are the endpoint-preserving maps and whose inert maps are the interval inclusions.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[
+  label={prf:cells-active-inert-delta},
+  proves={prop:cells-active-inert-delta},
+  description={Applies interval extensions to obtain every inner coface and codegeneracy as a cobase change of $d^1$ or $s^0$, factors every endpoint-preserving map into codegeneracies and inner cofaces, checks interval inclusions against $d^1$ via top binary tests, and concludes by uniqueness of factorizations.}
+]
+Under $\Delta=\Theta_1\hookrightarrow\Catn{1}$, we have $c_0=[0]$, $c_1=[1]$, $c_1\amalg_{c_0}c_1=[2]$, $\walkingid\colon[1]\to[0]$ is $s^0$, and $\nabla_{0,1}\colon[1]\to[2]$ is $d^1$ ($0\mapsto0$, $1\mapsto2$).
+In particular, $s^0,d^1\in S_1\subseteq\Act$ (\use{item:cells-ofs-generation-active-class}).
+
+\emph{Step~1: every inner coface and every codegeneracy is active in $\Catn{1}$.}
+By \use{lem:cells-interval-extension}\mention[short]{item:cells-interval-extension-generators} and~\mention[short]{item:cells-interval-extension-cobase}, every inner coface $d^{a+1}\colon[a+1+b]\to[a+2+b]$ is a two-step cobase change of $d^1$, and every codegeneracy $s^a\colon[a+1+b]\to[a+b]$ is a two-step cobase change of $s^0$.
+By \use{item:cells-ofs-generation-active-class}, every inner coface and every codegeneracy lies in $\Act$.
+
+\emph{Step~2: every endpoint-preserving map factors into codegeneracies and inner cofaces and is active in $\Catn{1}$.}
+Let $\beta\colon[m]\to[p]$ be a map in $\Delta$ satisfying $\beta(0)=0$ and $\beta(m)=p$.
+Put $q=\#\im(\beta)-1\geq0$, and factor $\beta=\delta\circ\pi$ uniquely in $\Delta$ as a surjection $\pi\colon[m]\twoheadrightarrow[q]$ followed by an injection $\delta\colon[q]\hookrightarrow[p]$.
+If $m>q$, then there exists $0\leq j<m$ with $\pi(j)=\pi(j+1)$, so $\pi$ factors through $s^j\colon[m]\to[m-1]$; induction on $m-q$ expresses $\pi$ as a composite of codegeneracies.
+Because $\pi$ is surjective, we have $\delta(0)=\beta(0)=0$ and $\delta(q)=\beta(m)=p$.
+If $q<p$, then $k=\max([p]\setminus\im(\delta))$ satisfies $0<k<p$, so $\delta=d^k\circ\delta'$ for an endpoint-preserving injection $\delta'\colon[q]\hookrightarrow[p-1]$; induction on $p-q$ expresses $\delta$ as a composite of inner cofaces.
+This proves~\mention[short]{item:cells-active-inert-delta-endpoint-factorization}.
+By Step~1 and \use{item:cells-ofs-composition-retracts-equivalence-closure}, $\beta$ is active in $\Catn{1}$.
+
+\emph{Step~3: every interval inclusion is inert in $\Catn{1}$.}
+Let $\mu\colon[p]\to[m']$ be given by $\mu(j)=a+j$ ($0\leq a\leq m'-p$).
+By full faithfulness of $\Delta\hookrightarrow\Catn{1}$, \mention{eq:cells-orthogonality} for $\nabla_{0,1}=d^1$ and $\mu$ is the set square on $\Hom_\Delta([2],-)\to\Hom_\Delta([1],-)$.
+Given $0\leq j_0\leq j_2\leq p$ and $0\leq k_0\leq k_1\leq k_2\leq m'$ with $a+j_0=k_0$ and $a+j_2=k_2$, we have $0\leq j_0\leq k_1-a\leq j_2\leq p$, so $(j_0\leq k_1-a\leq j_2)$ is the unique lift in $\Hom_\Delta([2],[p])$.
+Hence $\mu$ is inert by \use{prop:cells-top-binary-tests}.
+
+\emph{Step~4: active--inert factorizations and characterizations~\mention[short]{item:cells-active-inert-delta-ordinal-maps} and~\mention[short]{item:cells-active-inert-delta-factorization-ordinal-map}.}
+Every map $\alpha\colon[m]\to[m']$ in $\Delta$ factors as $\alpha=\mu\circ\beta$, where $\beta\colon[m]\to[\alpha(m)-\alpha(0)]$ is defined by $\beta(i)=\alpha(i)-\alpha(0)$ and $\mu\colon[\alpha(m)-\alpha(0)]\to[m']$ is defined by $\mu(j)=\alpha(0)+j$.
+By Step~2, $\beta$ is active in $\Catn{1}$, and by Step~3, $\mu$ is inert in $\Catn{1}$; this proves~\mention[short]{item:cells-active-inert-delta-factorization-ordinal-map}.
+By uniqueness of active--inert factorizations (\use{item:cells-ofs-contractible-active-inert-factorizations}) and full faithfulness of $\Delta\hookrightarrow\Catn{1}$, $\alpha$ is active if and only if $\mu$ is an isomorphism in $\Delta$, meaning $\alpha(0)=0$ and $\alpha(m)=m'$, and $\alpha$ is inert if and only if $\beta$ is an isomorphism in $\Delta$, meaning that for every $0\leq i\leq m$, $\alpha(i)=\alpha(0)+i$.
+This proves~\mention[short]{item:cells-active-inert-delta-ordinal-maps}.
+\end{proof}
+
+\begin{proposition}[Inert functors of $(\infty,1)$-categories are cartesian on endpoint-preserving maps]
+\label[{Identifies inert functors in $\Catn{1}$ with functors whose complete Segal nerve is cartesian on every endpoint-preserving map of $\Delta$.}]{prop:cells-inert-culf}
+Under $N_1\colon\Catn{1}\hookrightarrow\Fun(\Delta^{\op},\Spa)$ (\use{conv:cells-segal-nerve}), a functor $f\colon C\to D$ in $\Catn{1}$ is inert (\use{def:cells-conduche}) if and only if $N_1f$ is cartesian on every endpoint-preserving map of $\Delta$.
+\end{proposition}
+\begin{proof}[
+  label={prf:cells-inert-culf},
+  proves={prop:cells-inert-culf},
+  description={Matches the naturality square of $N_1f$ on each ordinal map with the orthogonality square against that map, and uses that endpoint-preserving maps are active and contain $S_1$.}
+]
+For every $f\colon C\to D$ in $\Catn{1}$ and every $\alpha\colon[m]\to[m']$ in $\Delta$, the equivalence $(N_1(-))_r\simeq\Map([r],-)$ (\use{src:cells-segal-model}) identifies the naturality square of $N_1f$ at $\alpha$ with the square \mention{eq:cells-orthogonality} for $a=\alpha$ and $b=f$.
+If $f$ is inert, then \mention{eq:cells-orthogonality} is cartesian for every active morphism (\use{def:pasting-orthogonal-marks}, \use{lem:cells-orthogonality}), and in particular for every endpoint-preserving map of $\Delta$ (\use{item:cells-active-inert-delta-ordinal-maps}).
+Conversely, if $N_1f$ is cartesian on every endpoint-preserving map of $\Delta$, then it is cartesian on $S_1=\{s^0,d^1\}$, so $f$ is inert (\use{def:cells-conduche}, \use{lem:cells-orthogonality}).
+\end{proof}
+
+\begin{example}[Marked supports of $1$-cells]
+\label[{In dimension one, the inert condition is cartesianness of the unit and binary-composition squares; iterated composition $c_1\actto P_m$ is active, so an inert presentation by a length-$m$ path gives the marked support.}]{ex:cells-dimension-one}
+For $n=1$, $S_1=\{\walkingid\colon c_1\to c_0,\ \nabla_{0,1}\colon c_1\to c_1\amalg_{c_0}c_1\}$, so a functor $f\colon C\to D$ of $\Catn{1}$ is inert if and only if the following two squares are cartesian:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item
+    \[
+      \begin{tikzcd}[column sep=3.2em]
+        \Map(c_0,C) \arrow[r,"\walkingid^*"] \arrow[d,"f_*"'] & \Map(c_1,C) \arrow[d,"f_*"] \\
+        \Map(c_0,D) \arrow[r,"\walkingid^*"'] & \Map(c_1,D);
+      \end{tikzcd}
+    \]
+  \item
+    \[
+      \begin{tikzcd}[column sep=3.2em]
+        \Map(c_1,C)\mathop{\times}_{\Map(c_0,C)}\Map(c_1,C) \arrow[r,"\nabla_{0,1}^*"] \arrow[d,"f_*\times_{f_*}f_*"'] & \Map(c_1,C) \arrow[d,"f_*"] \\
+        \Map(c_1,D)\mathop{\times}_{\Map(c_0,D)}\Map(c_1,D) \arrow[r,"\nabla_{0,1}^*"'] & \Map(c_1,D).
+      \end{tikzcd}
+    \]
+\end{enumerate}
+In words, a $1$-cell $x$ of $C$ is equivalent to an identity if $f(x)$ is, and every decomposition $f(x)\simeq z\circ_0y$ has a contractible space of lifts to decompositions of $x$.
+For $m\geq1$, let $P_m=c_1\amalg_{c_0}\cdots\amalg_{c_0}c_1\simeq[m]$ (\use{item:cells-globular-sums-ordinals}), and set $P_0=c_0=[0]$.
+The endpoint-preserving map $a_m\colon c_1\actto P_m$ sending $\sigma_0^-$ and $\sigma_0^+$ to the endpoints of $P_m$ is active by \use{item:cells-active-inert-delta-ordinal-maps}.
+Consequently, whenever a $1$-cell $x\colon c_1\to C$ factors as $x\simeq g\,a_m$ through an inert functor $g\colon P_m\inertto C$, $(P_m,a_m)$ is the marked support of $x$.
+\end{example}
+
+\begin{notation}[Embedding into $(\infty,\omega)$-categories]
+\label[{Identifies $\Catn{n}$ with Loubaton's $(\infty,n)$-categories compatibly with $\Theta_n$ and fixes the embedding $i_n$ into $(\infty,\omega)$-categories with its adjoints $\tau_n^{\mathrm i}\dashv i_n\dashv\tau_n$.}]{not:cells-loubaton-embedding}
+For every $n\geq0$, fix an equivalence between $\Catn{n}$ and Loubaton's $\infty$-category of $(\infty,n)$-categories that restricts to the identity on $\Theta_n$.
+Under this equivalence, let $i_n$ be the fully faithful embedding of $\Catn{n}$ into $(\infty,\omega)$-categories, with left adjoint $\tau_n^{\mathrm i}$ and right adjoint $\tau_n$ \cite[text={\S2.2.1}, label={auto:00e9c565064e:construction:9}]{Lou24}\hiddenmention{Lou24:auto:00e9c565064e:construction:10}\hiddenmention{Lou24:ref:infini n a full sub cat}.
+\end{notation}
+
+\begin{proposition}[Inert functors are Loubaton's discrete Conduch\'e functors]
+\label[{Under an equivalence of theories restricting to the identity on $\Theta_n$, a functor of $\Catn{n}$ is inert if and only if its image in $(\infty,\omega)$-categories is discrete Conduch\'e in the sense of Loubaton.}]{prop:cells-loubaton-comparison}
+Let $n\geq0$ and let $i_n$ be as in \use{not:cells-loubaton-embedding}.
+A functor $f$ of $\Catn{n}$ is inert (\use{def:cells-conduche}) if and only if $i_n(f)$ is discrete Conduch\'e in the sense of \cite[text={\S2.1.2 and \S2.2.2}, label={auto:00e9c565064e:definition:23}]{Lou24}\hiddenmention{Lou24:auto:00e9c565064e:definition:8}.
+\end{proposition}
+\begin{proof}[
+  label={prf:cells-loubaton-comparison},
+  proves={prop:cells-loubaton-comparison},
+  description={Transports orthogonality across $\tau_n^{\mathrm i}\dashv i_n$ and evaluates $\tau_n^{\mathrm i}$ on Loubaton's generating set of units and walking compositions.}
+]
+In \cite[text={\S2.1.2 and \S2.2.2}, label={auto:00e9c565064e:definition:23}]{Lou24}, a functor of $(\infty,\omega)$-categories is discrete Conduch\'e if it is right orthogonal to the units $c_{k+1}\to c_k$, the walking compositions $\nabla_{i,k}$ ($0\leq i<k$), and $\id_{c_k}$ ($k\geq0$).
+By \use{src:cells-htt-adjoint-orthogonality}, a morphism $s$ of $(\infty,\omega)$-categories satisfies $s\perp i_n(f)$ if and only if $\tau_n^{\mathrm i}(s)\perp f$.
+On $\Theta\to\Theta_n$, $\tau_n^{\mathrm i}$ acts by $c_k\mapsto c_{\min(n,k)}$ \cite[text={\S2.2.1}, label={auto:00e9c565064e:construction:9}]{Lou24}.
+Hence $\tau_n^{\mathrm i}$ fixes $S_n$, sends every unit $c_k\to c_{k-1}$ ($k>n$) and every $\nabla_{i,k}$ ($n\leq i<k$) to $\id_{c_n}$, and sends every $\nabla_{i,k}$ ($i<n<k$) to $\nabla_{i,n}\in S_n$.
+Thus $i_n(f)$ is discrete Conduch\'e if and only if $s\perp f$ for every $s\in S_n$, that is, $f$ is inert.
+\end{proof}
+
+\begin{lemma}[Comparison of truncation adjoints]
+\label[{The embeddings into $(\infty,\omega)$-categories satisfy $i_n\iota_{k,n}\simeq i_k$, and the truncations of $\Catn{n}$ are the restrictions $\tau_{\leq k}\simeq\tau_k^{\mathrm i}i_n$ and $(-)_{\leq k}\simeq\tau_ki_n$ of Loubaton's.}]{lem:cells-loubaton-truncations}
+Let $0\leq k\leq n$.
+The functors of \use{not:cells-truncations} and \use{not:cells-loubaton-embedding} satisfy
+\[
+  i_n\iota_{k,n}\simeq i_k,\qquad
+  \tau_{\leq k}\simeq\tau_k^{\mathrm i}i_n,\qquad
+  (-)_{\leq k}\simeq\tau_ki_n.
+\]
+\end{lemma}
+\begin{proof}[
+  label={prf:cells-loubaton-truncations},
+  proves={lem:cells-loubaton-truncations},
+  description={Compares the right adjoints of $i_k$ and $i_n\iota_{k,n}$ on restricted $\Theta_k$-nerves, passes to left adjoints, and deduces both truncation formulas from full faithfulness of $i_n$.}
+]
+Both $i_n\iota_{k,n}$ and $i_k$ restrict on $\Theta_k$ to the embedding of $\Theta_k\subseteq\Theta$ into $(\infty,\omega)$-categories (\use{item:cells-truncations-globes}, \cite[text={\S2.2.1}, label={auto:00e9c565064e:construction:9}]{Lou24}).
+Hence for every $T\in\Theta_k$ and every $(\infty,\omega)$-category $Y$, the adjunctions of \use{item:cells-basic-truncations} and \use{not:cells-loubaton-embedding} give natural equivalences
+\[
+  \Map(T,\tau_kY)
+  \simeq\Map(i_kT,Y)
+  \simeq\Map(i_n\iota_{k,n}T,Y)
+  \simeq\Map\bigl(T,(\tau_nY)_{\leq k}\bigr).
+\]
+Since the restricted nerve $D\mapsto\Map(-,D)|_{\Theta_k^{\op}}$ is fully faithful on $\Catn{k}$ (\use{src:nerve-theta-rigid-embedding}), they lift to an equivalence of functors $\tau_k\simeq(\tau_n(-))_{\leq k}$.
+Passing to left adjoints gives $i_k\simeq i_n\iota_{k,n}$.
+
+Since $i_n$ is fully faithful, $\tau_ni_n\simeq\id_{\Catn{n}}$, and hence $\tau_ki_n\simeq(\tau_ni_n(-))_{\leq k}\simeq(-)_{\leq k}$.
+For $C\in\Catn{n}$ and $D\in\Catn{k}$, full faithfulness of $i_n$ also gives the natural equivalences
+\begin{equations*}[rL]
+  \Map(\tau_k^{\mathrm i}i_nC,D)
+  &\simeq\Map(i_nC,i_kD)
+  \simeq\Map(i_nC,i_n\iota_{k,n}D)\\
+  &\simeq\Map(C,\iota_{k,n}D)
+  \simeq\Map(\tau_{\leq k}C,D).
+\end{equations*}
+By Yoneda \cite[text={Theorem~8.3.3.13}, tag={03NJ}]{Lur18}, $\tau_k^{\mathrm i}i_n\simeq\tau_{\leq k}$.
+\end{proof}
+
+\begin{remark}[Algebraic morphisms in Loubaton's framework]
+\label[{Records the reformulation of inert functors via right orthogonality to algebraic morphisms of $\Theta$ and $\Theta_n$ following Loubaton.}]{rem:cells-loubaton}
+A morphism $u$ of $\Theta$ is \emph{algebraic} if in every factorization $u=gv$ with $g$ globular, $g$ is an isomorphism \cite[text={\S1.1.2}, label={defi:algebraic and globular}]{Lou24}.
+By \mention{prop:cells-loubaton-comparison} and \cite[text={\S2.2.2}, label={prop:conduche have the rlp aginst alebraic morphism}]{Lou24}, a functor $f$ of $\Catn{n}$ is inert if and only if $i_n(f)$ is right orthogonal to all algebraic morphisms of $\Theta$.
+Equivalently, $f$ is right orthogonal to all algebraic morphisms of $\Theta_n$.
+Indeed, these include the elements of $S_n$, and they remain algebraic in $\Theta$ because every globular morphism of $\Theta$ with target in $\Theta_n$ has its source in $\Theta_n$.
+\end{remark}
+
+\begin{remark}[Inert functors in the literature]
+\label[{Relates inert functors to CULF functors, Loubaton's discrete Conduch\'e functors, Guetta's strict discrete Conduch\'e $\omega$-functors, and active--inert maps of algebraic patterns.}]{rem:cells-inert-literature}
+In dimension $n=1$, inert functors are the CULF functors of G\'alvez-Carrillo--Kock--Tonks \cite[text={\S4 and Lemma~4.1}, label={lem:simp-culf}]{GCKT18} and Hackney--Kock \cite[text={\S3.2}, label={culf}]{HK26} (\mention{prop:cells-inert-culf}).
+In arbitrary dimension, inert functors agree with Loubaton's discrete Conduch\'e functors (\mention{prop:cells-loubaton-comparison}, \mention{rem:cells-loubaton}).
+For strict $\omega$-categories, Guetta proves that every discrete Conduch\'e $\omega$-functor into a free $\omega$-category on a polygraph has a polygraphic source \cite[text={Theorem~6.11}, label={maintheorem}]{Gue20}, the strict analogue of the stability of free $(\infty,n)$-categories under inert domains proved in \mention{thm:cpd-right-source-free}.
+The active--inert terminology follows that of algebraic patterns \cite[text={\S3.1 and Example~3.1.4}, label={ex:Dop}]{BHS25}, of which $\Delta^{\op}$ is the basic example (\mention{item:cells-active-inert-delta-factorization-ordinal-map}).
+\end{remark}
+
+\end{document}

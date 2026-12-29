@@ -1,0 +1,24 @@
+# Project style
+
+Rules specific to the Molecules manuscript. They extend [STYLE.md](STYLE.md), which says how rules are added, and win on conflict.
+The notation is fixed in [draft/sections/notation.tex](draft/sections/notation.tex) and implemented in [notation.sty](preamble/notation.sty). This file never restates them. Where an older note uses other symbols, these files win.
+Retired IDs: P1–P6, P10, P11, P14 (scope and SemanTeX rules now live in [AGENTS.md](AGENTS.md) and [SEMANTEX.md](workflow/SEMANTEX.md)).
+
+## Words and names
+
+- **P7. Keep the settled words.** "Pasting diagram" (never "stratified pasting diagram"), "molecule", "$k$-discrete", "inert" (not "right" or "discrete Conduché"), "gaunt" (not "constructor-discrete"), "mark" for $c_n\actto P$ and "labelling" for $X(P)$, "probe" only for necklaces, "the walking scalar $n$-cell" for $\mathsf b_n$, "inverted strata" (never "marked strata") for strata to be inverted.
+- **P8. Use the settled theorem names.** Pasting Theorem; PL Ehresmann Theorem; Array Theorem; Free Generation Theorem; Cone Classification; Nested Box Theorem; Compact and Escape Moduli Theorems; Gray-Monoidal Nerve Theorem; Localization Formula for Univalent Completion (short: the Localization Formula). Completion never uses "fold" or "folding": write "localization presentation" and $\Res_{\mathrm{loc}}$. Reserve "one-step" for Segalification. Capitalize them in prose, and explain "compact" in at most one sentence.
+- **P9. Never re-propose a rejected choice.** Rejected: $\Dec_i$ for cuts; a larger $+$; $\mathbb I$ or $\mathbf 1$ for the unit; $F_n$, $\operatorname{Real}$ or $\Catn{n}^{\mathrm{free}}$ for the free functor; exported $\Phi_n$, $\Psi_n$; dropping "flagged" for $\Seg(\Theta_n)$; the names Pasting Computad, PL Trivialization, Zoom Moduli, Stage/Cut/Cone and Box Theorem; renaming $\PLStrat$ or $\plStrat$, or eliminating the naive category $\plStrat$; a qualifier such as "round-supported" for the intrinsic sense of "regular" (the adjective's meaning follows what it modifies).
+- **P16. Keep named theorems uncluttered.** Their data, notation, hypotheses and constructions are defined before them; aim for the punch of one display and one sentence where the mathematics allows.
+- **P17. Retire the Parts II–IV dialect.** "Compact-link", "retaining", "clock", "ramp", "engine", "marker" (clashes with "mark"), "raw", "stage", "shell", "wall", "seam", "band", "constructor", "Zone $k$", "Buffer", "Substep", and "whole" or "literal" outside a defined term, each get a `def:` or `not:` unit or give way to the formula.
+- **P22. Name a stratum dimension one way per argument.** Use one of relative dimension, dimension or codimension throughout a statement and its proof.
+
+## Source conventions
+
+- **P12. Reference compactly.** Justify by a parenthetical after the claim ("… is PL (`\use{X}`)") and cite a labeled clause as `\use{item:condition}`. For a range, retain the parent premise and link its endpoints: `\use{X}\mention[short]{item:first}--\mention[short]{item:last}`. Each command takes one literal ID; use `\mention` for navigation and `\use` for a logical premise. Head proof parts as `\emph{Assertion~\mention[short]{item:condition}.}` and steps as `\emph{Step~k: <output>.}`.
+- **P13. Label lists by role.** Use `(i)` for clauses of a statement, `(1)` for lists of data or steps and `(a)` for nested cases, always inside `\textup`.
+- **P15. Prevent bad breaks with `\needspace`.** Use it before headings and long environments; never use `\newpage` or manual vertical space. Give a long section title a short form for the running head.
+- **P18. Give setup its environment.** `definition` for a notion, `construction` for an object built from data, `notation` for symbols, `convention` for standing choices and degenerate cases, `hypothesis` for a reused package that names no concept.
+- **P19. Name the setup that several results share, then write "as in".** When notation or hypotheses recur across several results, they become one `not:`, `hyp:` or `def:` unit, and each result opens "Let $X$, $A$ be as in `\use{hyp:…}`" instead of restating them. Do it when the saving is real, not to pool two short statements, which would only send the reader back and forth; never write "in the situation of [result]" or "adopt [unit]".
+- **P20. One `src:` unit per cited result.** Each `src:` unit restates exactly one cited result at its exact locator. When a cited result needs our notation, a specialization or a correction of the literature, its anchor goes in `\mention{app:literature-anchors}`, with a proof if the source does not state the form we need.
+- **P21. Labels follow names; item labels follow items.** A label stem uses the settled name of its result, and rewriting an item rewrites its label. Never repeat an item's label as an emphasized heading.

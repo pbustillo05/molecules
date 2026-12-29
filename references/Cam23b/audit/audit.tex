@@ -1,0 +1,140 @@
+\documentclass[../../../draft/main.tex]{subfiles}
+\usepackage{longtable}
+\begin{document}
+\SemanTeXContext{ctx:b070de80cf56462a8eb1409056ae7021}
+\section*{Audit of \emph{The Gray tensor product of $(\infty,n)$-categories}}
+
+by Timothy Campion
+
+This is an audit of \cite{Cam23b}. We read \href{https://arxiv.org/abs/2311.00205v1}{arXiv:2311.00205v1} (1 November 2023), the only version on arXiv. We know of no published version.
+The checking was done by AI models. No person has verified it.
+The verdicts are explained in \texttt{references/AUDITS.md}.
+
+\textbf{Summary.} The main consequences for the Gray tensor product (Theorems A and C) are not refuted, but their printed proofs use Theorem 3.14. Lemmas 3.8 and 3.12, the general reflection criterion of Theorem 3.14 and the description in Remark 4.2 have counterexamples as printed. The results that present flagged categories by a site, among them Theorem B, use the pasting theorem of the companion paper \cite{Cam23c}, whose printed proof has a gap; they are not refuted either.
+
+\textbf{Not checked.} \S4 beyond Remark 4.2.
+
+\begin{longtable}{>{\raggedright}p{0.32\textwidth}>{\raggedright}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}}
+\hline
+\textbf{Result} & \textbf{Verdict} & \textbf{Reason}\\
+\hline\noalign{\smallskip}
+\endhead
+Lemma 3.8 & disproved & Sides of the cylinder\\
+Lemma 3.12, Theorem 3.14 & disproved & Monoid example\\
+Corollary 3.15, Theorems A and C & argument broken & Not refuted; the printed proofs use Theorem 3.14\\
+Remark 4.2 & disproved & Essential image\\
+Proposition 2.5, Theorem 2.8, Theorem B, Corollary 2.9 & argument broken & Use the pasting theorem of \cite{Cam23c}\\
+Theorem 3.4 & argument broken & Gap in the proof; also uses the pasting theorem\\
+Corollary 3.5 & argument broken & Uses Theorem 3.4\\
+Lemma 3.6 & caveat & Order of the factors in the proof; two steps asserted\\
+Definitions 1.17, 1.27 and 1.33 & caveat & The value $\omega$\\
+Proof of Lemma 2.7 & caveat & Roles of the two adjoints interchanged; conservativity of $i^*$ is needed in place of closure under colimits\\
+Definition 2.4, Theorem 2.8, Theorem B, Theorem 3.4, Corollary 3.5(1) & caveat & Empty colimit not mentioned\\
+Theorem B, ``suitable site'' & caveat & Closure under subcomplexes not mentioned\\
+\hline
+\end{longtable}
+
+\subsection*{Findings}
+
+\subsubsection*{Lemma 3.8: the side of the cylinder}
+\textbf{As printed.} Lemma 3.8 (p.~14): $\Sigma C$ is the pushout $\square^1\otimes C\amalg_{\partial\square^1\otimes C}\partial\square^1$.
+
+\textbf{Verdict:} disproved (in the tensor convention of Ara--Maltsiniotis, the reference used there).
+
+\textbf{Counterexample.} See \mention{cex:cam23b-span}.
+
+\textbf{Unaffected.} The counterexample depends on the side of the tensor product. Our manuscript needed the sides, and its statement is \mention{prop:gorient-suspension-cylinders}.
+
+\subsubsection*{Lemma 3.12 and Theorem 3.14 as stated}
+\textbf{As printed.} Lemma 3.12: $\square^1\otimes t$ is $L_{t,\Sigma t}$-acyclic for $t\colon C\to\square^0$. Theorem 3.14 allows any union of families $\{\Sigma^nt_C\mid n\geq N(C)\}$.
+
+\textbf{Verdict:} disproved (Lemma 3.12 in the tensor convention of Ara--Maltsiniotis; Theorem 3.14 in both tensor conventions, since compatibility requires both $\square^1\otimes t$ and $t\otimes\square^1$).
+
+\textbf{Counterexample.} See \mention{cex:cam23b-monoid}.
+
+\textbf{Unaffected.} The counterexample is not one of the families of Corollary 3.15. Corollary 3.15 and Theorems A and C are not refuted; their printed proofs use Theorem 3.14. Our manuscript needed the cases of Corollary 3.15; its arguments are \mention{lem:gbridge-campion-listed-reflections} and, for Theorems A and C, \mention{src:gbridge-cam23b-gray-unique}.
+
+\subsubsection*{Proof of Lemma 2.7}
+\textbf{As printed.} In $(2)\Rightarrow(1)$: ``by hypothesis $\iota^*$ carries $L_{\mathsf{Cat}_\omega^{\mathrm{f}}}$-acyclic maps to $L$-acyclic maps, so by adjunction $\iota_*$ also restricts to a functor $i_*\colon L_{\mathsf{Cat}_\omega^{\mathrm{f}}}\mathsf{Psh}(\Theta)\to L\mathsf{Psh}(A)$, right adjoint to the fully faithful $i^*$. Now the essential image of $i^*$ is closed under colimits'' (p.~11).
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} Hypothesis (2) says that $\iota^*$ carries $L$-acyclic maps to $L_{\mathsf{Cat}_\omega^{\mathrm{f}}}$-acyclic maps, and the functor known to be fully faithful is the right adjoint $i_*$, not $i^*$. The ingredients of the printed proof then suffice. The functor $i^*$ is conservative, because $\Theta$ generates $L\mathsf{Psh}(A)$ under colimits. The counit $i^*i_*\to\mathrm{id}$ is an equivalence, so $i^*$ carries the unit $X\to i_*i^*X$ to an equivalence. Hence the unit is an equivalence, and $i_*$ is an equivalence.
+
+\textbf{Unaffected.} Lemma 2.7 holds as stated, and Theorem 2.8 can use it, apart from the point on the empty complex below.
+
+\subsubsection*{The use of the pasting theorem}
+\textbf{As printed.} Proposition 2.5, and through it Theorems 2.8 and B, Corollary 2.9, Theorem 3.4 and Corollary 3.5, use the pasting theorem for torsion-free complexes, \cite[text={Theorem~5.11}, label={thm:mainthm}]{Cam23c}.
+
+\textbf{Verdict:} argument broken.
+
+\textbf{Failing step.} The proof of the pasting theorem uses \cite[text={Lemma~4.13}, label={lem:foo}]{Cam23c}, and parts (1) to (3) of that lemma fail; see \mention{cex:cam23b-triangle}.
+
+\textbf{Unaffected.} We know no counterexample to the pasting theorem or to the results named here.
+
+\subsubsection*{Lemma 3.6 and Definitions 1.17, 1.27 and 1.33}
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} In the proof of Lemma 3.6, $\Sigma(C\otimes\square^1)$ should be $\Sigma(\square^1\otimes C)$, as in the statement; for $C=(x\leftarrow z\to y)$ the two products are not isomorphic. The identification of the long hom of $\square^1\otimes\Sigma C$ with $\square^1\otimes C$ and the attaching maps are asserted without proof. The argument also uses $\Sigma C\in\mathcal S$, which holds for strongly loop-free Steiner complexes and is not part of the definition of a site. In Definitions 1.17, 1.27 and 1.33, the maps $t_d$ are defined for finite $d$ only, and the ranges of the indices differ from those used in Corollary 2.9. The value $\omega$ is to be read as ``no condition''.
+
+\subsubsection*{Proof of Theorem 3.4}
+\textbf{As printed.} For a generator $f\in J_{\mathcal S}$ and a representable $z\in\mathcal S$, the proof argues that ``$(-)\otimes z$ preserves monic pushouts along folk cofibrations, so this map is $L_{\mathcal S}$-acyclic as desired'' (p.~13).
+
+\textbf{Verdict:} argument broken.
+
+\textbf{Failing step.} The tensored boundary inclusion is in general not a single globe boundary, and the cited result gives preservation of folk cofibrations and colimits, not of arbitrary monomorphisms.
+
+\textbf{Unaffected.} Neither Theorem 3.4 nor Corollary 3.5 (whose proof rests on Theorem 3.4 and is therefore argument broken) is refuted. Our manuscript needed Theorem 3.4; its argument is \mention{lem:gbridge-campion-site-day-reflection}.
+
+\subsubsection*{Remark 4.2: the description of the essential image}
+\textbf{As printed.} For a localization $L_S$, Remark 4.2 describes the essential image by the condition that monic pushouts along folk cofibrations are carried to pushouts (p.~16).
+
+\textbf{Verdict:} disproved.
+
+\textbf{Counterexample.} See the second functor in \mention{cex:cam23b-universal}.
+
+\textbf{Unaffected.} The full faithfulness assertion and Theorem 4.1 are not addressed by this example.
+
+\subsubsection*{Definition 2.4, Theorem 2.8, Theorem B and Corollary 3.5(1): the empty colimit}
+\textbf{As printed.} Theorem 2.8 and Theorem B (pp.~4 and 11) present flagged categories as the localisation of presheaves on a suitable site at the maps attaching a globe. Corollary 3.5(1) (p.~13) describes an essential image by the preservation of monic pushouts along folk cofibrations.
+
+\textbf{Verdict:} caveat.
+
+\textbf{Detail.} The printed conditions say nothing about the value at the empty complex; see \mention{cex:cam23b-constant} and the first functor in \mention{cex:cam23b-universal}. That the empty colimit is preserved is evidently meant. The description of the essential image in Theorem 3.4 has the same omission: the functor $X\mapsto X(\varnothing)$ from presheaves to spaces is strong monoidal, preserves colimits and inverts the listed maps, and it does not factor through flagged categories. In the introduction, the definition of a suitable site also omits closure under subcomplexes, which Definition 2.1 requires. Without it Theorem B fails for $\mathcal S=\Theta$, which contains no $\partial\mathbb G_n$, so that there are no maps to invert.
+
+\textbf{Unaffected.} The maps listed are inverted on flagged categories. Our manuscript needed the presentation; its argument is \mention{lem:gbridge-campion-site-day-reflection}.
+
+\subsection*{Counterexamples}
+
+\begin{counterexample}[{A three-object category}]
+\label[{For the category $x\leftarrow z\rightarrow y$, the pushout of the Gray cylinder with its ends collapsed is the suspension of the opposite category, which is not the suspension of the category.}]{cex:cam23b-span}
+Let $V=(x\leftarrow z\rightarrow y)$. By Corollary B.6.6 of Ara--Maltsiniotis the hom of the printed pushout is the dual $V^{\circ}=V^{\mathrm{op}}$, which has a terminal object, while the hom of $\Sigma V$ is $V$, which has none.
+\end{counterexample}
+
+\begin{counterexample}[{A monoid with no nontrivial unital antihomomorphism to itself}]
+\label[{A monoid with only the constant unital antihomomorphism to itself gives an object that is local for the suspensions of a map to the point and not for the Gray cylinder of that map.}]{cex:cam23b-monoid}
+Let $M$ have an absorbing zero, generators $a_i$ ($i\in\mathbb N$) and $b_U$ ($\emptyset\neq U\subseteq\mathbb N$), with $a_ib_U=1$ if $i\in U$ and $0$ otherwise. Only countably many elements are right invertible, while the $U$ are uncountably many; so the only unital map $M\to M$ reversing products is constant at $1$. Put $C=BM$, $X=\Sigma(BM^{\mathrm{op}})$ and $S=\{\Sigma^nt_C\mid n\geq0\}$. A functor $BM\to BM^{\mathrm{op}}$ is constant, so $X$ is $S$-local (and local for $t_C,\Sigma t_C$). Maps from the printed pushout into a strict target are computed by the strict pushout (Corollary 3.5), whose value is $\Sigma(C^{\circ})$ by Ara--Maltsiniotis. So $\square^1\otimes t_C$ factors through a pushout of $t_C\amalg t_C$ followed by a map whose effect on maps into $X$ is that of $\Sigma t_{C^{\circ}}$, and $X$ is not local for the latter: the identity of $BM^{\mathrm{op}}$ does not factor through a point. In the opposite Gray tensor convention, the same argument applies with $t_C\otimes\square^1$ in place of $\square^1\otimes t_C$, refuting Theorem 3.14 in either convention.
+\end{counterexample}
+
+\begin{counterexample}[{A suspended triangle}]
+\label[{In the suspension of the oriented triangle, the middle edge occurs in the boundary of a cell with both signs and cancels, which contradicts parts (1) to (3) of the lemma used in the proof of the pasting theorem.}]{cex:cam23b-triangle}
+Let $P$ be the suspension of the oriented triangle: it has the objects $x,y$, the $1$-atoms $f_0,f_1,f_2\colon x\to y$, the $2$-atoms $b\colon f_0\Rightarrow f_1$, $c\colon f_1\Rightarrow f_2$ and $d\colon f_0\Rightarrow f_2$, and a $3$-atom $a$ from $d$ to the composite of $b$ and $c$. In the notation of \cite[text={Lemma~4.13}, label={lem:foo}]{Cam23c}, take $\mu=\langle a\rangle$ and $k=1$. There is one $3$-atom, and the $2$-atoms $b$ and $c$ form one equivalence class, because both lie in the target of $a$. So the hypotheses hold. But $\mu_1=\{f_2\}$ and $\langle b\rangle_1=\{f_1\}$, which contradicts parts (2) and (3). The atom $f_1$ is missing from $\mu_1$ because it cancels in the composite of $b$ and $c$. After one more suspension, $b$ and $c$ are distinct $3$-atoms with $\langle b\rangle_1=\langle c\rangle_1$, which contradicts part (1).
+\end{counterexample}
+
+\begin{counterexample}[{A constant presheaf}]
+\label[{The constant presheaf at a two-element set is local for all maps that attach a globe, and is not a flagged category.}]{cex:cam23b-constant}
+The constant presheaf at a two-element set, with identity restrictions, is local for every listed map, since each tests $T\to T\times_TT$. It is not a flagged category, whose value at the empty complex is a point.
+\end{counterexample}
+
+\begin{counterexample}[{Two monoidal functors to sets}]
+\label[{Two strong monoidal functors to sets preserve the relevant pushouts and do not lie in the essential image of restriction along a localization.}]{cex:cam23b-universal}
+For Corollary 3.5(1) the constant functor at a point, into sets with the cartesian product, is strong monoidal and preserves pushouts, but a colimit-preserving functor sends the empty object to the empty set. For Remark 4.2 localise to the terminal category: the set-of-objects functor is strong monoidal and preserves the relevant pushouts, but separates the empty complex from the point and so does not factor through it.
+\end{counterexample}
+
+\subsection*{Misprints}
+\begin{itemize}
+\item Remark 1.20, Example 1.23 and the introduction to \S3: ``order-preserving'' should be ``weakly decreasing'', as in Remark 3.10 and Corollary 3.15.
+\item Example 1.16: the range ``$k\leq m<n$'' should be $m\leq k<n$.
+\end{itemize}
+
+\end{document}

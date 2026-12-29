@@ -1,0 +1,17 @@
+{
+  "intro.tex": {
+    "lines": 188,
+    "sha256": "cb286a25728c735801e8531c0ff085729e0806bb6ba62d1af5990d58293c3e4d"
+  },
+  "metadata/source.archive": {
+    "sha256": "70c2e1fbc925cdcb4541b2cfc2a346ab75c731ee3101ed6ddc3cd131c5f93fe4"
+  },
+  "pasting.tex": {
+    "lines": 450,
+    "sha256": "eecb53630000097d9bb8445fe85c15e4d54ea2ea81dd491eaa38931d37184078"
+  },
+  "subdiv.tex": {
+    "lines": 574,
+    "sha256": "8ee30c846b52e1c2a1fdd1f1f57c5dc2cd840a7750f5353973a1c99aef7bc1d7"
+  }
+}
