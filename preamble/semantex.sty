@@ -163,6 +163,8 @@
     \exp_args:Ne \semantex_original_label {\semantex_aux_label:n {#2}}
     \group_end:
   }
+  % amsmath 2025 and later restore \label from \ltx@label inside every box.
+  \cs_set_eq:NN \ltx@label \label
   \NewCommandCopy \semantex_display_label \label@in@display
   \RenewDocumentCommand \label@in@display { o m } {
     \exp_args:Ne \semantex_display_label {\semantex_aux_label:n {#2}}
