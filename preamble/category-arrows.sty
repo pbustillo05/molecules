@@ -166,10 +166,12 @@
   \hbox_gset:cn{g__cta_cache_\int_use:N\l__cta_slot_int _box}
     {\hbox_to_zero:n{
       % A nonpainting text carrier lets PDF readers extract ActualText for
-      % path-only symbols. Direct literals do not disturb pdfTeX's position.
-      \exp_args:Ne\__cta_direct:n{q~3~Tr~/Span~<<~/ActualText~<FEFF\l__cta_text_tl>~>>~BDC}
+      % path-only symbols. Direct literals do not disturb pdfTeX's position. No q/Q
+      % here: right after another drawing (\FlagR{n}\to) it would save that drawing's
+      % shift, and Q would displace the rest of the page.
+      \exp_args:Ne\__cta_direct:n{3~Tr~/Span~<<~/ActualText~<FEFF\l__cta_text_tl>~>>~BDC}
       $\m@th\__cta_renderstyle:\mathord{-}$%
-      \__cta_direct:n{EMC~Q}\hss}
+      \__cta_direct:n{EMC~0~Tr}\hss}
      \exp_args:NV\pdfliteral\l__cta_pdf_tl\kern\l__cta_width_dim}
   \dim_set:Nn\l_tmpa_dim{.30\l__cta_quad_dim}
   \int_compare:nNnT{\l__cta_curve_int}={1}{\dim_set:Nn\l_tmpa_dim{.38\l__cta_quad_dim}}
